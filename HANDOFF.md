@@ -48,3 +48,8 @@
 - README: positioning line + offers-page quick start inserted below the license badge; screenshot placeholder kept for Wednesday (`docs/offers-page.png` TODO).
 - Verification: skeleton validated locally before push (JSON valid, page and data served 200, expiry sort correct). No existing code touched.
 - Next: README screenshot (Wed), X intro post (Wed, owner confirms), Linux.do outline (Thu, owner writes), wrap-up and Shipmas project page update (Fri 2026-12-19).
+
+## 2026-12-16: Shipmas Wednesday — screenshot + Nebius correction
+- PR #123 merged to main (2026-12-16). Nebius rejected the AI Builder application on 2026-12-15 (email, no reason); `offers.json` updated: Nebius `pending` -> `dead`, evidence recorded, `generated_at` 2026-12-16. Kept visible, fail-closed.
+- Added `offers-page.svg` rendering of the verified-offers page (Rainproxy verified, Luxor pending, OpenAI dead, Nebius dead) and embedded it in README below the quick start.
+- Next: X intro post (owner confirms final text), Linux.do outline (Thu, owner writes), Shipmas wrap-up Fri 2026-12-19.

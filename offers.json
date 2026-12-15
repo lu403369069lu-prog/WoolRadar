@@ -1,1 +1,52 @@
-{"fail_closed_rule":"An offer is only marked verified when there is first-hand evidence (account state or checkout) behind it. Vendor marketing claims alone stay 'pending'. Expired or disproven offers are marked 'dead', never silently dropped.","generated_at":"2026-12-14","offers":[{"amount":"250 MB (125 MB Premium + 125 MB Exclusive)","evidence":"Trial activated via support chat; clean US residential exits confirmed (proxy=false, hosting=false). No card required.","evidence_url":"https://rainproxy.io","expires_at":"2026-12-19","name":"Rainproxy residential proxy trial","notes":"7-day validity from activation. Public example; check current terms before relying on it.","provider":"Rainproxy","status":"verified"},{"amount":"$75 ($25 AI Cloud + $25 Token Factory + $25 Tavily)","evidence":"Application submitted via Merry Shipmas partner perks; confirmation email says review within two business days. Credits not yet granted.","evidence_url":"https://nebius.com","expires_at":null,"name":"Nebius AI Builder Program credits","notes":"Fail-closed: do not treat as usable until credits appear in the account.","provider":"Nebius","status":"pending"},{"amount":"$150 on signup (+$100 more with card, not claimed)","evidence":"Registered via the Merry Shipmas event page and created a workspace, but account balance still shows $0.00. Attribution may have been lost during an expired login flow.","evidence_url":"https://app.luxor.ai","expires_at":"2026-12-19","name":"Luxor Agent Cloud Shipmas signup credits","notes":"Fail-closed: advertised $150 is NOT confirmed usable. Card-linked $100 intentionally not claimed.","provider":"Luxor","status":"pending"},{"amount":"$100 API credits","evidence":"Event credits page states 'In person · San Francisco check-in only'. No online claim path exists for remote participants.","evidence_url":"https://app.merryshipmas.com/ms/challenges/resources","expires_at":"2026-12-19","name":"Merry Shipmas OpenAI API credits","notes":"Example of a headline offer that is unusable for online builders — kept visible instead of silently dropped.","provider":"OpenAI (via Merry Shipmas)","status":"dead"}],"schema_version":1,"status_legend":{"dead":"已失效 — expired, exhausted, or disproven by testing","pending":"待核实 — claimed or applied for, not yet confirmed usable","verified":"已实测 — first-hand evidence confirms it works as described"}}
+{
+  "fail_closed_rule": "An offer is only marked verified when there is first-hand evidence (account state or checkout) behind it. Vendor marketing claims alone stay 'pending'. Expired or disproven offers are marked 'dead', never silently dropped.",
+  "generated_at": "2026-12-16",
+  "offers": [
+    {
+      "amount": "250 MB (125 MB Premium + 125 MB Exclusive)",
+      "evidence": "Trial activated via support chat; clean US residential exits confirmed (proxy=false, hosting=false). No card required.",
+      "evidence_url": "https://rainproxy.io",
+      "expires_at": "2026-12-19",
+      "name": "Rainproxy residential proxy trial",
+      "notes": "7-day validity from activation. Public example; check current terms before relying on it.",
+      "provider": "Rainproxy",
+      "status": "verified"
+    },
+    {
+      "amount": "$75 ($25 AI Cloud + $25 Token Factory + $25 Tavily)",
+      "evidence": "Application submitted via Merry Shipmas partner perks. Nebius emailed on 2026-12-15 that it was unable to approve the application (no specific reason given); no credits were granted.",
+      "evidence_url": "https://nebius.com",
+      "expires_at": null,
+      "name": "Nebius AI Builder Program credits",
+      "notes": "Fail-closed: rejected, so the advertised $75 is not usable. Kept visible instead of silently dropped.",
+      "provider": "Nebius",
+      "status": "dead"
+    },
+    {
+      "amount": "$150 on signup (+$100 more with card, not claimed)",
+      "evidence": "Registered via the Merry Shipmas event page and created a workspace, but account balance still shows $0.00. Attribution may have been lost during an expired login flow.",
+      "evidence_url": "https://app.luxor.ai",
+      "expires_at": "2026-12-19",
+      "name": "Luxor Agent Cloud Shipmas signup credits",
+      "notes": "Fail-closed: advertised $150 is NOT confirmed usable. Card-linked $100 intentionally not claimed.",
+      "provider": "Luxor",
+      "status": "pending"
+    },
+    {
+      "amount": "$100 API credits",
+      "evidence": "Event credits page states 'In person · San Francisco check-in only'. No online claim path exists for remote participants.",
+      "evidence_url": "https://app.merryshipmas.com/ms/challenges/resources",
+      "expires_at": "2026-12-19",
+      "name": "Merry Shipmas OpenAI API credits",
+      "notes": "Example of a headline offer that is unusable for online builders — kept visible instead of silently dropped.",
+      "provider": "OpenAI (via Merry Shipmas)",
+      "status": "dead"
+    }
+  ],
+  "schema_version": 1,
+  "status_legend": {
+    "dead": "已失效 — expired, exhausted, or disproven by testing",
+    "pending": "待核实 — claimed or applied for, not yet confirmed usable",
+    "verified": "已实测 — first-hand evidence confirms it works as described"
+  }
+}

@@ -21,6 +21,8 @@ evidence behind that status. The page sorts by expiry and renders status
 badges. To add an offer, append an entry — but it starts as `pending` until
 you have first-hand evidence.
 
+![WoolRadar verified offers page](offers-page.svg)
+
 **WoolRadar** is an MIT-licensed **research-resource & technology-offer intelligence tracker** paired with a **deterministic, fail-closed multi-agent acceptance relay**.
 
 WoolRadar tracks technology offers, developer/research grants, and engineering-resource announcements while enforcing strict, reproducible verification gates over agent-authored changes before any candidate can claim formal or native acceptance.

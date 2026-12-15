@@ -2,6 +2,25 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
+**WoolRadar tracks developer-tool offers, free API credits and grants — and
+only marks them usable when first-hand evidence proves it.** Vendor claims
+stay *pending*; dead offers stay visible. Fail-closed, always.
+
+
+### Quick start: the verified offers page
+
+```bash
+# from the repo root — no dependencies, any static server works
+python3 -m http.server 8000
+# open http://localhost:8000/  (index.html reads offers.json)
+```
+
+`offers.json` is the public example dataset: each offer carries its amount,
+expiry date, verification status (`verified` / `pending` / `dead`) and the
+evidence behind that status. The page sorts by expiry and renders status
+badges. To add an offer, append an entry — but it starts as `pending` until
+you have first-hand evidence.
+
 **WoolRadar** is an MIT-licensed **research-resource & technology-offer intelligence tracker** paired with a **deterministic, fail-closed multi-agent acceptance relay**.
 
 WoolRadar tracks technology offers, developer/research grants, and engineering-resource announcements while enforcing strict, reproducible verification gates over agent-authored changes before any candidate can claim formal or native acceptance.

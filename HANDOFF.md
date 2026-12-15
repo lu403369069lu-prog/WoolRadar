@@ -40,3 +40,11 @@
 - Temporary `candidate/.test-tmp` now created in disposable Actions checkout to satisfy project test fixtures. Prior transient WR-H03/H07 errors were caused by the missing temporary folder in the new runner; preserve them as historical receipts, and reevaluate the same checks before interpreting them as source defects. Existing [PR46 formal acceptance](https://github.com/lu403369069lu-prog/WoolRadar/actions/runs/39082441724) separately passed 75/75.
 - Not yet full user goal: Actions test/rotate/report/persist deterministically but do **not** generate arbitrary source repairs, invoke ChatGPT, resolve Windows/native gates or confer business acceptance. That needs an external coding actor with explicit authorization; no model credential configured and none is exposed to untrusted tests.
 - Next: review automatic failures and source updates, map remaining formal tests, obtain original Windows/frozen business receipts, do not change production or merge PRs automatically.
+
+## 2026-12-15: Shipmas verified-offers page skeleton
+- Branch: `feat/shipmas-offer-page` (Merry Shipmas Open Build substantial new work; event ends 2026-12-19).
+- Added `offers.json`: public example dataset (4 offers) with amount, expiry, verification status (`verified`/`pending`/`dead`) and evidence. Fail-closed: vendor claims stay `pending`, dead offers stay visible. No private account data.
+- Added `index.html`: dependency-free static page; reads `offers.json`, sorts by expiry, renders status badges and the fail-closed rule.
+- README: positioning line + offers-page quick start inserted below the license badge; screenshot placeholder kept for Wednesday (`docs/offers-page.png` TODO).
+- Verification: skeleton validated locally before push (JSON valid, page and data served 200, expiry sort correct). No existing code touched.
+- Next: README screenshot (Wed), X intro post (Wed, owner confirms), Linux.do outline (Thu, owner writes), wrap-up and Shipmas project page update (Fri 2026-12-19).

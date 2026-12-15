@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WoolRadar — Verified Developer Offers</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 760px; padding: 0 1rem; line-height: 1.5; }
+  .rule { background: #fff8e1; border: 1px solid #e6c200; border-radius: 8px; padding: 0.75rem 1rem; }
+  .offer { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+  .badge { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.85em; font-weight: 600; }
+  .verified { background: #d9f2e3; color: #0a5c2e; }
+  .pending  { background: #fdeec9; color: #7a5200; }
+  .dead     { background: #f3d9d9; color: #7a1f1f; }
+  .meta { color: #555; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<h1>WoolRadar — Verified Developer Offers</h1>
+<p>Developer-tool offers, free API credits and grants — tracked and verified
+through a deterministic, fail-closed multi-agent acceptance relay.</p>
+<p class="rule"><strong>Fail-closed rule:</strong> no evidence, no "available" badge.
+Vendor marketing claims stay <em>pending</em> until first-hand account or
+checkout evidence confirms them. Dead offers stay visible, marked dead.</p>
+<div id="offers">Loading…</div>
+<script>
+const LABELS = { verified: "已实测 Verified", pending: "待核实 Pending", dead: "已失效 Dead" };
+fetch("offers.json")
+  .then(r => r.json())
+  .then(data => {
+    const offers = [...data.offers].sort((a, b) =>
+      (a.expires_at || "9999-12-31").localeCompare(b.expires_at || "9999-12-31"));
+    document.getElementById("offers").innerHTML = offers.map(o => `
+      <article class="offer">
+        <h2>${o.name} <span class="badge ${o.status}">${LABELS[o.status] || o.status}</span></h2>
+        <p class="meta">${o.provider} · ${o.amount} · expires: ${o.expires_at || "unknown"}</p>
+        <p><strong>Evidence:</strong> ${o.evidence}</p>
+        <p class="meta">${o.notes || ""} <a href="${o.evidence_url}">source</a></p>
+      </article>`).join("");
+  })
+  .catch(e => { document.getElementById("offers").textContent = "Failed to load offers.json: " + e; });
+</script>
+</body>
+</html>

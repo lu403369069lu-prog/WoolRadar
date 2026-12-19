@@ -1,16 +1,16 @@
 {
   "fail_closed_rule": "An offer is only marked verified when there is first-hand evidence (account state or checkout) behind it. Vendor marketing claims alone stay 'pending'. Expired or disproven offers are marked 'dead', never silently dropped.",
-  "generated_at": "2026-12-16",
+  "generated_at": "2026-12-19",
   "offers": [
     {
       "amount": "250 MB (125 MB Premium + 125 MB Exclusive)",
-      "evidence": "Trial activated via support chat; clean US residential exits confirmed (proxy=false, hosting=false). No card required.",
+      "evidence": "Trial was activated via support chat and clean US residential exits were confirmed (proxy=false, hosting=false), no card required. Trial expired 2026-12-19; an extension request sent 2026-12-15 received no substantive reply as of 2026-12-19.",
       "evidence_url": "https://rainproxy.io",
       "expires_at": "2026-12-19",
       "name": "Rainproxy residential proxy trial",
-      "notes": "7-day validity from activation. Public example; check current terms before relying on it.",
+      "notes": "Fail-closed: previously verified, now expired. Kept visible instead of silently dropped. Check current terms before relying on any new trial.",
       "provider": "Rainproxy",
-      "status": "verified"
+      "status": "dead"
     },
     {
       "amount": "$75 ($25 AI Cloud + $25 Token Factory + $25 Tavily)",
@@ -24,13 +24,13 @@
     },
     {
       "amount": "$150 on signup (+$100 more with card, not claimed)",
-      "evidence": "Registered via the Merry Shipmas event page and created a workspace, but account balance still shows $0.00. Attribution may have been lost during an expired login flow.",
+      "evidence": "Registered via the Merry Shipmas event page and created a workspace, but account balance still showed $0.00; a follow-up sent 2026-12-15 received no reply, and the offer expired 2026-12-19 with no credits granted.",
       "evidence_url": "https://app.luxor.ai",
       "expires_at": "2026-12-19",
       "name": "Luxor Agent Cloud Shipmas signup credits",
-      "notes": "Fail-closed: advertised $150 is NOT confirmed usable. Card-linked $100 intentionally not claimed.",
+      "notes": "Fail-closed: advertised $150 was never confirmed usable and is now expired. Card-linked $100 intentionally not claimed.",
       "provider": "Luxor",
-      "status": "pending"
+      "status": "dead"
     },
     {
       "amount": "$100 API credits",

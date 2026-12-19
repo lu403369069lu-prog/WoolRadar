@@ -19,10 +19,37 @@
 <h1>WoolRadar — Verified Developer Offers</h1>
 <p>Developer-tool offers, free API credits and grants — tracked and verified
 through a deterministic, fail-closed multi-agent acceptance relay.</p>
+<p class="meta">Last updated: 2026-12-19 · Source code: <a href="https://github.com/lu403369069lu-prog/WoolRadar">github.com/lu403369069lu-prog/WoolRadar</a></p>
 <p class="rule"><strong>Fail-closed rule:</strong> no evidence, no "available" badge.
 Vendor marketing claims stay <em>pending</em> until first-hand account or
 checkout evidence confirms them. Dead offers stay visible, marked dead.</p>
-<div id="offers">Loading…</div>
+<p class="meta"><strong>Status legend:</strong> <span class="badge dead">已失效 Dead</span> 已失效 — expired, exhausted, or disproven by testing · <span class="badge pending">待核实 Pending</span> 待核实 — claimed or applied for, not yet confirmed usable · <span class="badge verified">已实测 Verified</span> 已实测 — first-hand evidence confirms it works as described</p>
+<div id="offers">
+      <article class="offer">
+        <h2>Rainproxy residential proxy trial <span class="badge dead">已失效 Dead</span></h2>
+        <p class="meta">Rainproxy · 250 MB (125 MB Premium + 125 MB Exclusive) · expires: 2026-12-19</p>
+        <p><strong>Evidence:</strong> Trial was activated via support chat and clean US residential exits were confirmed (proxy=false, hosting=false), no card required. Trial expired 2026-12-19; an extension request sent 2026-12-15 received no substantive reply as of 2026-12-19.</p>
+        <p class="meta">Fail-closed: previously verified, now expired. Kept visible instead of silently dropped. Check current terms before relying on any new trial. <a href="https://rainproxy.io">source</a></p>
+      </article>
+      <article class="offer">
+        <h2>Luxor Agent Cloud Shipmas signup credits <span class="badge dead">已失效 Dead</span></h2>
+        <p class="meta">Luxor · $150 on signup (+$100 more with card, not claimed) · expires: 2026-12-19</p>
+        <p><strong>Evidence:</strong> Registered via the Merry Shipmas event page and created a workspace, but account balance still showed $0.00; a follow-up sent 2026-12-15 received no reply, and the offer expired 2026-12-19 with no credits granted.</p>
+        <p class="meta">Fail-closed: advertised $150 was never confirmed usable and is now expired. Card-linked $100 intentionally not claimed. <a href="https://app.luxor.ai">source</a></p>
+      </article>
+      <article class="offer">
+        <h2>Merry Shipmas OpenAI API credits <span class="badge dead">已失效 Dead</span></h2>
+        <p class="meta">OpenAI (via Merry Shipmas) · $100 API credits · expires: 2026-12-19</p>
+        <p><strong>Evidence:</strong> Event credits page states &#x27;In person · San Francisco check-in only&#x27;. No online claim path exists for remote participants.</p>
+        <p class="meta">Example of a headline offer that is unusable for online builders — kept visible instead of silently dropped. <a href="https://app.merryshipmas.com/ms/challenges/resources">source</a></p>
+      </article>
+      <article class="offer">
+        <h2>Nebius AI Builder Program credits <span class="badge dead">已失效 Dead</span></h2>
+        <p class="meta">Nebius · $75 ($25 AI Cloud + $25 Token Factory + $25 Tavily) · expires: unknown</p>
+        <p><strong>Evidence:</strong> Application submitted via Merry Shipmas partner perks. Nebius emailed on 2026-12-15 that it was unable to approve the application (no specific reason given); no credits were granted.</p>
+        <p class="meta">Fail-closed: rejected, so the advertised $75 is not usable. Kept visible instead of silently dropped. <a href="https://nebius.com">source</a></p>
+      </article>
+</div>
 <script>
 const LABELS = { verified: "已实测 Verified", pending: "待核实 Pending", dead: "已失效 Dead" };
 fetch("offers.json")
@@ -38,7 +65,7 @@ fetch("offers.json")
         <p class="meta">${o.notes || ""} <a href="${o.evidence_url}">source</a></p>
       </article>`).join("");
   })
-  .catch(e => { document.getElementById("offers").textContent = "Failed to load offers.json: " + e; });
+  .catch(() => { /* static pre-rendered list above remains visible */ });
 </script>
 </body>
 </html>

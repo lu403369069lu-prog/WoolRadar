@@ -18,7 +18,7 @@
       "evidence_url": "https://nebius.com",
       "expires_at": null,
       "name": "Nebius AI Builder Program credits",
-      "notes": "Fail-closed: rejected, so the advertised $75 is not usable. Kept visible instead of silently dropped.",
+      "notes": "Fail-closed: rejected, so the advertised $75 is not usable. Kept visible instead of silently dropped. Evidence is the rejection email on file (2026-12-15); the public link is the provider homepage for reference only.",
       "provider": "Nebius",
       "status": "dead"
     },
@@ -28,7 +28,7 @@
       "evidence_url": "https://app.luxor.ai",
       "expires_at": "2026-12-19",
       "name": "Luxor Agent Cloud Shipmas signup credits",
-      "notes": "Fail-closed: advertised $150 was never confirmed usable and is now expired. Card-linked $100 intentionally not claimed.",
+      "notes": "Fail-closed: advertised $150 was never confirmed usable and is now expired. Card-linked $100 intentionally not claimed. Evidence is the account balance record and unanswered follow-up on file; the public link requires login and is for reference only.",
       "provider": "Luxor",
       "status": "dead"
     },
@@ -38,9 +38,39 @@
       "evidence_url": "https://app.merryshipmas.com/ms/challenges/resources",
       "expires_at": "2026-12-19",
       "name": "Merry Shipmas OpenAI API credits",
-      "notes": "Example of a headline offer that is unusable for online builders — kept visible instead of silently dropped.",
+      "notes": "Example of a headline offer that is unusable for online builders — kept visible instead of silently dropped. Evidence is the event resources page text quoted above; the link requires event login and is for reference only.",
       "provider": "OpenAI (via Merry Shipmas)",
       "status": "dead"
+    },
+    {
+      "amount": "Daily check-in credit (amount varies by program terms)",
+      "evidence": "Daily check-in mechanism tested first-hand: claiming the daily check-in on the account page adds API credit usable via the OpenAI-compatible endpoint. Last verified 2026-12-19. Account balance and account details intentionally not published.",
+      "evidence_url": "https://apikey.casa",
+      "expires_at": null,
+      "name": "apikey.casa daily check-in API credit",
+      "notes": "Everyday sample: a recurring check-in credit, re-verified on a daily cadence rather than a one-off headline offer.",
+      "provider": "apikey.casa",
+      "status": "verified"
+    },
+    {
+      "amount": "1 free game per day during the holiday promotion",
+      "evidence": "Claimed first-hand on 2026-12-19: the day's holiday title (PlateUp!) was added to the library at 100% off, no payment method required, with an email receipt. Each day's title is claimable for a limited window.",
+      "evidence_url": "https://store.epicgames.com/en-US/free-games",
+      "expires_at": null,
+      "name": "Epic Games Store holiday free game (daily)",
+      "notes": "Everyday sample: time-boxed free claims verified at checkout (0.00 total), not from store marketing copy.",
+      "provider": "Epic Games Store",
+      "status": "verified"
+    },
+    {
+      "amount": "Daily check-in points toward account levels",
+      "evidence": "Daily check-in mechanism tested first-hand: the in-browser daily check-in grants points that accumulate toward level thresholds (Lv1/Lv2). Last verified 2026-12-19. Account details intentionally not published.",
+      "evidence_url": "https://www.nodeseek.com",
+      "expires_at": null,
+      "name": "NodeSeek daily check-in points",
+      "notes": "Everyday sample: small recurring community points, tracked because level gates unlock further offers.",
+      "provider": "NodeSeek",
+      "status": "verified"
     }
   ],
   "schema_version": 1,

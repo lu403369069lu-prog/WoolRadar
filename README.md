@@ -1,7 +1,5 @@
 # WoolRadar
 
-> 🏆 **Merry Shipmas People's Choice** — WoolRadar is in the running. If verified, fail-closed offer tracking is useful to you, a vote before Dec 24, 07:59 Beijing time would mean a lot: https://app.merryshipmas.com/try/woolradar-8b9d29
-
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 **WoolRadar tracks developer-tool offers, free API credits and grants — and

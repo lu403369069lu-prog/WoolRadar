@@ -1,0 +1,52 @@
+name: Offers validation
+
+# Lightweight fail-closed check for the live offers page data
+# (offers.json rendered by index.html). Stdlib-only validator, no network
+# link fetching, read-only token. The weekly schedule re-checks expiry /
+# staleness even when nobody commits: a verified offer that passes its
+# expires_at turns this red until it is marked dead or re-verified.
+on:
+  pull_request:
+    paths:
+      - 'offers.json'
+      - 'index.html'
+      - 'scripts/validate_offers.py'
+      - '.github/workflows/offers-validation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'offers.json'
+      - 'index.html'
+      - 'scripts/validate_offers.py'
+      - '.github/workflows/offers-validation.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * 1' # Mondays 01:17 UTC (09:17 Asia/Shanghai)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offers-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Validator self-test
+        run: python3 scripts/validate_offers.py --self-test
+
+      - name: Validate offers.json against index.html
+        run: python3 scripts/validate_offers.py offers.json --index index.html

@@ -212,3 +212,12 @@
   overage distinct; rank conditional Launch/Grow usage scenario only.
 - Explicit data-sharing applicant prerequisite separates this and the prior
   OpenHands program from ordinary personal or no-card paths.
+
+## 2026-12-28: Dot — shareable fixed public quick views
+
+- DOT-020 (Dot, OpenAI personal AI assistant), base 20fa502.
+- Seven fixed public URL presets select pending official, publicly accessible, fresh $100+ records,
+  including personal/no-card, individual project, independent research, OSS,
+  model API, explicit sharing and imminent cutoff. No raw search or identity
+  URL state; reset removes only recognized preset. Old incomplete HTML does
+  not apply partial preset. No catalogue or applicant registry fields changed.

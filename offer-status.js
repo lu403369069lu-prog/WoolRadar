@@ -10,6 +10,24 @@
   const CARDS={"not_required":"No card in published terms","required":"Card required by terms","conditional":"Card depends on conditions","unknown":"Card requirement unconfirmed"};
   const APPLICANT={ordinary_account:"Ordinary account",existing_subscription:"Eligible existing subscription",individual_project_explicit:"Explicit independent project",independent_research_explicit:"Explicit independent research",open_source_maintainer_or_project:"OSS project or maintainer",team_project_solo_unknown:"Team; solo unclear",startup_required:"Startup required",investor_backing_required:"Qualifying investor backing",business_email_required:"Business email required",institutional_research_required:"Research affiliation required",ambassador_activity_required:"Ambassador public activity required",data_sharing_required:"Training data sharing required",application_eligibility_unclear:"Application eligibility unclear",unreviewed_or_changed:"Route unreviewed or changed"};
   const PERSONAL=new Set(["ordinary_account","individual_project_explicit","independent_research_explicit"]);
+  const PRESET_COMMON={status:"pending",source:"official_terms",access:"public_source",freshness:"recent",value:"100"};
+  const PRESETS={
+    "personal-no-card":{label:"Personal or independent, no card in terms",filters:{applicant:"personal",card:"not_required"}},
+    "individual-project":{label:"Explicit individual project",filters:{applicant:"individual_project_explicit"}},
+    "independent-research":{label:"Explicit independent research",filters:{applicant:"independent_research_explicit"}},
+    "oss":{label:"Open-source project or maintainer",filters:{applicant:"open_source_maintainer_or_project"}},
+    "model-api":{label:"Model API candidates; check conditions",filters:{category:"model-api"}},
+    "sharing-required":{label:"Mandatory training data sharing",filters:{applicant:"data_sharing_required"}},
+    "soon":{label:"Known cutoff within seven days",filters:{expiry:"soon"}}
+  };
+  // No arbitrary search terms, identity, or account state are read from the URL.
+  function presetFromSearch(search){
+    if(typeof search!=="string")return null;
+    const ids=new URLSearchParams(search).getAll("view");
+    if(ids.length!==1||!own(PRESETS,ids[0]))return null;
+    const p=PRESETS[ids[0]];
+    return {id:ids[0],label:p.label,filters:{...PRESET_COMMON,...p.filters}};
+  }
   const CLAIM=["claim_route","card_requirement"];
   const VALUE=["value_usd","value_basis"];
   const BASIC = ["name","provider","amount","status","expires_at","evidence","evidence_url","notes"];
@@ -101,6 +119,7 @@
     if(q&&![o.name,o.provider,o.amount,SOURCES[o.source_type],CATEGORY[o.category]].some(x=>x&&x.normalize("NFC").toLowerCase().includes(q)))return false;
     if(filters.status&&filters.status!==state.status)return false;
     if(filters.source&&filters.source!==o.source_type)return false;
+    if(filters.access&&filters.access!==o.source_access)return false;
     if(filters.category&&(filters.category==="ai-all"?!AI_CATEGORIES.has(o.category):filters.category!==o.category))return false;
     if(filters.freshness&&filters.freshness!==freshness(o,state,now).kind)return false;
     if(filters.value){const min=Number(filters.value);if(!Number.isFinite(min)||min<=0||!knownValue(o)||state.status==="dead"||o.value_usd<min)return false;}
@@ -179,8 +198,22 @@
     let records=[],timer,observed=win.Date.now(),snapshotMode="historical snapshot dated "+baselineDate;
     const shortlist=doc.getElementById("shortlist"),prepare=doc.getElementById("prepare-shortlist"),shortResult=doc.getElementById("shortlist-result"),shortCount=doc.getElementById("shortlist-count"),shortText=doc.getElementById("shortlist-text");
     const canShortlist=!!(shortlist&&prepare&&shortResult&&shortCount&&shortText);let showShortlist=false;
-    const fields=["q","status","source","category","expiry","freshness","value","basis","route","card","applicant","sort"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
+    const fields=["q","status","source","access","category","expiry","freshness","value","basis","route","card","applicant","sort"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
     const readFilters=()=>Object.fromEntries(fields.map(([k,el])=>[k,el.value]));
+    const preset=win.location?presetFromSearch(win.location.search):null;
+    const presetStatus=doc.getElementById("preset-status");
+    // Old/incomplete HTML must never silently apply only part of a preset.
+    const fieldMap=new Map(fields);
+    const activePreset=preset&&Object.entries(preset.filters).every(([k,v])=>{const field=fieldMap.get(k);return !!field&&(!field.options||Array.from(field.options).some(o=>o.value===v));})?preset:null;
+    if(activePreset){
+      for(const [k,v] of Object.entries(activePreset.filters))fieldMap.get(k).value=v;
+      if(presetStatus)presetStatus.textContent="Quick view loaded: "+activePreset.label+". Public terms only; filters remain editable.";
+    }
+    function clearPresetURL(){
+      if(presetStatus)presetStatus.textContent="";
+      if(!activePreset||!win.history||!win.location)return;
+      try{const u=new URL(win.location.href);u.searchParams.delete("view");win.history.replaceState(null,"",u.pathname+u.search+u.hash);}catch{}
+    }
     function refresh(){
       if(timer!==undefined)win.clearTimeout(timer);
       observed=Math.max(observed,win.Date.now());let visible=0,wait=60000;
@@ -213,7 +246,7 @@
       prepare.addEventListener("click",()=>{showShortlist=!showShortlist;shortResult.hidden=!showShortlist;prepare.setAttribute("aria-expanded",String(showShortlist));if(showShortlist)refresh();});
     }
     for(const [id,field] of fields)field.addEventListener(id==="q"?"input":"change",refresh);
-    doc.getElementById("reset-filters").addEventListener("click",()=>{for(const [,field] of fields)field.value="";refresh();});
+    doc.getElementById("reset-filters").addEventListener("click",()=>{for(const [,field] of fields)field.value="";clearPresetURL();refresh();});
     win.addEventListener("focus",refresh);doc.addEventListener("visibilitychange",refresh);
     const saved=new Map(originals.map(o=>[key(o),o]));
     source.textContent="Local historical snapshot dated "+baselineDate+"; current availability not checked.";render(data);
@@ -225,7 +258,7 @@
       snapshotMode="fetched public catalogue dated "+latest.generated_at;source.textContent="Fetched records dated "+latest.generated_at+"; no new account check.";render(latest);
     }catch{snapshotMode="historical snapshot "+baselineDate+" (fetch or validation failed)";source.textContent="Historical snapshot dated "+baselineDate+"; fetch or validation failed. Current availability not checked.";refresh();}
   }
-  const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,applicantIndex,applicantInfo,applicantLabel,publicShortlist,compareOffers,expiryLabel,deadline,mount};
+  const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,applicantIndex,applicantInfo,applicantLabel,presetFromSearch,publicShortlist,compareOffers,expiryLabel,deadline,mount};
   if(typeof module==="object"&&module.exports)module.exports=api;
   else if(root&&root.document){root.WoolOfferStatus=api;mount(root);}
 })(typeof window!=="undefined"?window:globalThis);

@@ -1,0 +1,27 @@
+{
+  "catalogue_sha256": "37fc9d5c63de9ce2206a3b43b96bea1bc4617e1d0b9ab686d0111f950d975724",
+  "registry_sha256": "7d49c9e06512acaf647bd64f45ccca17c3a1194a4a83ddd3f7296c0829491a97",
+  "reviewed_at": "2026-12-28T04:54:58.749339+00:00",
+  "reviews": [
+    {
+      "provider": "Sail Research",
+      "name": "Sail for Startups shared inference and compute credits",
+      "record_sha256": "9dee2e4f053635c1b54de92fa80d1172a8109acc0cef53622eef52198b00d8cc",
+      "previous_route_sha256": "b8fec840a2e875a101110be7ab4b6f0ed472eb290a38a185b6c6bbb2d66da06a",
+      "applicant_route": "bootstrapped_product_review",
+      "public_condition": "Bootstrapped and funded genuine startups welcomed; company, Sail account email, intended workload and review. No funding prerequisite stated; standalone individual eligibility unconfirmed.",
+      "source_url": "https://www.sailresearch.com/startups",
+      "review_note": "Official startup FAQ and linked embedded form first question viewed, no personal data entered."
+    },
+    {
+      "provider": "Massive",
+      "name": "Startup web-data bandwidth program",
+      "record_sha256": "3951199e76b89908adbe2cebe37b4500f84db45dcb0b568c718c5b2f013ebd86",
+      "previous_route_sha256": "051942dc656a28f0bc1323f5ad648fbe4f4de7b3f90bc5e6fc3740ada3012683",
+      "applicant_route": "bootstrapped_product_review",
+      "public_condition": "Bootstrapped product route explicitly welcomes indie hackers, with real product/prototype, company name, website, proof and honest revenue/funding fields; no VC required. Independent legal eligibility not established; lawful public web data only.",
+      "source_url": "https://www.joinmassive.com/massive-for-startups",
+      "review_note": "Official bootstrapped tab and linked form https://forms.fillout.com/t/nJWhVFFEiUus opened; required fields observed, nothing entered."
+    }
+  ]
+}

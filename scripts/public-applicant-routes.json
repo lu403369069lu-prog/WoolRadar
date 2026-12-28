@@ -46,9 +46,9 @@
     {
       "provider": "Sail Research",
       "name": "Sail for Startups shared inference and compute credits",
-      "record_sha256": "9bd42015e88457ea5b5e4486593bc6339c245bc49b2b60b8d1be176b138c7241",
-      "applicant_route": "startup_required",
-      "public_condition": "Genuine startup building with Sail; company and intended workload."
+      "record_sha256": "9dee2e4f053635c1b54de92fa80d1172a8109acc0cef53622eef52198b00d8cc",
+      "applicant_route": "bootstrapped_product_review",
+      "public_condition": "Bootstrapped and funded genuine startups welcomed; company, Sail account email, intended workload and review. No funding prerequisite stated; standalone individual eligibility unconfirmed."
     },
     {
       "provider": "Exa",
@@ -116,9 +116,9 @@
     {
       "provider": "Massive",
       "name": "Startup web-data bandwidth program",
-      "record_sha256": "8d43ce6c8bf7c2f95ef6bbd56a8f53d67940749d15d3c89b33e09e82fa7ee2e1",
-      "applicant_route": "startup_required",
-      "public_condition": "Genuine early-stage product/prototype and provider review; lawful public web data only."
+      "record_sha256": "3951199e76b89908adbe2cebe37b4500f84db45dcb0b568c718c5b2f013ebd86",
+      "applicant_route": "bootstrapped_product_review",
+      "public_condition": "Bootstrapped product route explicitly welcomes indie hackers, with real product/prototype, company name, website, proof and honest revenue/funding fields; no VC required. Independent legal eligibility not established; lawful public web data only."
     },
     {
       "provider": "CloudRift",

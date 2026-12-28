@@ -8,6 +8,7 @@ from validate_offers import validate, parse_date, check_url, unique_object, reje
 from intake_offers import identity
 from review_existing_offers import record_hash
 from report_offer_health import dt, cutoff
+from public_candidate_holds import DEFAULT as DEFAULT_HOLDS,validated as validate_holds,reject_pending
 
 WATCH_FIELDS={"provider","name","next_review_on","reason","additional_urls"}
 def read_json(raw):
@@ -16,7 +17,7 @@ def reject(msg):
     raise ValueError(msg)
 def is_public_pending(o):
     return o["source_type"]=="official_terms" and o["source_access"]=="public_source" and o["status"]=="pending"
-def plan(base_raw, watch_raw, now, limit=50):
+def plan(base_raw, watch_raw, now, limit=50, holds_raw=None):
     if type(limit) is not int or not 1<=limit<=500:reject("limit must be 1–500")
     if now.tzinfo is None:reject("explicit timezone required")
     now=dt(now.isoformat())
@@ -66,14 +67,27 @@ def plan(base_raw, watch_raw, now, limit=50):
                     "suggested_action":"review_for_closure" if priority==0 else "review_public_terms",
                     "not_claimed":True})
     out.sort(key=lambda x:(x["priority"],x["recorded_deadline_utc"] or "9999",-(x["evidence_age_days"] if x["evidence_age_days"] is not None else 999999),x["provider"].casefold(),x["name"].casefold()))
-    return {"executor":"Dot (OpenAI personal AI assistant)","as_of":now.isoformat(),"base_sha256":hashlib.sha256(base_raw).hexdigest(),
+    result={"executor":"Dot (OpenAI personal AI assistant)","as_of":now.isoformat(),"base_sha256":hashlib.sha256(base_raw).hexdigest(),
             "watch_sha256":hashlib.sha256(watch_raw).hexdigest(),"mode":"READ_ONLY_REVIEW_QUEUE_NOT_ACCOUNT_CHECK",
             "eligible_public_pending":sum(is_public_pending(o) for o in data["offers"]),"due_count":len(out),"returned_count":min(limit,len(out)),
             "omitted_by_limit":max(0,len(out)-limit),"items":out[:limit],"note":"Re-read official public sources; never auto-claim, close, refresh, post or send private data. A queue entry is not verification."}
+    if holds_raw is not None:
+        # Held sources are manual re-review work only, never candidates and
+        # never automatic liveness calls or promotion when a date passes.
+        holds=validate_holds(holds_raw,now.date())
+        for offer in data["offers"]:reject_pending(offer,holds)
+        due=[h for h,_,_ in holds if parse_date(h["recheck_on"])<=now.date()]
+        due.sort(key=lambda h:(h["recheck_on"],h["id"]))
+        result["hold_review"]={"registry_sha256":hashlib.sha256(holds_raw).hexdigest(),
+          "hold_count":len(holds),"due_count":len(due),"returned_count":min(limit,len(due)),
+          "omitted_by_limit":max(0,len(due)-limit),
+          "items":[{"id":h["id"],"provider":h["provider_aliases"][0],"state":h["state"],"scope":h["scope"],"reviewed_on":h["reviewed_on"],"recheck_on":h["recheck_on"],"reason":h["reason"],"current_evidence_url":h["current_evidence_url"],"release_condition":h["release_condition"],"hold_remains":True,"suggested_action":"manual_recheck_without_auto_release"} for h in due[:limit]],
+          "note":"Separate from candidate queue. Recheck target is not reopening; no automatic network probe, claim or release."}
+    return result
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("catalogue");p.add_argument("--watch",required=True);p.add_argument("--at",required=True);p.add_argument("--limit",type=int,default=50);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("catalogue");p.add_argument("--watch",required=True);p.add_argument("--at",required=True);p.add_argument("--limit",type=int,default=50);p.add_argument("--holds",default=str(DEFAULT_HOLDS));a=p.parse_args()
     try:
-        result=plan(Path(a.catalogue).read_bytes(),Path(a.watch).read_bytes(),dt(a.at),a.limit)
+        result=plan(Path(a.catalogue).read_bytes(),Path(a.watch).read_bytes(),dt(a.at),a.limit,Path(a.holds).read_bytes())
         print(json.dumps(result,ensure_ascii=False,indent=2));return 0
     except (ValueError,OSError,TypeError,KeyError,OverflowError,RecursionError) as e:
         print("ERROR:",e,file=sys.stderr);return 1

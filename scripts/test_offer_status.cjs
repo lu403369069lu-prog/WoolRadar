@@ -493,3 +493,34 @@ test("Baseten Responses endpoint documented but Windows native Codex not proved"
  assert.ok(!api.matches(o,api.effective(o,protoAt),api.presetFromSearch("?view=codex-docs").filters,protoAt,new26Map,ix));
  assert.ok(api.matches(o,api.effective(o,protoAt),api.presetFromSearch("?view=responses-docs").filters,protoAt,new26Map,ix));
 });
+
+const periodData=require("../offers.json");
+const periodReg=require("./public-value-periods.json");
+const periodAt=Date.parse("2026-12-28T12:00:00Z");
+const periods=api.periodIndex(periodReg,periodData.offers);
+test("value periods keep total, monthly allowance, subscription price and scenario distinct",()=>{
+ const picked={};for(const o of periodData.offers){const p=api.periodInfo(o,periodAt,periods);if(p&&p!=="unreviewed")picked[p]=(picked[p]||0)+1;}
+ for(const k of ["monthly_allowance","award_total","fixed_subscription","monthly_scenario","monthly_price_reference"])assert.ok(picked[k]>0);
+});
+test("Grok list-price reference isn't recurring credit",()=>{
+ const o=periodData.offers.find(x=>x.provider==="Grok");
+ assert.ok(api.matches(o,api.effective(o,periodAt),{period:"monthly_price_reference"},periodAt,undefined,undefined,periods));
+ assert.ok(!api.matches(o,api.effective(o,periodAt),{period:"monthly_allowance"},periodAt,undefined,undefined,periods));
+ assert.match(api.periodLabel(o,periodAt,periods),/duration unknown/);
+});
+test("changed, missing and stale period pin do not imply monthly eligibility",()=>{
+ const o=periodData.offers.find(x=>x.provider==="Grok");
+ assert.equal(api.periodInfo({...o,notes:o.notes+" changed"},periodAt,periods),"unreviewed");
+ assert.equal(api.periodInfo(o,periodAt,new Map()),"unreviewed");
+ assert.equal(api.periodInfo(o,Date.parse("2027-01-10T00:00:00Z"),periods),null);
+ assert.ok(!api.matches({...o,notes:o.notes+" changed"},api.effective(o,periodAt),{period:"monthly_price_reference"},periodAt,undefined,undefined,periods));
+});
+test("duplicate or malformed period snapshot fails closed",()=>{
+ assert.equal(api.periodIndex({...periodReg,periods:[...periodReg.periods,periodReg.periods[0]]},periodData.offers).size,0);
+ assert.equal(api.periodIndex({...periodReg,periods:[{...periodReg.periods[0],period:"guaranteed_annual"}]},periodData.offers).size,0);
+});
+test("period-filtered export carries time basis and excludes wrong period",()=>{
+ const s=api.publicShortlist(periodData.offers,{period:"monthly_price_reference"},periodAt,"test",undefined,undefined,periods);
+ assert.equal(s.count,1);assert.match(s.text,/Grok/);assert.match(s.text,/Monthly list price only/);assert.doesNotMatch(s.text,/Kilo/);
+ assert.match(s.text,/never add or annualize/);
+});

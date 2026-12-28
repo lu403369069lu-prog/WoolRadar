@@ -38,6 +38,9 @@ on:
       - 'scripts/public_protocols.py'
       - 'scripts/test_public_protocols.py'
       - 'scripts/fixtures/protocol-20261228.json'
+      - 'scripts/public-value-periods.json'
+      - 'scripts/public_value_periods.py'
+      - 'scripts/test_value_periods.py'
       - 'scripts/public-value-formulas.json'
       - 'scripts/value_formula_audit.py'
       - 'scripts/test_value_formula_audit.py'
@@ -86,6 +89,9 @@ on:
       - 'scripts/public_protocols.py'
       - 'scripts/test_public_protocols.py'
       - 'scripts/fixtures/protocol-20261228.json'
+      - 'scripts/public-value-periods.json'
+      - 'scripts/public_value_periods.py'
+      - 'scripts/test_value_periods.py'
       - 'scripts/public-value-formulas.json'
       - 'scripts/value_formula_audit.py'
       - 'scripts/test_value_formula_audit.py'
@@ -132,6 +138,9 @@ jobs:
 
       - name: Check generated static snapshot
         run: python3 scripts/render_offers.py --check
+
+      - name: Explicit nominal value period regression
+        run: python3 scripts/test_value_periods.py
 
       - name: Structured evidence regression
         run: python3 scripts/test_structured_offers.py

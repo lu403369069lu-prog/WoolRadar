@@ -44,4 +44,15 @@ class T(unittest.TestCase):
    p=pathlib.Path(tmp)/"data.json";p.write_text('{"offers":[],"offers":[]}')
    r=subprocess.run([sys.executable,str(ROOT/'scripts/report_offer_health.py'),str(p),"--at","2026-12-28T03:13:00Z"],capture_output=True)
    self.assertNotEqual(r.returncode,0);self.assertIn(b"duplicate JSON key",r.stderr);self.assertNotIn(b"Traceback",r.stderr)
+ def test_strict_health_gate_detects_exact_intraday_deadline(self):
+  fixture=ROOT/'scripts/fixtures/offer-health-20261228.json'
+  # Devin's date-only deadline has passed in both cases; use a copy recording
+  # it as dead so the exact Epic boundary can be independently verified.
+  data=json.loads(fixture.read_text());next(o for o in data["offers"] if o["provider"]=="Devin")["status"]="dead"
+  with tempfile.TemporaryDirectory() as tmp:
+   path=pathlib.Path(tmp)/"offers.json";path.write_text(json.dumps(data));before=path.read_bytes()
+   for timestamp,expected in [("2027-01-07T15:59:59Z",0),("2027-01-07T16:00:00Z",1)]:
+    r=subprocess.run([sys.executable,str(ROOT/'scripts/report_offer_health.py'),str(path),"--at",timestamp,"--fail-unresolved-expiry"],capture_output=True)
+    self.assertEqual(r.returncode,expected,r.stderr);self.assertIn("summary",json.loads(r.stdout))
+   self.assertEqual(path.read_bytes(),before)
 if __name__=="__main__":unittest.main(verbosity=2)

@@ -23,10 +23,20 @@ def identity(o): return normalized(o["provider"]),normalized(o["name"])
 def canonical_source(url):
     p=urlsplit(url)
     if p.scheme!="https" or not p.hostname or p.username or p.password: fail("bad source URL")
-    # Only known tracking keys are disposable; campaign and unknown query values remain.
-    q=[(k,v) for k,v in parse_qsl(p.query,keep_blank_values=True) if k.casefold() not in DROP_TRACKING]
-    host=p.hostname.casefold(); port=p.port
-    return urlunsplit(("https",host+(f":{port}" if port not in (None,443) else ""),p.path or "/",urlencode(sorted(q),doseq=True),""))
+    # Only known tracking keys are disposable. Preserve parameter order and
+    # repeats because changing them can change a real campaign identifier.
+    def clean_query(text):
+        return urlencode([(k,v) for k,v in parse_qsl(text,keep_blank_values=True) if k.casefold() not in DROP_TRACKING],doseq=True)
+    q=clean_query(p.query)
+    # A plain document anchor is conservatively one source (manual review if
+    # disputed). SPA routes and fragment queries may identify distinct offers.
+    fragment=""
+    if p.fragment.startswith(("/", "!")) or "?" in p.fragment:
+        route,sep,fragment_query=p.fragment.partition("?")
+        fquery=clean_query(fragment_query) if sep else ""
+        fragment=route+("?" + fquery if fquery else "")
+    host=p.hostname.casefold();port=p.port
+    return urlunsplit(("https",host+(f":{port}" if port not in (None,443) else ""),p.path or "/",q,fragment))
 def ensure_fields(obj,fields,label):
     if not isinstance(obj,dict) or set(obj)!=fields: fail(f"{label}: exact fields required")
 def review(base_raw, packet_raw, today, trusted_hosts, excluded=()):

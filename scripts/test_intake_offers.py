@@ -54,6 +54,15 @@ class Intake(unittest.TestCase):
         self.reject(mutate)
     def test_campaign_query_preserved(self):
         self.assertNotEqual(canonical_source("https://example.com/offer?utm_campaign=summer"),canonical_source("https://example.com/offer?utm_campaign=winter"))
+    def test_spa_campaign_fragment_preserved(self):
+        self.assertNotEqual(canonical_source("https://example.com/#/offer?utm_campaign=summer"),canonical_source("https://example.com/#/offer?utm_campaign=winter"))
+        self.assertEqual(canonical_source("https://example.com/#/offer?utm_campaign=same&utm_source=ad"),canonical_source("https://example.com/#/offer?utm_campaign=same&utm_source=mail"))
+    def test_spa_route_preserved(self):
+        self.assertNotEqual(canonical_source("https://example.com/#/summer"),canonical_source("https://example.com/#/winter"))
+    def test_plain_anchor_same_source_for_manual_review(self):
+        self.assertEqual(canonical_source("https://example.com/offer#terms"),canonical_source("https://example.com/offer#pricing"))
+    def test_repeated_unknown_query_order_not_collapsed(self):
+        self.assertNotEqual(canonical_source("https://example.com/offer?a=1&a=2"),canonical_source("https://example.com/offer?a=2&a=1"))
     def test_excluded_provider(self):
         with self.assertRaises(ValueError):review(BASE,b(packet()),TODAY,["example.com"],["EXAMPLE PROVIDER"])
     def test_duplicate_json(self):

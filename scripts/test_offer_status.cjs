@@ -43,8 +43,8 @@ class E {
  setAttribute(k,v){this[k]=v;}
 }
 function harness(settings={}){
- const ids=Object.fromEntries(["offers","source-status","filters","result-count","preset-status","snapshot","applicant-snapshot","protocol-snapshot","filter-q","filter-status","filter-source","filter-access","filter-category","filter-expiry","filter-freshness","filter-value","filter-basis","filter-route","filter-card","filter-applicant","filter-protocol","filter-sort","reset-filters","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"].map(k=>[k,new E()]));
- if(settings.legacyHTML)for(const k of ["protocol-snapshot","filter-protocol","applicant-snapshot","filter-applicant","filter-access","filter-freshness","filter-value","filter-basis","filter-sort","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"])delete ids[k];
+ const ids=Object.fromEntries(["offers","source-status","filters","result-count","preset-status","snapshot","applicant-snapshot","protocol-snapshot","filter-q","filter-status","filter-source","filter-access","filter-category","filter-expiry","filter-freshness","filter-value","filter-basis","filter-route","filter-card","filter-applicant","filter-protocol","filter-sort","reset-filters","compact-toggle","compact-status","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"].map(k=>[k,new E()]));
+ if(settings.legacyHTML)for(const k of ["protocol-snapshot","filter-protocol","applicant-snapshot","filter-applicant","filter-access","filter-freshness","filter-value","filter-basis","filter-sort","compact-toggle","compact-status","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"])delete ids[k];
  ids.snapshot.textContent=JSON.stringify(settings.initial??data);
  if(ids["protocol-snapshot"])ids["protocol-snapshot"].textContent=JSON.stringify(settings.protocols??{});
  if(ids["applicant-snapshot"])ids["applicant-snapshot"].textContent=JSON.stringify(settings.applicants??{});
@@ -61,7 +61,7 @@ function harness(settings={}){
 test("DOM mount, filter & clear",async()=>{const h=harness();await api.mount(h.win);assert.equal(h.visible().length,7);assert.match(h.ids["source-status"].textContent,/Fetched/);const q=h.ids["filter-q"];q.value="epic";q.events.input();assert.equal(h.visible().length,1);assert.match(h.badge(h.visible()[0]),/Historical/);h.ids["filter-status"].value="dead";h.ids["filter-status"].events.change();assert.equal(h.visible().length,0);h.ids["reset-filters"].events.click();assert.equal(h.visible().length,7);assert.match(h.ids["result-count"].textContent,/7 of 7/);});
 for(const [name,settings] of [["HTTP503",{http:503}],["offline",{offline:true}],["partial",{body:{...clone(),offers:[epic]}}],["dead revival",{body:{...clone(),offers:data.offers.map((o,i)=>i===0?{...o,status:"verified"}:o)}}],["deadline extended",{body:{...clone(),offers:data.offers.map(o=>o===epic?{...o,expires_at:"2027-02-01",deadline_at:"2027-02-01T16:00:00Z"}:o)}}]])test("DOM fallback "+name,async()=>{const h=harness(settings);await api.mount(h.win);assert.equal(h.visible().length,7);assert.match(h.ids["source-status"].textContent,/failed/);});
 test("DOM deadline changes after timer and cannot revive on clock rollback",async()=>{const end=Date.parse(epic.deadline_at),h=harness({now:end-1000});await api.mount(h.win);assert.match(h.badge(h.find("Epic")),/Historical/);const [timer]=h.timers.values();assert.equal(timer.n,1000);h.setTime(end);timer.f();assert.match(h.badge(h.find("Epic")),/Expired/);h.setTime(end-1000);h.events.focus();assert.match(h.badge(h.find("Epic")),/Expired/);});
-test("DOM text rendering never interprets payload as markup",async()=>{const d=clone();d.offers[0].evidence="<img src=x onerror=alert(1)>";const h=harness({body:d});await api.mount(h.win);assert.ok(h.find("Rainproxy").children.some(n=>n.textContent.includes(d.offers[0].evidence)));});
+test("DOM text rendering never interprets payload as markup",async()=>{const d=clone();d.offers[0].evidence="<img src=x onerror=alert(1)>";const h=harness({body:d});await api.mount(h.win);assert.ok(h.find("Rainproxy").children.find(n=>n.tag==="details").children.some(n=>n.textContent.includes(d.offers[0].evidence)));});
 
 test("stale evidence uses individual date not snapshot date",()=>{const s=api.effective(epic,now),f=api.freshness(epic,s,now);assert.equal(f.kind,"recheck");assert.equal(f.age,9);});
 test("UTC day boundary seven recent or eight recheck",()=>{const o={...epic,evidence_date:"2026-12-21"};assert.equal(api.freshness(o,api.effective(o,now),now).kind,"recent");const later=Date.parse("2026-12-29T00:00:00Z");assert.equal(api.freshness(o,api.effective(o,later),later).kind,"recheck");});
@@ -523,4 +523,26 @@ test("period-filtered export carries time basis and excludes wrong period",()=>{
  const s=api.publicShortlist(periodData.offers,{period:"monthly_price_reference"},periodAt,"test",undefined,undefined,periods);
  assert.equal(s.count,1);assert.match(s.text,/Grok/);assert.match(s.text,/Monthly list price only/);assert.doesNotMatch(s.text,/Kilo/);
  assert.match(s.text,/never add or annualize/);
+});
+
+test("full details default, compact is explicit and does not change filters or public export",async()=>{
+ const h=harness({initial:valueFixture,body:valueFixture});await api.mount(h.win);
+ const details=c=>c.children.find(n=>n.tag==="details");
+ assert.ok(h.visible().every(c=>details(c).open===true));h.ids["prepare-shortlist"].events.click();const before=h.ids["shortlist-text"].value;
+ h.ids["compact-toggle"].events.click();assert.equal(h.ids["compact-toggle"]["aria-pressed"],"true");
+ assert.ok(h.visible().every(c=>details(c).open===false));assert.match(h.ids["compact-status"].textContent,/before applying/);
+ assert.ok(h.visible().every(c=>c.children.some(n=>n.className==="meta claim-requirements")&&c.children.some(n=>n.className==="expiry")&&c.children.some(n=>n.className==="meta value-period")));
+ assert.equal(h.ids["shortlist-text"].value,before);assert.equal(h.visible().length,11);
+ h.ids["compact-toggle"].events.click();assert.ok(h.visible().every(c=>details(c).open===true));
+});
+test("individual open disclosure survives search and reset while compact mode is active",async()=>{
+ const h=harness();await api.mount(h.win);const details=c=>c.children.find(n=>n.tag==="details");
+ h.ids["compact-toggle"].events.click();const e=h.find("Epic");details(e).open=true;
+ h.ids["filter-q"].value="Epic";h.ids["filter-q"].events.input();assert.equal(h.visible().length,1);assert.equal(details(e).open,true);
+ h.ids["reset-filters"].events.click();assert.equal(h.visible().length,7);assert.equal(details(e).open,true);
+ assert.ok(h.visible().filter(x=>x!==e).every(c=>details(c).open===false));
+});
+test("cached legacy HTML without compact button still shows the evidence",async()=>{
+ const h=harness({legacyHTML:true});await api.mount(h.win);assert.ok(!h.ids["compact-toggle"]);
+ assert.ok(h.visible().every(c=>c.children.find(n=>n.tag==="details").open===true));
 });

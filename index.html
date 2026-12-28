@@ -25,7 +25,11 @@
   .shortlist { border:1px solid #ddd; border-radius:8px; padding:.8rem; margin:.75rem 0; }
   .shortlist textarea { display:block; width:100%; box-sizing:border-box; min-height:14rem; font:inherit; white-space:pre-wrap; margin:.5rem 0; }
   .shortlist button { font:inherit; padding:.4rem; }
-  #source-holds summary { cursor:pointer; padding:.35rem 0; }
+  #source-holds summary, .offer-details summary { cursor:pointer; padding:.35rem 0; }
+  .offer-details { border-top:1px solid #e3e6ec; margin-top:.6rem; }
+  .display-tools { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+  .display-tools button { font:inherit; padding:.35rem .6rem; }
+  .display-tools button[aria-pressed="true"] { border:2px solid #374151; }
   #hold-list { padding-left:1.3rem; }
   .hold-entry { margin:.75rem 0; overflow-wrap:anywhere; }
   .hold-entry p { margin:.35rem 0; }
@@ -78,6 +82,7 @@
 </div>
 <p class="meta">Applicant routes reflect public prerequisites only, not individual eligibility. The personal group includes ordinary account, expressly accepted personal-use review, independent project or research routes; region, card, review and other requirements still apply. Changed or missing route evidence stays unreviewed. API protocol documentation does not establish client success, grant access, model access or a tested tool loop; never send sensitive or proprietary inputs to unapproved providers.</p>
 <p id="result-count" class="meta" role="status"></p>
+<div class="display-tools"><button type="button" id="compact-toggle" aria-pressed="false" hidden>Compact view / 紧凑浏览</button><span id="compact-status" class="meta" role="status"></span></div>
 <section id="shortlist" class="shortlist" hidden aria-label="Public shortlist">
 <button type="button" id="prepare-shortlist" aria-expanded="false" aria-controls="shortlist-result">Prepare public shortlist / 生成可复制清单</button>
 <p class="meta">Only filtered public official terms within 7 UTC days and nominal value US$100+. No private, dead, stale or confirmed-account data. No signup or posting.</p>
@@ -101,9 +106,12 @@
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: dead; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Trial was activated via support chat and clean US residential exits were confirmed (proxy=false, hosting=false), no card required. Trial expired 2026-12-19; an extension request sent 2026-12-15 received no substantive reply as of 2026-12-19.</p>
 <p class="meta">Fail-closed: previously verified, now expired. Kept visible instead of silently dropped. Check current terms before relying on any new trial. <a href="https://rainproxy.io">source / reference</a></p>
-<p class="meta">Recorded status: dead; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Nebius AI Builder Program credits <span class="badge dead">已失效 Dead</span></h2>
@@ -114,9 +122,12 @@
 <p class="source-type">Source: Account or decision record / 账户或决定 · Evidence date: 2026-12-15 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: dead; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Application submitted via Merry Shipmas partner perks. Nebius emailed on 2026-12-15 that it was unable to approve the application (no specific reason given); no credits were granted.</p>
 <p class="meta">Fail-closed: rejected, so the advertised $75 is not usable. Kept visible instead of silently dropped. Evidence is the rejection email on file (2026-12-15); the public link is the provider homepage for reference only. <a href="https://nebius.com">source / reference</a></p>
-<p class="meta">Recorded status: dead; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Luxor Agent Cloud Shipmas signup credits <span class="badge dead">已失效 Dead</span></h2>
@@ -127,9 +138,12 @@
 <p class="source-type">Source: Account or decision record / 账户或决定 · Evidence date: 2026-12-19 · Evidence requires login; not publicly reproducible</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: dead; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Registered via the Merry Shipmas event page and created a workspace, but account balance still showed $0.00; a follow-up sent 2026-12-15 received no reply, and the offer expired 2026-12-19 with no credits granted.</p>
 <p class="meta">Fail-closed: advertised $150 was never confirmed usable and is now expired. Card-linked $100 intentionally not claimed. Evidence is the account balance record and unanswered follow-up on file; the public link requires login and is for reference only. <a href="https://app.luxor.ai">source / reference</a></p>
-<p class="meta">Recorded status: dead; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Merry Shipmas OpenAI API credits <span class="badge dead">已失效 Dead</span></h2>
@@ -140,9 +154,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: unknown · Evidence requires login; not publicly reproducible</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: dead; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Event credits page states &#x27;In person · San Francisco check-in only&#x27;. No online claim path exists for remote participants.</p>
 <p class="meta">Example of a headline offer that is unusable for online builders — kept visible instead of silently dropped. Evidence is the event resources page text quoted above; the link requires event login and is for reference only. <a href="https://app.merryshipmas.com/ms/challenges/resources">source / reference</a></p>
-<p class="meta">Recorded status: dead; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>apikey.casa daily check-in API credit <span class="badge pending">历史记录 Historical record</span></h2>
@@ -153,9 +170,12 @@
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: verified; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Daily check-in mechanism tested first-hand: claiming the daily check-in on the account page adds API credit usable via the OpenAI-compatible endpoint. Last verified 2026-12-19. Account balance and account details intentionally not published.</p>
 <p class="meta">Everyday sample: a recurring check-in credit, re-verified on a daily cadence rather than a one-off headline offer. <a href="https://apikey.casa">source / reference</a></p>
-<p class="meta">Recorded status: verified; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Epic Games Store holiday free game (daily) <span class="badge pending">历史记录 Historical record</span></h2>
@@ -166,9 +186,12 @@
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Official campaign cutoff: 2027-01-07 16:00:00 UTC (individual offers may expire sooner) <a href="https://store.epicgames.com/sales-and-specials/holiday-sale">official deadline source</a></p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: verified; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Claimed first-hand on 2026-12-19: the day&#x27;s holiday title (PlateUp!) was added to the library at 100% off, no payment method required, with an email receipt. Each day&#x27;s title is claimable for a limited window.</p>
 <p class="meta">Everyday sample: time-boxed free claims verified at checkout (0.00 total), not from store marketing copy. Official campaign limit checked 2026-12-27: 2027-01-07 11:00 ET (16:00 UTC); individual titles rotate sooner. Not a new checkout verification. <a href="https://store.epicgames.com/en-US/free-games">source / reference</a></p>
-<p class="meta">Recorded status: verified; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>NodeSeek daily check-in points <span class="badge pending">历史记录 Historical record</span></h2>
@@ -179,9 +202,12 @@
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: verified; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Daily check-in mechanism tested first-hand: the in-browser daily check-in grants points that accumulate toward level thresholds (Lv1/Lv2). Last verified 2026-12-19. Account details intentionally not published.</p>
 <p class="meta">Everyday sample: small recurring community points, tracked because level gates unlock further offers. <a href="https://www.nodeseek.com">source / reference</a></p>
-<p class="meta">Recorded status: verified; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Monthly search and fetch API allowance <span class="badge pending">历史记录 Historical record</span></h2>
@@ -192,9 +218,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official billing and cost-at-volume docs describe standard monthly 100,000 requests at $4/1,000; 1,000/month if disposable or privacy email domain with no saved card.</p>
 <p class="meta">Normal email and API key; no payment method required for standard free tier; organization-shared allowance, resets monthly. Some accounts may have lower allowance. Not an LLM inference credit. Account and region eligibility not tested. The current official cost guide specifies 1,000 requests/month if a disposable or privacy email domain was used and no card is saved (= $4/month at the same rate, below $100). Ordinary 100,000 allowance is not universal; do not add a card just to change the grant. <a href="https://docs.keenable.ai/credits">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Open-source AI compute grant <span class="badge pending">历史记录 Historical record</span></h2>
@@ -205,9 +234,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official grant page describes rolling awards for open-source AI apps, inference optimization and development tools.</p>
 <p class="meta">Reviewed grant, maximum not guaranteed; eligible open-source project required. No fixed application deadline published; account region, payment requirements and credit duration need confirmation. <a href="https://inference.net/grants/">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>OpenHands and micro1 coding credits <span class="badge pending">历史记录 Historical record</span></h2>
@@ -218,9 +250,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official application page describes $100 for approved participants.</p>
 <p class="meta">Approval required; interaction data shared with micro1 for model training. Use only code and data authorized for such sharing. No private repositories, proprietary engineering or secrets. No fixed deadline published; payment and region eligibility unconfirmed. <a href="https://www.openhands.dev/freetokens">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Free with ChatGPT promotion <span class="badge pending">历史记录 Historical record</span></h2>
@@ -231,9 +266,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Date only: 2027-01-03 (time unknown; UTC day-end used)</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official billing documentation describes one-time limited promotion for eligible individual Devin Free accounts.</p>
 <p class="meta">Requires supported paid ChatGPT plan with sharing enabled and connected GitHub account; redeem through the promotion page by Jan 3, 2027 (exact time zone unspecified). No card. Covers cloud usage; GPT inference still draws from ChatGPT plan and can pause at its limit. Not general-purpose inference credit. <a href="https://docs.devin.ai/admin/billing/chatgpt">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Holiday two-month Pro offer <span class="badge pending">历史记录 Historical record</span></h2>
@@ -244,9 +282,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Official campaign cutoff: 2027-01-01 07:59:00 UTC (individual offers may expire sooner) <a href="https://replit.com/holiday-promo-2026">official deadline source</a></p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official holiday terms specify two free months beginning at verified eligible signup. The official Pro launch page (updated September 30) lists entry monthly price $100.</p>
 <p class="meta">New signups using an eligible employer business email only; personal addresses and addresses tied to existing subscriptions excluded. Verify email; no card required, one per person, subject to employer policies and local restrictions. Eligibility untested. Not general-purpose API credit. Deadline Dec 31 23:59 PST (Jan 1 15:59 Beijing); conservative cutoff at start of stated final minute. Check usage budgets and paid continuation before expiry. <a href="https://replit.com/holiday-promo-2026">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Researcher Access Program <span class="badge pending">历史记录 Historical record</span></h2>
@@ -257,9 +298,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official program and FAQ describe discretionary API-credit awards for research on safe AI deployment, risk mitigation or societal impacts, with quarterly review.</p>
 <p class="meta">Active academic/research organization affiliation or research-performing nonprofit; based in an API-supported country (mainland China not listed). Proposal and institutional verification required. Applications year-round; review Mar/Jun/Sep/Dec; typically 4–6 weeks after quarterly review for approved grants. Credits generally valid one year; Japanese awards after Nov 13 2026 use 180 days. Not subscription or cash; Free/Explore may require a payment method to upgrade for rate increases. Eligibility and award unconfirmed. <a href="https://openai.com/form/researcher-access-program/">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Sail for Startups shared inference and compute credits <span class="badge pending">历史记录 Historical record</span></h2>
@@ -270,9 +314,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official startup FAQ explicitly accepts bootstrapped and funded startups, reviewed individually; credits can pay for open-model inference and persistent compute.</p>
 <p class="meta">Requires genuine startup building with Sail; provide account email, company and intended workload. No fixed deadline or startup grant expiration published; card requirement for the grant not established (regular Starter $5/month requires payment method). Official docs describe /v1/responses, chat and messages and DeepSeek/GLM models; actual client/account access untested. Flex requires background Responses or Batch; not foreground Codex. No account or grant verified. Officially linked embedded form reached first required first-name question (1 of 17); later fields not inspected. Public startup FAQ permits bootstrapped companies, but individual legal eligibility and corporate email domain requirement not established. <a href="https://www.sailresearch.com/startups">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Open-source project sponsorship <span class="badge pending">历史记录 Historical record</span></h2>
@@ -283,9 +330,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official program describes reviewed sponsorship for open-source projects of any size; amounts determined by project review.</p>
 <p class="meta">Authorized maintainer with publicly readable OSI-licensed GitHub project; no minimum commits/stars. Forked, archived or disabled repos excluded. Provide accurate metrics, account/team, project and planned use. Terms grant expires after one month, renewals uncertain; separate cash discretionary, tax/identity checks. Main README sponsor disclosure and supplied link required during participation. Search API only; no model balance. Paid overage risk if paid usage enabled. No fixed deadline or account eligibility confirmed. <a href="https://exa.ai/oss">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Startup web data API grant <span class="badge pending">历史记录 Historical record</span></h2>
@@ -296,9 +346,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official startup announcement describes direct applications and credits usable across Parallel APIs.</p>
 <p class="meta">For genuine startup using live web data; create account and obtain organization ID, submit truthful project description. Approved direct applicants start at $250 per announcement; pricing calls it up to $250. One program offer per company; six months after issuance for direct applicants; no card required for the grant. Partner amounts and specific expiry exceptions differ. No fixed closing date published; region eligibility unconfirmed. Search/research API, not general model inference. <a href="https://parallel.ai/blog/parallel-for-startups">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>New account API credit plus verification <span class="badge pending">历史记录 Historical record</span></h2>
@@ -309,9 +362,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official billing docs describe $10 at signup and a further $90 after verification, no card.</p>
 <p class="meta">Exact verification conditions and geography not tested. Billing docs say 90 days after issue, while pricing FAQ says 60 days: plan conservatively for 60 and confirm account expiry. Free credits not a cash balance; stop before paid charges, do not enable auto top-up. Search and research supported; official inference router exists but signup-credit coverage and model access are unconfirmed, and documented APIs are chat/messages rather than confirmed Responses. No fixed campaign deadline. <a href="https://you.com/docs/administration/billing">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>New account voice API credits <span class="badge pending">历史记录 Historical record</span></h2>
@@ -322,9 +378,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official pricing FAQ describes $200 beginning credit without requiring a card and without expiry.</p>
 <p class="meta">New account, normal eligibility requirements; speech-to-text, text-to-speech and voice agent workloads, not general-purpose LLM inference. No fixed claim deadline and stated credit does not expire; confirm account billing and region before use. Do not add paid billing or use private voice data without permission. <a href="https://deepgram.com/pricing">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Startup AI model gateway grant <span class="badge pending">历史记录 Historical record</span></h2>
@@ -335,9 +394,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official startup page describes grant for qualifying venture or accelerator-backed teams and approved usage on model gateway.</p>
 <p class="meta">Requires actual backing by YC, 20VC, Tapestry, TinyVC or comparable investor/accelerator; work email, organization, affiliation and review. Funding amount optional; not a personal signup promotion. Six months gateway fee waiver only, model costs still apply against balance; then 5% on model costs. Credit validity separate and not specified, card and region unconfirmed. Official Responses API exists; actual key/model/Codex compatibility not tested. No fixed application deadline published. <a href="https://www.requesty.ai/startup">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Codex for Open Source maintainer program <span class="badge pending">历史记录 Historical record</span></h2>
@@ -348,9 +410,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official maintainer program lists six months Pro, optional API credits for OSS workflows, and conditional security access. Approved applicants may receive only selected benefits.</p>
 <p class="meta">Requires valid ChatGPT account, active public OSS maintainer role or important widely used project; submit accurate project usage, maintenance and role. Verification, capacity and discretionary award apply. No fixed application deadline or activation requirements publicly guaranteed. Current Pro tiers $100/$200/$500 per month, exact granted tier not stated; $600 is six months at lowest current plan, not a cash or API grant. API amount not stated and separate approval; do not duplicate applications or submit confidential data. Supported region required; card terms not confirmed. <a href="https://developers.openai.com/community/codex-for-oss">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Starter GPU startup credit <span class="badge pending">历史记录 Historical record</span></h2>
@@ -361,9 +426,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official startup Starter tier offers $1,000 for qualifying companies with real near-term GPU workload and less than $1M raised.</p>
 <p class="meta">Selective, real company, business email on own domain, live site, LinkedIn/social presence, GPU workload and current need; funding may be verified. Existing customers excluded from free Starter/Venture; one per company. Approved code redeemed at billing; expires a year after issue. Covers Pods, Serverless, Clusters and Storage, not generic model API. Card requirement for award not stated; paid auto-reload is separate. Stop compute/storage before depleted and back up data. Venture $5k uses verified VC; deposit-linked Growth excluded from this amount. No fixed application deadline. <a href="https://www.runpod.io/startup-program">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Startup initial model API credits <span class="badge pending">历史记录 Historical record</span></h2>
@@ -374,9 +442,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official program offers reviewed initial credits for launched products with generative AI core functionality and real traction.</p>
 <p class="meta">Genuine company with live usable product/site, traction, AI integral, planned integration soon; company-domain work email, LinkedIn and funding details (zero funding may be stated truthfully). Personal email not accepted. Free to apply; grant credit stated not to expire. Optional one-time paid deposit match up to $30k requires minimum $2,500 deposit and is not included in nominal value. Model/API access and Responses compatibility untested. Card and region requirements for award unconfirmed; no fixed deadline. <a href="https://runware.ai/startup-program">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Startup inference credits with partner referral <span class="badge pending">历史记录 Historical record</span></h2>
@@ -387,9 +458,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official landing page presents $3k maximum; official program terms allow up to $5k depending on referral, eligibility and capacity.</p>
 <p class="meta">All application conditions: pre-Series B venture-scalable, full-time AI-native business, approved partner referral key, active public company site, individual domain-matching work email (no generic alias), valid account, lifetime spend below $500, first-time startup credit. Rolling review, most credits six months; up to twelve months fee waiver separate. Rank lower advertised $3,000 only, not guaranteed; no claim stacking or resale. Do not submit confidential data. Card/region/actual model access unconfirmed. <a href="https://openrouter.ai/startups">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Startup web-data bandwidth program <span class="badge pending">历史记录 Historical record</span></h2>
@@ -400,9 +474,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official startup page names bootstrapped founders, indie hackers and self-funded teams with a real product/prototype alongside backed startups. Grant is up to 1 TB/month of residential Web Access for three months.</p>
 <p class="meta">Genuine early-stage product or prototype for public web data, actual eligibility evidence and provider review; backed routes require proof. No card or automatic paid conversion per program; production access has separate identity/use-case and compliance checks. Public data collection only with authorization, respect site terms, rate limits, applicable law and privacy. No account/verification evasion or prohibited destinations. Separate render/search access not included by default. 1,000 GB times provider advertised enterprise starting $3.20/GB gives $3,200 monthly equivalent at full use, not cash/credit or guaranteed usage. No fixed application deadline. The linked bootstrapped public form requires company name, website URL, email, funding declaration, MRR bracket and actual product proof/use-case description. Small grants/angel funding are permitted; over $50k MRR ineligible on that route. No company-domain email or incorporation field explicitly shown, but individual legal eligibility and region remain unconfirmed. <a href="https://www.joinmassive.com/massive-for-startups">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>AI grant for independent builders <span class="badge pending">历史记录 Historical record</span></h2>
@@ -413,9 +490,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official grant page accepts independent GPU builders, researchers, open-source maintainers and creative projects; applicants reviewed every two weeks with Emmy priority.</p>
 <p class="meta">Real GPU project and community value; email, project description, requested amount and GPU needs; past work optional. Awarded credits usable across CloudRift services (hosted inference docs describe Chat Completions, not confirmed Responses). Mention CloudRift in published work. No fixed cutoff; decisions second/fourth Tuesdays. At least 18; current October 19 terms restrict commercial/revenue use unless approved, new terms effective Feb 1 2027 change commercial rules; do not assume future rules apply today. Grants expiry, card and region eligibility unconfirmed. No runtime/account test. <a href="https://www.cloudrift.ai/ai-grant">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Modal for Builders individual project grant <span class="badge pending">历史记录 Historical record</span></h2>
@@ -426,9 +506,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official Builders FAQ says anyone with a specific AI project may apply; most requests are in $1k–5k range, lower awards and staged larger grants possible.</p>
 <p class="meta">No venture backing required for this individual-project route. Provide actual project, what runs on Modal (inference/training/sandboxes/batch), realistic compute estimate and expected demo date. Selective; public demo/write-up/video encouraged and mention Modal if posting. Award card requirements, region and expiry unknown; no fixed closing date. Rank $1,000 as lower typical reference, not a guaranteed minimum, maximum or balance. Not native general-purpose API credit. <a href="https://modal.com/builders">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Independent research GPU support <span class="badge pending">历史记录 Historical record</span></h2>
@@ -439,9 +522,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official research program includes independent researchers, $1,000 credits and discounted compute; next review Jan–Feb 2027.</p>
 <p class="meta">Applicants may conduct their own research without institution, but academic/non-commercial intent is required: clear goals, novel GPU/AI/data use, feasible impact and transparent budget. 10–15 per cohort, reviews Jan–Feb and Jul–Aug; rolling applications, deferred applications auto-considered, no repeat while awaiting. Six months discounted usage separate from credit validity; no stacking. General paid quickstart involves card and prepaid credit; research-grant exception not confirmed, card/region/expiry unknown. No claim. <a href="https://www.yottalabs.ai/research-credit">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Independent AI builder funding <span class="badge pending">历史记录 Historical record</span></h2>
@@ -452,9 +538,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: The initiative site advertises funding for independent researchers and open AI builders; founding sponsor CRS publicly confirms its launch and an initial recipient.</p>
 <p class="meta">Genuine independent AI project and public work links, requested amount and specific use; no VC or lab backing stated. Weekly review, no fixed cutoff. Could be hardware, compute or funding rather than transferable cash; award and disbursement terms not independently confirmed. Site says independently operated and not yet 501(c)(3). Confirm actual award terms and privacy before submitting optional documents; no fees or payment info in the public form. Do not share private code, identity/payment documents, or pay a fee based on this page. <a href="https://openintelligencefoundation.ai/">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Research grant for qualified independent researchers <span class="badge pending">历史记录 Historical record</span></h2>
@@ -465,9 +554,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official research program offers cloud credits for qualified researchers; official ICLR post explicitly includes independent researchers.</p>
 <p class="meta">Research on Lambda Instances, develop and showcase work; selection and detailed eligibility, deadline and credit expiry not published. General launch billing docs require major card with $10 refundable preauthorization. Mainland China not listed in supported purchase regions; no confirmed account exception. Do not attempt bypass. Credit balance may lag weekly billing, running instances/filesystems incur charges. Not a no-card offer or general LLM API balance. <a href="https://lambda.com/research">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Microgrant for public ML systems projects <span class="badge pending">历史记录 Historical record</span></h2>
@@ -478,9 +570,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official Dec 23 announcement offers initial grants for teams scoping original systems problems; organizer repository confirms sponsor-paid restricted access rather than a recipient balance.</p>
 <p class="meta">Submit a half-page to one-page original project proposal explaining the problem, actual progress and acceleration from support. Public working group and a talk at the first milestone encouraged; verification, compiler/AI codesign and hardware/manufacturing simulations highlighted. Rolling review, no published cutoff. Sponsor-paid capped Modal environment or limited OpenRouter key, no direct cash or provider balance transfer; split and duration individualized. No funding requirement stated; whether solo applicants, region and card requirements qualify not confirmed. Grant use must remain within agreed public project, never private engineering or credentials. <a href="https://www.gpumode.com/news/microgrants">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Tinker research grant for open-weight model training <span class="badge pending">历史记录 Historical record</span></h2>
@@ -491,9 +586,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official research/teaching grant notice describes grants for research projects or open-source software using Tinker, and published real recipients; rolling review.</p>
 <p class="meta">Actual research or open-source project training open-weight LLMs using Tinker; academic and nonprofit examples. Independent applicants, affiliation, regional eligibility and grant duration/card terms not confirmed. Application landing and first question accessible; no submission or personal data entered. No fixed cutoff, announced aim to respond within a week but not guaranteed. $5,000 is advertised starting amount, only upon approval; not general LLM inference or ChatGPT/Codex credits. Observe applicable trade controls and use only authorized data. <a href="https://thinkingmachines.ai/news/tinker-research-and-teaching-grants/">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Open-source maintainer credits <span class="badge pending">历史记录 Historical record</span></h2>
@@ -504,9 +602,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official open-source page offers monthly coding credits to maintainers and core contributors; award depends on actual contributions.</p>
 <p class="meta">Maintain or be a core contributor to at least one active, established open-source project. Submit GitHub profile and repositories for eligibility review; no guaranteed approval or $200 amount. Most applications are said to be processed in a few days; no fixed deadline, grant duration/renewal, applicable country and card terms published. Credits are for Ona open-source engineering workflows, not general model API credits. Small new projects should not assume eligibility. Do not provide private repositories without specific permission. <a href="https://ona.com/open-source">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Open-source maintainer API credits <span class="badge pending">历史记录 Historical record</span></h2>
@@ -517,9 +618,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official maintainer grant allows active public OSI-licensed GitHub projects to apply; individual maintainer can receive credits on their personal organization.</p>
 <p class="meta">No minimum stars published. Apply with GitHub, verified maintainer/org membership, public licensed repository and real use. Provider says it requests read:user and read:org only and revokes OAuth token after verification; inspect actual permissions before authorizing. Up to 3 maintainers/repo or 10/org, individual grant reviewed, not guaranteed. Credits expire 12 months from issue; live/historical search and fetch plus sandboxes, not LLM inference. Personal account requires age 18 and supported residence; legal page country list could not be verified. Basic plan is no-card and requests stop on insufficient credit; grant-specific card requirements unknown. General ToS permits certain input/model-training uses; no confidential project data. No fixed cutoff. <a href="https://epochal.com/open-source">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Founding 100 ambassador initial activity grant <span class="badge pending">历史记录 Historical record</span></h2>
@@ -530,9 +634,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official Dec 14 announcement and applications-open program page: initial 250K distributed monthly while active, cohort review, continued benefits depend on participation.</p>
 <p class="meta">100 founding spots total in waves. Firecrawl account email, X/GitHub/portfolio, city, genuine content/project plan. No minimum follower count. Monthly continued credit requires 2 regular posts/demos OR 3 short posts OR 1 community event; own voice and disclosure of ambassador status where required. Do not post without authorization. First 250K units at lowest published noncustom annual Scale rate ($599/1M credits) yields $149.75 usage equivalent, not a cash or subscription grant; renewal/upgrades not counted. Specific card, region, monthly expiration unknown. Program launch Q1, no fixed application cutoff published. Paid overages have separate settings; avoid paid conversion. <a href="https://www.firecrawl.dev/ambassadors">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>First eligible AI cloud project promotion <span class="badge pending">历史记录 Historical record</span></h2>
@@ -543,9 +650,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official AI projects landing page lists $100 for eligible new customers through this campaign, requires valid payment method and explicitly excludes GPU.</p>
 <p class="meta">New verified account from linked campaign, valid payment method required. Credit expires 60 days after activation; one promotional code per individual/business, no repeat or transfer. GPU, Marketplace and third-party services excluded; select eligible CPU MCP/agent/RAG workloads instead. General promotional discretion; account location eligibility unconfirmed and no fixed campaign cutoff published. Ongoing billable resources can incur charges; do not add payment or launch without authorization. Not general model API credit. <a href="https://www.akamai.com/lp/build-ai-apps-agents">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>API daily tokens for eligible shared traffic <span class="badge pending">历史记录 Historical record</span></h2>
@@ -556,9 +666,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official help article updated Dec 20 lists eligible accounts and included models, including gpt-6-astra; token limits by organization tier only for opted-in traffic; not a credit balance.</p>
 <p class="meta">Only if the API organization Data Controls page explicitly shows eligibility; owner consent to sharing traffic for model improvement/training and positive balance required. Enterprise/ZDR may be ineligible. Use only project-scoped authorized public/synthetic data; never sensitive, proprietary, personal or private engineering data. No new payment or data-sharing opt-in without explicit authorization. Original gpt-6-astra is listed; do not assume GPT-6.2/6.3 Astra covered. Input/output share group quota; tool use/training/evals excluded; crossing request can be fully billed at standard rates. Launch/Grow 1M/day × 30 days × $10/M standard uncached short Astra input = $300 usage scenario, not credited amount, not guaranteed usage; Build same scenario $75 (below $100), cached input lower and output higher. Daily quota is not cash, not ChatGPT/Codex subscription. No fixed end; provider says 30-day termination notice. Positive balance not proof of no-card; actual account tier, eligibility and region not tested. <a href="https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Open Source Initiative maintainer credits <span class="badge pending">历史记录 Historical record</span></h2>
@@ -569,9 +682,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official May 2025 relaunched program announces $500 for active OSI-licensed GitHub projects with over 100 forks; projects below that threshold still considered. Official linked form remains accessible on Dec 28.</p>
 <p class="meta">Active authorized maintainer, public OSI license and real project; 100+ forks desired but smaller repos considered, no guaranteed approval. $500 in provider credits, not general LLM API or subscription allowance. Existing form landing/first question accessible; no personal information entered; remaining fields and current grant delivery/expiry, card, region eligibility not confirmed. No fixed closing date in public announcement. Do not duplicate existing applications or send private repo code. The published Devin Security region list applies only to restricted security features, not all Devin products. <a href="https://cognition.com/blog/open-source-initiative-is-back">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Indie game development credit grant <span class="badge pending">历史记录 Historical record</span></h2>
@@ -582,9 +698,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official gaming page states $1,337 after approval; $7,500 weekly clip contest is a prize, not an automatic bonus. Official application form shows actual game and personal video requirements.</p>
 <p class="meta">Genuine indie game creator/studio or authorized game team member. Provide actual game link, role, studio/game name, email (studio address if available), proof of account/role, and real 2–3 minute video of applicant voice, running game/engine, tasks and reason. No fake game, generated identity video or inflated traction. Rounds of review, no fixed deadline. $7,500 weekly public clip contest separately judged, requires real tagged clip; up to $65k growth route requires listed traction or institutional financing; neither included in initial value. Card, region and expiry unknown. Devin service credits for game work, not general-purpose API; no claim or publishing. <a href="https://devin.ai/gaming-credits">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Infer This viewer Model API credits <span class="badge pending">历史记录 Historical record</span></h2>
@@ -595,9 +714,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official viewer-credit application page advertises $250 Model API or $500 dedicated, first-time users only; actual form offers personal use.</p>
 <p class="meta">For genuine early viewers of Infer This and first-time Baseten users; team follows up after truthful form with name, email, use case, one product choice and Business/Personal selector. No company name or work-email label visible; personal email domain acceptance, viewer cutoff/current intake, card and country eligibility not established. Credits expire one month after redemption; no fixed application deadline shown. Rank only $250 model API choice; $500 dedicated alternative is not additive and not general model API. Official Model APIs supports Responses including streaming and function tools; documented Codex Switch is macOS-only beta, not established on Windows; no actual key/client test. <a href="https://www.baseten.co/talk-to-us/infer-this-show-credits/">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Direct startup voice product grant <span class="badge pending">历史记录 Historical record</span></h2>
@@ -608,9 +730,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official direct program FAQ says direct applicants normally begin at $1,000, with higher conditional tiers; separate from standard signup credit.</p>
 <p class="meta">Genuine AI builder or early-stage startup (under $10M raised), in production or launching in next six months, building own voice product; not agency/consultant work. Active console account and User/Project IDs; truthful funding/product/team details and review. Program TOS allows use only on PAYG project after standard signup credits exhausted; 12 months from issue unless written agreement, nontransferable and product development only. Applying/participating implies program terms, including perpetual marketing license to company&#x27;s name, website and logo; review before applying. Company legal status, regional/card eligibility unknown; no fixed cutoff. No automatic award, no generic LLM API; not the existing $200 signup offer; not assumed stackable until approved. <a href="https://deepgram.com/startup-program/lvl1">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Bootstrapped registered-company public-web data award <span class="badge pending">历史记录 Historical record</span></h2>
@@ -621,9 +746,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official startup track: self-funded registered company/domain, no external investment/required revenue, new customer under five years old, 250 GB residential proxy data/month for three months.</p>
 <p class="meta">Genuine registered company and domain, new customer, age under five years, no external funding or investment; company email, website, incorporation date and real proposed use case required. Product KYC required. No card to join; additional data purchase requires billing details. 250 GB × provider residential advertised starting $1.75/GB gives $437.50/month full-use price scenario, not a quote for 250 GB, not cash or balance, no later discount counted; no fixed application deadline. More generous backed tracks require separate qualification; no stacking. Only lawful, permitted public data collection with applicable terms, access limits and privacy respected. No authentication, account or geography restriction evasion. Individual legal eligibility not established. <a href="https://byteful.com/startup-program">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>AI Developer Program MI300X cloud credit <span class="badge pending">历史记录 Historical record</span></h2>
@@ -634,9 +762,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official developer cloud FAQ and AI Developer Program resource page advertise $100 MI300X access for approved program members choosing this option.</p>
 <p class="meta">Free AI Developer Program membership/application reviewed; real ML development, low-level programming or AI experimentation proposal, independently reviewed. Choose AMD $100 OR Fireworks $50; individual/OSS developers welcome, actual approval and country/end-user/end-use eligibility not established. Unique activation link normally sent within three business days after approval. FAQ says 30 days from deposit; program terms describe 30 days from link activation/login; use earlier applicable expiry and verify offer email. Complimentary access without active payment method is described, but account/payment verification may vary; added payment method can trigger charges after depletion. Powering off a VM does not stop charges; destroy it to stop compute billing, backup permitted data before expiration. Credit does not cover attached storage/volumes or backups. Official legal/export eligibility and prohibited end-use restrictions apply, especially advanced computing/IC development and specified semiconductor facilities in China, Hong Kong or Macau; no restricted use or access circumvention. GPU compute only, not general-purpose LLM API. No fixed application deadline shown. <a href="https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Builder GPU compute grant <span class="badge pending">历史记录 Historical record</span></h2>
@@ -647,9 +778,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official startup page advertises $100 for genuine active individual/small projects with public GitHub or live project proof; reviewed.</p>
 <p class="meta">Active public project GitHub or live website, review typically 1–2 business days, stated credit lifetime six months; one grant per person or company. Compute only; seats/storage/egress may be billed separately. $25 Explorer and funded-company tiers not additive or counted. Actual application link https://app.zylora.dev/startups redirected to login, so precise application fields, individual legal eligibility, regional eligibility and operational reliability not established. Terms (updated Dec 26) allow payment verification before free GPU; no unconditional card-free claim. Review pricing, billing limits and terms before use. No fixed application deadline shown. Use only permitted public or synthetic test content; never upload private code or credentials on offer evidence alone. <a href="https://zylora.dev/startups/">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Grok for Builders Ultra subscription <span class="badge pending">历史记录 Historical record</span></h2>
@@ -660,9 +794,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official Grok for Builders page states accepted builders receive Ultra and early feature access; pricing page lists Ultra at $200/month.</p>
 <p class="meta">Selective developer and open-source maintainer program, genuine building with Grok and product feedback; sign in to apply, acceptance and exact applicant fields not verified. Official Ultra list price $200/month, 50x Plus usage, not $200 cash or API balance; program duration and exact usable quota unspecified, no annual multiplication or guarantee of a full month. Shared weekly pool for included Grok/Composer models across apps/Build/Bot; third-party models such as GPT Astra, Claude and Gemini are separately billed at API price using prepaid credits. No free Astra assumption. Program page includes Grok API access but direct developer API-key redemption, sponsored quota consumption, model/region/card/renewal eligibility unknown. First-party API docs https://docs.grok.com/overview show https://api.grok.com/v1/responses; that alone does not establish subscription-key or Codex interoperability. Pricing https://grok.com/pricing and Build billing docs https://docs.grok.com/build/agents-window/models-and-pricing; review actual billing before activating. No fixed public cutoff. <a href="https://grok.com/builders">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Open-source sponsorship credits (higher tiers) <span class="badge pending">历史记录 Historical record</span></h2>
@@ -673,9 +810,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official OSS sponsorship program and terms detail three reviewed tiers, with credits reserved for Growth/Premier and no guaranteed credits for Seed.</p>
 <p class="meta">Public OSI-licensed repository, active maintainer authorized to accept terms, reviewed by project activity/community size/contributor count/visibility. Premier high-visibility projects may receive up to $200/month; Growth $20–100 and Seed (smaller projects) 5 Enterprise seats and code reviews only, no stated paid model credit. Marketed annual package totals combine seats/features and are not cash or API balance; excluded. Enable Kilo Code Reviews on public PRs; ongoing usage required, 30 days of no review activity may lead to removal. Accept publicity terms (project name/logo, public PR screenshots etc.) only with authority. Credits nontransferable, unused amounts reset monthly, forfeited on termination; indefinite participation not guaranteed. Official terms https://kilo.ai/oss/terms; linked application https://form.typeform.com/to/KeAxDfj5 could not be inspected by public search, no account data entered. Grant-specific card/region/expiry and actual Kilo Gateway/model consumption unknown; published gateway Responses docs https://kilo.ai/docs/gateway/api-reference are not evidence a grant key or Codex tool loop works. Rolling review, no fixed cutoff. No private code upload. <a href="https://kilo.ai/oss">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <article class="offer">
 <h2>Community Champions genuine contributor credit <span class="badge pending">历史记录 Historical record</span></h2>
@@ -686,9 +826,12 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: Official contributor program lists Champion at 15 merged PRs or Ambassador plus significant ongoing involvement, with $150/month in Kilo Credits.</p>
 <p class="meta">Earned recognition for genuine useful contributions to Kilo&#x27;s public repositories; no credit on simply joining. Contributor starts at 1 merged PR, Ambassador at 5 merged PRs and at least one monthly merge for $50/month (below threshold); Champion requires 15 merged PRs OR Ambassador plus significant ongoing involvement. Official benefit $150/month; specific continued Champion monthly conditions, current capacity, region, card, redemption and duration not established. Separate community champion $20/month limited spots excluded; don&#x27;t assume stacking with OSS sponsorship. Real useful PRs under maintainer guidance only; no PR farming, spam, trivial manufactured changes or false contribution claims. No fixed application cutoff shown. Kilo credit usage and grant key/model access not tested; no general provider balance or Codex entitlement. <a href="https://kilo.ai/contribute">source / reference</a></p>
-<p class="meta">Recorded status: pending; current availability not checked.</p>
+</details>
 </article>
 <!-- offers-end -->
 </div>
@@ -2237,6 +2380,6 @@
   ]
 }
 </script>
-<script src="offer-status.js?v=d5999ca0003bf319ff6fcee232d5cc18bad34478b06d3f972ce61b47f03b3e57"></script>
+<script src="offer-status.js?v=a268b0174a9d5aa2681be628ec19ae2e5f6dbae69cd70a4a74e88f04a51c1cd6"></script>
 </body>
 </html>

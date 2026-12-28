@@ -73,6 +73,7 @@
 <label>Claim route / 领取条件<select id="filter-route"><option value="">All</option><option value="signup">New signup</option><option value="account_verification">Signup + verification</option><option value="business_email">Eligible business email</option><option value="existing_subscription">Existing eligible subscription</option><option value="eligible_account_opt_in">Eligible API account + data-sharing opt-in</option><option value="reviewed_project">Project review</option><option value="reviewed_application">Application review</option><option value="reviewed_startup">Startup review</option><option value="reviewed_research">Research proposal &amp; eligibility</option><option value="backed_startup">VC / accelerator backing</option></select></label>
 <label>Applicant / 申请人条件<select id="filter-applicant"><option value="">All</option><option value="personal">Personal account or expressly independent / 个人途径</option><option value="ordinary_account">Ordinary account / 普通账号</option><option value="existing_subscription">Eligible existing subscription / 已有订阅</option><option value="personal_review_explicit">Personal use accepted for review / 个人审核</option><option value="individual_project_explicit">Explicit independent project / 个人项目</option><option value="independent_research_explicit">Explicit independent research / 独立科研</option><option value="open_source_maintainer_or_project">OSS project or maintainer</option><option value="team_project_solo_unknown">Team; solo unclear</option><option value="startup_required">Startup required</option><option value="bootstrapped_product_review">Bootstrapped product review / 自筹产品审核</option><option value="investor_backing_required">Qualifying investor backing</option><option value="business_email_required">Business email required</option><option value="institutional_research_required">Research affiliation required</option><option value="specialized_project_required">Specific specialized project required</option><option value="ambassador_activity_required">Ambassador public activity required</option><option value="data_sharing_required">Training data sharing required / 数据共享</option><option value="application_eligibility_unclear">Application eligibility unclear</option><option value="unreviewed_or_changed">Route not reviewed or changed</option></select></label>
 <label>Card / 绑卡要求<select id="filter-card"><option value="">All</option><option value="not_required">No card in published terms</option><option value="required">Card required by terms</option><option value="conditional">Card depends on conditions</option><option value="unknown">Card requirement unconfirmed</option></select></label>
+<label>Mainland China terms / 中国大陆条款<select id="filter-region"><option value="">All</option><option value="known_constraint">Reviewed constraint (any type) / 已核实限制</option><option value="service_unavailable">Official service unavailable</option><option value="service_not_listed">Not listed for service</option><option value="purchase_region_not_listed">Not listed for purchases</option><option value="end_use_restricted">Specific export/end-use restriction</option><option value="unreviewed">Unreviewed/stale/changed; no eligibility conclusion / 待复核</option></select></label>
 <label>Protocol / 接口文档<select id="filter-protocol"><option value="">All</option><option value="codex_guide">Provider Codex guide / 第三方接入指南</option><option value="native_responses">First-party Responses docs</option><option value="responses_endpoint">Endpoint only / 仅接口文档</option><option value="responses_any">Any reviewed Responses documentation</option></select></label>
 <label>Expiry / 到期<select id="filter-expiry"><option value="">All</option><option value="known">Known date</option><option value="unknown">Unknown</option><option value="soon">Within 7 days</option></select></label>
 <label>Evidence age / 证据时效<select id="filter-freshness"><option value="">All</option><option value="recent">Within 7 UTC days (not a claim)</option><option value="recheck">Needs re-check / unknown</option><option value="archive">Dead / expired history</option></select></label>
@@ -83,6 +84,7 @@
 <button type="button" id="reset-filters">Reset / 清除筛选</button>
 </div>
 <p class="meta">Applicant routes reflect public prerequisites only, not individual eligibility. The personal group includes ordinary account, expressly accepted personal-use review, independent project or research routes; region, card, review and other requirements still apply. Changed or missing route evidence stays unreviewed. API protocol documentation does not establish client success, grant access, model access or a tested tool loop; never send sensitive or proprietary inputs to unapproved providers.</p>
+<p class="meta">Region records describe only documented mainland-China constraints, not nationality or account eligibility. No geolocation or location tracking. Unknown does not establish support; specific end-use or purchase limits are not a universal service ban. / 地区筛选仅说明官方条款；未核实不等于可用，禁止绕过限制。</p>
 <p id="result-count" class="meta" role="status"></p>
 <div class="display-tools"><button type="button" id="compact-toggle" aria-pressed="false" hidden>Compact view / 紧凑浏览</button><span id="compact-status" class="meta" role="status"></span></div>
 <section id="shortlist" class="shortlist" hidden aria-label="Public shortlist">
@@ -107,6 +109,7 @@
 <p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: dead; current availability not checked.</p>
 <details class="offer-details" open>
@@ -123,6 +126,7 @@
 <p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: Account or decision record / 账户或决定 · Evidence date: 2026-12-15 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: dead; current availability not checked.</p>
 <details class="offer-details" open>
@@ -139,6 +143,7 @@
 <p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: Account or decision record / 账户或决定 · Evidence date: 2026-12-19 · Evidence requires login; not publicly reproducible</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: dead; current availability not checked.</p>
 <details class="offer-details" open>
@@ -155,6 +160,7 @@
 <p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: unknown · Evidence requires login; not publicly reproducible</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: dead; current availability not checked.</p>
 <details class="offer-details" open>
@@ -171,6 +177,7 @@
 <p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: verified; current availability not checked.</p>
 <details class="offer-details" open>
@@ -187,6 +194,7 @@
 <p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Official campaign cutoff: 2027-01-07 16:00:00 UTC (individual offers may expire sooner) <a href="https://store.epicgames.com/sales-and-specials/holiday-sale">official deadline source</a></p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: verified; current availability not checked.</p>
 <details class="offer-details" open>
@@ -203,6 +211,7 @@
 <p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: verified; current availability not checked.</p>
 <details class="offer-details" open>
@@ -219,6 +228,7 @@
 <p class="meta claim-requirements">New signup · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -235,6 +245,7 @@
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -251,6 +262,7 @@
 <p class="meta claim-requirements">Application review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -267,6 +279,7 @@
 <p class="meta claim-requirements">Existing eligible subscription · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Date only: 2027-01-03 (time unknown; UTC day-end used)</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -283,6 +296,7 @@
 <p class="meta claim-requirements">Eligible business email · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Official campaign cutoff: 2027-01-01 07:59:00 UTC (individual offers may expire sooner) <a href="https://replit.com/holiday-promo-2026">official deadline source</a></p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -299,6 +313,7 @@
 <p class="meta claim-requirements">Research proposal &amp; eligibility · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta region-constraint">Mainland China / 中国大陆: Official service unavailable / 官方服务不支持 · Provider&#x27;s current ChatGPT/API support list omits mainland China and says unlisted locations cannot access the API; do not bypass. Account location and program eligibility remain separate. · static review 2026-12-28 UTC; check current terms · <a href="https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories" rel="noopener noreferrer">Official region source</a></p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -315,6 +330,7 @@
 <p class="meta claim-requirements">Startup review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -331,6 +347,7 @@
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -347,6 +364,7 @@
 <p class="meta claim-requirements">Startup review · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -363,6 +381,7 @@
 <p class="meta claim-requirements">Signup + verification · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -379,6 +398,7 @@
 <p class="meta claim-requirements">New signup · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -395,6 +415,7 @@
 <p class="meta claim-requirements">VC / accelerator backing · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -411,6 +432,7 @@
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta region-constraint">Mainland China / 中国大陆: Official service unavailable / 官方服务不支持 · Provider&#x27;s current ChatGPT/API support list omits mainland China and says unlisted locations cannot access the API; do not bypass. Account location and program eligibility remain separate. · static review 2026-12-28 UTC; check current terms · <a href="https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories" rel="noopener noreferrer">Official region source</a></p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -427,6 +449,7 @@
 <p class="meta claim-requirements">Startup review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -443,6 +466,7 @@
 <p class="meta claim-requirements">Startup review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -459,6 +483,7 @@
 <p class="meta claim-requirements">Startup review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -475,6 +500,7 @@
 <p class="meta claim-requirements">Startup review · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -491,6 +517,7 @@
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -507,6 +534,7 @@
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -523,6 +551,7 @@
 <p class="meta claim-requirements">Research proposal &amp; eligibility · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -539,6 +568,7 @@
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -555,6 +585,7 @@
 <p class="meta claim-requirements">Research proposal &amp; eligibility · Card required by terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta region-constraint">Mainland China / 中国大陆: Absent from supported purchase list / 未列入购买地区 · Ordinary cloud purchase list omits mainland China and payment preauthorization is required. No verified grant-specific exception; this is purchase evidence, not a general service-access ban. · static review 2026-12-28 UTC; check current terms · <a href="https://docs.lambda.com/platform/troubleshooting-billing-issues/" rel="noopener noreferrer">Official region source</a></p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -571,6 +602,7 @@
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -587,6 +619,7 @@
 <p class="meta claim-requirements">Research proposal &amp; eligibility · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -603,6 +636,7 @@
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -619,6 +653,7 @@
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -635,6 +670,7 @@
 <p class="meta claim-requirements">Application review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -651,6 +687,7 @@
 <p class="meta claim-requirements">Signup + verification · Card required by terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -667,6 +704,7 @@
 <p class="meta claim-requirements">Eligible API account + data-sharing opt-in · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta region-constraint">Mainland China / 中国大陆: Official service unavailable / 官方服务不支持 · Provider&#x27;s current ChatGPT/API support list omits mainland China and says unlisted locations cannot access the API; do not bypass. Account location and program eligibility remain separate. · static review 2026-12-28 UTC; check current terms · <a href="https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories" rel="noopener noreferrer">Official region source</a></p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -683,6 +721,7 @@
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -699,6 +738,7 @@
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -715,6 +755,7 @@
 <p class="meta claim-requirements">Application review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -731,6 +772,7 @@
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -747,6 +789,7 @@
 <p class="meta claim-requirements">Startup review · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -763,6 +806,7 @@
 <p class="meta claim-requirements">Project review · Card depends on conditions · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta region-constraint">Mainland China / 中国大陆: Specific export/end-use limits / 特定出口及用途限制 · Vendor terms expressly restrict specified supercomputer and IC fabrication end uses in mainland China, Hong Kong and Macau, among wider export rules. Not a blanket nationality or location ban; review actual permitted end use and access before applying. · static review 2026-12-28 UTC; check current terms · <a href="https://www.amd.com/zh-cn/developer/resources/cloud-access/amd-developer-cloud.html" rel="noopener noreferrer">Official region source</a></p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -779,6 +823,7 @@
 <p class="meta claim-requirements">Project review · Card depends on conditions · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -795,6 +840,7 @@
 <p class="meta claim-requirements">Application review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -811,6 +857,7 @@
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -827,6 +874,7 @@
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -843,6 +891,7 @@
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta region-constraint">Mainland China / 中国大陆: Absent from supported service list / 未列入服务支持地区 · Current confirmed commercial API support list does not include mainland China; provider prohibits bypass of geographic/contractual controls. Grant access and model access still require confirmation. · static review 2026-12-28 UTC; check current terms · <a href="https://docs.dgrid.ai/ai-gateway/supported-regions" rel="noopener noreferrer">Official region source</a></p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 <details class="offer-details" open>
@@ -2441,6 +2490,67 @@
   ]
 }
 </script>
-<script src="offer-status.js?v=cf8a6b6c6db9d85ccf42a7c2d26eb1d72b2f26aee1406684aa0a2a8db91a5f99"></script>
+<script type="application/json" id="region-snapshot">
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "provider": "OpenAI",
+      "name": "Researcher Access Program",
+      "record_sha256": "b201fcf628300b87a02c6f0f19bcae37d2db606346dc5c7a1ae67e31fd6b8048",
+      "kind": "service_unavailable",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+      "scope": "Provider's current ChatGPT/API support list omits mainland China and says unlisted locations cannot access the API; do not bypass. Account location and program eligibility remain separate."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "Codex for Open Source maintainer program",
+      "record_sha256": "6bb896ca7f85c6410ad4d49361bf1954559b4e8f216a4916bdb7460013bc03af",
+      "kind": "service_unavailable",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+      "scope": "Provider's current ChatGPT/API support list omits mainland China and says unlisted locations cannot access the API; do not bypass. Account location and program eligibility remain separate."
+    },
+    {
+      "provider": "Lambda",
+      "name": "Research grant for qualified independent researchers",
+      "record_sha256": "a8e73188fa7fb3f5d80e0059acf1bbc305f161af709e99e3f26472c6a3b0383f",
+      "kind": "purchase_region_not_listed",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://docs.lambda.com/platform/troubleshooting-billing-issues/",
+      "scope": "Ordinary cloud purchase list omits mainland China and payment preauthorization is required. No verified grant-specific exception; this is purchase evidence, not a general service-access ban."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "API daily tokens for eligible shared traffic",
+      "record_sha256": "e2977bc10c4b7e93cd2b0f7a992c2a6401b1652ecce318bb8e7ff0a00d218889",
+      "kind": "service_unavailable",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+      "scope": "Provider's current ChatGPT/API support list omits mainland China and says unlisted locations cannot access the API; do not bypass. Account location and program eligibility remain separate."
+    },
+    {
+      "provider": "AMD",
+      "name": "AI Developer Program MI300X cloud credit",
+      "record_sha256": "efb5e2220836d2f96ab26839e71a3ea724adef7891b2794356651db72fa9d929",
+      "kind": "end_use_restricted",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://www.amd.com/zh-cn/developer/resources/cloud-access/amd-developer-cloud.html",
+      "scope": "Vendor terms expressly restrict specified supercomputer and IC fabrication end uses in mainland China, Hong Kong and Macau, among wider export rules. Not a blanket nationality or location ban; review actual permitted end use and access before applying."
+    },
+    {
+      "provider": "DGrid",
+      "name": "Early Builders \u0026 MVP developer grant",
+      "record_sha256": "bd469380e51c8db60368b6af80ae2ceed49531cad92451952224fd9868d802b3",
+      "kind": "service_not_listed",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://docs.dgrid.ai/ai-gateway/supported-regions",
+      "scope": "Current confirmed commercial API support list does not include mainland China; provider prohibits bypass of geographic/contractual controls. Grant access and model access still require confirmation."
+    }
+  ]
+}
+</script>
+<script src="offer-status.js?v=8c4040bf1ddf089e1659f07851b4dd37759410a877e7696a6d3355392fa1c0be"></script>
 </body>
 </html>

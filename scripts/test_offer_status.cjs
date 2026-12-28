@@ -44,6 +44,7 @@ class E {
 }
 function harness(settings={}){
  const ids=Object.fromEntries(["offers","source-status","filters","result-count","preset-status","snapshot","applicant-snapshot","protocol-snapshot","filter-q","filter-status","filter-source","filter-access","filter-category","filter-expiry","filter-freshness","filter-value","filter-basis","filter-route","filter-card","filter-applicant","filter-protocol","filter-sort","reset-filters","compact-toggle","compact-status","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"].map(k=>[k,new E()]));
+ if(settings.regions!==undefined&&!settings.legacyHTML){ids["region-snapshot"]=new E();ids["region-snapshot"].textContent=JSON.stringify(settings.regions);ids["filter-region"]=new E();}
  if(settings.legacyHTML)for(const k of ["protocol-snapshot","filter-protocol","applicant-snapshot","filter-applicant","filter-access","filter-freshness","filter-value","filter-basis","filter-sort","compact-toggle","compact-status","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"])delete ids[k];
  if(!settings.legacyHTML)for(const k of ["personal-no-card","individual-project","independent-research","oss","bootstrapped","model-api","codex-docs","responses-docs","sharing-required","soon"])ids["view-count-"+k]=new E("span");
  ids.snapshot.textContent=JSON.stringify(settings.initial??data);
@@ -611,4 +612,64 @@ test("actual generated protocol page quick views and export match snapshot on mo
  h.ids["prepare-shortlist"].events.click();assert.match(h.ids["shortlist-count"].textContent,new RegExp("^"+count+" public shortlist"));
  if(eligible.some(x=>x.provider==="DGrid"))assert.match(h.ids["shortlist-text"].value,/DGrid/);
  h.ids["filter-protocol"].value="responses_any";h.ids["filter-protocol"].events.change();assert.equal(h.visible().length,eligible.length);
+});
+
+const actualRegion=()=>{
+ const {readFileSync}=fs,h=readFileSync(path.join(__dirname,"../index.html"),"utf8");
+ const load=name=>JSON.parse(h.match(new RegExp('<script type="application/json" id="'+name+'">([\\s\\S]*?)</script>'))[1]);
+ return {cat:load("snapshot"),reg:load("region-snapshot"),apps:load("applicant-snapshot"),proto:load("protocol-snapshot")};
+};
+test("actual six region constraints accepted without treating others as supported",()=>{
+ const {cat,reg}=actualRegion(),time=Date.parse(cat.generated_at+"T00:00:00Z"),ix=api.regionIndex(reg,cat.offers);
+ assert.equal(ix.size,reg.reviews.length);
+ for(const row of reg.reviews){
+  const o=cat.offers.find(x=>x.provider===row.provider&&x.name===row.name);
+  assert.equal(api.regionInfo(o,time,ix).kind,row.kind);
+  assert.match(api.regionLabel(api.regionInfo(o,time,ix)),/Mainland China/);
+  assert.equal(api.regionInfo({...o,notes:o.notes+" changed"},time,ix).kind,"unreviewed");
+ }
+ const o=cat.offers.find(x=>x.status==="pending"&&!reg.reviews.some(r=>r.name===x.name&&r.provider===x.provider));
+ assert.equal(api.regionInfo(o,time,ix).kind,"unreviewed");assert.match(api.regionLabel(api.regionInfo(o,time,ix)),/availability unknown/);
+ assert.equal(api.regionInfo({...o,status:"dead"},time,ix),null);
+});
+test("region source must be exact and scope must match provider",()=>{
+ const {cat,reg}=actualRegion();
+ const row=reg.reviews[0];assert.ok(row);
+ for(const bad of [{source_url:"https://evil.example"},{source_url:row.source_url+"?other=1"},{kind:"end_use_restricted"===row.kind?"service_unavailable":"end_use_restricted"},{kind:"supported"}]){
+  assert.equal(api.regionIndex({...reg,reviews:[{...row,...bad}]},cat.offers).size,0);
+ }
+ assert.equal(api.regionIndex({...reg,reviews:[row,row]},cat.offers).size,0);
+});
+test("region reviews become unknown, never supported, after seven days or on future record",()=>{
+ const {cat,reg}=actualRegion(),ix=api.regionIndex(reg,cat.offers);
+ const rr=reg.reviews[0],o=cat.offers.find(x=>x.provider===rr.provider&&x.name===rr.name);
+ const time=Date.parse(rr.reviewed_on+"T00:00:00Z");
+ assert.equal(api.regionInfo(o,time+7*86400000,ix)?.kind,rr.kind);
+ assert.equal(api.regionInfo(o,time+8*86400000,ix)?.kind,"unreviewed");
+ assert.equal(api.regionInfo(o,time-1,ix)?.kind,"unreviewed");
+ assert.equal(api.regionInfo({...o,source_access:"private_record"},time,ix),null);
+});
+test("actual region filter, visible compact constraint, and matching public export",async()=>{
+ const {cat,reg,apps,proto}=actualRegion(),time=Date.parse(cat.generated_at+"T00:00:00Z");
+ const h=harness({initial:cat,body:cat,now:time,regions:reg,applicants:apps,protocols:proto});await api.mount(h.win);
+ assert.equal(h.visible().length,cat.offers.length);
+ const f=h.ids["filter-region"];f.value="known_constraint";f.events.change();
+ assert.equal(h.visible().length,reg.reviews.length);
+ h.ids["compact-toggle"].events.click();
+ assert.ok(h.visible().every(c=>c.children.find(n=>n.tag==="details").open===false&&c.children.some(n=>n.className.includes("region-constraint")&&!n.hidden&&n.textContent.includes("Mainland China"))));
+ h.ids["prepare-shortlist"].events.click();assert.equal(h.ids["shortlist-count"].textContent,reg.reviews.length+" public shortlist record(s) · not claimed.");
+ assert.match(h.ids["shortlist-text"].value,/Region source:/);
+ for(const kind of ["service_unavailable","service_not_listed","purchase_region_not_listed","end_use_restricted"]){
+  f.value=kind;f.events.change();assert.equal(h.visible().length,reg.reviews.filter(r=>r.kind===kind).length);
+ }
+ f.value="unreviewed";f.events.change();assert.ok(h.visible().every(c=>c.children.some(n=>n.className.includes("region-constraint")&&n.textContent.includes("availability unknown"))));
+ h.ids["reset-filters"].events.click();assert.equal(h.visible().length,cat.offers.length);
+ assert.equal(h.ids["view-count-codex-docs"].textContent,"("+proto.protocols.filter(p=>p.level==="codex_guide").length+")");
+});
+test("unreviewed region snapshot does not claim existing support, legacy does not impose new filter",async()=>{
+ const {cat,reg}=actualRegion(),time=Date.parse(cat.generated_at+"T00:00:00Z");
+ const h=harness({initial:cat,body:cat,now:time,regions:{schema_version:1,reviews:[{...reg.reviews[0],kind:"supported"}]}});
+ await api.mount(h.win);const f=h.ids["filter-region"];f.value="known_constraint";f.events.change();assert.equal(h.visible().length,0);
+ f.value="unreviewed";f.events.change();assert.ok(h.visible().length>0);
+ const legacy=harness({initial:cat,body:cat,now:time,legacyHTML:true});await api.mount(legacy.win);assert.equal(legacy.visible().length,cat.offers.length);assert.ok(!legacy.ids["filter-region"]);
 });

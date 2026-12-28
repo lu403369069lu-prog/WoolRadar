@@ -35,6 +35,9 @@ on:
       - 'scripts/public_candidate_holds.py'
       - 'scripts/test_public_candidate_holds.py'
       - 'scripts/public-protocols.json'
+      - 'scripts/public-region-reviews.json'
+      - 'scripts/public_region_reviews.py'
+      - 'scripts/test_public_region_reviews.py'
       - 'scripts/public_protocols.py'
       - 'scripts/test_public_protocols.py'
       - 'scripts/fixtures/protocol-20261228.json'
@@ -86,6 +89,9 @@ on:
       - 'scripts/public_candidate_holds.py'
       - 'scripts/test_public_candidate_holds.py'
       - 'scripts/public-protocols.json'
+      - 'scripts/public-region-reviews.json'
+      - 'scripts/public_region_reviews.py'
+      - 'scripts/test_public_region_reviews.py'
       - 'scripts/public_protocols.py'
       - 'scripts/test_public_protocols.py'
       - 'scripts/fixtures/protocol-20261228.json'
@@ -197,6 +203,9 @@ jobs:
 
       - name: Public protocol documentation regression
         run: python3 scripts/test_public_protocols.py
+
+      - name: Public mainland-China regional constraint regression
+        run: python3 scripts/test_public_region_reviews.py
       - name: Bounded public-source liveness regression
         run: python3 scripts/test_probe_public_sources.py
 

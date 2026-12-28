@@ -74,6 +74,7 @@
 <label>Applicant / 申请人条件<select id="filter-applicant"><option value="">All</option><option value="personal">Personal account or expressly independent / 个人途径</option><option value="ordinary_account">Ordinary account / 普通账号</option><option value="existing_subscription">Eligible existing subscription / 已有订阅</option><option value="personal_review_explicit">Personal use accepted for review / 个人审核</option><option value="individual_project_explicit">Explicit independent project / 个人项目</option><option value="independent_research_explicit">Explicit independent research / 独立科研</option><option value="open_source_maintainer_or_project">OSS project or maintainer</option><option value="team_project_solo_unknown">Team; solo unclear</option><option value="startup_required">Startup required</option><option value="bootstrapped_product_review">Bootstrapped product review / 自筹产品审核</option><option value="investor_backing_required">Qualifying investor backing</option><option value="business_email_required">Business email required</option><option value="institutional_research_required">Research affiliation required</option><option value="specialized_project_required">Specific specialized project required</option><option value="ambassador_activity_required">Ambassador public activity required</option><option value="data_sharing_required">Training data sharing required / 数据共享</option><option value="application_eligibility_unclear">Application eligibility unclear</option><option value="unreviewed_or_changed">Route not reviewed or changed</option></select></label>
 <label>Card / 绑卡要求<select id="filter-card"><option value="">All</option><option value="not_required">No card in published terms</option><option value="required">Card required by terms</option><option value="conditional">Card depends on conditions</option><option value="unknown">Card requirement unconfirmed</option></select></label>
 <label>Mainland China terms / 中国大陆条款<select id="filter-region"><option value="">All</option><option value="known_constraint">Reviewed constraint (any type) / 已核实限制</option><option value="service_unavailable">Official service unavailable</option><option value="service_not_listed">Not listed for service</option><option value="purchase_region_not_listed">Not listed for purchases</option><option value="end_use_restricted">Specific export/end-use restriction</option><option value="unreviewed">Unreviewed/stale/changed; no eligibility conclusion / 待复核</option></select></label>
+<label>Core frontier API / 御三家严格筛查<select id="filter-core"><option value="">All</option><option value="public_terms_candidate">Public terms candidate / 五项条款满足</option><option value="unverified">Evidence incomplete / 待核</option><option value="excluded">Documented mismatch / 不符合</option></select></label>
 <label>Protocol / 接口文档<select id="filter-protocol"><option value="">All</option><option value="codex_guide">Provider Codex guide / 第三方接入指南</option><option value="native_responses">First-party Responses docs</option><option value="responses_endpoint">Endpoint only / 仅接口文档</option><option value="responses_any">Any reviewed Responses documentation</option></select></label>
 <label>Expiry / 到期<select id="filter-expiry"><option value="">All</option><option value="known">Known date</option><option value="unknown">Unknown</option><option value="soon">Within 7 days</option></select></label>
 <label>Evidence age / 证据时效<select id="filter-freshness"><option value="">All</option><option value="recent">Within 7 UTC days (not a claim)</option><option value="recheck">Needs re-check / unknown</option><option value="archive">Dead / expired history</option></select></label>
@@ -85,6 +86,7 @@
 </div>
 <p class="meta">Applicant routes reflect public prerequisites only, not individual eligibility. The personal group includes ordinary account, expressly accepted personal-use review, independent project or research routes; region, card, review and other requirements still apply. Changed or missing route evidence stays unreviewed. API protocol documentation does not establish client success, grant access, model access or a tested tool loop; never send sensitive or proprietary inputs to unapproved providers.</p>
 <p class="meta">Region records describe only documented mainland-China constraints, not nationality or account eligibility. No geolocation or location tracking. Unknown does not establish support; specific end-use or purchase limits are not a universal service ban. / 地区筛选仅说明官方条款；未核实不等于可用，禁止绕过限制。</p>
+<p class="meta" id="core-summary">Core view requires explicit evidence for personal without company/passport, supported mainland API access, genuine upstream OpenAI/Anthropic/Google, and ≥US$100 general API credits. Current counts require JavaScript; no individual eligibility or grant success implied. / 御三家核心筛查与历史广义目录分开，未知不算可申。</p>
 <p id="result-count" class="meta" role="status"></p>
 <div class="display-tools"><button type="button" id="compact-toggle" aria-pressed="false" hidden>Compact view / 紧凑浏览</button><span id="compact-status" class="meta" role="status"></span></div>
 <section id="shortlist" class="shortlist" hidden aria-label="Public shortlist">
@@ -2611,6 +2613,413 @@
   ]
 }
 </script>
-<script src="offer-status.js?v=88e2b80766ebcfc789fffbf1247b5037aa983e7017182d231c162c1986cd22be"></script>
+<script type="application/json" id="core-snapshot">
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "provider": "Baseten",
+      "name": "Infer This viewer Model API credits",
+      "screen": "unverified",
+      "reviewed_on": "2026-12-28",
+      "blocked": [],
+      "unverified": [
+        "no_passport",
+        "mainland_api",
+        "upstream_model",
+        "general_api_credit_100"
+      ],
+      "vendor": null,
+      "upstream_source": null,
+      "checks": {
+        "personal_no_company": {
+          "state": "supported",
+          "source": "https://www.baseten.co/talk-to-us/infer-this-show-credits/",
+          "reason": "Public viewer-credit form expressly includes personal use; first-time viewer route and approval still required."
+        },
+        "no_passport": {
+          "state": "unverified",
+          "source": "https://www.baseten.co/talk-to-us/infer-this-show-credits/",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "mainland_api": {
+          "state": "unverified",
+          "source": "https://www.baseten.co/talk-to-us/infer-this-show-credits/",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "upstream_model": {
+          "state": "unverified",
+          "source": "https://www.baseten.co/products/model-apis/",
+          "reason": "Current Model APIs catalogue advertises open/other models; separate Grid connected frontier providers do not establish free viewer credits for the requested vendors."
+        },
+        "general_api_credit_100": {
+          "state": "unverified",
+          "source": "https://www.baseten.co/talk-to-us/infer-this-show-credits/",
+          "reason": "USD 250 Model API option exists but target vendor coverage not established; USD 500 dedicated is a separate alternative."
+        }
+      },
+      "record_sha256": "4f96522e41f9ae316d6a1ee050687cd6994aa5b588717dc1efb868dac6783982"
+    },
+    {
+      "provider": "Sail Research",
+      "name": "Sail for Startups shared inference and compute credits",
+      "screen": "unverified",
+      "reviewed_on": "2026-12-28",
+      "blocked": [],
+      "unverified": [
+        "personal_no_company",
+        "no_passport",
+        "mainland_api",
+        "upstream_model",
+        "general_api_credit_100"
+      ],
+      "vendor": null,
+      "upstream_source": null,
+      "checks": {
+        "personal_no_company": {
+          "state": "unverified",
+          "source": "https://www.sailresearch.com/startups",
+          "reason": "Startup track accepts bootstrapped teams; individual without legal company not explicitly confirmed."
+        },
+        "no_passport": {
+          "state": "unverified",
+          "source": "https://www.sailresearch.com/startups",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "mainland_api": {
+          "state": "unverified",
+          "source": "https://www.sailresearch.com/startups",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "upstream_model": {
+          "state": "unverified",
+          "source": "https://docs.sailresearch.com/api-reference/responses-api/create-a-response",
+          "reason": "Responses documentation is not proof of authentic closed-model access; advertised open models do not establish GPT/Claude/Gemini."
+        },
+        "general_api_credit_100": {
+          "state": "unverified",
+          "source": "https://www.sailresearch.com/startups",
+          "reason": "Discretionary maximum, shared with compute; qualifying closed-model spend not established."
+        }
+      },
+      "record_sha256": "9dee2e4f053635c1b54de92fa80d1172a8109acc0cef53622eef52198b00d8cc"
+    },
+    {
+      "provider": "DGrid",
+      "name": "Early Builders \u0026 MVP developer grant",
+      "screen": "excluded",
+      "reviewed_on": "2026-12-28",
+      "blocked": [
+        "mainland_api"
+      ],
+      "unverified": [
+        "personal_no_company",
+        "no_passport",
+        "upstream_model",
+        "general_api_credit_100"
+      ],
+      "vendor": null,
+      "upstream_source": null,
+      "checks": {
+        "personal_no_company": {
+          "state": "unverified",
+          "source": "https://dgrid.ai/grants",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "no_passport": {
+          "state": "unverified",
+          "source": "https://dgrid.ai/grants",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "mainland_api": {
+          "state": "excluded",
+          "source": "https://docs.dgrid.ai/ai-gateway/supported-regions",
+          "reason": "Commercial gateway support list does not include mainland China; no bypass."
+        },
+        "upstream_model": {
+          "state": "unverified",
+          "source": "https://docs.dgrid.ai/ai-gateway/integrations/codex",
+          "reason": "Documented API/CLI and names alone do not establish genuine authorized upstream grant access."
+        },
+        "general_api_credit_100": {
+          "state": "unverified",
+          "source": "https://dgrid.ai/grants",
+          "reason": "Reviewed early award range starts at USD 50; actual amount may be below threshold."
+        }
+      },
+      "record_sha256": "bd469380e51c8db60368b6af80ae2ceed49531cad92451952224fd9868d802b3"
+    },
+    {
+      "provider": "OpenAI",
+      "name": "API daily tokens for eligible shared traffic",
+      "screen": "excluded",
+      "reviewed_on": "2026-12-28",
+      "blocked": [
+        "mainland_api"
+      ],
+      "unverified": [
+        "personal_no_company",
+        "no_passport",
+        "general_api_credit_100"
+      ],
+      "vendor": "OpenAI",
+      "upstream_source": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "checks": {
+        "personal_no_company": {
+          "state": "unverified",
+          "source": "https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "no_passport": {
+          "state": "unverified",
+          "source": "https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "mainland_api": {
+          "state": "excluded",
+          "source": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+          "reason": "Official supported location list excludes mainland China for API access."
+        },
+        "upstream_model": {
+          "state": "supported",
+          "source": "https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai",
+          "reason": "First-party OpenAI API program; account-specific model and grant availability remain untested."
+        },
+        "general_api_credit_100": {
+          "state": "unverified",
+          "source": "https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai",
+          "reason": "Eligible account opt-in and positive balance; usage scenario, not granted USD balance or fixed minimum."
+        }
+      },
+      "record_sha256": "e2977bc10c4b7e93cd2b0f7a992c2a6401b1652ecce318bb8e7ff0a00d218889"
+    },
+    {
+      "provider": "OpenAI",
+      "name": "Researcher Access Program",
+      "screen": "excluded",
+      "reviewed_on": "2026-12-28",
+      "blocked": [
+        "personal_no_company",
+        "mainland_api"
+      ],
+      "unverified": [
+        "no_passport",
+        "general_api_credit_100"
+      ],
+      "vendor": "OpenAI",
+      "upstream_source": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "checks": {
+        "personal_no_company": {
+          "state": "excluded",
+          "source": "https://openai.com/form/researcher-access-program/",
+          "reason": "Requires an eligible research affiliation; not the ordinary independent-person route."
+        },
+        "no_passport": {
+          "state": "unverified",
+          "source": "https://openai.com/form/researcher-access-program/",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "mainland_api": {
+          "state": "excluded",
+          "source": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+          "reason": "Official supported location list excludes mainland China for API access."
+        },
+        "upstream_model": {
+          "state": "supported",
+          "source": "https://openai.com/form/researcher-access-program/",
+          "reason": "First-party OpenAI API program; account-specific model and grant availability remain untested."
+        },
+        "general_api_credit_100": {
+          "state": "unverified",
+          "source": "https://openai.com/form/researcher-access-program/",
+          "reason": "Research-only purposes, up to USD 1000, actual approved amount and permitted workload uncertain."
+        }
+      },
+      "record_sha256": "b201fcf628300b87a02c6f0f19bcae37d2db606346dc5c7a1ae67e31fd6b8048"
+    },
+    {
+      "provider": "OpenRouter",
+      "name": "Startup inference credits with partner referral",
+      "screen": "excluded",
+      "reviewed_on": "2026-12-28",
+      "blocked": [
+        "personal_no_company"
+      ],
+      "unverified": [
+        "no_passport",
+        "mainland_api",
+        "upstream_model",
+        "general_api_credit_100"
+      ],
+      "vendor": null,
+      "upstream_source": null,
+      "checks": {
+        "personal_no_company": {
+          "state": "excluded",
+          "source": "https://openrouter.ai/startups",
+          "reason": "Venture-scalable full-time startup, partner referral and company-domain work email required."
+        },
+        "no_passport": {
+          "state": "unverified",
+          "source": "https://openrouter.ai/startups",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "mainland_api": {
+          "state": "unverified",
+          "source": "https://openrouter.ai/startups",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "upstream_model": {
+          "state": "unverified",
+          "source": "https://openrouter.ai/docs/cookbook/coding-agents/codex-desktop",
+          "reason": "Model catalogue and provider guide do not establish exact grant-key model availability or independently verify upstream."
+        },
+        "general_api_credit_100": {
+          "state": "unverified",
+          "source": "https://openrouter.ai/startups",
+          "reason": "Advertised maximum varies by partner and review; actual eligible grant amount not established."
+        }
+      },
+      "record_sha256": "10a042cac7e27ec76c59c48b6a5c537314d9f7f4083d18b7bbcaf1885d49abab"
+    },
+    {
+      "provider": "Requesty",
+      "name": "Startup AI model gateway grant",
+      "screen": "excluded",
+      "reviewed_on": "2026-12-28",
+      "blocked": [
+        "personal_no_company"
+      ],
+      "unverified": [
+        "no_passport",
+        "mainland_api",
+        "upstream_model",
+        "general_api_credit_100"
+      ],
+      "vendor": null,
+      "upstream_source": null,
+      "checks": {
+        "personal_no_company": {
+          "state": "excluded",
+          "source": "https://www.requesty.ai/startup",
+          "reason": "Qualifying investor/accelerator-backed startup and work email required."
+        },
+        "no_passport": {
+          "state": "unverified",
+          "source": "https://www.requesty.ai/startup",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "mainland_api": {
+          "state": "unverified",
+          "source": "https://www.requesty.ai/startup",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "upstream_model": {
+          "state": "unverified",
+          "source": "https://docs.requesty.ai/integrations/openai-codex",
+          "reason": "Provider connection guide does not prove authentic upstream access on an awarded grant key."
+        },
+        "general_api_credit_100": {
+          "state": "unverified",
+          "source": "https://www.requesty.ai/startup",
+          "reason": "Reviewed startup award; actual eligibility, model spend and terms unknown."
+        }
+      },
+      "record_sha256": "8bd1a528a2bd69f7ac7d919e9ce0e71b88e646f8c244b5b53c92af05e99a9f03"
+    },
+    {
+      "provider": "Runware",
+      "name": "Startup initial model API credits",
+      "screen": "excluded",
+      "reviewed_on": "2026-12-28",
+      "blocked": [
+        "personal_no_company"
+      ],
+      "unverified": [
+        "no_passport",
+        "mainland_api",
+        "upstream_model",
+        "general_api_credit_100"
+      ],
+      "vendor": null,
+      "upstream_source": null,
+      "checks": {
+        "personal_no_company": {
+          "state": "excluded",
+          "source": "https://runware.ai/startup-program",
+          "reason": "Actual live company product and company-domain email required."
+        },
+        "no_passport": {
+          "state": "unverified",
+          "source": "https://runware.ai/startup-program",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "mainland_api": {
+          "state": "unverified",
+          "source": "https://runware.ai/startup-program",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "upstream_model": {
+          "state": "unverified",
+          "source": "https://runware.ai/docs/tools/compatible-apis",
+          "reason": "Protocol documentation/model IDs are not independent upstream authorization or grant-specific access."
+        },
+        "general_api_credit_100": {
+          "state": "unverified",
+          "source": "https://runware.ai/startup-program",
+          "reason": "Initial grant maximum, awarded amount and qualifying model scope uncertain; paid match excluded."
+        }
+      },
+      "record_sha256": "7190bcf0857288132a5decd47572a42fb0d7391287d771af6ee5950db82ec5cd"
+    },
+    {
+      "provider": "Wiro",
+      "name": "Ignition startup API credits",
+      "screen": "excluded",
+      "reviewed_on": "2026-12-28",
+      "blocked": [
+        "personal_no_company"
+      ],
+      "unverified": [
+        "no_passport",
+        "mainland_api",
+        "upstream_model",
+        "general_api_credit_100"
+      ],
+      "vendor": null,
+      "upstream_source": null,
+      "checks": {
+        "personal_no_company": {
+          "state": "excluded",
+          "source": "https://wiro.ai/startups",
+          "reason": "Ignition expressly requires registered startup with live product."
+        },
+        "no_passport": {
+          "state": "unverified",
+          "source": "https://wiro.ai/startups",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "mainland_api": {
+          "state": "unverified",
+          "source": "https://wiro.ai/startups",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "upstream_model": {
+          "state": "unverified",
+          "source": "https://wiro.ai/docs/completions-api/",
+          "reason": "Documented endpoint and public model metadata do not prove authentic upstream access with awarded credits."
+        },
+        "general_api_credit_100": {
+          "state": "unverified",
+          "source": "https://wiro.ai/startups",
+          "reason": "Advertised USD 200 startup credits but grant-specific model access not verified."
+        }
+      },
+      "record_sha256": "9452bb4edb480e88de826acfa70789b6836d737971997f4c0e7757cd6f4ac263"
+    }
+  ]
+}
+</script>
+<script src="offer-status.js?v=7212d1a7e68312e78ce77829fd5cc33d786d5369b8e48418374227e2ad182c85"></script>
 </body>
 </html>

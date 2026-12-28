@@ -301,3 +301,9 @@ gate, separated from broad catalogue. See [audit](docs/DOT-20261228-045.md).
 CLI reports 0 public-terms candidates, 2 unverified, 7 excluded across 9
 public model-API entries; 39 outside core. This is not account grant eligibility.
 No historical offer changes or web assets changed. Use Issue #168 for coordination.
+
+### DOT-20261228-046 (2026-12-28 UTC)
+Dot（OpenAI 个人 AI 助手）: rendered user-facing strict core API evidence filter,
+0 candidate / 2 incomplete / 7 mismatches, exported review evidence identified
+as not eligible. See [audit](docs/DOT-20261228-046.md). Full local 436 checks;
+actual CI/Pages acceptance required. Existing historical and public offers unchanged.

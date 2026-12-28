@@ -44,6 +44,7 @@ class E {
 }
 function harness(settings={}){
  const ids=Object.fromEntries(["offers","source-status","filters","result-count","preset-status","snapshot","applicant-snapshot","protocol-snapshot","filter-q","filter-status","filter-source","filter-access","filter-category","filter-expiry","filter-freshness","filter-value","filter-basis","filter-route","filter-card","filter-applicant","filter-protocol","filter-sort","reset-filters","compact-toggle","compact-status","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"].map(k=>[k,new E()]));
+ if(settings.cores!==undefined&&!settings.legacyHTML){ids["core-snapshot"]=new E();ids["core-snapshot"].textContent=JSON.stringify(settings.cores);ids["filter-core"]=new E();ids["core-summary"]=new E();}
  if(settings.regions!==undefined&&!settings.legacyHTML){ids["region-snapshot"]=new E();ids["region-snapshot"].textContent=JSON.stringify(settings.regions);ids["filter-region"]=new E();}
  if(settings.legacyHTML)for(const k of ["protocol-snapshot","filter-protocol","applicant-snapshot","filter-applicant","filter-access","filter-freshness","filter-value","filter-basis","filter-sort","compact-toggle","compact-status","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"])delete ids[k];
  if(!settings.legacyHTML)for(const k of ["personal-no-card","individual-project","independent-research","oss","bootstrapped","model-api","codex-docs","responses-docs","sharing-required","soon"])ids["view-count-"+k]=new E("span");
@@ -683,4 +684,46 @@ test("Wiro direct gateway metadata never implies tested Codex or access",()=>{
  assert.equal(api.matches(o,st,{protocol:"codex_guide"},protoAt,undefined,ix),false);
  const p=api.protocolInfo(o,protoAt,ix);assert.match(api.protocolLabel(p),/no runtime or account test/);
  assert.equal(api.protocolIndex({...snap,protocols:[{...row,source_url:"https://wiro.ai.evil.example/docs/completions-api/"}]},[o]).size,0);
+});
+
+const actualCore=()=>{
+ const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
+ const load=name=>JSON.parse(html.match(new RegExp('<script type="application/json" id="'+name+'">([\\s\\S]*?)</script>'))[1]);
+ return {cat:load("snapshot"),core:load("core-snapshot")};
+};
+test("strict public core snapshot browser parity, no API protocol inference",()=>{
+ const {cat,core}=actualCore(),now=Date.parse(cat.generated_at+"T00:00:00Z"),ix=api.coreIndex(core,cat.offers);
+ assert.equal(ix.size,core.reviews.length);
+ for(const row of core.reviews){
+  const o=cat.offers.find(x=>x.provider===row.provider&&x.name===row.name);
+  assert.equal(api.coreInfo(o,now,ix).screen,row.screen);
+  assert.match(api.coreLabel(api.coreInfo(o,now,ix)),/No account, award or runtime confirmation/);
+  assert.equal(api.coreInfo({...o,notes:o.notes+" changed"},now,ix).screen,"unverified");
+  assert.equal(api.coreInfo({...o,source_access:"private_record"},now,ix),null);
+ }
+ const outside=cat.offers.find(x=>x.category!=="model-api");assert.equal(api.coreInfo(outside,now,ix),null);
+});
+test("strict core selector shows exact independent candidate, unknown and excluded counts",async()=>{
+ const {cat,core}=actualCore(),now=Date.parse(cat.generated_at+"T00:00:00Z"),h=harness({initial:cat,body:cat,now,cores:core});
+ const ix=api.coreIndex(core,cat.offers);assert.equal(ix.size,core.reviews.length);await api.mount(h.win);assert.equal(h.visible().length,cat.offers.length);
+ const f=h.ids["filter-core"];
+ const count=state=>cat.offers.filter(o=>api.coreInfo(o,now,ix)?.screen===state).length;
+ for(const state of ["public_terms_candidate","unverified","excluded"]){f.value=state;f.events.change();assert.equal(h.visible().length,count(state));}
+ const removed=cat.offers.filter(o=>api.coreInfo(o,now,ix)?.screen==="excluded"&&o.value_usd>=100);
+ h.ids["prepare-shortlist"].events.click();assert.equal(h.ids["shortlist-count"].textContent,removed.length+" public review record(s) · not candidates.");
+ if(removed.length){assert.match(h.ids["shortlist-text"].value,/Core API.*不符合/);assert.match(h.ids["shortlist-text"].value,/NOT an eligible shortlist/);}
+ h.ids["compact-toggle"].events.click();assert.ok(h.visible().every(c=>c.children.some(x=>x.className.includes("core-review")&&!x.hidden)));
+ f.value="public_terms_candidate";f.events.change();assert.equal(h.ids["shortlist-count"].textContent,count("public_terms_candidate")+" public shortlist record(s) · not claimed.");
+ h.ids["reset-filters"].events.click();assert.equal(h.visible().length,cat.offers.length);assert.match(h.ids["core-summary"].textContent,/no account or award confirmation/);
+});
+test("strict core stale/invalid snapshots cannot produce eligibility",()=>{
+ const {cat,core}=actualCore(),ix=api.coreIndex(core,cat.offers),row=core.reviews[0],o=cat.offers.find(x=>x.provider===row.provider&&x.name===row.name);
+ const now=Date.parse(row.reviewed_on+"T00:00:00Z");
+ assert.equal(api.coreInfo(o,now+8*86400000,ix)?.screen,"unverified");
+ assert.equal(api.coreInfo(o,now-86400000,ix)?.screen,"unverified");
+ for(const bad of [{screen:"public_terms_candidate",blocked:[],unverified:[]},{reviewed_on:"bad"},{checks:{}},{vendor:"OpenAI",upstream_source:"https://fake.example/"}]){
+  const tampered={schema_version:1,reviews:[{...row,...bad}]};
+  assert.equal(api.coreIndex(tampered,cat.offers).size,0);
+ }
+ assert.equal(api.coreInfo(o,now,new Map()).screen,"unverified");
 });

@@ -220,7 +220,7 @@ sign up or pay; no automatic network submission or clipboard read/write.
 `scripts/public-source-watch.json` and emits a bounded list of official
 public pending sources requiring review. It records actual input/record hashes
 for later reviewed changes, and separates exact cutoff from UTC date-only
-fallback. Registry dates are operator re-check targets, not offer deadlines.
+fallback. Registry dates are operator re-check targets, not offer deadlines. The CLI also prints a separate bounded source-hold recheck queue from public-candidate-holds.json; a due date never releases a hold, and held rows never enter the candidate or automatic liveness queue.
 
 ```bash
 python3 scripts/plan_public_reviews.py offers.json --watch scripts/public-source-watch.json --at 2026-12-28T04:00:00Z

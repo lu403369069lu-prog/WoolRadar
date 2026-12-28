@@ -263,3 +263,7 @@
 ## 2026-12-28: Dot — compact scan
 - DOT-035 (docs/DOT-20261228-035.md), base 136d82f69cc2d5c2ea528f4608119cc3cf6f4477. Full evidence still starts expanded; explicit compact toggle reduces scanning load without changing filters, card summaries, or export. No catalogue/privacy/telemetry changes.
 - Full validation suite, native disclosure interaction and old HTML regression; final isolated PR CI and Pages/browser acceptance receipts recorded on PR. Physical mobile form factor not claimed.
+
+## 2026-12-28: Dot — future review queue
+- DOT-037 (docs/DOT-20261228-037.md), base 56feec8de646699111342ee3f5da99a713c3c10b. Added nine explicit public watch targets and separately bounded due hold-review queue; no automatic release, no additional liveness probing, no change to current offers or Pages.
+- Full validation suite incl. actual registry and simulated due dates, final PR/main CI receipts on PR. No account actions.

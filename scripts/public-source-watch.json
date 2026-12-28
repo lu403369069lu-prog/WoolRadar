@@ -1,12 +1,163 @@
 {
   "schema_version": 1,
   "watch": [
-    {"provider":"Devin","name":"Free with ChatGPT promotion","next_review_on":"2026-12-30","reason":"Confirm Jan 3 closing time and exact timezone if provider publishes clarification; no account check.","additional_urls":["https://docs.devin.ai/admin/billing/chatgpt","https://app.devin.ai/chatgpt"]},
-    {"provider":"You.com","name":"New account API credit plus verification","next_review_on":"2027-01-04","reason":"Official billing 90 days vs pricing FAQ 60 days; maintain shorter planning reference until written terms align. Inference Router eligibility remains separate.","additional_urls":["https://you.com/docs/administration/billing","https://you.com/pricing/web-search-apis","https://you.com/docs/guides/inference-router/quickstart"]},
-    {"provider":"OpenRouter","name":"Startup inference credits with partner referral","next_review_on":"2027-01-04","reason":"Marketing maximum $3k vs legal discretionary maximum $5k; verify current advertised amount without summing.","additional_urls":["https://openrouter.ai/startups","https://openrouter.ai/startup-program-terms"]},
-    {"provider":"CloudRift","name":"AI grant for independent builders","next_review_on":"2027-02-01","reason":"Updated terms are scheduled to take effect Feb 1 2027; verify actual effective terms and commercial-use restriction, do not assume in advance.","additional_urls":["https://www.cloudrift.ai/ai-grant","https://www.cloudrift.ai/terms"]},
-    {"provider":"Yotta Labs","name":"Independent research GPU support","next_review_on":"2027-01-04","reason":"Check public January-February 2027 cohort status, no repeat application for awaiting review.","additional_urls":["https://www.yottalabs.ai/research-credit"]},
-    {"provider":"Sail Research","name":"Sail for Startups shared inference and compute credits","next_review_on":"2027-01-04","reason":"Grant card and validity terms remain unknown; check for published clarification, do not infer from Starter plan.","additional_urls":["https://www.sailresearch.com/startups","https://www.sailresearch.com/pricing"]},
-    {"provider":"Open Intelligence Foundation (CRS initiative)","name":"Independent AI builder funding","next_review_on":"2027-01-04","reason":"Verify public award/disbursement and privacy information; do not disclose sensitive details or confuse similarly named fund.","additional_urls":["https://openintelligencefoundation.ai/request-funding.html","https://crscreditapi.com/open-intelligence-foundation-first-grantee-prince-canuma"]}
+    {
+      "provider": "Devin",
+      "name": "Free with ChatGPT promotion",
+      "next_review_on": "2026-12-30",
+      "reason": "Confirm Jan 3 closing time and exact timezone if provider publishes clarification; no account check.",
+      "additional_urls": [
+        "https://docs.devin.ai/admin/billing/chatgpt",
+        "https://app.devin.ai/chatgpt"
+      ]
+    },
+    {
+      "provider": "You.com",
+      "name": "New account API credit plus verification",
+      "next_review_on": "2027-01-04",
+      "reason": "Official billing 90 days vs pricing FAQ 60 days; maintain shorter planning reference until written terms align. Inference Router eligibility remains separate.",
+      "additional_urls": [
+        "https://you.com/docs/administration/billing",
+        "https://you.com/pricing/web-search-apis",
+        "https://you.com/docs/guides/inference-router/quickstart"
+      ]
+    },
+    {
+      "provider": "OpenRouter",
+      "name": "Startup inference credits with partner referral",
+      "next_review_on": "2027-01-04",
+      "reason": "Marketing maximum $3k vs legal discretionary maximum $5k; verify current advertised amount without summing.",
+      "additional_urls": [
+        "https://openrouter.ai/startups",
+        "https://openrouter.ai/startup-program-terms"
+      ]
+    },
+    {
+      "provider": "CloudRift",
+      "name": "AI grant for independent builders",
+      "next_review_on": "2027-02-01",
+      "reason": "Updated terms are scheduled to take effect Feb 1 2027; verify actual effective terms and commercial-use restriction, do not assume in advance.",
+      "additional_urls": [
+        "https://www.cloudrift.ai/ai-grant",
+        "https://www.cloudrift.ai/terms"
+      ]
+    },
+    {
+      "provider": "Yotta Labs",
+      "name": "Independent research GPU support",
+      "next_review_on": "2027-01-04",
+      "reason": "Check public January-February 2027 cohort status, no repeat application for awaiting review.",
+      "additional_urls": [
+        "https://www.yottalabs.ai/research-credit"
+      ]
+    },
+    {
+      "provider": "Sail Research",
+      "name": "Sail for Startups shared inference and compute credits",
+      "next_review_on": "2027-01-04",
+      "reason": "Grant card and validity terms remain unknown; check for published clarification, do not infer from Starter plan.",
+      "additional_urls": [
+        "https://www.sailresearch.com/startups",
+        "https://www.sailresearch.com/pricing"
+      ]
+    },
+    {
+      "provider": "Open Intelligence Foundation (CRS initiative)",
+      "name": "Independent AI builder funding",
+      "next_review_on": "2027-01-04",
+      "reason": "Verify public award/disbursement and privacy information; do not disclose sensitive details or confuse similarly named fund.",
+      "additional_urls": [
+        "https://openintelligencefoundation.ai/request-funding.html",
+        "https://crscreditapi.com/open-intelligence-foundation-first-grantee-prince-canuma"
+      ]
+    },
+    {
+      "provider": "Keenable",
+      "name": "Monthly search and fetch API allowance",
+      "next_review_on": "2027-01-01",
+      "reason": "Check whether the published normal monthly and restricted-domain allowance plus card requirement changed; not an actual account check.",
+      "additional_urls": [
+        "https://docs.keenable.ai/credits"
+      ]
+    },
+    {
+      "provider": "Baseten",
+      "name": "Infer This viewer Model API credits",
+      "next_review_on": "2026-12-31",
+      "reason": "Early viewer campaign may have finite intake; confirm current first-time, genuine viewer and grant/card terms instead of treating accessible form as approval.",
+      "additional_urls": [
+        "https://www.baseten.co/talk-to-us/infer-this-show-credits/",
+        "https://docs.baseten.co/reference/inference-api/overview"
+      ]
+    },
+    {
+      "provider": "Grok",
+      "name": "Grok for Builders Ultra subscription",
+      "next_review_on": "2026-12-31",
+      "reason": "Confirm currently open intake, sponsored duration and actual model/API key scope; monthly price is reference, third-party billed separately.",
+      "additional_urls": [
+        "https://grok.com/builders",
+        "https://grok.com/pricing",
+        "https://docs.grok.com/build/agents-window/models-and-pricing"
+      ]
+    },
+    {
+      "provider": "Kilo",
+      "name": "Open-source sponsorship credits (higher tiers)",
+      "next_review_on": "2027-01-02",
+      "reason": "Check public tier/credit terms and Seed distinction; do not infer high-tier award for small project.",
+      "additional_urls": [
+        "https://kilo.ai/oss",
+        "https://kilo.ai/oss/terms"
+      ]
+    },
+    {
+      "provider": "Kilo",
+      "name": "Community Champions genuine contributor credit",
+      "next_review_on": "2027-01-02",
+      "reason": "Confirm current genuine contribution thresholds and monthly terms; no contribution farming or assumed approval.",
+      "additional_urls": [
+        "https://kilo.ai/contribute"
+      ]
+    },
+    {
+      "provider": "AMD",
+      "name": "AI Developer Program MI300X cloud credit",
+      "next_review_on": "2027-01-02",
+      "reason": "Check grant expiry anchor and legal eligibility terms, alternative Fireworks not additive; no restricted end-use or geography workaround.",
+      "additional_urls": [
+        "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+        "https://developer.amd.com/resources/"
+      ]
+    },
+    {
+      "provider": "Zylora",
+      "name": "Builder GPU compute grant",
+      "next_review_on": "2027-01-02",
+      "reason": "Verify public grant/billing terms and six-month validity; login wall is not an eligibility decision.",
+      "additional_urls": [
+        "https://zylora.dev/startups/",
+        "https://zylora.dev/legal/terms/"
+      ]
+    },
+    {
+      "provider": "Deepgram",
+      "name": "Direct startup voice product grant",
+      "next_review_on": "2027-01-02",
+      "reason": "Check initial tier, product use scope and marketing terms; existing balance or claim never inferred.",
+      "additional_urls": [
+        "https://deepgram.com/startup-program/lvl1",
+        "https://deepgram.com/startup-program/terms-of-service"
+      ]
+    },
+    {
+      "provider": "Byteful",
+      "name": "Bootstrapped registered-company public-web data award",
+      "next_review_on": "2027-01-02",
+      "reason": "Verify self-funded registered company, KYC, data allocation and current price scenario; not personal entitlement and no restriction evasion.",
+      "additional_urls": [
+        "https://byteful.com/startup-program"
+      ]
+    }
   ]
 }

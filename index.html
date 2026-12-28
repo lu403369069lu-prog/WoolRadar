@@ -22,6 +22,9 @@
   .needs-recheck { color:#8a4b00; font-weight:600; }
   .nominal-value { font-weight:600; }
   .offer { overflow-wrap:anywhere; }
+  .shortlist { border:1px solid #ddd; border-radius:8px; padding:.8rem; margin:.75rem 0; }
+  .shortlist textarea { display:block; width:100%; box-sizing:border-box; min-height:14rem; font:inherit; white-space:pre-wrap; margin:.5rem 0; }
+  .shortlist button { font:inherit; padding:.4rem; }
 </style>
 <script src="https://browser.sentry-cdn.com/8.55.0/bundle.min.js" crossorigin="anonymous"></script>
 <script>
@@ -49,6 +52,15 @@
 <button type="button" id="reset-filters">Reset / 清除筛选</button>
 </div>
 <p id="result-count" class="meta" role="status"></p>
+<section id="shortlist" class="shortlist" hidden aria-label="Public shortlist">
+<button type="button" id="prepare-shortlist" aria-expanded="false" aria-controls="shortlist-result">Prepare public shortlist / 生成可复制清单</button>
+<p class="meta">Only filtered public official terms within 7 UTC days and nominal value US$100+. No private, dead, stale or confirmed-account data. No signup or posting.</p>
+<div id="shortlist-result" hidden>
+<p class="meta" id="shortlist-count" role="status"></p>
+<label for="shortlist-text">Plain-text shortlist / 复制给其他助手</label>
+<textarea id="shortlist-text" rows="12" readonly spellcheck="false"></textarea>
+</div>
+</section>
 <div id="offers">
 <!-- offers-start -->
 <article class="offer">
@@ -807,6 +819,6 @@
   }
 }
 </script>
-<script src="offer-status.js?v=20261228-010"></script>
+<script src="offer-status.js?v=20261228-012"></script>
 </body>
 </html>

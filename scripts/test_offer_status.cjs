@@ -41,7 +41,7 @@ class E {
  addEventListener(k,v){this.events[k]=v;}
 }
 function harness(settings={}){
- const ids=Object.fromEntries(["offers","source-status","filters","result-count","snapshot","filter-q","filter-status","filter-source","filter-category","filter-expiry","filter-freshness","filter-value","filter-basis","filter-sort","reset-filters"].map(k=>[k,new E()]));
+ const ids=Object.fromEntries(["offers","source-status","filters","result-count","snapshot","filter-q","filter-status","filter-source","filter-category","filter-expiry","filter-freshness","filter-value","filter-basis","filter-route","filter-card","filter-sort","reset-filters"].map(k=>[k,new E()]));
  if(settings.legacyHTML)for(const k of ["filter-freshness","filter-value","filter-basis","filter-sort"])delete ids[k];
  ids.snapshot.textContent=JSON.stringify(settings.initial??data);
  const timers=new Map(),events={};let n=0,t=settings.now??now;
@@ -104,4 +104,30 @@ test("DOM actual category filter, value intersection and reset",async()=>{
 test("aggregate AI filter includes voice but unclassified filter does not",()=>{
  const o={...epic,category:"voice-api"};assert.ok(api.matches(o,api.effective(o,now),{category:"ai-all"},now));
  assert.ok(!api.matches(o,api.effective(o,now),{category:"ai-credits"},now));
+});
+test("claim requirement pair and strict primary-source enums",()=>{
+ const o={...epic,claim_route:"signup",card_requirement:"not_required"};
+ const d={...clone(),offers:[o]};assert.ok(api.validate(d,now));
+ for(const mutate of [x=>delete x.claim_route,x=>delete x.card_requirement,x=>x.card_requirement="never",x=>x.card_requirement=["not_required"],x=>x.claim_route=["signup"],x=>x.claim_route=null,x=>{x.source_type="unverified";x.status="pending";}]){const q=structuredClone(d);mutate(q.offers[0]);assert.ok(!api.validate(q,now));}
+});
+test("no-card filter never treats unknown or dead as no-card",()=>{
+ const o={...epic,claim_route:"signup",card_requirement:"not_required"};const s=api.effective(o,now);
+ assert.ok(api.matches(o,s,{route:"signup",card:"not_required"},now));
+ assert.ok(!api.matches(o,s,{route:"business_email",card:"not_required"},now));
+ for(const card of ["required","unknown","conditional",undefined])assert.ok(!api.matches({...o,card_requirement:card},s,{card:"not_required"},now));
+ assert.ok(!api.matches(o,{...s,status:"dead"},{card:"not_required"},now));
+ assert.ok(!api.matches(o,{...s,status:"dead"},{route:"signup"},now));
+ assert.ok(api.matches(epic,s,{card:"unknown"},now));
+ assert.match(api.claimLabel(o),/eligibility not established/);
+});
+test("DOM real claim filters intersect with practical type and amount",async()=>{
+ const h=harness({initial:live,body:live});await api.mount(h.win);
+ const card=h.ids["filter-card"],route=h.ids["filter-route"],cat=h.ids["filter-category"],min=h.ids["filter-value"];
+ card.value="not_required";card.events.change();min.value="100";min.events.change();
+ const expected=live.offers.filter(o=>o.status==="pending"&&o.card_requirement==="not_required"&&o.value_usd>=100);
+ assert.equal(h.visible().length,expected.length);assert.ok(expected.length>=6);
+ cat.value="search-api";cat.events.change();route.value="account_verification";route.events.change();
+ assert.ok(h.visible().some(x=>x.children[0].children[0].textContent.includes("New account API credit")));
+ assert.ok(h.visible().every(x=>x.children.some(t=>t.textContent.includes("Signup + verification"))));
+ h.ids["reset-filters"].events.click();assert.equal(h.visible().length,live.offers.length);assert.equal(card.value,"");
 });

@@ -51,6 +51,9 @@ OFFER_FIELDS = {"name", "provider", "amount", "status", "expires_at",
                 "evidence", "evidence_url", "notes"}
 META_FIELDS = {"source_type", "source_access", "evidence_date", "category", "deadline_at", "deadline_source"}
 VALUE_FIELDS = {"value_usd", "value_basis"}
+CLAIM_FIELDS = {"claim_route", "card_requirement"}
+CLAIM_ROUTES = ("signup", "account_verification", "business_email", "existing_subscription", "reviewed_project", "reviewed_application", "reviewed_startup", "reviewed_research", "backed_startup")
+CARD_REQUIREMENTS = ("not_required", "required", "conditional", "unknown")
 VALUE_BASIS = ("direct_credit", "price_equivalent", "reviewed_credit", "reviewed_maximum", "subscription_value")
 SOURCE_TYPES = ("first_hand", "account_decision", "official_terms", "unverified")
 SOURCE_ACCESS = ("private_record", "login_required", "public_source", "unknown")
@@ -149,7 +152,7 @@ def validate(data, today, max_stale_days=7, report_expired=False):
         if isinstance(name, str) and name.strip():
             where = f"offers[{i}] {name!r}"
         missing = OFFER_FIELDS - offer.keys()
-        unknown = offer.keys() - OFFER_FIELDS - META_FIELDS - VALUE_FIELDS
+        unknown = offer.keys() - OFFER_FIELDS - META_FIELDS - VALUE_FIELDS - CLAIM_FIELDS
         if missing:
             errors.append(f"{where}: missing fields {sorted(missing)}")
         if unknown:
@@ -221,6 +224,17 @@ def validate(data, today, max_stale_days=7, report_expired=False):
                     errors.append(f"{where}: invalid value_basis")
                 if structured != META_FIELDS:
                     errors.append(f"{where}: structured provenance required for a ranked value")
+
+        claim_fields = CLAIM_FIELDS & offer.keys()
+        if claim_fields:
+            if claim_fields != CLAIM_FIELDS or structured != META_FIELDS:
+                errors.append(f"{where}: paired claim fields and structured evidence required")
+            if offer.get("claim_route") not in CLAIM_ROUTES:
+                errors.append(f"{where}: invalid claim_route")
+            if offer.get("card_requirement") not in CARD_REQUIREMENTS:
+                errors.append(f"{where}: invalid card_requirement")
+            if offer.get("source_type") not in ("official_terms", "first_hand"):
+                errors.append(f"{where}: claim requirements need primary evidence")
 
         expires_raw = offer.get("expires_at")
         expires = None

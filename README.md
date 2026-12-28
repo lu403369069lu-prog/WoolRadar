@@ -191,3 +191,17 @@ refresh, close, or publish a record. See [DOT-006](docs/DOT-20261228-006.md).
 The existing Offers validation workflow now checks health daily (09:17 Beijing,
 best effort), including exact intraday expiry. It only reads data and runs
 tests; it does not edit offers, generate claims or post messages.
+
+### Claim route and card requirement
+
+Optional paired `claim_route` and `card_requirement` metadata separate the
+published application path from account eligibility. Use the combination of
+benefit category, minimum value, route and card filters to narrow the catalogue.
+"No card in published terms" does not rule out other conditions, an existing
+paid subscription, future billing, or geographic/account restrictions. Unknown
+is not treated as no-card. Expired/dead entries remain in history.
+
+Reviewed public intake accepts the pair when both are supplied; receipts include
+the two fields. A refresh of an already annotated record requires both fields
+again, based on actual source review, so old card terms cannot be silently kept.
+Older records can omit them. See [DOT-010](docs/DOT-20261228-010.md).

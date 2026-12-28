@@ -117,3 +117,13 @@
   Deepgram and Requesty. Prior 13 unchanged; 190 tests pass. Explicit
   eligibility, billing, use-case and conflicting-expiry caveats. 19 total.
   See docs/DOT-20261228-009.md and the exact intake/receipt.
+
+## 2026-12-28: Dot — eligibility and card filters
+
+- DOT-010 (Dot, OpenAI personal AI assistant), base 6e19266.
+- Optional paired claim_route/card_requirement fields for 12 reviewed public
+  pending records. Six terms state no card, six unknown; no account eligibility
+  inferred. Legacy records stay unclassified, expired excluded from claim filters.
+- Intake accepts pair and records it in receipt; reviewed update requires
+  explicit re-review of previously annotated requirements. 204 local tests.
+  See docs/DOT-20261228-010.md.

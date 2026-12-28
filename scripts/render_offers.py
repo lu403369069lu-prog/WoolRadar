@@ -7,6 +7,8 @@ def esc(x):return html.escape(str(x),quote=True)
 SOURCE={"first_hand":"First-hand test / 历史实测","account_decision":"Account or decision record / 账户或决定","official_terms":"Official terms / 官方条款","unverified":"Unverified / 待核"}
 ACCESS={"private_record":"Evidence on file; public link is a reference","login_required":"Evidence requires login; not publicly reproducible","public_source":"Public source","unknown":"Access not established"}
 VALUE={"direct_credit":"Advertised credit","price_equivalent":"Usage equivalent","reviewed_credit":"Credit subject to approval","reviewed_maximum":"Approval-based maximum","subscription_value":"Subscription value"}
+ROUTES={"signup":"New signup","account_verification":"Signup + verification","business_email":"Eligible business email","existing_subscription":"Existing eligible subscription","reviewed_project":"Project review","reviewed_application":"Application review","reviewed_startup":"Startup review","reviewed_research":"Research affiliation & proposal","backed_startup":"VC / accelerator backing"}
+CARDS={"not_required":"No card in published terms","required":"Card required by terms","conditional":"Card depends on conditions","unknown":"Card requirement unconfirmed"}
 CAT={"ai-credits":"AI / API (unclassified)","model-api":"Model inference API / 模型推理","search-api":"Search & research API / 搜索研究","coding-agent":"Coding agent / 编程代理","compute":"Cloud compute / 算力","voice-api":"Voice API / 语音","residential-ip":"Residential IP","games":"Games","community":"Community","other":"Other"}
 def render(data):
     cards=[]
@@ -15,10 +17,12 @@ def render(data):
         exp=("Official campaign cutoff: "+o["deadline_at"].replace("T"," ").replace("Z"," UTC")+" (individual offers may expire sooner)") if o["deadline_at"] else ("Date only: "+o["expires_at"]+" (time unknown; UTC day-end used)" if o["expires_at"] else "Unknown / no confirmed deadline")
         link=f' <a href="{esc(o["deadline_source"])}">official deadline source</a>' if o["deadline_source"] else ""
         nominal=(VALUE[o["value_basis"]]+": US$"+f'{o["value_usd"]:,.2f}'.rstrip("0").rstrip(".")+" · not a claimed balance; see conditions") if o.get("value_usd") is not None else "Unranked: no reviewed numerical value / 未定量"
+        claim=(ROUTES[o["claim_route"]]+" · "+CARDS[o["card_requirement"]]+" · eligibility not established") if "claim_route" in o else "Claim route / card terms unclassified"
         cards.append(f'''<article class="offer">
 <h2>{esc(o["name"])} <span class="badge {kind}">{badge}</span></h2>
 <p class="meta">{esc(o["provider"])} · {esc(o["amount"])} · {esc(CAT[o["category"]])}</p>
 <p class="meta nominal-value">{esc(nominal)}</p>
+<p class="meta claim-requirements">{esc(claim)}</p>
 <p class="source-type">Source: {esc(SOURCE[o["source_type"]])} · Evidence date: {esc(o["evidence_date"] or "unknown")} · {esc(ACCESS[o["source_access"]])}</p>
 <p class="expiry">Expiry: {esc(exp)}{link}</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>

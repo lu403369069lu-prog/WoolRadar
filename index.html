@@ -39,6 +39,8 @@
 <label>Status / 状态<select id="filter-status"><option value="">All</option><option value="verified">Historical verified</option><option value="pending">Pending</option><option value="dead">Dead / expired</option></select></label>
 <label>Source / 来源<select id="filter-source"><option value="">All</option><option value="first_hand">First-hand</option><option value="account_decision">Account / decision</option><option value="official_terms">Official terms</option><option value="unverified">Unverified</option></select></label>
 <label>Category / 类别<select id="filter-category"><option value="">All</option><option value="ai-all">All AI / API</option><option value="model-api">Model inference API</option><option value="search-api">Search &amp; research API</option><option value="coding-agent">Coding agent</option><option value="compute">Cloud compute</option><option value="voice-api">Voice API</option><option value="ai-credits">AI / API (unclassified)</option><option value="residential-ip">Residential IP</option><option value="games">Games</option><option value="community">Community</option><option value="other">Other</option></select></label>
+<label>Claim route / 领取条件<select id="filter-route"><option value="">All</option><option value="signup">New signup</option><option value="account_verification">Signup + verification</option><option value="business_email">Eligible business email</option><option value="existing_subscription">Existing eligible subscription</option><option value="reviewed_project">Project review</option><option value="reviewed_application">Application review</option><option value="reviewed_startup">Startup review</option><option value="reviewed_research">Research affiliation &amp; proposal</option><option value="backed_startup">VC / accelerator backing</option></select></label>
+<label>Card / 绑卡要求<select id="filter-card"><option value="">All</option><option value="not_required">No card in published terms</option><option value="required">Card required by terms</option><option value="conditional">Card depends on conditions</option><option value="unknown">Card requirement unconfirmed</option></select></label>
 <label>Expiry / 到期<select id="filter-expiry"><option value="">All</option><option value="known">Known date</option><option value="unknown">Unknown</option><option value="soon">Within 7 days</option></select></label>
 <label>Evidence age / 证据时效<select id="filter-freshness"><option value="">All</option><option value="recent">Within 7 UTC days (not a claim)</option><option value="recheck">Needs re-check / unknown</option><option value="archive">Dead / expired history</option></select></label>
 <label>Nominal value / 价值下限<select id="filter-value"><option value="">All (including unknown)</option><option value="100">US$100+</option><option value="500">US$500+</option><option value="1000">US$1,000+</option><option value="5000">US$5,000+</option></select></label>
@@ -53,6 +55,7 @@
 <h2>Rainproxy residential proxy trial <span class="badge dead">已失效 Dead</span></h2>
 <p class="meta">Rainproxy · 250 MB (125 MB Premium + 125 MB Exclusive) · Residential IP</p>
 <p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
+<p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -64,6 +67,7 @@
 <h2>Nebius AI Builder Program credits <span class="badge dead">已失效 Dead</span></h2>
 <p class="meta">Nebius · $75 ($25 AI Cloud + $25 Token Factory + $25 Tavily) · AI / API (unclassified)</p>
 <p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
+<p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: Account or decision record / 账户或决定 · Evidence date: 2026-12-15 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -75,6 +79,7 @@
 <h2>Luxor Agent Cloud Shipmas signup credits <span class="badge dead">已失效 Dead</span></h2>
 <p class="meta">Luxor · $150 on signup (+$100 more with card, not claimed) · AI / API (unclassified)</p>
 <p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
+<p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: Account or decision record / 账户或决定 · Evidence date: 2026-12-19 · Evidence requires login; not publicly reproducible</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -86,6 +91,7 @@
 <h2>Merry Shipmas OpenAI API credits <span class="badge dead">已失效 Dead</span></h2>
 <p class="meta">OpenAI (via Merry Shipmas) · $100 API credits · AI / API (unclassified)</p>
 <p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
+<p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: unknown · Evidence requires login; not publicly reproducible</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -97,6 +103,7 @@
 <h2>apikey.casa daily check-in API credit <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">apikey.casa · Daily check-in credit (amount varies by program terms) · AI / API (unclassified)</p>
 <p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
+<p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -108,6 +115,7 @@
 <h2>Epic Games Store holiday free game (daily) <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Epic Games Store · 1 free game per day during the holiday promotion · Games</p>
 <p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
+<p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Official campaign cutoff: 2027-01-07 16:00:00 UTC (individual offers may expire sooner) <a href="https://store.epicgames.com/sales-and-specials/holiday-sale">official deadline source</a></p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -119,6 +127,7 @@
 <h2>NodeSeek daily check-in points <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">NodeSeek · Daily check-in points toward account levels · Community</p>
 <p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
+<p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -130,6 +139,7 @@
 <h2>Monthly search and fetch API allowance <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Keenable · 100,000 requests per month ($400 equivalent at standard pricing) · Search &amp; research API / 搜索研究</p>
 <p class="meta nominal-value">Usage equivalent: US$400 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">New signup · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -141,6 +151,7 @@
 <h2>Open-source AI compute grant <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Inference.net · Up to $10,000 in compute resources · Cloud compute / 算力</p>
 <p class="meta nominal-value">Approval-based maximum: US$10,000 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -152,6 +163,7 @@
 <h2>OpenHands and micro1 coding credits <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">OpenHands · $100 in coding-agent credits · Coding agent / 编程代理</p>
 <p class="meta nominal-value">Credit subject to approval: US$100 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Application review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -163,6 +175,7 @@
 <h2>Free with ChatGPT promotion <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Devin · $200 Devin Cloud credit for 30 days · Coding agent / 编程代理</p>
 <p class="meta nominal-value">Advertised credit: US$200 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Existing eligible subscription · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Date only: 2027-01-03 (time unknown; UTC day-end used)</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -174,6 +187,7 @@
 <h2>Holiday two-month Pro offer <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Replit · Two months of Pro (about $200 subscription value) · Coding agent / 编程代理</p>
 <p class="meta nominal-value">Subscription value: US$200 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Eligible business email · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Official campaign cutoff: 2027-01-01 07:59:00 UTC (individual offers may expire sooner) <a href="https://replit.com/holiday-promo-2026">official deadline source</a></p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -185,6 +199,7 @@
 <h2>Researcher Access Program <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">OpenAI · Up to $1,000 OpenAI API credits · Model inference API / 模型推理</p>
 <p class="meta nominal-value">Approval-based maximum: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Research affiliation &amp; proposal · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -196,6 +211,7 @@
 <h2>Sail for Startups shared inference and compute credits <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Sail Research · Up to $10,000 shared inference and Sailbox credits · Model inference API / 模型推理</p>
 <p class="meta nominal-value">Approval-based maximum: US$10,000 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Startup review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -207,6 +223,7 @@
 <h2>Open-source project sponsorship <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Exa · Up to $10,000/month Exa API; separate discretionary cash up to $1,000/month · Search &amp; research API / 搜索研究</p>
 <p class="meta nominal-value">Approval-based maximum: US$10,000 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -218,6 +235,7 @@
 <h2>Startup web data API grant <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Parallel · Up to $250 for approved direct startup applicants · Search &amp; research API / 搜索研究</p>
 <p class="meta nominal-value">Approval-based maximum: US$250 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Startup review · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -229,6 +247,7 @@
 <h2>New account API credit plus verification <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">You.com · $100 after successful signup and account verification · Search &amp; research API / 搜索研究</p>
 <p class="meta nominal-value">Advertised credit: US$100 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Signup + verification · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -240,6 +259,7 @@
 <h2>New account voice API credits <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Deepgram · $200 free voice API credits · Voice API / 语音</p>
 <p class="meta nominal-value">Advertised credit: US$200 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">New signup · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -251,6 +271,7 @@
 <h2>Startup AI model gateway grant <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Requesty · $1,000 model credits plus six months gateway fee waiver · Model inference API / 模型推理</p>
 <p class="meta nominal-value">Credit subject to approval: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">VC / accelerator backing · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -393,7 +414,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 400,
-      "value_basis": "price_equivalent"
+      "value_basis": "price_equivalent",
+      "claim_route": "signup",
+      "card_requirement": "not_required"
     },
     {
       "provider": "Inference.net",
@@ -411,7 +434,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 10000,
-      "value_basis": "reviewed_maximum"
+      "value_basis": "reviewed_maximum",
+      "claim_route": "reviewed_project",
+      "card_requirement": "unknown"
     },
     {
       "provider": "OpenHands",
@@ -429,7 +454,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 100,
-      "value_basis": "reviewed_credit"
+      "value_basis": "reviewed_credit",
+      "claim_route": "reviewed_application",
+      "card_requirement": "unknown"
     },
     {
       "provider": "Devin",
@@ -447,7 +474,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 200,
-      "value_basis": "direct_credit"
+      "value_basis": "direct_credit",
+      "claim_route": "existing_subscription",
+      "card_requirement": "not_required"
     },
     {
       "provider": "Replit",
@@ -465,7 +494,9 @@
       "deadline_at": "2027-01-01T07:59:00Z",
       "deadline_source": "https://replit.com/holiday-promo-2026",
       "value_usd": 200,
-      "value_basis": "subscription_value"
+      "value_basis": "subscription_value",
+      "claim_route": "business_email",
+      "card_requirement": "not_required"
     },
     {
       "provider": "OpenAI",
@@ -483,7 +514,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 1000,
-      "value_basis": "reviewed_maximum"
+      "value_basis": "reviewed_maximum",
+      "claim_route": "reviewed_research",
+      "card_requirement": "unknown"
     },
     {
       "provider": "Sail Research",
@@ -501,7 +534,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 10000,
-      "value_basis": "reviewed_maximum"
+      "value_basis": "reviewed_maximum",
+      "claim_route": "reviewed_startup",
+      "card_requirement": "unknown"
     },
     {
       "provider": "Exa",
@@ -519,7 +554,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 10000,
-      "value_basis": "reviewed_maximum"
+      "value_basis": "reviewed_maximum",
+      "claim_route": "reviewed_project",
+      "card_requirement": "unknown"
     },
     {
       "provider": "Parallel",
@@ -537,7 +574,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 250,
-      "value_basis": "reviewed_maximum"
+      "value_basis": "reviewed_maximum",
+      "claim_route": "reviewed_startup",
+      "card_requirement": "not_required"
     },
     {
       "provider": "You.com",
@@ -555,7 +594,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 100,
-      "value_basis": "direct_credit"
+      "value_basis": "direct_credit",
+      "claim_route": "account_verification",
+      "card_requirement": "not_required"
     },
     {
       "provider": "Deepgram",
@@ -573,7 +614,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 200,
-      "value_basis": "direct_credit"
+      "value_basis": "direct_credit",
+      "claim_route": "signup",
+      "card_requirement": "not_required"
     },
     {
       "provider": "Requesty",
@@ -591,7 +634,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 1000,
-      "value_basis": "reviewed_credit"
+      "value_basis": "reviewed_credit",
+      "claim_route": "backed_startup",
+      "card_requirement": "unknown"
     }
   ],
   "schema_version": 1,
@@ -602,6 +647,6 @@
   }
 }
 </script>
-<script src="offer-status.js?v=20261228-008"></script>
+<script src="offer-status.js?v=20261228-010"></script>
 </body>
 </html>

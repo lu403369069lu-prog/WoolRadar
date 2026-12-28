@@ -10,7 +10,7 @@ import argparse, copy, hashlib, json, math, sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
-from validate_offers import validate, parse_date, check_url, unique_object, reject_constant, META_FIELDS
+from validate_offers import validate, parse_date, check_url, unique_object, reject_constant, META_FIELDS, CLAIM_FIELDS
 from intake_offers import identity, canonical_source
 from report_offer_health import cutoff, dt
 
@@ -46,7 +46,7 @@ def stage(base_raw,packet_raw,asof,hosts):
     for i,c in enumerate(changes):
         if not isinstance(c,dict):reject(f"change {i}: invalid object")
         action=c.get("action")
-        if action=="refresh_public_terms":exact(c,REFRESH,f"change {i}")
+        if action=="refresh_public_terms":exact(c,REFRESH|CLAIM_FIELDS if CLAIM_FIELDS & c.keys() else REFRESH,f"change {i}")
         elif action=="close_known_deadline":exact(c,DEAD,f"change {i}")
         else:reject(f"change {i}: unsupported action")
         if not all(isinstance(c[k],str) and c[k].strip() for k in ("provider","name","old_sha256","reason")):reject(f"change {i}: invalid identity or reason")
@@ -70,6 +70,10 @@ def stage(base_raw,packet_raw,asof,hosts):
                 if j!=index and identity(other)[0]==key[0] and canonical_source(other["evidence_url"])==next_source:reject(f"change {i}: possible duplicate campaign; separate review required")
             if c["deadline_source"] is not None:reviewed_url(c["deadline_source"],hosts,"deadline")
             after={**before,"amount":c["new_amount"],"evidence":c["new_evidence"],"notes":c["new_notes"],"evidence_url":c["new_source"],"evidence_date":str(reviewed.date()),"expires_at":c["expires_at"],"deadline_at":c["deadline_at"],"deadline_source":c["deadline_source"],"value_usd":c["value_usd"],"value_basis":c["value_basis"]}
+            if CLAIM_FIELDS & before.keys() and not CLAIM_FIELDS.issubset(c):
+                reject(f"change {i}: annotated claim requirements must be explicitly reviewed")
+            if CLAIM_FIELDS.issubset(c):
+                after.update({k:c[k] for k in CLAIM_FIELDS})
             # Changed deadlines on the same campaign require manual reconciliation;
             # this entry point cannot extend or erase an established deadline.
             if any(before[k]!=after[k] for k in ("expires_at","deadline_at","deadline_source")):reject(f"change {i}: changed deadline requires separate campaign review")

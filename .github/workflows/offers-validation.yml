@@ -43,6 +43,8 @@ on:
       - 'scripts/test_plan_core_handoff.py'
       - 'scripts/public_review_receipt.py'
       - 'scripts/test_public_review_receipt.py'
+      - 'scripts/verify_public_review_bundle.py'
+      - 'scripts/test_verify_public_review_bundle.py'
       - 'scripts/test_public_privacy_guard.py'
       - 'scripts/public_region_reviews.py'
       - 'scripts/test_public_region_reviews.py'
@@ -105,6 +107,8 @@ on:
       - 'scripts/test_plan_core_handoff.py'
       - 'scripts/public_review_receipt.py'
       - 'scripts/test_public_review_receipt.py'
+      - 'scripts/verify_public_review_bundle.py'
+      - 'scripts/test_verify_public_review_bundle.py'
       - 'scripts/test_public_privacy_guard.py'
       - 'scripts/public_region_reviews.py'
       - 'scripts/test_public_region_reviews.py'
@@ -239,6 +243,9 @@ jobs:
 
       - name: Public review receipt regression
         run: python3 scripts/test_public_review_receipt.py
+
+      - name: Independently verify public review bundle regression
+        run: python3 scripts/test_verify_public_review_bundle.py
 
       - name: Prepare fresh public evidence directory and timestamp
         run: |

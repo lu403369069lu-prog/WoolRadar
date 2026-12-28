@@ -337,8 +337,31 @@
     const details=doc.createElement("details");details.className="offer-details";details.open=!compact;
     const summary=doc.createElement("summary");summary.textContent="Full evidence, limitations and source / 完整证据与限制（申请前必读）";details.append(summary);
     p("evidence","Evidence: "+o.evidence,details);
-    const notes=p("meta",o.notes+" ",details);const a=doc.createElement("a");a.href=o.evidence_url;a.textContent="source / reference";notes.append(a);el.append(details);
-    return {o,el,badge,reason,age,applicant,region,core,protocol,period,details};
+    const notes=p("meta",o.notes+" ",details);const a=doc.createElement("a");a.href=o.evidence_url;a.textContent="source / reference";notes.append(a);
+    const coreEvidence=doc.createElement("div");coreEvidence.className="meta core-evidence";coreEvidence.hidden=true;details.append(coreEvidence);el.append(details);
+    return {o,el,badge,reason,age,applicant,region,core,coreEvidence,coreEvidenceStamp:null,protocol,period,details};
+  }
+  function showCoreEvidence(doc,item,ci){
+    // Current reviewed dimensions only. Stale, edited or unvalidated snapshots
+    // must not retain old links. Avoid replacing focused links on timer refresh.
+    const checks=ci&&ci.reviewed_on?ci.checks:{};
+    const stamp=JSON.stringify([ci?.reviewed_on??null,ci?.upstream_source??null,checks]);
+    if(item.coreEvidenceStamp===stamp)return;
+    item.coreEvidenceStamp=stamp;
+    const box=item.coreEvidence;box.replaceChildren();box.hidden=!Object.keys(checks).length;
+    if(box.hidden)return;
+    const heading=doc.createElement("p");heading.textContent="Core API review evidence / 御三家筛查逐项证据："+ci.reviewed_on+" UTC";
+    box.append(heading);
+    const ul=doc.createElement("ul");
+    for(const d of CORE_DIMS){
+      const c=checks[d];if(!c)continue;
+      const li=doc.createElement("li");
+      li.textContent=CORE_NAMES[d]+" — "+({supported:"Public terms support / 条款支持",excluded:"Documented mismatch / 不符合",unverified:"Unverified / 待核"}[c.state])+": "+c.reason+" ";
+      if(c.source&&coreSource(c.source)){const a=doc.createElement("a");a.href=c.source;a.textContent="Review source / 核查来源";li.append(a);}
+      ul.append(li);
+    }
+    box.append(ul);
+    if(ci.upstream_source&&coreSource(ci.upstream_source)){const a=doc.createElement("a");a.href=ci.upstream_source;a.textContent="Upstream documentation / 原厂文档";box.append(a);}
   }
   async function mount(win){
     const doc=win.document,list=doc.getElementById("offers"),source=doc.getElementById("source-status"),controls=doc.getElementById("filters"),count=doc.getElementById("result-count"),initial=doc.getElementById("snapshot");
@@ -393,7 +416,7 @@
         const reg=regionInfo(item.o,observed,regions);
         item.region.textContent="";item.region.hidden=!regionSnapshot||!reg;
         if(regionSnapshot&&reg){item.region.textContent=regionLabel(reg)+(reg.source_url?" ":"");item.region.className="meta region-constraint "+(reg.kind==="unreviewed"?"":"needs-recheck");if(reg.source_url){const a=doc.createElement("a");a.href=reg.source_url;a.textContent="Official region source";item.region.append(a);}}
-        const ci=coreInfo(item.o,observed,cores);item.core.hidden=!coreSnapshot||!ci;item.core.textContent=coreSnapshot&&ci?coreLabel(ci):"";
+        const ci=coreInfo(item.o,observed,cores);item.core.hidden=!coreSnapshot||!ci;item.core.textContent=coreSnapshot&&ci?coreLabel(ci):"";showCoreEvidence(doc,item,coreSnapshot?ci:null);
         const pr=protocolInfo(item.o,observed,protocols);
         item.protocol.textContent="";item.protocol.hidden=!pr;
         if(pr){item.protocol.textContent=protocolLabel(pr)+" ";const a=doc.createElement("a");a.href=pr.source_url;a.textContent="official API documentation";item.protocol.append(a);}

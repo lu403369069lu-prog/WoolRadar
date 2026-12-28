@@ -40,6 +40,24 @@ class Core(unittest.TestCase):
                 self.assertEqual(set(x["checks"]),set(DIMENSIONS));self.assertTrue(all(y["state"]=="supported" for y in x["checks"].values()))
                 self.assertIn(x["vendor"],{"OpenAI","Anthropic","Google"});self.assertTrue(x["upstream_source"])
                 self.assertIn(x["value_basis"],{"direct_credit","reviewed_credit"});self.assertGreaterEqual(x["nominal_value_usd"],100)
+    def test_two_actual_offers_not_core_based_on_exact_credit_scope(self):
+        report=run(DATA,REG);rows={x["provider"]:x for x in report["records"]}
+        sail=rows["Sail Research"];base=rows["Baseten"]
+        self.assertEqual(sail["screen"],"excluded")
+        self.assertIn("upstream_model",sail["blocked"])
+        self.assertEqual(sail["checks"]["upstream_model"]["source"],"https://www.sailresearch.com/startups")
+        self.assertEqual(base["screen"],"excluded")
+        self.assertIn("general_api_credit_100",base["blocked"])
+        self.assertEqual(base["checks"]["general_api_credit_100"]["source"],"https://docs.baseten.co/grid/manage")
+        self.assertEqual(base["checks"]["upstream_model"]["state"],"unverified")
+        self.assertEqual(report["summary"]["public_terms_candidate"],0)
+        self.assertEqual(report["summary"]["unverified"],0)
+        self.assertEqual(report["summary"]["excluded"],9)
+        # No deletion or claim-status change for public broad-category history.
+        for provider in ("Sail Research","Baseten"):
+            self.assertEqual(next(x for x in DATA["offers"] if x["provider"]==provider)["status"],"pending")
+        later=run(DATA,REG,dt("2027-01-05T00:00:00Z"))
+        self.assertEqual({r["provider"]:r["screen"] for r in later["records"]}["Sail Research"],"unverified")
     def test_reviewed_synthetic_positive_is_only_public_candidate(self):
         d,r=synthetic();x=one(d,r);self.assertEqual(x["screen"],"public_terms_candidate")
         self.assertEqual(x["blocked"],[]);self.assertEqual(x["unverified"],[])

@@ -35,6 +35,7 @@ def reduce_probe(raw,base,watch,at):
     for k in ("as_of","catalogue_sha256","watch_sha256","due_count","selected_count","skipped_in_returned_queue","omitted_by_queue_limit"):
         req(type(p[k]) is type(expected[k]) and p[k]==expected[k],"probe scope, timestamp or count mismatch")
     req(isinstance(p["items"],list) and len(p["items"])==p["selected_count"]<=2,"probe row coverage mismatch")
+    req(p["due_count"]==p["selected_count"]+p["skipped_in_returned_queue"]+p["omitted_by_queue_limit"],"probe due coverage accounting mismatch")
     rows=[]
     for row,exp in zip(p["items"],expected["items"]):
         req(isinstance(row,dict) and set(row)==PROBE_FIELDS,"unexpected probe field")
@@ -47,12 +48,30 @@ def reduce_probe(raw,base,watch,at):
             if row["fingerprint_kind"]=="bounded_prefix_sha256":req(row["bytes_hashed"]==PAGE_LIMIT,"invalid bounded prefix length")
         else:
             req(row["page_fingerprint"] is None and row["fingerprint_kind"] is None and row["bytes_hashed"]==0,"unknown probe cannot carry body fingerprint")
-            if kind.startswith("robots_"):req(row["page_http_status"] is None,"robots skip cannot report page status")
+            if kind.startswith("robots_"):
+                req(row["page_http_status"] is None,"robots skip cannot report page status")
+                if kind!="robots_unavailable_or_unrecognized_no_page_request":req(row["robots_http_status"]==200,"parsed robots rule requires HTTP 200")
             elif kind in {"empty_200_unknown","unexpected_content_type_unknown"}:req(row["robots_http_status"]==row["page_http_status"]==200,"invalid HTTP 200 result")
             else:req(row["robots_http_status"]==200 and row["page_http_status"]!=200,"invalid unreadable page status")
         # Only these known typed values; never arbitrary fields/note/raw text.
         rows.append({k:row[k] for k in sorted(PROBE_FIELDS)})
-    return {"state":"bounded_observation_recorded_not_availability","report_sha256":digest(raw),
+    # HTTP reachability and scan coverage are separate. A bounded prefix
+    # digest is not a whole response, and a complete response is not a whole
+    # site, a semantic terms review, or an account/eligibility check.
+    coverage={
+        "due_records":p["due_count"],
+        "selected_records":p["selected_count"],
+        "not_selected_records":p["skipped_in_returned_queue"]+p["omitted_by_queue_limit"],
+        "robots_only_records":sum(x["result"].startswith("robots_") for x in rows),
+        "reported_page_attempt_records":sum(not x["result"].startswith("robots_") for x in rows),
+        "full_response_fingerprint_records":sum(x["fingerprint_kind"]=="response_body_sha256" for x in rows),
+        "bounded_prefix_fingerprint_records":sum(x["fingerprint_kind"]=="bounded_prefix_sha256" for x in rows),
+        "page_attempt_no_fingerprint_records":sum(not x["result"].startswith("robots_") and x["page_fingerprint"] is None for x in rows),
+        "terms_verified_records":0,
+        "account_verified_records":0,
+    }
+    req(coverage["selected_records"]==coverage["robots_only_records"]+coverage["reported_page_attempt_records"] and coverage["reported_page_attempt_records"]==coverage["full_response_fingerprint_records"]+coverage["bounded_prefix_fingerprint_records"]+coverage["page_attempt_no_fingerprint_records"],"probe outcome accounting mismatch")
+    return {"state":"bounded_observation_recorded_not_availability","report_sha256":digest(raw),"coverage":coverage,
             **{k:p[k] for k in ("due_count","selected_count","skipped_in_returned_queue","omitted_by_queue_limit")},"items":rows}
 
 def make(root,at,event,sha,tree,run_id,attempt,probe_raw=None):

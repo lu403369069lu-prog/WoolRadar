@@ -254,6 +254,9 @@ cannot inherit an independent applicant label. The public shortlist uses the
 same filter. This is public prerequisite evidence, never account approval.
 
 Quick links for reviewing public prerequisites without repeating filter setup.
+Use the page’s **Jump to results / 跳到结果** link to skip the long filter panel
+and land before the qualification disclosures and result count. This does not change the current filters or establish eligibility. Return to quick views
+using the reverse link; no query or search state is exported by these anchors.
 The first three separate the stricter mainstream API screen from broader
 historical and research benefits:
 

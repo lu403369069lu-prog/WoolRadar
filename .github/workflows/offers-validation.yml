@@ -146,6 +146,8 @@ jobs:
       - name: Screen public applicant prerequisites (not eligibility)
         run: python3 scripts/screen_public_applicants.py offers.json --registry scripts/public-applicant-routes.json --at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
+      - name: Public protocol documentation regression
+        run: python3 scripts/test_public_protocols.py
       - name: Bounded public-source liveness regression
         run: python3 scripts/test_probe_public_sources.py
 

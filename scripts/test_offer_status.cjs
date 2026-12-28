@@ -43,9 +43,10 @@ class E {
  setAttribute(k,v){this[k]=v;}
 }
 function harness(settings={}){
- const ids=Object.fromEntries(["offers","source-status","filters","result-count","preset-status","snapshot","applicant-snapshot","filter-q","filter-status","filter-source","filter-access","filter-category","filter-expiry","filter-freshness","filter-value","filter-basis","filter-route","filter-card","filter-applicant","filter-sort","reset-filters","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"].map(k=>[k,new E()]));
- if(settings.legacyHTML)for(const k of ["applicant-snapshot","filter-applicant","filter-access","filter-freshness","filter-value","filter-basis","filter-sort","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"])delete ids[k];
+ const ids=Object.fromEntries(["offers","source-status","filters","result-count","preset-status","snapshot","applicant-snapshot","protocol-snapshot","filter-q","filter-status","filter-source","filter-access","filter-category","filter-expiry","filter-freshness","filter-value","filter-basis","filter-route","filter-card","filter-applicant","filter-protocol","filter-sort","reset-filters","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"].map(k=>[k,new E()]));
+ if(settings.legacyHTML)for(const k of ["protocol-snapshot","filter-protocol","applicant-snapshot","filter-applicant","filter-access","filter-freshness","filter-value","filter-basis","filter-sort","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"])delete ids[k];
  ids.snapshot.textContent=JSON.stringify(settings.initial??data);
+ if(ids["protocol-snapshot"])ids["protocol-snapshot"].textContent=JSON.stringify(settings.protocols??{});
  if(ids["applicant-snapshot"])ids["applicant-snapshot"].textContent=JSON.stringify(settings.applicants??{});
  const timers=new Map(),events={};let n=0,t=settings.now??now;
  const doc={getElementById:k=>ids[k],createElement:k=>new E(k),createTextNode:text=>({tag:"#text",textContent:text}),addEventListener:(k,v)=>events[k]=v};
@@ -321,7 +322,7 @@ test("known fixed preset returns only allowlisted filter state",()=>{
  const p=api.presetFromSearch("?view=personal-no-card&q=private-phrase&rev=123");
  assert.deepEqual(p.filters,{status:"pending",source:"official_terms",access:"public_source",freshness:"recent",value:"100",applicant:"personal",card:"not_required"});
  assert.ok(!JSON.stringify(p).includes("private-phrase"));
- for(const id of ["individual-project","independent-research","oss","bootstrapped","model-api","sharing-required","soon"]){
+ for(const id of ["individual-project","independent-research","oss","bootstrapped","model-api","codex-docs","responses-docs","sharing-required","soon"]){
   const x=api.presetFromSearch("?view="+id);
   assert.equal(x.id,id);assert.equal(x.filters.status,"pending");assert.equal(x.filters.value,"100");
  }
@@ -356,7 +357,7 @@ test("DOM sharing preset keeps explicit commitment and does not infer no card",a
 test("fixed quick links cannot carry user search text",()=>{
  const h=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
  const links=[...h.matchAll(/href="\?view=([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(links,["personal-no-card","individual-project","independent-research","oss","bootstrapped","model-api","sharing-required","soon"]);
+ assert.deepEqual(links,["personal-no-card","individual-project","independent-research","oss","bootstrapped","model-api","codex-docs","responses-docs","sharing-required","soon"]);
  assert.ok(links.every(x=>api.presetFromSearch("?view="+x)));
 });
 
@@ -426,4 +427,42 @@ test("direct self-funded shortcut and export preserve applicant constraints",asy
  h.ids["prepare-shortlist"].events.click();
  assert.equal(h.ids["shortlist-count"].textContent,"2 public shortlist record(s) · not claimed.");
  h.ids["filter-card"].value="not_required";h.ids["filter-card"].events.change();assert.equal(h.visible().length,1);
+});
+
+const protoFix=require("./fixtures/protocol-20261228.json"),protoData=protoFix.data,protoSnap=protoFix.registry;
+const protoMap=api.protocolIndex(protoSnap,protoData.offers),protoAt=Date.parse("2026-12-28T05:00:00Z");
+test("protocol selection distinct from model category and from account/claim",()=>{
+ assert.equal(protoMap.size,7);
+ const picked=protoData.offers.filter(o=>api.matches(o,api.effective(o,protoAt),api.presetFromSearch("?view=codex-docs").filters,protoAt,null,protoMap));
+ assert.deepEqual(picked.map(o=>o.provider).sort(),["Inference.net","OpenRouter","Requesty"]);
+ const all=protoData.offers.filter(o=>api.matches(o,api.effective(o,protoAt),api.presetFromSearch("?view=responses-docs").filters,protoAt,null,protoMap));
+ assert.equal(all.length,7);assert.ok(picked.some(o=>o.category==="compute"));
+ for(const o of picked){assert.match(api.protocolLabel(api.protocolInfo(o,protoAt,protoMap)),/no runtime or account test/);}
+});
+test("protocol metadata stale future or changed record fails closed",()=>{
+ const o=protoData.offers[0];
+ assert.equal(api.protocolInfo({...o,notes:o.notes+" updated"},protoAt,protoMap),null);
+ assert.equal(api.protocolInfo(o,Date.parse("2027-01-05T00:00:00Z"),protoMap),null);
+ assert.equal(api.protocolInfo(o,Date.parse("2026-12-27T23:59:59Z"),protoMap),null);
+ for(const bad of ["https://example.com/x","javascript:alert(1)","https://docs.inference.net@evil.example/"]){
+  const s=structuredClone(protoSnap);s.protocols[0].source_url=bad;assert.equal(api.protocolIndex(s,protoData.offers).size,0);
+ }
+});
+test("protocol duplicate and private pin rejected",()=>{
+ const s=structuredClone(protoSnap);s.protocols.push(s.protocols[0]);assert.equal(api.protocolIndex(s,protoData.offers).size,0);
+ const d=structuredClone(protoData);d.offers[0].source_access="private_record";assert.equal(api.protocolIndex(protoSnap,d.offers).size,0);
+});
+test("real-page protocol guide shortcut and public export include docs only",async()=>{
+ const h=harness({initial:protoData,body:protoData,now:protoAt,protocols:protoSnap,search:"?view=codex-docs"});
+ await api.mount(h.win);assert.equal(h.visible().length,3);assert.equal(h.ids["filter-protocol"].value,"codex_guide");
+ h.ids["prepare-shortlist"].events.click();const txt=h.ids["shortlist-text"].value;
+ assert.equal(h.ids["shortlist-count"].textContent,"3 public shortlist record(s) · not claimed.");
+ assert.match(txt,/https:\/\/docs\.inference\.net\/tools\/codex/);assert.match(txt,/no runtime or account test/);assert.ok(!txt.includes("Sail Research"));
+ h.ids["filter-protocol"].value="responses_any";h.ids["filter-protocol"].events.change();assert.equal(h.visible().length,7);
+ h.ids["reset-filters"].events.click();assert.equal(h.visible().length,7);
+});
+test("stale fetched terms never keep pinned protocol in shortcut",async()=>{
+ const body=structuredClone(protoData);body.offers[0].notes+=" changed";
+ const h=harness({initial:protoData,body,now:protoAt,protocols:protoSnap,search:"?view=responses-docs"});
+ await api.mount(h.win);assert.equal(h.visible().length,6);
 });

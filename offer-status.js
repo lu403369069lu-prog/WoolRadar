@@ -183,6 +183,15 @@
     if(filters.expiry==="soon"&&(state.status==="dead"||state.end===null||state.end<=now||state.end-now>7*86400000))return false;
     return true;
   }
+  // Counts use the same public preset matcher, not the user's active filter or identity.
+  function presetCounts(offers,now,applicants,protocols,periods){
+    const counts={};
+    for(const [id,preset] of Object.entries(PRESETS)){
+      const f={...PRESET_COMMON,...preset.filters};
+      counts[id]=offers.filter(o=>matches(o,effective(o,now),f,now,applicants,protocols,periods)).length;
+    }
+    return counts;
+  }
   function knownValue(o){return !!o&&Number.isFinite(o.value_usd)&&o.value_usd>0&&o.value_usd<=100000000&&own(VALUE_BASIS,o.value_basis);}
   function claimLabel(o){return own(ROUTES,o.claim_route)?ROUTES[o.claim_route]+" · "+CARDS[o.card_requirement]+" · eligibility not established":"Claim route / card terms unclassified";}
   function valueLabel(o){
@@ -266,7 +275,9 @@
     const presetStatus=doc.getElementById("preset-status");
     // Old/incomplete HTML must never silently apply only part of a preset.
     const fieldMap=new Map(fields);
-    const activePreset=preset&&Object.entries(preset.filters).every(([k,v])=>{const field=fieldMap.get(k);return !!field&&(!field.options||Array.from(field.options).some(o=>o.value===v));})?preset:null;
+    const supportsPreset=f=>Object.entries(f).every(([k,v])=>{const field=fieldMap.get(k);return !!field&&(!field.options||Array.from(field.options).some(o=>o.value===v));});
+    const activePreset=preset&&supportsPreset(preset.filters)?preset:null;
+    const countLinks=Object.entries(PRESETS).map(([id,p])=>[id,doc.getElementById("view-count-"+id),supportsPreset({...PRESET_COMMON,...p.filters})]).filter(([,el,ok])=>!!el&&ok);
     if(activePreset){
       for(const [k,v] of Object.entries(activePreset.filters))fieldMap.get(k).value=v;
       if(presetStatus)presetStatus.textContent="Quick view loaded: "+activePreset.label+". Public terms only; filters remain editable.";
@@ -295,6 +306,10 @@
         if(Number.isFinite(state.end)&&state.end>observed)wait=Math.min(wait,state.end-observed);
       }
       count.textContent=visible+" of "+records.length+" records · Filtered records remain in history.";
+      if(countLinks.length){
+        const counts=presetCounts(records.map(x=>x.o),observed,applicants,protocols,periods);
+        for(const [id,el] of countLinks){const label="("+counts[id]+")";if(el.textContent!==label)el.textContent=label;el.hidden=false;}
+      }
       if(canShortlist&&showShortlist){
         const out=publicShortlist(records.map(x=>x.o),f,observed,snapshotMode,applicants,protocols,periods);
         shortCount.textContent=out.count+" public shortlist record(s) · not claimed.";
@@ -333,7 +348,7 @@
       snapshotMode="fetched public catalogue dated "+latest.generated_at;source.textContent="Fetched records dated "+latest.generated_at+"; no new account check.";render(latest);
     }catch{snapshotMode="historical snapshot "+baselineDate+" (fetch or validation failed)";source.textContent="Historical snapshot dated "+baselineDate+"; fetch or validation failed. Current availability not checked.";refresh();}
   }
-  const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,applicantIndex,applicantInfo,applicantLabel,protocolIndex,protocolInfo,protocolLabel,periodIndex,periodInfo,periodLabel,presetFromSearch,publicShortlist,compareOffers,expiryLabel,deadline,mount};
+  const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,applicantIndex,applicantInfo,applicantLabel,protocolIndex,protocolInfo,protocolLabel,periodIndex,periodInfo,periodLabel,presetFromSearch,presetCounts,publicShortlist,compareOffers,expiryLabel,deadline,mount};
   if(typeof module==="object"&&module.exports)module.exports=api;
   else if(root&&root.document){root.WoolOfferStatus=api;mount(root);}
 })(typeof window!=="undefined"?window:globalThis);

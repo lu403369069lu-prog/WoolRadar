@@ -128,7 +128,9 @@
       "evidence_date": "2026-12-28",
       "category": "ai-credits",
       "deadline_at": null,
-      "deadline_source": null
+      "deadline_source": null,
+      "value_usd": 400,
+      "value_basis": "price_equivalent"
     },
     {
       "provider": "Inference.net",
@@ -144,7 +146,9 @@
       "evidence_date": "2026-12-28",
       "category": "ai-credits",
       "deadline_at": null,
-      "deadline_source": null
+      "deadline_source": null,
+      "value_usd": 10000,
+      "value_basis": "reviewed_maximum"
     },
     {
       "provider": "OpenHands",
@@ -160,7 +164,9 @@
       "evidence_date": "2026-12-28",
       "category": "ai-credits",
       "deadline_at": null,
-      "deadline_source": null
+      "deadline_source": null,
+      "value_usd": 100,
+      "value_basis": "reviewed_credit"
     },
     {
       "provider": "Devin",
@@ -176,7 +182,9 @@
       "evidence_date": "2026-12-28",
       "category": "other",
       "deadline_at": null,
-      "deadline_source": null
+      "deadline_source": null,
+      "value_usd": 200,
+      "value_basis": "direct_credit"
     }
   ],
   "schema_version": 1,

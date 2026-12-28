@@ -31,6 +31,9 @@ on:
       - 'scripts/stage_applicant_reviews.py'
       - 'scripts/test_stage_applicant_reviews.py'
       - 'scripts/public-applicant-routes.json'
+      - 'scripts/public-candidate-holds.json'
+      - 'scripts/public_candidate_holds.py'
+      - 'scripts/test_public_candidate_holds.py'
       - 'scripts/public-protocols.json'
       - 'scripts/public_protocols.py'
       - 'scripts/test_public_protocols.py'
@@ -76,6 +79,9 @@ on:
       - 'scripts/stage_applicant_reviews.py'
       - 'scripts/test_stage_applicant_reviews.py'
       - 'scripts/public-applicant-routes.json'
+      - 'scripts/public-candidate-holds.json'
+      - 'scripts/public_candidate_holds.py'
+      - 'scripts/test_public_candidate_holds.py'
       - 'scripts/public-protocols.json'
       - 'scripts/public_protocols.py'
       - 'scripts/test_public_protocols.py'
@@ -140,6 +146,12 @@ jobs:
 
       - name: Public source intake regression
         run: python3 scripts/test_intake_offers.py
+
+      - name: Public candidate hold regression
+        run: python3 scripts/test_public_candidate_holds.py
+
+      - name: Check current catalogue against public review holds
+        run: python3 scripts/public_candidate_holds.py offers.json --as-of "$(date -u +%F)"
 
       - name: Offer health report regression
         run: python3 scripts/test_report_offer_health.py

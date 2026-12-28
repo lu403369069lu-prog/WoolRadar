@@ -203,6 +203,20 @@
       "record_sha256": "e2977bc10c4b7e93cd2b0f7a992c2a6401b1652ecce318bb8e7ff0a00d218889",
       "applicant_route": "data_sharing_required",
       "public_condition": "Eligible API organization, owner opt-in to model-training data sharing, positive balance; project-scoped public/synthetic data only."
+    },
+    {
+      "provider": "Devin",
+      "name": "Open Source Initiative maintainer credits",
+      "record_sha256": "589c7ff74c09e46436116907eacc6634fc1c4d96e818a8eada38fe7776475c8b",
+      "applicant_route": "open_source_maintainer_or_project",
+      "public_condition": "Active public OSI-licensed GitHub project; more than 100 forks typical route, smaller projects reviewed."
+    },
+    {
+      "provider": "Devin",
+      "name": "Indie game development credit grant",
+      "record_sha256": "7670e652a00acd574568e3d7e3a01beccc859481930d95806f2543556c5aee43",
+      "applicant_route": "specialized_project_required",
+      "public_condition": "Actual indie game, verified role and real application video; gaming use, not general personal credits."
     }
   ]
 }

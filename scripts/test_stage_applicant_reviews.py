@@ -35,6 +35,12 @@ class Tests(unittest.TestCase):
   for k in ['catalogue_sha256','registry_sha256']:
    p=packet([review()]);p[k]='0'*64
    with self.assertRaisesRegex(ValueError,'changed'):stage(BASE,registry(),b(p),dt(AT))
+ def test_specialized_project_route_stages_without_personal_eligibility(self):
+  x=review(kind="specialized_project_required")
+  payload,receipt=run([x])
+  r=screen(BASE,payload,dt(AT))
+  self.assertEqual(r["groups"]["specialized_project_required"],1)
+  self.assertEqual(r["groups"]["ordinary_account"],0)
  def test_unsupported_route_rejected(self):
   with self.assertRaises(ValueError):run([review(kind='approved')])
  def test_wrong_source_and_record_pin(self):

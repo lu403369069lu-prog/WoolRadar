@@ -1,0 +1,40 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "status": "STAGED_NOT_PUBLISHED",
+  "base_sha256": "0285d51377d1017f3fa711e6250543d6de77414da77c525663c61395ea6a078e",
+  "packet_sha256": "7e8d7bb98bbc10eb2b08a3fcf65c6864915dab4d724f2e1de4eec42d0d308fc1",
+  "candidate_sha256": "8bfb52160a2f17cdb704b8255ca5ef4d2713a64d6b43dfc80dc25cd6abea0bea",
+  "reviewed_on": "2026-12-28",
+  "existing_records": 36,
+  "added_pending": 2,
+  "reviewed_hosts": [
+    "cognition.com",
+    "devin.ai"
+  ],
+  "new_records": [
+    {
+      "provider": "Devin",
+      "name": "Open Source Initiative maintainer credits",
+      "value_usd": 500,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official https://cognition.com/blog/deepwiki-mcp-server corroborates $500; linked form https://form.typeform.com/to/AITkMdpD live first question observed without providing details. Older 2024 500 ACUs announcement not counted as separate offer.",
+      "source": "https://cognition.com/blog/open-source-initiative-is-back",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_project"
+    },
+    {
+      "provider": "Devin",
+      "name": "Indie game development credit grant",
+      "value_usd": 1337,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official application linked at https://tally.so/r/EqQQAo?source=indie, public first form page verified. Studio address wording optional; specialized actual game and proof still required. No form interaction or data entered.",
+      "source": "https://devin.ai/gaming-credits",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_project"
+    }
+  ],
+  "warnings": [
+    "offers[10] 'Free with ChatGPT promotion': status=pending expires 2027-01-03 (within 7 days)",
+    "offers[11] 'Holiday two-month Pro offer': status=pending expires 2027-01-01 (within 7 days)"
+  ]
+}

@@ -376,3 +376,29 @@ test("preset with absent select option does not partially apply",async()=>{
  await api.mount(h.win);
  assert.equal(h.ids["filter-status"].value,"");assert.equal(h.ids["filter-value"].value,"");assert.equal(h.visible().length,2);
 });
+
+const devinPacket=require("../docs/DOT-20261228-022-intake.json");
+const devinReview=require("../docs/DOT-20261228-022-applicant-review.json");
+const devinData={...sharingData,offers:devinPacket.candidates.map(c=>({...c.offer,value_usd:c.value_usd,value_basis:c.value_basis}))};
+const devinSnapshot={schema_version:1,routes:devinReview.reviews.map(({provider,name,record_sha256,applicant_route,public_condition})=>({provider,name,record_sha256,applicant_route,public_condition}))};
+const devinIndex=api.applicantIndex(devinSnapshot,devinData.offers);
+test("two distinct Devin program records remain separate from prior subscription campaign",()=>{
+ assert.ok(api.validate(devinData,sharingAt));assert.equal(devinIndex.size,2);
+ const oss=devinData.offers.find(o=>o.name.startsWith("Open Source")),game=devinData.offers.find(o=>o.name.startsWith("Indie game"));
+ assert.equal(oss.value_usd,500);assert.equal(game.value_usd,1337);assert.notEqual(oss.name,game.name);
+ assert.equal(api.applicantInfo(oss,sharingAt,devinIndex).route,"open_source_maintainer_or_project");
+ assert.equal(api.applicantInfo(game,sharingAt,devinIndex).route,"specialized_project_required");
+});
+test("specialized gaming route not ordinary independent or no-card, contest not counted",()=>{
+ const game=devinData.offers.find(o=>o.name.startsWith("Indie game")),s=api.effective(game,sharingAt);
+ assert.ok(api.matches(game,s,{applicant:"specialized_project_required",value:"100"},sharingAt,devinIndex));
+ assert.ok(!api.matches(game,s,{applicant:"personal"},sharingAt,devinIndex));
+ assert.ok(!api.matches(game,s,{card:"not_required"},sharingAt,devinIndex));
+ assert.match(game.notes,/weekly public clip contest separately judged/);assert.equal(game.value_usd,1337);
+});
+test("Devin OSS under-fork threshold consideration not guaranteed",()=>{
+ const oss=devinData.offers.find(o=>o.name.startsWith("Open Source"));
+ assert.match(oss.notes,/smaller repos considered, no guaranteed approval/);
+ const r=api.publicShortlist(devinData.offers,{applicant:"open_source_maintainer_or_project"},sharingAt,"fixture",devinIndex);
+ assert.equal(r.count,1);assert.match(r.text,/\$500/);assert.ok(!r.text.includes("Indie game"));
+});

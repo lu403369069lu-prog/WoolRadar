@@ -40,10 +40,11 @@ class E {
  append(...x){this.children.push(...x);}
  replaceChildren(...x){this.children=x;}
  addEventListener(k,v){this.events[k]=v;}
+ setAttribute(k,v){this[k]=v;}
 }
 function harness(settings={}){
- const ids=Object.fromEntries(["offers","source-status","filters","result-count","snapshot","filter-q","filter-status","filter-source","filter-category","filter-expiry","filter-freshness","filter-value","filter-basis","filter-route","filter-card","filter-sort","reset-filters"].map(k=>[k,new E()]));
- if(settings.legacyHTML)for(const k of ["filter-freshness","filter-value","filter-basis","filter-sort"])delete ids[k];
+ const ids=Object.fromEntries(["offers","source-status","filters","result-count","snapshot","filter-q","filter-status","filter-source","filter-category","filter-expiry","filter-freshness","filter-value","filter-basis","filter-route","filter-card","filter-sort","reset-filters","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"].map(k=>[k,new E()]));
+ if(settings.legacyHTML)for(const k of ["filter-freshness","filter-value","filter-basis","filter-sort","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"])delete ids[k];
  ids.snapshot.textContent=JSON.stringify(settings.initial??data);
  const timers=new Map(),events={};let n=0,t=settings.now??now;
  const doc={getElementById:k=>ids[k],createElement:k=>new E(k),createTextNode:text=>({tag:"#text",textContent:text}),addEventListener:(k,v)=>events[k]=v};
@@ -131,4 +132,42 @@ test("DOM real claim filters intersect with practical type and amount",async()=>
  assert.equal(h.visible().length,expected.filter(o=>o.category==="search-api"&&o.claim_route==="account_verification").length);
  assert.ok(h.visible().every(x=>x.children.some(t=>t.textContent.includes("Signup + verification"))));
  h.ids["reset-filters"].events.click();assert.equal(h.visible().length,live.offers.length);assert.equal(card.value,"");
+});
+test("shortlist includes only reviewed recent public pending >=100",()=>{
+ const o=valued("Keenable"),sentinel="PRIVATE-FIXTURE-DO-NOT-EXPORT";
+ const cases=[o,{...o,name:"private",source_access:"private_record",notes:sentinel},{...o,name:"login",source_access:"login_required",notes:sentinel},{...o,name:"firsthand",source_type:"first_hand",status:"verified",notes:sentinel},{...o,name:"dead",status:"dead",notes:sentinel},{...o,name:"stale",evidence_date:"2026-12-20",notes:sentinel},{...o,name:"small",value_usd:99,notes:sentinel},{...o,name:"expired",expires_at:"2026-12-27",notes:sentinel},{...o,name:"unverified",source_type:"unverified",notes:sentinel},{...o,name:"bad-link",evidence_url:"javascript:alert(1)",notes:sentinel}];
+ const r=api.publicShortlist(cases,{},now);
+ assert.equal(r.count,1);assert.match(r.text,/Keenable/);assert.match(r.text,/not been claimed/);assert.match(r.text,/https:\/\/docs\.keenable\.ai\/credits/);assert.ok(!r.text.includes(sentinel));
+});
+test("shortlist honours category, value, route, card, and actual cutoff",()=>{
+ const o=live.offers.find(o=>o.provider==="Replit"),end=Date.parse(o.deadline_at);
+ const r=api.publicShortlist([o],{category:"coding-agent",value:"100",route:"business_email",card:"not_required"},end-1);
+ assert.equal(r.count,1);assert.match(r.text,/2027-01-01 07:59:00 UTC/);
+ assert.equal(api.publicShortlist([o],{},end).count,0);
+ for(const f of [{category:"model-api"},{value:"500"},{card:"unknown"},{route:"signup"}])assert.equal(api.publicShortlist([o],f,end-1).count,0);
+});
+test("shortlist cannot imply current check when browser used fallback",()=>{
+ const o=valued("Keenable");const r=api.publicShortlist([o],{},now,"historical snapshot (fetch failed)");
+ assert.match(r.text,/fetch failed/);assert.match(r.text,/account not verified/);
+ for(const t of [NaN,Infinity,1e20])assert.equal(api.publicShortlist([o],{},t).count,0);
+});
+test("shortlist respects sort and source evidence fields",()=>{
+ const a={...valued("Inference.net"),notes:"One\nTwo"},b=valued("Keenable");
+ const r=api.publicShortlist([b,a],{sort:"value"},now);
+ assert.equal(r.count,2);assert.ok(r.text.indexOf("1. Inference.net")<r.text.indexOf("2. Keenable"));
+ assert.match(r.text,/Conditions: One Two/);assert.match(r.text,/Evidence date: 2026-12-28/);
+});
+test("DOM filtered public shortlist updates, hides, and clears when no match",async()=>{
+ const h=harness({initial:live,body:live,now:liveNow});await api.mount(h.win);
+ const show=h.ids["prepare-shortlist"],area=h.ids["shortlist-text"],result=h.ids["shortlist-result"],cat=h.ids["filter-category"],card=h.ids["filter-card"];
+ assert.equal(result.hidden,true);show.events.click();assert.equal(result.hidden,false);assert.match(area.value,/fetched public catalogue/);
+ assert.ok(!area.value.includes("Rainproxy"));assert.ok(!area.value.includes("account details intentionally"));
+ cat.value="search-api";cat.events.change();card.value="not_required";card.events.change();assert.equal(h.ids["shortlist-count"].textContent,api.publicShortlist(live.offers,{category:"search-api",card:"not_required"},liveNow).count+" public shortlist record(s) · not claimed.");
+ assert.match(area.value,/Keenable/);assert.match(area.value,/You.com/);assert.match(area.value,/Parallel/);assert.ok(!/^\d+\. Exa —/m.test(area.value));
+ h.ids["filter-status"].value="dead";h.ids["filter-status"].events.change();assert.match(h.ids["shortlist-count"].textContent,/0 public shortlist/);assert.ok(!area.value.includes("Keenable"));
+ show.events.click();assert.equal(result.hidden,true);
+});
+test("DOM fallback accurately marks shortlist provenance",async()=>{
+ const h=harness({initial:valueFixture,offline:true});await api.mount(h.win);h.ids["prepare-shortlist"].events.click();
+ assert.match(h.ids["shortlist-text"].value,/fetch or validation failed/);assert.match(h.ids["shortlist-count"].textContent,/4 public shortlist/);
 });

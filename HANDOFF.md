@@ -137,3 +137,11 @@
 - Real test collision for same provider and different campaign fixed;
   204 passing tests. WisGate expired despite Available headline; other
   negative checks documented in docs/DOT-20261228-011.md.
+
+## 2026-12-28: Dot — public shortlist export
+
+- DOT-012 (Dot, OpenAI personal AI assistant), base 239960f.
+- A local text shortlist for selected public official terms, >=$100, recent and
+  still pending; explicit source provenance, conditions and deadlines, no
+  private/historical or automatic claim action. Actual 24 records unchanged.
+- 210 local cases. See docs/DOT-20261228-012.md.

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "protocols": [
+    {
+      "provider": "Inference.net",
+      "name": "Open-source AI compute grant",
+      "record_sha256": "dd31bf58c8e36327eb4bd86271c5d05792923fcf827103118ce9aeb19df08eb1",
+      "level": "codex_guide",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://docs.inference.net/tools/codex",
+      "scope": "Direct Codex guide for API project key and paid plan; base https://api.inference.net/d/codex/v1 or /v1, Responses, DeepSeek V4.1 Flash example; disable server-side web search. Grant key/model and full tool loop untested."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "Researcher Access Program",
+      "record_sha256": "b201fcf628300b87a02c6f0f19bcae37d2db606346dc5c7a1ae67e31fd6b8048",
+      "level": "native_responses",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "scope": "First-party API Responses documentation. Award and API account model access not verified; not a ChatGPT/Codex subscription or automatic grant."
+    },
+    {
+      "provider": "Sail Research",
+      "name": "Sail for Startups shared inference and compute credits",
+      "record_sha256": "9dee2e4f053635c1b54de92fa80d1172a8109acc0cef53622eef52198b00d8cc",
+      "level": "responses_endpoint",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://docs.sailresearch.com/api-reference/responses-api/create-a-response",
+      "scope": "Foreground Responses SSE documented at https://api.sailresearch.com/v1; Flex requires background or Batch. Sailbox remote Codex is separate from inference provider. No direct Codex provider guide or client run established."
+    },
+    {
+      "provider": "Requesty",
+      "name": "Startup AI model gateway grant",
+      "record_sha256": "8bd1a528a2bd69f7ac7d919e9ce0e71b88e646f8c244b5b53c92af05e99a9f03",
+      "level": "codex_guide",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://docs.requesty.ai/integrations/openai-codex",
+      "scope": "Provider guide uses Responses router at https://router.requesty.ai/v1 and disables reasoning summaries. Do not replace native OpenAI auth; use an isolated authorized profile. Model routing/fallback, actual grant key/model and tool loop untested."
+    },
+    {
+      "provider": "Runware",
+      "name": "Startup initial model API credits",
+      "record_sha256": "7190bcf0857288132a5decd47572a42fb0d7391287d771af6ee5950db82ec5cd",
+      "level": "responses_endpoint",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://runware.ai/docs/tools/compatible-apis",
+      "scope": "OpenAI Responses endpoint documented at https://api.runware.ai/v1; model AIR IDs, original Astra openai:gpt@6-astra docs. Responses pass-through only listed models; GPT-6.3 Astra public landing says coming soon. Grant key availability and actual Codex tool loop unknown."
+    },
+    {
+      "provider": "OpenRouter",
+      "name": "Startup inference credits with partner referral",
+      "record_sha256": "10a042cac7e27ec76c59c48b6a5c537314d9f7f4083d18b7bbcaf1885d49abab",
+      "level": "codex_guide",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://www.openrouter.ai/docs/cookbook/coding-agents/codex-desktop",
+      "scope": "Provider documents Codex CLI/Desktop shared config, Responses at https://openrouter.ai/api/v1. Original Astra catalog ID openai/gpt-6-astra; model metadata warning or selected provider restrictions possible. Actual grant key/model and tool loop untested."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "API daily tokens for eligible shared traffic",
+      "record_sha256": "e2977bc10c4b7e93cd2b0f7a992c2a6401b1652ecce318bb8e7ff0a00d218889",
+      "level": "native_responses",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "scope": "First-party API Responses; sharing program model eligibility checked separately, original Astra only as listed, eligible account/positive balance/consent required. No private data; no opt-in or account test."
+    }
+  ]
+}

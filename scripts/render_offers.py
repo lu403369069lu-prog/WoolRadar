@@ -4,6 +4,7 @@ import argparse,html,json,re
 from pathlib import Path
 from screen_public_applicants import screen
 from report_offer_health import dt
+from public_protocols import snapshot as protocol_snapshot
 
 def esc(x):return html.escape(str(x),quote=True)
 SOURCE={"first_hand":"First-hand test / 历史实测","account_decision":"Account or decision record / 账户或决定","official_terms":"Official terms / 官方条款","unverified":"Unverified / 待核"}
@@ -40,7 +41,7 @@ def applicant_snapshot(base_raw,registry_raw,data):
     report=screen(base_raw,registry_raw,dt(data["generated_at"]+"T00:00:00Z"))
     fields=("provider","name","record_sha256","applicant_route","public_condition")
     return {"schema_version":1,"routes":[{k:o[k] for k in fields} for o in report["records"] if o["applicant_route"]!="unreviewed_or_changed"]}
-def update(text,data,applicants=None):
+def update(text,data,applicants=None,protocols=None):
     cards,snapshot=render(data)
     for tag,content in (("offers-start",cards),("snapshot-start",snapshot)):
         end=tag.replace("start","end");pattern=r"(<!-- "+tag+r" -->).*?(<!-- "+end+r" -->)" if tag.startswith("offers") else r'(<script type="application/json" id="snapshot">).*?(</script>)'
@@ -48,6 +49,9 @@ def update(text,data,applicants=None):
     if applicants is not None:
         payload=json.dumps(applicants,ensure_ascii=False,indent=2).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
         text,n=re.subn(r'(<script type="application/json" id="applicant-snapshot">).*?(</script>)',lambda m:m[1]+"\n"+payload+"\n"+m[2],text,count=1,flags=re.S);assert n==1
+    if protocols is not None:
+        payload=json.dumps(protocols,ensure_ascii=False,indent=2).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
+        text,n=re.subn(r'(<script type="application/json" id="protocol-snapshot">).*?(</script>)',lambda m:m[1]+"\n"+payload+"\n"+m[2],text,count=1,flags=re.S);assert n==1
     text,n=re.subn(r'(<time id="snapshot-date">).*?(</time>)',lambda m:m[1]+esc(data["generated_at"])+m[2],text,count=1);assert n==1
     return text
 def main():
@@ -55,9 +59,10 @@ def main():
     root=Path(__file__).resolve().parents[1]
     raw=(root/"offers.json").read_bytes();data=json.loads(raw)
     applicants=applicant_snapshot(raw,(root/"scripts/public-applicant-routes.json").read_bytes(),data)
-    index=root/"index.html";old=index.read_text();new=update(old,data,applicants)
+    protocols=protocol_snapshot(data,(root/"scripts/public-protocols.json").read_bytes())
+    index=root/"index.html";old=index.read_text();new=update(old,data,applicants,protocols)
     if a.check:
         if new!=old:raise SystemExit("ERROR: static fallback or snapshot drift; run scripts/render_offers.py")
-        print("PASS: static fallback, embedded catalogue and applicant registry match reviewed sources")
+        print("PASS: static fallback, embedded catalogue, applicant and protocol registries match reviewed sources")
     else:index.write_text(new)
 if __name__=="__main__":main()

@@ -181,3 +181,14 @@
   expired and unvalued records. Never individual eligibility/approval.
 - Existing daily validation prints the screening report; no new schedule,
   external account action or public page asset change.
+
+## 2026-12-28: Dot — public applicant route screen in the catalogue
+
+- DOT-017 (Dot, OpenAI personal AI assistant), base 0678d50.
+- New applicant filter exposes the exact reviewed public route registry;
+  the personal group includes ordinary account and explicitly independent
+  project/research paths, not existing subscription, startup or unknown.
+  Live changes invalidate matched records, stale/expired/private excluded.
+- Existing offers.json and registry unchanged; static build pins the
+  applicant snapshot. Export and filter combinations tested; no account
+  claim or eligibility assumption.

@@ -2,6 +2,8 @@
 """Dot: synchronize static fallback and JSON snapshot without external access."""
 import argparse,html,json,re
 from pathlib import Path
+from screen_public_applicants import screen
+from report_offer_health import dt
 
 def esc(x):return html.escape(str(x),quote=True)
 SOURCE={"first_hand":"First-hand test / 历史实测","account_decision":"Account or decision record / 账户或决定","official_terms":"Official terms / 官方条款","unverified":"Unverified / 待核"}
@@ -33,20 +35,29 @@ def render(data):
     # prevent escaping the raw script-text container, even with hostile values
     snapshot=json.dumps(data,ensure_ascii=False,indent=2).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
     return "\n".join(cards),snapshot
-def update(text,data):
+def applicant_snapshot(base_raw,registry_raw,data):
+    # Deterministic build day only; browser re-evaluates actual time and exact live record.
+    report=screen(base_raw,registry_raw,dt(data["generated_at"]+"T00:00:00Z"))
+    fields=("provider","name","record_sha256","applicant_route","public_condition")
+    return {"schema_version":1,"routes":[{k:o[k] for k in fields} for o in report["records"] if o["applicant_route"]!="unreviewed_or_changed"]}
+def update(text,data,applicants=None):
     cards,snapshot=render(data)
     for tag,content in (("offers-start",cards),("snapshot-start",snapshot)):
         end=tag.replace("start","end");pattern=r"(<!-- "+tag+r" -->).*?(<!-- "+end+r" -->)" if tag.startswith("offers") else r'(<script type="application/json" id="snapshot">).*?(</script>)'
         text,n=re.subn(pattern,lambda m:m[1]+"\n"+content+"\n"+m[2],text,count=1,flags=re.S);assert n==1,tag
+    if applicants is not None:
+        payload=json.dumps(applicants,ensure_ascii=False,indent=2).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
+        text,n=re.subn(r'(<script type="application/json" id="applicant-snapshot">).*?(</script>)',lambda m:m[1]+"\n"+payload+"\n"+m[2],text,count=1,flags=re.S);assert n==1
     text,n=re.subn(r'(<time id="snapshot-date">).*?(</time>)',lambda m:m[1]+esc(data["generated_at"])+m[2],text,count=1);assert n==1
     return text
 def main():
     p=argparse.ArgumentParser();p.add_argument("--check",action="store_true");a=p.parse_args()
     root=Path(__file__).resolve().parents[1]
-    data=json.loads((root/"offers.json").read_text())
-    index=root/"index.html";old=index.read_text();new=update(old,data)
+    raw=(root/"offers.json").read_bytes();data=json.loads(raw)
+    applicants=applicant_snapshot(raw,(root/"scripts/public-applicant-routes.json").read_bytes(),data)
+    index=root/"index.html";old=index.read_text();new=update(old,data,applicants)
     if a.check:
         if new!=old:raise SystemExit("ERROR: static fallback or snapshot drift; run scripts/render_offers.py")
-        print("PASS: static fallback and embedded snapshot match offers.json")
+        print("PASS: static fallback, embedded catalogue and applicant registry match reviewed sources")
     else:index.write_text(new)
 if __name__=="__main__":main()

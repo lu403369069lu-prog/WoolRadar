@@ -1,5 +1,6 @@
-import copy, hashlib, json, pathlib, subprocess, sys, tempfile, unittest
+import copy, hashlib, json, pathlib, re, subprocess, sys, tempfile, unittest
 from screen_public_applicants import screen
+from render_offers import applicant_snapshot, update
 from report_offer_health import dt
 from review_existing_offers import record_hash
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -58,4 +59,25 @@ class TestScreen(unittest.TestCase):
    q=subprocess.run(cmd,capture_output=True);self.assertEqual(q.returncode,0,q.stderr);self.assertEqual(lookup(json.loads(q.stdout))['applicant_route'],'ordinary_account')
    self.assertEqual(p.read_bytes(),BASE);self.assertEqual(w.read_bytes(),b(reg([row()])))
    w.write_text('{}');q=subprocess.run(cmd,capture_output=True);self.assertEqual(q.returncode,1);self.assertNotIn(b'Traceback',q.stderr)
+
+
+class TestEmbeddedApplicant(unittest.TestCase):
+ def test_exact_pin_in_embedded_snapshot(self):
+  out=applicant_snapshot(BASE,b(reg([row()])),DATA)
+  self.assertEqual(out,{"schema_version":1,"routes":[row()]})
+ def test_changed_record_does_not_render_known_route(self):
+  d=copy.deepcopy(DATA);next(x for x in d["offers"] if x["provider"]=="Keenable")["notes"]+=" changed"
+  self.assertEqual(applicant_snapshot(b(d),b(reg([row()])),d)["routes"],[])
+ def test_empty_registry_valid_for_old_catalogue(self):
+  self.assertEqual(applicant_snapshot(BASE,b(reg()),DATA),{"schema_version":1,"routes":[]})
+ def test_private_registry_rejected(self):
+  with self.assertRaises(ValueError):applicant_snapshot(BASE,b(reg([row("apikey.casa")])),DATA)
+ def test_embedded_script_escaping_preserves_condition(self):
+  r=row();r["public_condition"]="</script><script>alert('x')</script>&"
+  payload=applicant_snapshot(BASE,b(reg([r])),DATA)
+  html=(ROOT/"index.html").read_text()
+  result=update(html,DATA,payload)
+  raw=re.search(r'<script type="application/json" id="applicant-snapshot">(.*?)</script>',result,re.S).group(1)
+  self.assertEqual(json.loads(raw),payload)
+  self.assertNotIn("</script><script>",raw)
 if __name__=='__main__':unittest.main(verbosity=2)

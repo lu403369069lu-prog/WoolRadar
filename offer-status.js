@@ -8,6 +8,8 @@
   const VALUE_BASIS={direct_credit:"Advertised credit",price_equivalent:"Usage equivalent",reviewed_credit:"Credit subject to approval",reviewed_maximum:"Approval-based maximum",subscription_value:"Subscription value",typical_lower_reference:"Typical award lower reference"};
   const ROUTES={"signup":"New signup","account_verification":"Signup + verification","business_email":"Eligible business email","existing_subscription":"Existing eligible subscription","reviewed_project":"Project review","reviewed_application":"Application review","reviewed_startup":"Startup review","reviewed_research":"Research proposal & eligibility","backed_startup":"VC / accelerator backing"};
   const CARDS={"not_required":"No card in published terms","required":"Card required by terms","conditional":"Card depends on conditions","unknown":"Card requirement unconfirmed"};
+  const APPLICANT={ordinary_account:"Ordinary account",existing_subscription:"Eligible existing subscription",individual_project_explicit:"Explicit independent project",independent_research_explicit:"Explicit independent research",open_source_maintainer_or_project:"OSS project or maintainer",team_project_solo_unknown:"Team; solo unclear",startup_required:"Startup required",investor_backing_required:"Qualifying investor backing",business_email_required:"Business email required",institutional_research_required:"Research affiliation required",application_eligibility_unclear:"Application eligibility unclear",unreviewed_or_changed:"Route unreviewed or changed"};
+  const PERSONAL=new Set(["ordinary_account","individual_project_explicit","independent_research_explicit"]);
   const CLAIM=["claim_route","card_requirement"];
   const VALUE=["value_usd","value_basis"];
   const BASIC = ["name","provider","amount","status","expires_at","evidence","evidence_url","notes"];
@@ -63,7 +65,38 @@
     const type=o.source_type==="official_terms"?"Official terms read; not claimed":o.status==="verified"?"Historical first-hand test; not a current guarantee":"Evidence recorded; not confirmed";
     return {kind:"recent",age,label:type+" · "+age+" day(s) ago"};
   }
-  function matches(o,state,filters,now){
+  function publicApplicant(o,now){
+    return !!o&&o.status==="pending"&&o.source_type==="official_terms"&&o.source_access==="public_source"&&cleanURL(o.evidence_url)&&knownValue(o)&&o.value_usd>=100&&effective(o,now).status==="pending"&&freshness(o,effective(o,now),now).kind==="recent";
+  }
+  function sameRecord(a,b){
+    if(!a||!b)return false;
+    const keys=Object.keys(a);
+    return keys.length===Object.keys(b).length&&keys.every(k=>own(b,k)&&Object.is(a[k],b[k]));
+  }
+  // CI builds the route snapshot only from exact reviewed record hashes.
+  // Runtime compares against the validated embedded catalogue, not name alone.
+  function applicantIndex(snapshot,baseline){
+    const out=new Map();
+    if(!snapshot||Object.keys(snapshot).sort().join(",")!=="routes,schema_version"||snapshot.schema_version!==1||!Array.isArray(snapshot.routes)||snapshot.routes.length>500||!Array.isArray(baseline))return out;
+    const original=new Map(baseline.map(o=>[key(o),o]));
+    for(const r of snapshot.routes){
+      if(!r||Object.keys(r).sort().join(",")!=="applicant_route,name,provider,public_condition,record_sha256"||![r.provider,r.name,r.public_condition].every(x=>typeof x==="string"&&x.trim())||!own(APPLICANT,r.applicant_route)||r.applicant_route==="unreviewed_or_changed"||typeof r.record_sha256!=="string"||!/^[a-f0-9]{64}$/.test(r.record_sha256))return new Map();
+      const k=key(r),o=original.get(k);
+      if(out.has(k)||!o||o.status!=="pending"||o.source_type!=="official_terms"||o.source_access!=="public_source"||!knownValue(o)||o.value_usd<100)return new Map();
+      out.set(k,{record:{...o},route:r.applicant_route,condition:r.public_condition});
+    }
+    return out;
+  }
+  function applicantInfo(o,now,index){
+    if(!publicApplicant(o,now))return null;
+    const r=index instanceof Map?index.get(key(o)):undefined;
+    return r&&sameRecord(o,r.record)?{route:r.route,condition:r.condition}:{route:"unreviewed_or_changed",condition:"Recheck current public terms before classification."};
+  }
+  function applicantLabel(o,now,index){
+    const r=applicantInfo(o,now,index);
+    return r?"Applicant: "+APPLICANT[r.route]+" · "+r.condition+" · individual eligibility not established":"Applicant: outside current public screen";
+  }
+  function matches(o,state,filters,now,applicants){
     const q=(filters.q||"").trim().normalize("NFC").toLowerCase();
     if(q&&![o.name,o.provider,o.amount,SOURCES[o.source_type],CATEGORY[o.category]].some(x=>x&&x.normalize("NFC").toLowerCase().includes(q)))return false;
     if(filters.status&&filters.status!==state.status)return false;
@@ -73,6 +106,7 @@
     if(filters.value){const min=Number(filters.value);if(!Number.isFinite(min)||min<=0||!knownValue(o)||state.status==="dead"||o.value_usd<min)return false;}
     if(filters.basis&&(!knownValue(o)||state.status==="dead"||o.value_basis!==filters.basis))return false;
     if(filters.route&&(state.status==="dead"||o.claim_route!==filters.route))return false;
+    if(filters.applicant){const a=applicantInfo(o,now,applicants);if(!a||(filters.applicant==="personal"?!PERSONAL.has(a.route):a.route!==filters.applicant))return false;}
     if(filters.card&&(state.status==="dead"||(o.card_requirement??"unknown")!==filters.card))return false;
     if(filters.expiry==="known"&&state.end===null)return false;
     if(filters.expiry==="unknown"&&state.end!==null)return false;
@@ -100,17 +134,18 @@
   }
   // Deliberately narrower than the visual list; no private or account-held
   // records go into a shareable shortlist. Browser never posts or stores it.
-  function publicShortlist(offers,filters={},now=Date.now(),snapshotMode="catalogue snapshot"){
+  function publicShortlist(offers,filters={},now=Date.now(),snapshotMode="catalogue snapshot",applicants){
     if(!Array.isArray(offers)||!Number.isFinite(now)||!Number.isFinite(new Date(now).valueOf()))return {count:0,text:"No shortlist: catalogue or clock unavailable."};
     const picked=offers.filter(o=>{
       if(!o||!["name","provider","amount","notes"].every(k=>typeof o[k]==="string"&&o[k].trim())||!own(CATEGORY,o.category)||o.status!=="pending"||o.source_type!=="official_terms"||o.source_access!=="public_source"||!cleanURL(o.evidence_url)||!knownValue(o)||o.value_usd<100)return false;
       const state=effective(o,now);
-      return state.status==="pending"&&freshness(o,state,now).kind==="recent"&&matches(o,state,filters,now);
+      return state.status==="pending"&&freshness(o,state,now).kind==="recent"&&matches(o,state,filters,now,applicants);
     }).sort((a,b)=>compareOffers(a,b,filters.sort,now));
     const line=v=>String(v??"unknown").replace(/[\r\n\t]+/g," ").trim();
     const header=["WoolRadar public-source shortlist","As of "+new Date(now).toISOString()+" · "+line(snapshotMode),"Public terms only; these entries have not been claimed or confirmed usable. No cash/guaranteed funding or individual eligibility implied. Verify terms before acting; do not submit an application, sign up or pay from this list automatically.","Only filtered recent official records with reviewed nominal value >= US$100. "+picked.length+" record(s)."];
     for(const [i,o] of picked.entries()){
       header.push("",(i+1)+". "+line(o.provider)+" — "+line(o.name),"   Benefit: "+line(o.amount),"   Value: "+valueLabel(o),"   Type: "+CATEGORY[o.category],"   Route: "+claimLabel(o),"   Deadline: "+expiryLabel(o),"   Evidence date: "+line(o.evidence_date),"   Source: "+o.evidence_url);
+      if(applicants instanceof Map)header.push("   "+applicantLabel(o,now,applicants));
       if(o.deadline_source&&o.deadline_source!==o.evidence_url&&cleanURL(o.deadline_source))header.push("   Deadline source: "+o.deadline_source);
       header.push("   Conditions: "+line(o.notes),"   Status: official terms read; account not verified.");
     }
@@ -128,19 +163,23 @@
     if(o.deadline_source){const a=doc.createElement("a");a.href=o.deadline_source;a.textContent=" official deadline source";exp.append(a);}
     p("evidence","Evidence: "+o.evidence);
     const notes=p("meta",o.notes+" ");const a=doc.createElement("a");a.href=o.evidence_url;a.textContent="source / reference";notes.append(a);
+    const applicant=p("meta applicant-route","");
     const age=p("meta evidence-age","");
     const reason=p("meta derived-reason","");
-    return {o,el,badge,reason,age};
+    return {o,el,badge,reason,age,applicant};
   }
   async function mount(win){
     const doc=win.document,list=doc.getElementById("offers"),source=doc.getElementById("source-status"),controls=doc.getElementById("filters"),count=doc.getElementById("result-count"),initial=doc.getElementById("snapshot");
     if(!list||!source||!controls||!count||!initial)return;
     let data;try{data=JSON.parse(initial.textContent);}catch{return;}
     if(!validate(data,win.Date.now()))return;
-    const originals=data.offers,baselineDate=data.generated_at;let records=[],timer,observed=win.Date.now(),snapshotMode="historical snapshot dated "+baselineDate;
+    const originals=data.offers,baselineDate=data.generated_at;
+    let applicants=new Map();const applicantSnapshot=doc.getElementById("applicant-snapshot");
+    if(applicantSnapshot)try{applicants=applicantIndex(JSON.parse(applicantSnapshot.textContent),originals);}catch{}
+    let records=[],timer,observed=win.Date.now(),snapshotMode="historical snapshot dated "+baselineDate;
     const shortlist=doc.getElementById("shortlist"),prepare=doc.getElementById("prepare-shortlist"),shortResult=doc.getElementById("shortlist-result"),shortCount=doc.getElementById("shortlist-count"),shortText=doc.getElementById("shortlist-text");
     const canShortlist=!!(shortlist&&prepare&&shortResult&&shortCount&&shortText);let showShortlist=false;
-    const fields=["q","status","source","category","expiry","freshness","value","basis","route","card","sort"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
+    const fields=["q","status","source","category","expiry","freshness","value","basis","route","card","applicant","sort"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
     const readFilters=()=>Object.fromEntries(fields.map(([k,el])=>[k,el.value]));
     function refresh(){
       if(timer!==undefined)win.clearTimeout(timer);
@@ -152,12 +191,13 @@
         const state=effective(item.o,observed);
         item.badge.className="badge "+state.status;item.badge.textContent=state.label;item.reason.textContent=state.reason;
         const fresh=freshness(item.o,state,observed);item.age.textContent=fresh.label;item.age.className="meta evidence-age "+(fresh.kind==="recheck"?"needs-recheck":"");
-        item.el.hidden=!matches(item.o,state,f,observed);if(!item.el.hidden)visible++;
+        item.applicant.textContent=applicantLabel(item.o,observed,applicants);
+        item.el.hidden=!matches(item.o,state,f,observed,applicants);if(!item.el.hidden)visible++;
         if(Number.isFinite(state.end)&&state.end>observed)wait=Math.min(wait,state.end-observed);
       }
       count.textContent=visible+" of "+records.length+" records · Filtered records remain in history.";
       if(canShortlist&&showShortlist){
-        const out=publicShortlist(records.map(x=>x.o),f,observed,snapshotMode);
+        const out=publicShortlist(records.map(x=>x.o),f,observed,snapshotMode,applicants);
         shortCount.textContent=out.count+" public shortlist record(s) · not claimed.";
         if(shortText.value!==out.text)shortText.value=out.text;
       }
@@ -185,7 +225,7 @@
       snapshotMode="fetched public catalogue dated "+latest.generated_at;source.textContent="Fetched records dated "+latest.generated_at+"; no new account check.";render(latest);
     }catch{snapshotMode="historical snapshot "+baselineDate+" (fetch or validation failed)";source.textContent="Historical snapshot dated "+baselineDate+"; fetch or validation failed. Current availability not checked.";refresh();}
   }
-  const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,publicShortlist,compareOffers,expiryLabel,deadline,mount};
+  const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,applicantIndex,applicantInfo,applicantLabel,publicShortlist,compareOffers,expiryLabel,deadline,mount};
   if(typeof module==="object"&&module.exports)module.exports=api;
   else if(root&&root.document){root.WoolOfferStatus=api;mount(root);}
 })(typeof window!=="undefined"?window:globalThis);

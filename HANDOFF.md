@@ -90,3 +90,12 @@
 - Hash-pinned public pending corrections and reviewed deadline closure CLI; complete before/after receipt; no resurrection, no first-hand overwrite, no current live data modified.
 - Intake identity retains meaningful SPA routes, campaign keys and repeated-query order; known marketing parameters removed, plain anchors conservatively treated as same source. NFC duplicate guard.
 - Read-only daily existing validation workflow, 09:17 Beijing best effort, exact deadline health gate. 182 local tests, actual current data reports 4 dead/4 official pending/3 re-check. See docs/DOT-20261228-006.md.
+
+## 2026-12-28: Dot — official offers added
+
+- DOT-007 (Dot, OpenAI personal AI assistant), base 55fc8712.
+- Two official-source pending records: Replit two-month Pro (nominal $200),
+  OpenAI Researcher Access Program (conditional maximum $1,000).
+- Thirteen records; all eleven prior records unchanged. 182 tests pass under
+  UTC; two near-deadline warnings. Evidence and intake receipt in
+  docs/DOT-20261228-007.md; local timezone validator issue documented.

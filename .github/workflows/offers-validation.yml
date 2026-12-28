@@ -31,6 +31,17 @@ on:
       - 'scripts/stage_applicant_reviews.py'
       - 'scripts/test_stage_applicant_reviews.py'
       - 'scripts/public-applicant-routes.json'
+      - 'scripts/public-protocols.json'
+      - 'scripts/public_protocols.py'
+      - 'scripts/test_public_protocols.py'
+      - 'scripts/fixtures/protocol-20261228.json'
+      - 'scripts/public-value-formulas.json'
+      - 'scripts/value_formula_audit.py'
+      - 'scripts/test_value_formula_audit.py'
+      - 'scripts/fixtures/value-formula-20261228.json'
+      - 'docs/DOT-*-intake.json'
+      - 'docs/DOT-*-applicant-review.json'
+      - 'docs/DOT-*-terms-receipt.json'
       - 'scripts/public-source-watch.json'
       - 'scripts/fixtures/offer-value-20261228.json'
       - 'scripts/fixtures/offer-health-20261228.json'
@@ -65,6 +76,17 @@ on:
       - 'scripts/stage_applicant_reviews.py'
       - 'scripts/test_stage_applicant_reviews.py'
       - 'scripts/public-applicant-routes.json'
+      - 'scripts/public-protocols.json'
+      - 'scripts/public_protocols.py'
+      - 'scripts/test_public_protocols.py'
+      - 'scripts/fixtures/protocol-20261228.json'
+      - 'scripts/public-value-formulas.json'
+      - 'scripts/value_formula_audit.py'
+      - 'scripts/test_value_formula_audit.py'
+      - 'scripts/fixtures/value-formula-20261228.json'
+      - 'docs/DOT-*-intake.json'
+      - 'docs/DOT-*-applicant-review.json'
+      - 'docs/DOT-*-terms-receipt.json'
       - 'scripts/public-source-watch.json'
       - 'scripts/fixtures/offer-value-20261228.json'
       - 'scripts/fixtures/offer-health-20261228.json'
@@ -124,6 +146,12 @@ jobs:
 
       - name: Nominal value regression
         run: python3 scripts/test_value_offers.py
+
+      - name: Public value formula regression
+        run: python3 scripts/test_value_formula_audit.py
+
+      - name: Audit price equivalents as separate scenarios, never cash
+        run: python3 scripts/value_formula_audit.py offers.json --registry scripts/public-value-formulas.json --as-of "$(date -u +%F)"
 
       - name: UTC catalogue day boundary regression
         run: python3 scripts/test_utc_catalogue.py

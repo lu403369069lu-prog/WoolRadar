@@ -1,0 +1,240 @@
+{
+  "data": {
+    "fail_closed_rule": "An offer is only marked verified when there is first-hand evidence (account state or checkout) behind it. Vendor marketing claims alone stay 'pending'. Expired or disproven offers are marked 'dead', never silently dropped.",
+    "generated_at": "2026-12-28",
+    "offers": [
+      {
+        "provider": "Keenable",
+        "name": "Monthly search and fetch API allowance",
+        "amount": "100,000 requests per month ($400 equivalent at standard pricing)",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official billing and cost-at-volume docs describe standard monthly 100,000 requests at $4/1,000; 1,000/month if disposable or privacy email domain with no saved card.",
+        "evidence_url": "https://docs.keenable.ai/credits",
+        "notes": "Normal email and API key; no payment method required for standard free tier; organization-shared allowance, resets monthly. Some accounts may have lower allowance. Not an LLM inference credit. Account and region eligibility not tested. The current official cost guide specifies 1,000 requests/month if a disposable or privacy email domain was used and no card is saved (= $4/month at the same rate, below $100). Ordinary 100,000 allowance is not universal; do not add a card just to change the grant.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "search-api",
+        "deadline_at": null,
+        "deadline_source": null,
+        "value_usd": 400,
+        "value_basis": "price_equivalent",
+        "claim_route": "signup",
+        "card_requirement": "not_required"
+      },
+      {
+        "provider": "Massive",
+        "name": "Startup web-data bandwidth program",
+        "amount": "Up to 1 TB/month for 3 months (up to $3,200/month nominal usage equivalent)",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official startup page names bootstrapped founders, indie hackers and self-funded teams with a real product/prototype alongside backed startups. Grant is up to 1 TB/month of residential Web Access for three months.",
+        "evidence_url": "https://www.joinmassive.com/massive-for-startups",
+        "notes": "Genuine early-stage product or prototype for public web data, actual eligibility evidence and provider review; backed routes require proof. No card or automatic paid conversion per program; production access has separate identity/use-case and compliance checks. Public data collection only with authorization, respect site terms, rate limits, applicable law and privacy. No account/verification evasion or prohibited destinations. Separate render/search access not included by default. 1,000 GB times provider advertised enterprise starting $3.20/GB gives $3,200 monthly equivalent at full use, not cash/credit or guaranteed usage. No fixed application deadline. The linked bootstrapped public form requires company name, website URL, email, funding declaration, MRR bracket and actual product proof/use-case description. Small grants/angel funding are permitted; over $50k MRR ineligible on that route. No company-domain email or incorporation field explicitly shown, but individual legal eligibility and region remain unconfirmed.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "residential-ip",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_startup",
+        "card_requirement": "not_required",
+        "value_usd": 3200,
+        "value_basis": "price_equivalent"
+      },
+      {
+        "provider": "Firecrawl",
+        "name": "Founding 100 ambassador initial activity grant",
+        "amount": "250,000 credits initial 6 months; up to 500K–1M/year conditional on ongoing activity",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official Dec 14 announcement and applications-open program page: initial 250K distributed monthly while active, cohort review, continued benefits depend on participation.",
+        "evidence_url": "https://www.firecrawl.dev/ambassadors",
+        "notes": "100 founding spots total in waves. Firecrawl account email, X/GitHub/portfolio, city, genuine content/project plan. No minimum follower count. Monthly continued credit requires 2 regular posts/demos OR 3 short posts OR 1 community event; own voice and disclosure of ambassador status where required. Do not post without authorization. First 250K units at lowest published noncustom annual Scale rate ($599/1M credits) yields $149.75 usage equivalent, not a cash or subscription grant; renewal/upgrades not counted. Specific card, region, monthly expiration unknown. Program launch Q1, no fixed application cutoff published. Paid overages have separate settings; avoid paid conversion.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "search-api",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_application",
+        "card_requirement": "unknown",
+        "value_usd": 149.75,
+        "value_basis": "price_equivalent"
+      },
+      {
+        "provider": "OpenAI",
+        "name": "API daily tokens for eligible shared traffic",
+        "amount": "Launch/Grow up to 1M flagship + 10M lower-group tokens/day; Build 250K + 2.5M/day",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official help article updated Dec 20 lists eligible accounts and included models, including gpt-6-astra; token limits by organization tier only for opted-in traffic; not a credit balance.",
+        "evidence_url": "https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai",
+        "notes": "Only if the API organization Data Controls page explicitly shows eligibility; owner consent to sharing traffic for model improvement/training and positive balance required. Enterprise/ZDR may be ineligible. Use only project-scoped authorized public/synthetic data; never sensitive, proprietary, personal or private engineering data. No new payment or data-sharing opt-in without explicit authorization. Original gpt-6-astra is listed; do not assume GPT-6.2/6.3 Astra covered. Input/output share group quota; tool use/training/evals excluded; crossing request can be fully billed at standard rates. Launch/Grow 1M/day × 30 days × $10/M standard uncached short Astra input = $300 usage scenario, not credited amount, not guaranteed usage; Build same scenario $75 (below $100), cached input lower and output higher. Daily quota is not cash, not ChatGPT/Codex subscription. No fixed end; provider says 30-day termination notice. Positive balance not proof of no-card; actual account tier, eligibility and region not tested.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "model-api",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "eligible_account_opt_in",
+        "card_requirement": "unknown",
+        "value_usd": 300,
+        "value_basis": "price_equivalent"
+      },
+      {
+        "provider": "Byteful",
+        "name": "Bootstrapped registered-company public-web data award",
+        "amount": "250 GB/month for 3 months; $437.50/month nominal usage example",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official startup track: self-funded registered company/domain, no external investment/required revenue, new customer under five years old, 250 GB residential proxy data/month for three months.",
+        "evidence_url": "https://byteful.com/startup-program",
+        "notes": "Genuine registered company and domain, new customer, age under five years, no external funding or investment; company email, website, incorporation date and real proposed use case required. Product KYC required. No card to join; additional data purchase requires billing details. 250 GB × provider residential advertised starting $1.75/GB gives $437.50/month full-use price scenario, not a quote for 250 GB, not cash or balance, no later discount counted; no fixed application deadline. More generous backed tracks require separate qualification; no stacking. Only lawful, permitted public data collection with applicable terms, access limits and privacy respected. No authentication, account or geography restriction evasion. Individual legal eligibility not established.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "residential-ip",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_startup",
+        "card_requirement": "not_required",
+        "value_usd": 437.5,
+        "value_basis": "price_equivalent"
+      }
+    ],
+    "schema_version": 1,
+    "status_legend": {
+      "dead": "已失效 — expired, exhausted, or disproven by testing",
+      "pending": "待核实 — claimed or applied for, not yet confirmed usable",
+      "verified": "已实测 — historical first-hand evidence; not a current availability guarantee"
+    }
+  },
+  "registry": {
+    "schema_version": 1,
+    "formulas": [
+      {
+        "provider": "Keenable",
+        "name": "Monthly search and fetch API allowance",
+        "record_sha256": "25fc8a870bffc44e8a7dc83fa63a2ea02778b0d27d21c6bf06eadde08a94cf64",
+        "reviewed_on": "2026-12-28",
+        "quantity_unit": "requests",
+        "horizon": "monthly_reference",
+        "rate_source": "https://docs.keenable.ai/guides/cost-at-volume",
+        "term_source": "https://docs.keenable.ai/credits",
+        "scenario": {
+          "quantity": "100000",
+          "multiplier": "1",
+          "rate_usd": "4",
+          "rate_unit_count": "1000",
+          "value_usd": "400",
+          "condition": "Standard monthly org allowance at published rate, full use."
+        },
+        "alternatives": [
+          {
+            "quantity": "1000",
+            "multiplier": "1",
+            "rate_usd": "4",
+            "rate_unit_count": "1000",
+            "value_usd": "4",
+            "condition": "Disposable/privacy email domain without saved card; do not infer 100k."
+          }
+        ]
+      },
+      {
+        "provider": "Massive",
+        "name": "Startup web-data bandwidth program",
+        "record_sha256": "3951199e76b89908adbe2cebe37b4500f84db45dcb0b568c718c5b2f013ebd86",
+        "reviewed_on": "2026-12-28",
+        "quantity_unit": "GB",
+        "horizon": "monthly_reference",
+        "rate_source": "https://www.joinmassive.com/massive-for-startups",
+        "term_source": "https://www.joinmassive.com/massive-for-startups",
+        "scenario": {
+          "quantity": "1000",
+          "multiplier": "1",
+          "rate_usd": "3.2",
+          "rate_unit_count": "1",
+          "value_usd": "3200",
+          "condition": "Monthly full use of up to 1 TB (decimal 1,000 GB), three months; enterprise starting rate, not cash."
+        },
+        "alternatives": []
+      },
+      {
+        "provider": "Firecrawl",
+        "name": "Founding 100 ambassador initial activity grant",
+        "record_sha256": "3a89e1f196d6e57771af7035944cc87fd0dd82fe079eefc13a9e21807af2e6ab",
+        "reviewed_on": "2026-12-28",
+        "quantity_unit": "credits",
+        "horizon": "initial_six_month_term",
+        "rate_source": "https://www.firecrawl.dev/pricing",
+        "term_source": "https://www.firecrawl.dev/ambassadors",
+        "scenario": {
+          "quantity": "250000",
+          "multiplier": "1",
+          "rate_usd": "599",
+          "rate_unit_count": "1000000",
+          "value_usd": "149.75",
+          "condition": "Initial six-month grant delivered monthly only while active; annual Scale list unit-price reference, not subscription entitlement."
+        },
+        "alternatives": []
+      },
+      {
+        "provider": "OpenAI",
+        "name": "API daily tokens for eligible shared traffic",
+        "record_sha256": "e2977bc10c4b7e93cd2b0f7a992c2a6401b1652ecce318bb8e7ff0a00d218889",
+        "reviewed_on": "2026-12-28",
+        "quantity_unit": "standard uncached short input tokens/day",
+        "horizon": "30_day_reference",
+        "rate_source": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "term_source": "https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai",
+        "scenario": {
+          "quantity": "1000000",
+          "multiplier": "30",
+          "rate_usd": "10",
+          "rate_unit_count": "1000000",
+          "value_usd": "300",
+          "condition": "Launch/Grow eligible shared traffic, original Astra, all 30 days uncached standard short input, positive balance and consent; not guaranteed."
+        },
+        "alternatives": [
+          {
+            "quantity": "250000",
+            "multiplier": "30",
+            "rate_usd": "10",
+            "rate_unit_count": "1000000",
+            "value_usd": "75",
+            "condition": "Build eligible tier, same assumptions; below threshold."
+          },
+          {
+            "quantity": "1000000",
+            "multiplier": "30",
+            "rate_usd": "1",
+            "rate_unit_count": "1000000",
+            "value_usd": "30",
+            "condition": "Launch/Grow all cached input reference (not mix); below threshold."
+          }
+        ]
+      },
+      {
+        "provider": "Byteful",
+        "name": "Bootstrapped registered-company public-web data award",
+        "record_sha256": "a9a6551f9c1d018ce10adb557178fcc744d70956cf457c79ebcf6aed5c73698e",
+        "reviewed_on": "2026-12-28",
+        "quantity_unit": "GB",
+        "horizon": "monthly_reference",
+        "rate_source": "https://byteful.com/proxy-service/residential-proxies",
+        "term_source": "https://byteful.com/startup-program",
+        "scenario": {
+          "quantity": "250",
+          "multiplier": "1",
+          "rate_usd": "1.75",
+          "rate_unit_count": "1",
+          "value_usd": "437.5",
+          "condition": "Monthly full use, three-month bootstrapped award; starting advertised rate, not an exact 250GB quote."
+        },
+        "alternatives": []
+      }
+    ]
+  }
+}

@@ -254,3 +254,8 @@
   confirmation of terms, account eligibility or credit availability.
 - Actual two public documents returned HTTP 200; Devin bounded prefix hash.
   No raw response stored, no production data or page asset change.
+
+## 2026-12-28: Dot — public source-review exclusion panel
+- DOT-033 (see docs/DOT-20261228-033.md), base e86187e2da055d02a1d44b781ee0d0f2bd70f682.
+- Generator uses validated public hold registry, renders independent collapsed panel; current evidence links only, no historical application route links or account material. Candidate data and shortlist rules unchanged.
+- Tests: full offer validation suite, including new public hold rendering, XSS text escape, conflict and future recheck regressions. Final CI/deploy/live receipts recorded on isolated PR prior to release. No account action or production relay change.

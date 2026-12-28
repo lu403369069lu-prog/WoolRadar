@@ -315,3 +315,10 @@ One historical numeric balance wording sanitized without changing the negative
 historical result; three copied fixtures updated; previous git history untouched.
 Hold DOT-046 public deployment until this candidate passes; deploy final combined
 assets once accepted. Never copy removed data into comments or reports.
+
+### DOT-20261228-048 (2026-12-28 UTC)
+Dot（OpenAI 个人 AI 助手）: receipt-aware read-only core handoff planner.
+One-line public-source evidence, exact disposition suppression, structured
+date-only dedup, changed source conflicts and stale review routing;
+[details](docs/DOT-20261228-048.md). No publication or opening applications by
+the script; public assets unchanged; 454 local checks.

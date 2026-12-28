@@ -223,10 +223,10 @@
     }
     return {count:picked.length,text:header.join("\n")};
   }
-  function makeCard(doc,o){
+  function makeCard(doc,o,compact=false){
     const el=doc.createElement("article");el.className="offer";
     const h=doc.createElement("h2"),badge=doc.createElement("span");badge.className="badge";h.append(doc.createTextNode(o.name+" "),badge);el.append(h);
-    const p=(cls,text)=>{const n=doc.createElement("p");n.className=cls;n.textContent=text;el.append(n);return n;};
+    const p=(cls,text,parent=el)=>{const n=doc.createElement("p");n.className=cls;n.textContent=text;parent.append(n);return n;};
     p("meta",o.provider+" · "+o.amount+" · "+CATEGORY[o.category]);
     p("meta nominal-value",valueLabel(o));
     const period=p("meta value-period","");
@@ -234,13 +234,15 @@
     p("source-type","Source: "+SOURCES[o.source_type]+" · Evidence date: "+(o.evidence_date??"unknown")+" · "+ACCESS[o.source_access]);
     const exp=p("expiry","Expiry: "+expiryLabel(o));
     if(o.deadline_source){const a=doc.createElement("a");a.href=o.deadline_source;a.textContent=" official deadline source";exp.append(a);}
-    p("evidence","Evidence: "+o.evidence);
-    const notes=p("meta",o.notes+" ");const a=doc.createElement("a");a.href=o.evidence_url;a.textContent="source / reference";notes.append(a);
     const applicant=p("meta applicant-route","");
     const protocol=p("meta protocol-docs","");
     const age=p("meta evidence-age","");
     const reason=p("meta derived-reason","");
-    return {o,el,badge,reason,age,applicant,protocol,period};
+    const details=doc.createElement("details");details.className="offer-details";details.open=!compact;
+    const summary=doc.createElement("summary");summary.textContent="Full evidence, limitations and source / 完整证据与限制（申请前必读）";details.append(summary);
+    p("evidence","Evidence: "+o.evidence,details);
+    const notes=p("meta",o.notes+" ",details);const a=doc.createElement("a");a.href=o.evidence_url;a.textContent="source / reference";notes.append(a);el.append(details);
+    return {o,el,badge,reason,age,applicant,protocol,period,details};
   }
   async function mount(win){
     const doc=win.document,list=doc.getElementById("offers"),source=doc.getElementById("source-status"),controls=doc.getElementById("filters"),count=doc.getElementById("result-count"),initial=doc.getElementById("snapshot");
@@ -254,9 +256,10 @@
     if(protocolSnapshot)try{protocols=protocolIndex(JSON.parse(protocolSnapshot.textContent),originals);}catch{}
     let periods=new Map();const periodSnapshot=doc.getElementById("period-snapshot");
     if(periodSnapshot)try{periods=periodIndex(JSON.parse(periodSnapshot.textContent),originals);}catch{}
-    let records=[],timer,observed=win.Date.now(),snapshotMode="historical snapshot dated "+baselineDate;
+    let records=[],timer,compact=false,observed=win.Date.now(),snapshotMode="historical snapshot dated "+baselineDate;
     const shortlist=doc.getElementById("shortlist"),prepare=doc.getElementById("prepare-shortlist"),shortResult=doc.getElementById("shortlist-result"),shortCount=doc.getElementById("shortlist-count"),shortText=doc.getElementById("shortlist-text");
     const canShortlist=!!(shortlist&&prepare&&shortResult&&shortCount&&shortText);let showShortlist=false;
+    const compactToggle=doc.getElementById("compact-toggle"),compactStatus=doc.getElementById("compact-status");
     const fields=["q","status","source","access","category","expiry","freshness","value","basis","period","route","card","applicant","protocol","sort"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
     const readFilters=()=>Object.fromEntries(fields.map(([k,el])=>[k,el.value]));
     const preset=win.location?presetFromSearch(win.location.search):null;
@@ -300,8 +303,17 @@
       timer=win.setTimeout(refresh,Math.max(1,wait));
     }
     function render(newData){
-      records=[...newData.offers].map(o=>makeCard(doc,o));
+      records=[...newData.offers].map(o=>makeCard(doc,o,compact));
       list.replaceChildren(...records.map(x=>x.el));refresh();
+    }
+    if(compactToggle&&compactStatus){
+      compactToggle.hidden=false;compactToggle.setAttribute("aria-pressed","false");
+      compactToggle.addEventListener("click",()=>{
+        compact=!compact;
+        for(const item of records)item.details.open=!compact;
+        compactToggle.setAttribute("aria-pressed",String(compact));
+        compactStatus.textContent=compact?"Compact scan enabled. Expand each offer and read full conditions before applying. / 紧凑浏览，申请前请展开核对完整条件。":"Full details shown by default; individual sections remain collapsible. / 完整说明默认展开。";
+      });
     }
     controls.hidden=false;
     if(canShortlist){

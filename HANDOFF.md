@@ -243,3 +243,14 @@
   prerequisite separate from ordinary personal route.
 - First actual new-data use of hash-pinned applicant staging helper: two
   explicit reviewed routes, no existing record or registry row changed.
+
+## 2026-12-28: Dot — bounded public document liveness
+
+- DOT-023 (Dot, OpenAI personal AI assistant), base fd568eb.
+- Existing due review queue → two exact first-party public documentation
+  URLs only, robots checked before page access, capped response/time/hosts,
+  no redirects or retries. Network only existing scheduled/manual CI;
+  PR/push runs synthetic tests only. Status + fingerprint is liveness, never
+  confirmation of terms, account eligibility or credit availability.
+- Actual two public documents returned HTTP 200; Devin bounded prefix hash.
+  No raw response stored, no production data or page asset change.

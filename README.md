@@ -43,6 +43,25 @@ a historical claim is currently available. If a JSON fetch fails or drops
 history, the embedded snapshot remains visible. No new account verification
 is implied by this UI change. See [Dot's change record](docs/DOT-20261228-002.md).
 
+### Stage a public-source offer batch
+
+Use `scripts/intake_offers.py` with a signed-off review packet containing the
+current offers.json SHA-256, review date, and candidates. Only pending, official
+public-source entries with documented value of at least USD 100 are accepted.
+The explicit reviewed-host list is an operator assertion, not automated proof
+of vendor identity. Duplicate identities and likely same-source campaigns
+require review; the tool never rewrites historical records or publishes.
+
+```bash
+python3 scripts/intake_offers.py --base offers.json --packet review.json \
+  --output candidate.json --receipt intake-receipt.json \
+  --trusted-host example.com
+python3 scripts/test_intake_offers.py
+```
+
+See [intake record and packet example](docs/DOT-20261228-003.md). Validate,
+review and regenerate the HTML before a supervised deployment.
+
 ![WoolRadar verified offers page](offers-page.svg)
 
 **WoolRadar** is an MIT-licensed **research-resource & technology-offer intelligence tracker** paired with a **deterministic, fail-closed multi-agent acceptance relay**.

@@ -14,6 +14,8 @@ on:
       - 'scripts/render_offers.py'
       - 'scripts/test_offer_status.cjs'
       - 'scripts/test_structured_offers.py'
+      - 'scripts/intake_offers.py'
+      - 'scripts/test_intake_offers.py'
       - 'scripts/fixtures/offer-status-20261228.json'
       - 'offer-status.js'
       - '.github/workflows/offers-validation.yml'
@@ -26,6 +28,8 @@ on:
       - 'scripts/render_offers.py'
       - 'scripts/test_offer_status.cjs'
       - 'scripts/test_structured_offers.py'
+      - 'scripts/intake_offers.py'
+      - 'scripts/test_intake_offers.py'
       - 'scripts/fixtures/offer-status-20261228.json'
       - 'offer-status.js'
       - '.github/workflows/offers-validation.yml'
@@ -74,3 +78,6 @@ jobs:
 
       - name: Offer state and filtering regression
         run: node --test scripts/test_offer_status.cjs
+
+      - name: Public source intake regression
+        run: python3 scripts/test_intake_offers.py

@@ -12,7 +12,8 @@ FIELDS={"id","provider_aliases","scope","state","candidate_sources","current_evi
 STATES={"service_winddown","applications_paused","superseded_value","current_amount_unconfirmed"}
 SCOPES={"source_review","provider_review"}
 # Current first-party evidence domains pinned for each documented hold.
-EVIDENCE_HOSTS={"cline-hosted-credit-winddown":{"docs.cline.bot"},"trelis-paused-grants":{"trelis.com"},"akash-console-legacy-trial":{"akash.network"},"akashml-legacy-inference-credit":{"akashml.com"}}
+EVIDENCE_HOSTS={"cline-hosted-credit-winddown":{"docs.cline.bot"},"trelis-paused-grants":{"trelis.com"},"akash-console-legacy-trial":{"akash.network"},"akashml-legacy-inference-credit":{"akashml.com"},"minirouter-startup-paused":{"minirouter.sh"},"asari-initial-credits-claimed":{"docs.google.com"}}
+EVIDENCE_EXACT={"asari-initial-credits-claimed":"https://docs.google.com/forms/d/e/1FAIpQLSfYzaGx6A_4GLOxIr95TMdwt9FVRbwLWSMQWWebvIvvRNcRsg/viewform"}
 def decode(raw):return json.loads(raw.decode("utf-8"),object_pairs_hook=unique_object,parse_constant=reject_constant)
 def norm(x):return unicodedata.normalize("NFC",x.strip()).casefold()
 def source_key(url):
@@ -31,6 +32,7 @@ def validated(raw,as_of):
         when=parse_date(h["reviewed_on"]);due=parse_date(h["recheck_on"])
         if when is None or due is None or when>as_of or due<when:raise ValueError("invalid hold dates")
         if check_url(h["current_evidence_url"]) or urlsplit(h["current_evidence_url"]).hostname not in EVIDENCE_HOSTS.get(h["id"],set()):raise ValueError("unreviewed current evidence origin")
+        if h["id"] in EVIDENCE_EXACT and h["current_evidence_url"]!=EVIDENCE_EXACT[h["id"]]:raise ValueError("unreviewed exact current evidence URL")
         aliases=h["provider_aliases"];sources=h["candidate_sources"]
         if not isinstance(aliases,list) or not aliases or not all(isinstance(x,str) and x.strip() for x in aliases):raise ValueError("invalid provider aliases")
         aliases=[norm(x) for x in aliases]

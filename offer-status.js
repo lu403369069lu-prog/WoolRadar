@@ -1,0 +1,115 @@
+(function(root) {
+  "use strict";
+  const STATUS = ["verified","pending","dead"];
+  const SOURCES = {first_hand:"First-hand test / 历史实测",account_decision:"Account or decision record / 账户或决定",official_terms:"Official terms / 官方条款",unverified:"Unverified / 待核"};
+  const ACCESS = {private_record:"Evidence on file; public link is a reference",login_required:"Evidence requires login; not publicly reproducible",public_source:"Public source",unknown:"Access not established"};
+  const CATEGORY = {"ai-credits":"AI / API credits","residential-ip":"Residential IP","games":"Games","community":"Community","other":"Other"};
+  const BASIC = ["name","provider","amount","status","expires_at","evidence","evidence_url","notes"];
+  const META = ["source_type","source_access","evidence_date","category","deadline_at","deadline_source"];
+  const own = (obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);
+  const isDate = s => typeof s==="string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !s.startsWith("0000") && Number.isFinite(Date.parse(s+"T00:00:00Z")) && new Date(Date.parse(s+"T00:00:00Z")).toISOString().slice(0,10)===s;
+  const isInstant = s => typeof s==="string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(s) && isDate(s.slice(0,10)) && Number.isFinite(Date.parse(s)) && new Date(Date.parse(s)).toISOString()===s.replace("Z",".000Z");
+  const norm=s=>s.trim().normalize("NFC").toLowerCase();
+  const key=o=>JSON.stringify([norm(o.provider),norm(o.name)]);
+  const cleanURL=s=>{
+    if(typeof s!=="string"||/[\s<>"'\\\u0000-\u001f\u007f-\u009f]/u.test(s))return false;
+    try{const u=new URL(s);return u.protocol==="https:"&&u.hostname.includes(".")&&!u.username&&!u.password;}catch{return false;}
+  };
+  const deadline=o=>o.deadline_at ? Date.parse(o.deadline_at) : o.expires_at ? Date.parse(o.expires_at+"T00:00:00Z")+86400000 : null;
+  function effective(o,now=Date.now()){
+    const end=deadline(o);
+    if(o.status==="dead")return {status:"dead",label:"已失效 Dead",reason:"Recorded dead; not available",end};
+    if(!Number.isFinite(now))return {status:"pending",label:"待复核 Review",reason:"Clock invalid",end};
+    if(end!==null&&now>=end)return {status:"dead",label:"已到期 Expired",reason:"Recorded deadline reached",end};
+    if(o.status==="verified")return {status:"verified",label:"历史实测 Historical",reason:"Historical evidence only; current eligibility and availability not confirmed",end};
+    return {status:"pending",label:"待核实 Pending",reason:"Not confirmed usable",end};
+  }
+  function validate(data,now=Date.now(),minDate="2026-12-19"){
+    if(!data||typeof data!=="object"||Array.isArray(data)||Object.keys(data).sort().join(",")!=="fail_closed_rule,generated_at,offers,schema_version,status_legend"||data.schema_version!==1||
+      !isDate(data.generated_at)||data.generated_at<minDate||Date.parse(data.generated_at+"T00:00:00Z")>now||!Number.isFinite(now)||!Array.isArray(data.offers)||!data.offers.length||data.offers.length>500||
+      typeof data.fail_closed_rule!=="string"||!data.fail_closed_rule.trim()||!data.status_legend||Object.keys(data.status_legend).sort().join(",")!=="dead,pending,verified"||!Object.values(data.status_legend).every(v=>typeof v==="string"&&v.trim()))return false;
+    const seen=new Set(),fields=[...BASIC,...META].sort().join(",");
+    for(const o of data.offers){
+      if(!o||typeof o!=="object"||Array.isArray(o)||Object.keys(o).sort().join(",")!==fields||
+        !["name","provider","amount","evidence","notes"].every(k=>typeof o[k]==="string"&&o[k].trim()&&o[k].length<=20000)||
+        !STATUS.includes(o.status)||!cleanURL(o.evidence_url)||!(o.expires_at===null||isDate(o.expires_at))||
+        !own(SOURCES,o.source_type)||!own(ACCESS,o.source_access)||!own(CATEGORY,o.category)||
+        !(o.evidence_date===null||(isDate(o.evidence_date)&&Date.parse(o.evidence_date+"T00:00:00Z")<=now))||
+        (o.status==="verified"&&(o.source_type!=="first_hand"||o.evidence_date===null))||
+        !(o.deadline_at===null||(isInstant(o.deadline_at)&&o.deadline_at.slice(0,10)===o.expires_at))||
+        !(o.deadline_source===null||cleanURL(o.deadline_source))||
+        ((o.deadline_at===null)!==(o.deadline_source===null)))return false;
+      const k=key(o);if(seen.has(k))return false;seen.add(k);
+    }
+    return true;
+  }
+  function matches(o,state,filters,now){
+    const q=(filters.q||"").trim().normalize("NFC").toLowerCase();
+    if(q&&![o.name,o.provider,o.amount,SOURCES[o.source_type],CATEGORY[o.category]].some(x=>x&&x.normalize("NFC").toLowerCase().includes(q)))return false;
+    if(filters.status&&filters.status!==state.status)return false;
+    if(filters.source&&filters.source!==o.source_type)return false;
+    if(filters.category&&filters.category!==o.category)return false;
+    if(filters.expiry==="known"&&state.end===null)return false;
+    if(filters.expiry==="unknown"&&state.end!==null)return false;
+    if(filters.expiry==="soon"&&(state.status==="dead"||state.end===null||state.end<=now||state.end-now>7*86400000))return false;
+    return true;
+  }
+  function expiryLabel(o){
+    if(o.deadline_at)return "Official campaign cutoff: "+o.deadline_at.replace("T"," ").replace("Z"," UTC")+" (individual offers may expire sooner)";
+    return o.expires_at ? "Date only: "+o.expires_at+" (time unknown; UTC day-end used)" : "Unknown / no confirmed deadline";
+  }
+  function makeCard(doc,o){
+    const el=doc.createElement("article");el.className="offer";
+    const h=doc.createElement("h2"),badge=doc.createElement("span");badge.className="badge";h.append(doc.createTextNode(o.name+" "),badge);el.append(h);
+    const p=(cls,text)=>{const n=doc.createElement("p");n.className=cls;n.textContent=text;el.append(n);return n;};
+    p("meta",o.provider+" · "+o.amount+" · "+CATEGORY[o.category]);
+    p("source-type","Source: "+SOURCES[o.source_type]+" · Evidence date: "+(o.evidence_date??"unknown")+" · "+ACCESS[o.source_access]);
+    const exp=p("expiry","Expiry: "+expiryLabel(o));
+    if(o.deadline_source){const a=doc.createElement("a");a.href=o.deadline_source;a.textContent=" official deadline source";exp.append(a);}
+    p("evidence","Evidence: "+o.evidence);
+    const notes=p("meta",o.notes+" ");const a=doc.createElement("a");a.href=o.evidence_url;a.textContent="source / reference";notes.append(a);
+    const reason=p("meta derived-reason","");
+    return {o,el,badge,reason};
+  }
+  async function mount(win){
+    const doc=win.document,list=doc.getElementById("offers"),source=doc.getElementById("source-status"),controls=doc.getElementById("filters"),count=doc.getElementById("result-count"),initial=doc.getElementById("snapshot");
+    if(!list||!source||!controls||!count||!initial)return;
+    let data;try{data=JSON.parse(initial.textContent);}catch{return;}
+    if(!validate(data,win.Date.now()))return;
+    const originals=data.offers,baselineDate=data.generated_at;let records=[],timer,observed=win.Date.now();
+    const readFilters=()=>Object.fromEntries(["q","status","source","category","expiry"].map(k=>[k,doc.getElementById("filter-"+k).value]));
+    function refresh(){
+      if(timer!==undefined)win.clearTimeout(timer);
+      observed=Math.max(observed,win.Date.now());let visible=0,wait=60000;
+      const f=readFilters();
+      for(const item of records){
+        const state=effective(item.o,observed);
+        item.badge.className="badge "+state.status;item.badge.textContent=state.label;item.reason.textContent=state.reason;
+        item.el.hidden=!matches(item.o,state,f,observed);if(!item.el.hidden)visible++;
+        if(Number.isFinite(state.end)&&state.end>observed)wait=Math.min(wait,state.end-observed);
+      }
+      count.textContent=visible+" of "+records.length+" records · Filtered records remain in history.";
+      timer=win.setTimeout(refresh,Math.max(1,wait));
+    }
+    function render(newData){
+      records=[...newData.offers].sort((a,b)=>(deadline(a)??Infinity)-(deadline(b)??Infinity)||a.name.localeCompare(b.name)).map(o=>makeCard(doc,o));
+      list.replaceChildren(...records.map(x=>x.el));refresh();
+    }
+    controls.hidden=false;
+    for(const id of ["q","status","source","category","expiry"]){const field=doc.getElementById("filter-"+id);field.addEventListener(id==="q"?"input":"change",refresh);}
+    doc.getElementById("reset-filters").addEventListener("click",()=>{for(const id of ["q","status","source","category","expiry"])doc.getElementById("filter-"+id).value="";refresh();});
+    win.addEventListener("focus",refresh);doc.addEventListener("visibilitychange",refresh);
+    const saved=new Map(originals.map(o=>[key(o),o]));
+    source.textContent="Local historical snapshot dated "+baselineDate+"; current availability not checked.";render(data);
+    try{
+      const r=await win.fetch("offers.json",{cache:"no-store",redirect:"error"});if(!r.ok)throw Error("HTTP "+r.status);
+      const latest=await r.json();if(!validate(latest,win.Date.now(),baselineDate))throw Error("Schema or date mismatch");
+      const incoming=new Map(latest.offers.map(o=>[key(o),o]));
+      for(const [k,o] of saved){const next=incoming.get(k);if(!next||(o.status==="dead"&&next.status!=="dead")||(o.deadline_at&&next.deadline_at!==o.deadline_at))throw Error("History or deadline changed");}
+      source.textContent="Fetched records dated "+latest.generated_at+"; no new account check.";render(latest);
+    }catch{source.textContent="Historical snapshot dated "+baselineDate+"; fetch or validation failed. Current availability not checked.";refresh();}
+  }
+  const api={isDate,isInstant,validate,effective,matches,expiryLabel,deadline,mount};
+  if(typeof module==="object"&&module.exports)module.exports=api;
+  else if(root&&root.document){root.WoolOfferStatus=api;mount(root);}
+})(typeof window!=="undefined"?window:globalThis);

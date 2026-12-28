@@ -1,0 +1,55 @@
+"use strict";
+const {test}=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const api=require("../offer-status.js");
+const data=require("./fixtures/offer-status-20261228.json");
+const live=require("../offers.json");
+const now=Date.parse("2026-12-28T00:00:00Z");
+const clone=()=>structuredClone(data);
+const epic=data.offers.find(o=>o.provider==="Epic Games Store");
+const cases=[
+ ["actual data valid",()=>{},true],
+ ["duplicate",d=>d.offers.push(d.offers[0]),false],
+ ["unknown source",d=>d.offers[0].source_type="maybe",false],
+ ["invented verification",d=>d.offers[4].source_type="official_terms",false],
+ ["future evidence date",d=>d.offers[4].evidence_date="2030-01-01",false],
+ ["missing evidence date",d=>d.offers[4].evidence_date=null,false],
+ ["no metadata",d=>delete d.offers[0].source_type,false],
+ ["invalid exact day",d=>d.offers[5].deadline_at="2027-01-08T16:00:00Z",false],
+ ["impossible exact time",d=>d.offers[5].deadline_at="2027-01-07T24:00:00Z",false],
+ ["missing deadline source",d=>d.offers[5].deadline_source=null,false],
+ ["unexpected deadline source",d=>d.offers[0].deadline_source="https://example.com",false],
+ ["source NUL",d=>d.offers[0].evidence_url="https://example.com/\0",false],
+ ["source backslash",d=>d.offers[0].evidence_url="https://example.com\\evil",false],
+ ["source injection",d=>d.offers[0].evidence_url="javascript:alert(1)",false],
+ ["future snapshot",d=>d.generated_at="2030-01-01",false],
+ ["older snapshot",d=>d.generated_at="2026-12-18",false],
+ ["unknown top field",d=>d.foo=1,false],
+ ["empty data",d=>d.offers=[],false],
+];
+for(const[name,fn,want]of cases)test(name,()=>{const d=clone();fn(d);assert.equal(api.validate(d,now),want);});
+test("Epic cutoff exact boundary",()=>{assert.equal(api.effective(epic,Date.parse(epic.deadline_at)-1).status,"verified");assert.equal(api.effective(epic,Date.parse(epic.deadline_at)).status,"dead");});
+test("date-only uses end UTC day",()=>{const o={...epic,deadline_at:null,expires_at:"2027-01-07"};assert.equal(api.effective(o,Date.parse("2027-01-07T23:59:59Z")).status,"verified");assert.equal(api.effective(o,Date.parse("2027-01-08T00:00:00Z")).status,"dead");});
+test("unknown deadline stays historical",()=>{const o={...epic,deadline_at:null,expires_at:null};assert.equal(api.effective(o,now).status,"verified");assert.match(api.expiryLabel(o),/Unknown/);});
+test("dead never revived",()=>assert.equal(api.effective(data.offers[0],0).status,"dead"));
+test("filters combine rather than replace",()=>{const o=epic,s=api.effective(o,now);assert.equal(api.matches(o,s,{q:"epic",status:"verified",category:"games",source:"first_hand",expiry:"known"},now),true);assert.equal(api.matches(o,s,{q:"epic",status:"dead"},now),false);});
+test("soon excludes dead and includes only known within seven days",()=>{const n=Date.parse("2027-01-07T15:59:00Z");assert.equal(api.matches(epic,api.effective(epic,n),{expiry:"soon"},n),true);assert.equal(api.matches(data.offers[0],api.effective(data.offers[0],n),{expiry:"soon"},n),false);});
+test("snapshot embedded byte-equivalent data",()=>{const h=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");const m=h.match(/<script type="application\/json" id="snapshot">([\s\S]*?)<\/script>/);assert.deepEqual(JSON.parse(m[1]),live);assert.equal((h.match(/<article class="offer">/g)||[]).length,live.offers.length);assert.equal((h.match(/Historical record<\/span>/g)||[]).length,live.offers.filter(o=>o.status!=="dead").length);});
+class E {
+ constructor(tag="div"){this.tag=tag;this.children=[];this.className="";this.textContent="";this.hidden=false;this.value="";this.events={};}
+ append(...x){this.children.push(...x);}
+ replaceChildren(...x){this.children=x;}
+ addEventListener(k,v){this.events[k]=v;}
+}
+function harness(settings={}){
+ const ids=Object.fromEntries(["offers","source-status","filters","result-count","snapshot","filter-q","filter-status","filter-source","filter-category","filter-expiry","reset-filters"].map(k=>[k,new E()]));
+ ids.snapshot.textContent=JSON.stringify(data);
+ const timers=new Map(),events={};let n=0,t=settings.now??now;
+ const doc={getElementById:k=>ids[k],createElement:k=>new E(k),createTextNode:text=>({tag:"#text",textContent:text}),addEventListener:(k,v)=>events[k]=v};
+ const win={document:doc,Date:{now:()=>t},setTimeout:(f,n)=>{timers.set(++seq,{f,n});return seq;},clearTimeout:i=>timers.delete(i),addEventListener:(k,v)=>events[k]=v,fetch:async(...args)=>{assert.deepEqual(args,["offers.json",{cache:"no-store",redirect:"error"}]);if(settings.offline)throw Error("offline");return {ok:settings.http!==503,status:settings.http??200,json:async()=>settings.body??clone()};}};
+ let seq=0;
+ return {win,ids,events,timers,setTime:x=>t=x,visible:()=>ids.offers.children.filter(c=>!c.hidden),badge:c=>c.children[0].children[1].textContent,find:name=>ids.offers.children.find(c=>c.children[0].children[0].textContent.includes(name))};
+}
+test("DOM mount, filter & clear",async()=>{const h=harness();await api.mount(h.win);assert.equal(h.visible().length,7);assert.match(h.ids["source-status"].textContent,/Fetched/);const q=h.ids["filter-q"];q.value="epic";q.events.input();assert.equal(h.visible().length,1);assert.match(h.badge(h.visible()[0]),/Historical/);h.ids["filter-status"].value="dead";h.ids["filter-status"].events.change();assert.equal(h.visible().length,0);h.ids["reset-filters"].events.click();assert.equal(h.visible().length,7);assert.match(h.ids["result-count"].textContent,/7 of 7/);});
+for(const [name,settings] of [["HTTP503",{http:503}],["offline",{offline:true}],["partial",{body:{...clone(),offers:[epic]}}],["dead revival",{body:{...clone(),offers:data.offers.map((o,i)=>i===0?{...o,status:"verified"}:o)}}],["deadline extended",{body:{...clone(),offers:data.offers.map(o=>o===epic?{...o,expires_at:"2027-02-01",deadline_at:"2027-02-01T16:00:00Z"}:o)}}]])test("DOM fallback "+name,async()=>{const h=harness(settings);await api.mount(h.win);assert.equal(h.visible().length,7);assert.match(h.ids["source-status"].textContent,/failed/);});
+test("DOM deadline changes after timer and cannot revive on clock rollback",async()=>{const end=Date.parse(epic.deadline_at),h=harness({now:end-1000});await api.mount(h.win);assert.match(h.badge(h.find("Epic")),/Historical/);const [timer]=h.timers.values();assert.equal(timer.n,1000);h.setTime(end);timer.f();assert.match(h.badge(h.find("Epic")),/Expired/);h.setTime(end-1000);h.events.focus();assert.match(h.badge(h.find("Epic")),/Expired/);});
+test("DOM text rendering never interprets payload as markup",async()=>{const d=clone();d.offers[0].evidence="<img src=x onerror=alert(1)>";const h=harness({body:d});await api.mount(h.win);assert.ok(h.find("Rainproxy").children.some(n=>n.textContent.includes(d.offers[0].evidence)));});

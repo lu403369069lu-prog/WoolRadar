@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Dot: real CLI regression for structured source fields and parser behavior."""
+import copy,json,pathlib,subprocess,tempfile
+root=pathlib.Path(__file__).resolve().parents[1]
+data=json.loads((root/'scripts/fixtures/offer-status-20261228.json').read_text())
+cases=[]
+def mutated(name,fn,code):
+    d=copy.deepcopy(data);fn(d);cases.append((name,json.dumps(d).encode(),code))
+def raw(name,payload,code):cases.append((name,payload,code))
+mutated('real data',lambda d:None,0)
+mutated('unverified source cannot be verified',lambda d:d['offers'][4].update(source_type='official_terms'),1)
+mutated('future structured evidence',lambda d:d['offers'][4].update(evidence_date='2030-01-01'),1)
+mutated('missing structured date',lambda d:d['offers'][4].update(evidence_date=None),1)
+mutated('partial metadata',lambda d:d['offers'][0].pop('category'),1)
+mutated('unknown category',lambda d:d['offers'][0].update(category='invalid'),1)
+mutated('exact deadline wrong date',lambda d:d['offers'][5].update(deadline_at='2027-01-08T16:00:00Z'),1)
+mutated('exact deadline invalid time',lambda d:d['offers'][5].update(deadline_at='2027-01-07T24:00:00Z'),1)
+mutated('deadline missing source',lambda d:d['offers'][5].update(deadline_source=None),1)
+mutated('deadline source only',lambda d:d['offers'][0].update(deadline_source='https://example.com'),1)
+mutated('deadline malformed source',lambda d:d['offers'][5].update(deadline_source='https://[bad'),1)
+mutated('NUL source',lambda d:d['offers'][0].update(evidence_url='https://example.com/\x00'),1)
+mutated('malformed URL',lambda d:d['offers'][0].update(evidence_url='https://[wrong'),1)
+mutated('future evidence text',lambda d:d['offers'][4].update(evidence='Verified 2030-01-01'),1)
+mutated('float schema',lambda d:d.update(schema_version=1.0),1)
+mutated('null offers',lambda d:d.update(offers=None),1)
+b=json.dumps(data).encode()
+raw('duplicate root',b.replace(b'"schema_version": 1',b'"schema_version":2,"schema_version":1'),2)
+raw('escaped duplicate',b.replace(b'"schema_version": 1',b'"schema_version":2,"schema_versio\\u006e":1'),2)
+raw('duplicate nested',b.replace(b'"status": "dead"',b'"status":"verified","status":"dead"',1),2)
+raw('binary invalid UTF8',b'\xff',2)
+raw('root array',b'[]',1)
+raw('not JSON',b'{',2)
+with tempfile.TemporaryDirectory() as td:
+    f=pathlib.Path(td)/'offers.json'
+    passed=0
+    for name,payload,expected in cases:
+        f.write_bytes(payload)
+        p=subprocess.run(['python3',str(root/'scripts/validate_offers.py'),str(f),'--today','2026-12-28','--index',str(root/'index.html')],capture_output=True,text=True)
+        ok=p.returncode==expected and 'Traceback' not in p.stderr;passed+=ok
+        print(('PASS' if ok else 'FAIL'),name,p.returncode,expected)
+        if not ok:print(p.stdout,p.stderr)
+    print(f'{passed}/{len(cases)} structured CLI cases passed')
+    raise SystemExit(passed!=len(cases))

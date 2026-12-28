@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Dot: synchronize static fallback and JSON snapshot without external access."""
+import argparse,html,json,re
+from pathlib import Path
+
+def esc(x):return html.escape(str(x),quote=True)
+SOURCE={"first_hand":"First-hand test / 历史实测","account_decision":"Account or decision record / 账户或决定","official_terms":"Official terms / 官方条款","unverified":"Unverified / 待核"}
+ACCESS={"private_record":"Evidence on file; public link is a reference","login_required":"Evidence requires login; not publicly reproducible","public_source":"Public source","unknown":"Access not established"}
+CAT={"ai-credits":"AI / API credits","residential-ip":"Residential IP","games":"Games","community":"Community","other":"Other"}
+def render(data):
+    cards=[]
+    for o in data["offers"]:
+        status=o["status"];badge="已失效 Dead" if status=="dead" else "历史记录 Historical record";kind="dead" if status=="dead" else "pending"
+        exp=("Official campaign cutoff: "+o["deadline_at"].replace("T"," ").replace("Z"," UTC")+" (individual offers may expire sooner)") if o["deadline_at"] else ("Date only: "+o["expires_at"]+" (time unknown; UTC day-end used)" if o["expires_at"] else "Unknown / no confirmed deadline")
+        link=f' <a href="{esc(o["deadline_source"])}">official deadline source</a>' if o["deadline_source"] else ""
+        cards.append(f'''<article class="offer">
+<h2>{esc(o["name"])} <span class="badge {kind}">{badge}</span></h2>
+<p class="meta">{esc(o["provider"])} · {esc(o["amount"])} · {esc(CAT[o["category"]])}</p>
+<p class="source-type">Source: {esc(SOURCE[o["source_type"]])} · Evidence date: {esc(o["evidence_date"] or "unknown")} · {esc(ACCESS[o["source_access"]])}</p>
+<p class="expiry">Expiry: {esc(exp)}{link}</p>
+<p class="evidence">Evidence: {esc(o["evidence"])}</p>
+<p class="meta">{esc(o["notes"])} <a href="{esc(o["evidence_url"])}">source / reference</a></p>
+<p class="meta">Recorded status: {esc(status)}; current availability not checked.</p>
+</article>''')
+    # prevent escaping the raw script-text container, even with hostile values
+    snapshot=json.dumps(data,ensure_ascii=False,indent=2).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
+    return "\n".join(cards),snapshot
+def update(text,data):
+    cards,snapshot=render(data)
+    for tag,content in (("offers-start",cards),("snapshot-start",snapshot)):
+        end=tag.replace("start","end");pattern=r"(<!-- "+tag+r" -->).*?(<!-- "+end+r" -->)" if tag.startswith("offers") else r'(<script type="application/json" id="snapshot">).*?(</script>)'
+        text,n=re.subn(pattern,lambda m:m[1]+"\n"+content+"\n"+m[2],text,count=1,flags=re.S);assert n==1,tag
+    text,n=re.subn(r'(<time id="snapshot-date">).*?(</time>)',lambda m:m[1]+esc(data["generated_at"])+m[2],text,count=1);assert n==1
+    return text
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--check",action="store_true");a=p.parse_args()
+    root=Path(__file__).resolve().parents[1]
+    data=json.loads((root/"offers.json").read_text())
+    index=root/"index.html";old=index.read_text();new=update(old,data)
+    if a.check:
+        if new!=old:raise SystemExit("ERROR: static fallback or snapshot drift; run scripts/render_offers.py")
+        print("PASS: static fallback and embedded snapshot match offers.json")
+    else:index.write_text(new)
+if __name__=="__main__":main()

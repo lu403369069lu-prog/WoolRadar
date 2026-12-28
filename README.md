@@ -17,9 +17,31 @@ python3 -m http.server 8000
 
 `offers.json` is the public example dataset: each offer carries its amount,
 expiry date, verification status (`verified` / `pending` / `dead`) and the
-evidence behind that status. The page sorts by expiry and renders status
-badges. To add an offer, append an entry — but it starts as `pending` until
-you have first-hand evidence.
+evidence behind that status. The page separates historical first-hand testing
+from official terms, account decisions, and unverified sources. Private or
+login-gated records are explicitly labeled; a public reference link is not
+necessarily the evidence itself. It supports combined text, status, source,
+category and expiry filters. Known deadlines are enforced at display time;
+the exact time is shown when sourced, otherwise the date-only cutoff is
+the end of the UTC day, not a promise of availability.
+
+To add or update an offer, fill the six structured metadata fields
+(`source_type`, `source_access`, `evidence_date`, `category`, `deadline_at`,
+`deadline_source`). Use null for an unknown date or exact deadline; use
+`pending` until there is first-hand evidence. Keep dead records. Run:
+
+```bash
+python3 scripts/validate_offers.py offers.json
+python3 scripts/render_offers.py
+python3 scripts/render_offers.py --check
+node --test scripts/test_offer_status.cjs
+python3 scripts/test_structured_offers.py
+```
+
+The HTML fallback is generated from the same public dataset and never says
+a historical claim is currently available. If a JSON fetch fails or drops
+history, the embedded snapshot remains visible. No new account verification
+is implied by this UI change. See [Dot's change record](docs/DOT-20261228-002.md).
 
 ![WoolRadar verified offers page](offers-page.svg)
 

@@ -53,3 +53,14 @@
 - PR #123 merged to main (2026-12-16). Nebius rejected the AI Builder application on 2026-12-15 (email, no reason); `offers.json` updated: Nebius `pending` -> `dead`, evidence recorded, `generated_at` 2026-12-16. Kept visible, fail-closed.
 - Added `offers-page.svg` rendering of the verified-offers page (Rainproxy verified, Luxor pending, OpenAI dead, Nebius dead) and embedded it in README below the quick start.
 - Next: X intro post (owner confirms final text), Linux.do outline (Thu, owner writes), Shipmas wrap-up Fri 2026-12-19.
+
+## 2026-12-28: Dot — Shipmas feedback follow-up
+
+- Executor: Dot (OpenAI personal AI assistant); scope: public offer page only.
+- Baseline main: `5126c1f2454ba8b0004b6110821a50b6ca8d7001`.
+- Traceable source classifications, historical evidence dates, explicit expiry and combined filters;
+  regenerated fallback snapshot, safe DOM rendering, validator hardening and regression CI.
+- Local: 33 Node tests including DOM stubs, 22 real Python CLI cases, 13 original tests,
+  static snapshot parity and seven real records passed (staleness warning retained).
+  No real browser or deployed-site test completed at this point.
+- Evidence and rollback: `docs/DOT-20261228-002.md`. Do not alter historical relay/test branches.

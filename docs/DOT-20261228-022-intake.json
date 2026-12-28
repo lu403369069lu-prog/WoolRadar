@@ -1,0 +1,52 @@
+{
+  "base_sha256": "0285d51377d1017f3fa711e6250543d6de77414da77c525663c61395ea6a078e",
+  "reviewed_on": "2026-12-28",
+  "candidates": [
+    {
+      "offer": {
+        "provider": "Devin",
+        "name": "Open Source Initiative maintainer credits",
+        "amount": "$500 Devin ACU/credits on approved project",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official May 2025 relaunched program announces $500 for active OSI-licensed GitHub projects with over 100 forks; projects below that threshold still considered. Official linked form remains accessible on Dec 28.",
+        "evidence_url": "https://cognition.com/blog/open-source-initiative-is-back",
+        "notes": "Active authorized maintainer, public OSI license and real project; 100+ forks desired but smaller repos considered, no guaranteed approval. $500 in provider credits, not general LLM API or subscription allowance. Existing form landing/first question accessible; no personal information entered; remaining fields and current grant delivery/expiry, card, region eligibility not confirmed. No fixed closing date in public announcement. Do not duplicate existing applications or send private repo code. The published Devin Security region list applies only to restricted security features, not all Devin products.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "coding-agent",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_project",
+        "card_requirement": "unknown"
+      },
+      "value_usd": 500,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official https://cognition.com/blog/deepwiki-mcp-server corroborates $500; linked form https://form.typeform.com/to/AITkMdpD live first question observed without providing details. Older 2024 500 ACUs announcement not counted as separate offer."
+    },
+    {
+      "offer": {
+        "provider": "Devin",
+        "name": "Indie game development credit grant",
+        "amount": "$1,337 initial Devin credits on approval",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official gaming page states $1,337 after approval; $7,500 weekly clip contest is a prize, not an automatic bonus. Official application form shows actual game and personal video requirements.",
+        "evidence_url": "https://devin.ai/gaming-credits",
+        "notes": "Genuine indie game creator/studio or authorized game team member. Provide actual game link, role, studio/game name, email (studio address if available), proof of account/role, and real 2–3 minute video of applicant voice, running game/engine, tasks and reason. No fake game, generated identity video or inflated traction. Rounds of review, no fixed deadline. $7,500 weekly public clip contest separately judged, requires real tagged clip; up to $65k growth route requires listed traction or institutional financing; neither included in initial value. Card, region and expiry unknown. Devin service credits for game work, not general-purpose API; no claim or publishing.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "coding-agent",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_project",
+        "card_requirement": "unknown"
+      },
+      "value_usd": 1337,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official application linked at https://tally.so/r/EqQQAo?source=indie, public first form page verified. Studio address wording optional; specialized actual game and proof still required. No form interaction or data entered."
+    }
+  ]
+}

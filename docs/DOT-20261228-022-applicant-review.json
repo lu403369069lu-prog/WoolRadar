@@ -1,0 +1,27 @@
+{
+  "catalogue_sha256": "8bfb52160a2f17cdb704b8255ca5ef4d2713a64d6b43dfc80dc25cd6abea0bea",
+  "registry_sha256": "10f139cd00a494de28f23c0a76ac7adebfdb29e8dd01f3947fc7a8095e72aefa",
+  "reviewed_at": "2026-12-28T04:41:00Z",
+  "reviews": [
+    {
+      "provider": "Devin",
+      "name": "Open Source Initiative maintainer credits",
+      "record_sha256": "589c7ff74c09e46436116907eacc6634fc1c4d96e818a8eada38fe7776475c8b",
+      "previous_route_sha256": null,
+      "applicant_route": "open_source_maintainer_or_project",
+      "public_condition": "Active public OSI-licensed GitHub project; more than 100 forks typical route, smaller projects reviewed.",
+      "source_url": "https://cognition.com/blog/open-source-initiative-is-back",
+      "review_note": "Official application route and public campaign terms verified 2026-12-28. No form submission or personal qualification."
+    },
+    {
+      "provider": "Devin",
+      "name": "Indie game development credit grant",
+      "record_sha256": "7670e652a00acd574568e3d7e3a01beccc859481930d95806f2543556c5aee43",
+      "previous_route_sha256": null,
+      "applicant_route": "specialized_project_required",
+      "public_condition": "Actual indie game, verified role and real application video; gaming use, not general personal credits.",
+      "source_url": "https://devin.ai/gaming-credits",
+      "review_note": "Official application route and public campaign terms verified 2026-12-28. No form submission or personal qualification."
+    }
+  ]
+}

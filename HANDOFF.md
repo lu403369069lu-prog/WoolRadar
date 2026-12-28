@@ -232,3 +232,14 @@
 - Actual public dry-run sharpened one existing research-affiliation
   condition; kept as an isolated candidate, did not adopt or publish it.
   Existing pages, offers and production registry unchanged.
+
+## 2026-12-28: Dot — distinct Devin open-source and game grants
+
+- DOT-022 (Dot, OpenAI personal AI assistant), base 0398096.
+- Two new current public pending records: $500 active OSS maintainer
+  (100+ forks preferred, smaller considered) and $1,337 actual indie game
+  creator after review. More $7,500 is a weekly contest prize, NOT guaranteed
+  by posting; higher growth offer not ranked. New specialized-project
+  prerequisite separate from ordinary personal route.
+- First actual new-data use of hash-pinned applicant staging helper: two
+  explicit reviewed routes, no existing record or registry row changed.

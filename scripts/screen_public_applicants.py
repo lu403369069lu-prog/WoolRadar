@@ -13,7 +13,7 @@ ROUTES = (
     "independent_research_explicit", "open_source_maintainer_or_project",
     "team_project_solo_unknown", "startup_required", "investor_backing_required",
     "business_email_required", "institutional_research_required",
-    "ambassador_activity_required", "data_sharing_required", "application_eligibility_unclear", "unreviewed_or_changed",
+    "specialized_project_required", "ambassador_activity_required", "data_sharing_required", "application_eligibility_unclear", "unreviewed_or_changed",
 )
 REG_FIELDS = {"provider", "name", "record_sha256", "applicant_route", "public_condition"}
 def load(raw):

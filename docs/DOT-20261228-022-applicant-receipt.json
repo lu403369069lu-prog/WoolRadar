@@ -1,0 +1,32 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "mode": "STAGED_PUBLIC_ROUTE_REVIEW_NOT_ELIGIBILITY",
+  "catalogue_sha256": "8bfb52160a2f17cdb704b8255ca5ef4d2713a64d6b43dfc80dc25cd6abea0bea",
+  "base_registry_sha256": "10f139cd00a494de28f23c0a76ac7adebfdb29e8dd01f3947fc7a8095e72aefa",
+  "packet_sha256": "0975dcfeaf409e471173451744e4401afe37ce3de869a2f12fa92ba3b3ca8f74",
+  "candidate_registry_sha256": "7d49c9e06512acaf647bd64f45ccca17c3a1194a4a83ddd3f7296c0829491a97",
+  "reviewed_at": "2026-12-28T04:41:00+00:00",
+  "events": [
+    {
+      "provider": "Devin",
+      "name": "Open Source Initiative maintainer credits",
+      "previous_route_sha256": null,
+      "candidate_route_sha256": "8cc7a7fdb0af24e54f01b1b3cf39b3d64e5a6725516630f6f85b201a6b6bb24c",
+      "record_sha256": "589c7ff74c09e46436116907eacc6634fc1c4d96e818a8eada38fe7776475c8b",
+      "applicant_route": "open_source_maintainer_or_project",
+      "public_source": "https://cognition.com/blog/open-source-initiative-is-back",
+      "review_note": "Official application route and public campaign terms verified 2026-12-28. No form submission or personal qualification."
+    },
+    {
+      "provider": "Devin",
+      "name": "Indie game development credit grant",
+      "previous_route_sha256": null,
+      "candidate_route_sha256": "4021a95e66a21d66427501bd28bbd444c226f261a4f1444c8d1262d0a244981a",
+      "record_sha256": "7670e652a00acd574568e3d7e3a01beccc859481930d95806f2543556c5aee43",
+      "applicant_route": "specialized_project_required",
+      "public_source": "https://devin.ai/gaming-credits",
+      "review_note": "Official application route and public campaign terms verified 2026-12-28. No form submission or personal qualification."
+    }
+  ],
+  "scope": "No source verification by this tool; operator-reviewed public metadata only. Catalogue evidence dates, status and account eligibility unchanged."
+}

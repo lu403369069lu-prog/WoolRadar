@@ -41,7 +41,8 @@ class E {
  addEventListener(k,v){this.events[k]=v;}
 }
 function harness(settings={}){
- const ids=Object.fromEntries(["offers","source-status","filters","result-count","snapshot","filter-q","filter-status","filter-source","filter-category","filter-expiry","reset-filters"].map(k=>[k,new E()]));
+ const ids=Object.fromEntries(["offers","source-status","filters","result-count","snapshot","filter-q","filter-status","filter-source","filter-category","filter-expiry","filter-freshness","reset-filters"].map(k=>[k,new E()]));
+ if(settings.legacyHTML)delete ids["filter-freshness"];
  ids.snapshot.textContent=JSON.stringify(data);
  const timers=new Map(),events={};let n=0,t=settings.now??now;
  const doc={getElementById:k=>ids[k],createElement:k=>new E(k),createTextNode:text=>({tag:"#text",textContent:text}),addEventListener:(k,v)=>events[k]=v};
@@ -53,3 +54,12 @@ test("DOM mount, filter & clear",async()=>{const h=harness();await api.mount(h.w
 for(const [name,settings] of [["HTTP503",{http:503}],["offline",{offline:true}],["partial",{body:{...clone(),offers:[epic]}}],["dead revival",{body:{...clone(),offers:data.offers.map((o,i)=>i===0?{...o,status:"verified"}:o)}}],["deadline extended",{body:{...clone(),offers:data.offers.map(o=>o===epic?{...o,expires_at:"2027-02-01",deadline_at:"2027-02-01T16:00:00Z"}:o)}}]])test("DOM fallback "+name,async()=>{const h=harness(settings);await api.mount(h.win);assert.equal(h.visible().length,7);assert.match(h.ids["source-status"].textContent,/failed/);});
 test("DOM deadline changes after timer and cannot revive on clock rollback",async()=>{const end=Date.parse(epic.deadline_at),h=harness({now:end-1000});await api.mount(h.win);assert.match(h.badge(h.find("Epic")),/Historical/);const [timer]=h.timers.values();assert.equal(timer.n,1000);h.setTime(end);timer.f();assert.match(h.badge(h.find("Epic")),/Expired/);h.setTime(end-1000);h.events.focus();assert.match(h.badge(h.find("Epic")),/Expired/);});
 test("DOM text rendering never interprets payload as markup",async()=>{const d=clone();d.offers[0].evidence="<img src=x onerror=alert(1)>";const h=harness({body:d});await api.mount(h.win);assert.ok(h.find("Rainproxy").children.some(n=>n.textContent.includes(d.offers[0].evidence)));});
+
+test("stale evidence uses individual date not snapshot date",()=>{const s=api.effective(epic,now),f=api.freshness(epic,s,now);assert.equal(f.kind,"recheck");assert.equal(f.age,9);});
+test("UTC day boundary seven recent or eight recheck",()=>{const o={...epic,evidence_date:"2026-12-21"};assert.equal(api.freshness(o,api.effective(o,now),now).kind,"recent");const later=Date.parse("2026-12-29T00:00:00Z");assert.equal(api.freshness(o,api.effective(o,later),later).kind,"recheck");});
+test("dead and expired archive even if recently observed",()=>{const o={...epic,status:"dead",evidence_date:"2026-12-28"};assert.equal(api.freshness(o,api.effective(o,now),now).kind,"archive");const n=Date.parse(epic.deadline_at);assert.equal(api.freshness(epic,api.effective(epic,n),n).kind,"archive");});
+test("unknown and future evidence recheck",()=>{for(const date of [null,"2030-01-01","2026-02-30"]){const o={...epic,evidence_date:date};assert.equal(api.freshness(o,api.effective(o,now),now).kind,"recheck");}});
+test("fresh official terms clearly not claimed",()=>{const o={...epic,status:"pending",source_type:"official_terms",evidence_date:"2026-12-28"};const f=api.freshness(o,api.effective(o,now),now);assert.equal(f.kind,"recent");assert.match(f.label,/not claimed/);});
+test("DOM evidence freshness filter, reset and archive",async()=>{const h=harness();await api.mount(h.win);const f=h.ids["filter-freshness"];f.value="recheck";f.events.change();assert.equal(h.visible().length,3);f.value="archive";f.events.change();assert.equal(h.visible().length,4);f.value="recent";f.events.change();assert.equal(h.visible().length,0);h.ids["reset-filters"].events.click();assert.equal(h.visible().length,7);});
+test("cached older HTML with no freshness control still works",async()=>{const h=harness({legacyHTML:true});await api.mount(h.win);assert.equal(h.visible().length,7);h.ids["filter-q"].value="Epic";h.ids["filter-q"].events.input();assert.equal(h.visible().length,1);});
+test("new actual snapshot has 4 recent official and 3 recheck",()=>{const counts={recent:0,recheck:0,archive:0};for(const o of require("./fixtures/offer-health-20261228.json").offers)counts[api.freshness(o,api.effective(o,now),now).kind]++;assert.deepEqual(counts,{recent:4,recheck:3,archive:4});});

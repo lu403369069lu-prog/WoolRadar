@@ -19,6 +19,7 @@
   [hidden] { display:none !important; }
   .source-type,.expiry { font-size:.9rem; color:#374151; margin:.5rem 0; overflow-wrap:anywhere; }
   .expiry { font-weight:600; }
+  .needs-recheck { color:#8a4b00; font-weight:600; }
   .offer { overflow-wrap:anywhere; }
 </style>
 <script src="https://browser.sentry-cdn.com/8.55.0/bundle.min.js" crossorigin="anonymous"></script>
@@ -30,7 +31,7 @@
 <h1>WoolRadar — Verified Developer Offers</h1>
 <p>Developer offers with traceable evidence, known deadlines and honest limitations.</p>
 <p class="meta">Last updated: <time id="snapshot-date">2026-12-28</time> (data snapshot; not re-verification) · <a href="https://github.com/lu403369069lu-prog/WoolRadar">Source code</a></p>
-<p class="rule"><strong>Evidence policy:</strong> historical first-hand evidence is not a guarantee of current availability. Official terms are distinct from a successful claim. Private records and login-gated sources are not publicly reproducible. Dead offers remain in history; deadlines without a confirmed time are shown as date-only.</p>
+<p class="rule"><strong>Evidence policy:</strong> historical first-hand evidence is not a guarantee of current availability. Official terms are distinct from a successful claim. Private records and login-gated sources are not publicly reproducible. Dead offers remain in history; deadlines without a confirmed time are shown as date-only. Evidence older than seven UTC calendar days is flagged for re-check, not automatically pronounced dead.</p>
 <p class="meta" id="source-status" role="status">Historical static snapshot; current availability not checked. Enable JavaScript for effective expiry and filtering.</p>
 <div id="filters" class="filters" hidden aria-label="Filter offers">
 <label>Search / 搜索<input id="filter-q" type="search" placeholder="Provider, offer, amount"></label>
@@ -38,6 +39,7 @@
 <label>Source / 来源<select id="filter-source"><option value="">All</option><option value="first_hand">First-hand</option><option value="account_decision">Account / decision</option><option value="official_terms">Official terms</option><option value="unverified">Unverified</option></select></label>
 <label>Category / 类别<select id="filter-category"><option value="">All</option><option value="ai-credits">AI / API credits</option><option value="residential-ip">Residential IP</option><option value="games">Games</option><option value="community">Community</option><option value="other">Other</option></select></label>
 <label>Expiry / 到期<select id="filter-expiry"><option value="">All</option><option value="known">Known date</option><option value="unknown">Unknown</option><option value="soon">Within 7 days</option></select></label>
+<label>Evidence age / 证据时效<select id="filter-freshness"><option value="">All</option><option value="recent">Within 7 UTC days (not a claim)</option><option value="recheck">Needs re-check / unknown</option><option value="archive">Dead / expired history</option></select></label>
 <button type="button" id="reset-filters">Reset / 清除筛选</button>
 </div>
 <p id="result-count" class="meta" role="status"></p>
@@ -48,6 +50,7 @@
 <p class="meta">Rainproxy · 250 MB (125 MB Premium + 125 MB Exclusive) · Residential IP</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Trial was activated via support chat and clean US residential exits were confirmed (proxy=false, hosting=false), no card required. Trial expired 2026-12-19; an extension request sent 2026-12-15 received no substantive reply as of 2026-12-19.</p>
 <p class="meta">Fail-closed: previously verified, now expired. Kept visible instead of silently dropped. Check current terms before relying on any new trial. <a href="https://rainproxy.io">source / reference</a></p>
 <p class="meta">Recorded status: dead; current availability not checked.</p>
@@ -57,6 +60,7 @@
 <p class="meta">Nebius · $75 ($25 AI Cloud + $25 Token Factory + $25 Tavily) · AI / API credits</p>
 <p class="source-type">Source: Account or decision record / 账户或决定 · Evidence date: 2026-12-15 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Application submitted via Merry Shipmas partner perks. Nebius emailed on 2026-12-15 that it was unable to approve the application (no specific reason given); no credits were granted.</p>
 <p class="meta">Fail-closed: rejected, so the advertised $75 is not usable. Kept visible instead of silently dropped. Evidence is the rejection email on file (2026-12-15); the public link is the provider homepage for reference only. <a href="https://nebius.com">source / reference</a></p>
 <p class="meta">Recorded status: dead; current availability not checked.</p>
@@ -66,6 +70,7 @@
 <p class="meta">Luxor · $150 on signup (+$100 more with card, not claimed) · AI / API credits</p>
 <p class="source-type">Source: Account or decision record / 账户或决定 · Evidence date: 2026-12-19 · Evidence requires login; not publicly reproducible</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Registered via the Merry Shipmas event page and created a workspace, but account balance still showed $0.00; a follow-up sent 2026-12-15 received no reply, and the offer expired 2026-12-19 with no credits granted.</p>
 <p class="meta">Fail-closed: advertised $150 was never confirmed usable and is now expired. Card-linked $100 intentionally not claimed. Evidence is the account balance record and unanswered follow-up on file; the public link requires login and is for reference only. <a href="https://app.luxor.ai">source / reference</a></p>
 <p class="meta">Recorded status: dead; current availability not checked.</p>
@@ -75,6 +80,7 @@
 <p class="meta">OpenAI (via Merry Shipmas) · $100 API credits · AI / API credits</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: unknown · Evidence requires login; not publicly reproducible</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Event credits page states &#x27;In person · San Francisco check-in only&#x27;. No online claim path exists for remote participants.</p>
 <p class="meta">Example of a headline offer that is unusable for online builders — kept visible instead of silently dropped. Evidence is the event resources page text quoted above; the link requires event login and is for reference only. <a href="https://app.merryshipmas.com/ms/challenges/resources">source / reference</a></p>
 <p class="meta">Recorded status: dead; current availability not checked.</p>
@@ -84,6 +90,7 @@
 <p class="meta">apikey.casa · Daily check-in credit (amount varies by program terms) · AI / API credits</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Daily check-in mechanism tested first-hand: claiming the daily check-in on the account page adds API credit usable via the OpenAI-compatible endpoint. Last verified 2026-12-19. Account balance and account details intentionally not published.</p>
 <p class="meta">Everyday sample: a recurring check-in credit, re-verified on a daily cadence rather than a one-off headline offer. <a href="https://apikey.casa">source / reference</a></p>
 <p class="meta">Recorded status: verified; current availability not checked.</p>
@@ -93,6 +100,7 @@
 <p class="meta">Epic Games Store · 1 free game per day during the holiday promotion · Games</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Official campaign cutoff: 2027-01-07 16:00:00 UTC (individual offers may expire sooner) <a href="https://store.epicgames.com/sales-and-specials/holiday-sale">official deadline source</a></p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Claimed first-hand on 2026-12-19: the day&#x27;s holiday title (PlateUp!) was added to the library at 100% off, no payment method required, with an email receipt. Each day&#x27;s title is claimable for a limited window.</p>
 <p class="meta">Everyday sample: time-boxed free claims verified at checkout (0.00 total), not from store marketing copy. Official campaign limit checked 2026-12-27: 2027-01-07 11:00 ET (16:00 UTC); individual titles rotate sooner. Not a new checkout verification. <a href="https://store.epicgames.com/en-US/free-games">source / reference</a></p>
 <p class="meta">Recorded status: verified; current availability not checked.</p>
@@ -102,6 +110,7 @@
 <p class="meta">NodeSeek · Daily check-in points toward account levels · Community</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Daily check-in mechanism tested first-hand: the in-browser daily check-in grants points that accumulate toward level thresholds (Lv1/Lv2). Last verified 2026-12-19. Account details intentionally not published.</p>
 <p class="meta">Everyday sample: small recurring community points, tracked because level gates unlock further offers. <a href="https://www.nodeseek.com">source / reference</a></p>
 <p class="meta">Recorded status: verified; current availability not checked.</p>
@@ -111,6 +120,7 @@
 <p class="meta">Keenable · 100,000 requests per month ($400 equivalent at standard pricing) · AI / API credits</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Official billing documentation describes the monthly request allowance and $4 per 1,000 standard rate.</p>
 <p class="meta">Normal email and API key; no payment method required for standard free tier; organization-shared allowance, resets monthly. Some accounts may have lower allowance. Not an LLM inference credit. Account and region eligibility not tested. <a href="https://docs.keenable.ai/credits">source / reference</a></p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
@@ -120,6 +130,7 @@
 <p class="meta">Inference.net · Up to $10,000 in compute resources · AI / API credits</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Official grant page describes rolling awards for open-source AI apps, inference optimization and development tools.</p>
 <p class="meta">Reviewed grant, maximum not guaranteed; eligible open-source project required. No fixed application deadline published; account region, payment requirements and credit duration need confirmation. <a href="https://inference.net/grants/">source / reference</a></p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
@@ -129,6 +140,7 @@
 <p class="meta">OpenHands · $100 in coding-agent credits · AI / API credits</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Official application page describes $100 for approved participants.</p>
 <p class="meta">Approval required; interaction data shared with micro1 for model training. Use only code and data authorized for such sharing. No private repositories, proprietary engineering or secrets. No fixed deadline published; payment and region eligibility unconfirmed. <a href="https://www.openhands.dev/freetokens">source / reference</a></p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
@@ -138,6 +150,7 @@
 <p class="meta">Devin · $200 Devin Cloud credit for 30 days · Other</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Date only: 2027-01-03 (time unknown; UTC day-end used)</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Official billing documentation describes one-time limited promotion for eligible individual Devin Free accounts.</p>
 <p class="meta">Requires supported paid ChatGPT plan with sharing enabled and connected GitHub account; redeem through the promotion page by Jan 3, 2027 (exact time zone unspecified). No card. Covers cloud usage; GPT inference still draws from ChatGPT plan and can pause at its limit. Not general-purpose inference credit. <a href="https://docs.devin.ai/admin/billing/chatgpt">source / reference</a></p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
@@ -334,6 +347,6 @@
   }
 }
 </script>
-<script src="offer-status.js"></script>
+<script src="offer-status.js?v=20261228-004"></script>
 </body>
 </html>

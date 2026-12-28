@@ -91,7 +91,7 @@ def check_url(url):
     return None
 
 
-def validate(data, today, max_stale_days=7):
+def validate(data, today, max_stale_days=7, report_expired=False):
     """Return (errors, warnings) lists of strings for parsed offers data."""
     errors, warnings = [], []
 
@@ -214,8 +214,9 @@ def validate(data, today, max_stale_days=7):
                               f"got {expires_raw!r}")
         if expires is not None and status in ("verified", "pending"):
             if expires < today:
-                errors.append(f"{where}: status={status} but expires_at {expires} "
-                              f"is before today {today}; mark it dead or re-verify")
+                (warnings if report_expired else errors).append(
+                    f"{where}: status={status} but expires_at {expires} "
+                    f"is before today {today}; mark it dead or re-verify")
             elif expires <= today + timedelta(days=7):
                 warnings.append(f"{where}: status={status} expires {expires} (within 7 days)")
 

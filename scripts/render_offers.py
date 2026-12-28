@@ -18,6 +18,7 @@ def render(data):
 <p class="meta">{esc(o["provider"])} · {esc(o["amount"])} · {esc(CAT[o["category"]])}</p>
 <p class="source-type">Source: {esc(SOURCE[o["source_type"]])} · Evidence date: {esc(o["evidence_date"] or "unknown")} · {esc(ACCESS[o["source_access"]])}</p>
 <p class="expiry">Expiry: {esc(exp)}{link}</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: {esc(o["evidence"])}</p>
 <p class="meta">{esc(o["notes"])} <a href="{esc(o["evidence_url"])}">source / reference</a></p>
 <p class="meta">Recorded status: {esc(status)}; current availability not checked.</p>

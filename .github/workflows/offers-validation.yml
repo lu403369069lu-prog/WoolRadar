@@ -16,6 +16,9 @@ on:
       - 'scripts/test_structured_offers.py'
       - 'scripts/intake_offers.py'
       - 'scripts/test_intake_offers.py'
+      - 'scripts/report_offer_health.py'
+      - 'scripts/test_report_offer_health.py'
+      - 'scripts/fixtures/offer-health-20261228.json'
       - 'scripts/fixtures/offer-status-20261228.json'
       - 'offer-status.js'
       - '.github/workflows/offers-validation.yml'
@@ -30,6 +33,9 @@ on:
       - 'scripts/test_structured_offers.py'
       - 'scripts/intake_offers.py'
       - 'scripts/test_intake_offers.py'
+      - 'scripts/report_offer_health.py'
+      - 'scripts/test_report_offer_health.py'
+      - 'scripts/fixtures/offer-health-20261228.json'
       - 'scripts/fixtures/offer-status-20261228.json'
       - 'offer-status.js'
       - '.github/workflows/offers-validation.yml'
@@ -81,3 +87,6 @@ jobs:
 
       - name: Public source intake regression
         run: python3 scripts/test_intake_offers.py
+
+      - name: Offer health report regression
+        run: python3 scripts/test_report_offer_health.py

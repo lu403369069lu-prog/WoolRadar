@@ -1,0 +1,29 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "status": "STAGED_NOT_PUBLISHED",
+  "base_sha256": "6c25ec14ddabf1f8f934c89b5035383e7e43e1d87f490b87d89a64d815876e33",
+  "packet_sha256": "81b5a715567475bda6b175884ba3b2ddac566a3b8873e04a45dc68c5d4fbca29",
+  "candidate_sha256": "58683fa7f09564f7432ea9df8a3e3d432e1508eb9ed6f3ac7d562c855f6a4585",
+  "reviewed_on": "2026-12-28",
+  "existing_records": 47,
+  "added_pending": 1,
+  "reviewed_hosts": [
+    "wiro.ai"
+  ],
+  "new_records": [
+    {
+      "provider": "Wiro",
+      "name": "Ignition startup API credits",
+      "value_usd": 200,
+      "value_basis": "reviewed_credit",
+      "review_note": "Current official application, legal/promo credit and gateway documentation read; documented no-key model-detail GET for two Astra IDs returned HTTP200. Only registered-company live-product starter, not old hobbyist eligibility. No grant/account/model call or outreach.",
+      "source": "https://wiro.ai/startups",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_startup"
+    }
+  ],
+  "warnings": [
+    "offers[10] 'Free with ChatGPT promotion': status=pending expires 2027-01-03 (within 7 days)",
+    "offers[11] 'Holiday two-month Pro offer': status=pending expires 2027-01-01 (within 7 days)"
+  ]
+}

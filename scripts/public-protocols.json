@@ -81,6 +81,15 @@
       "reviewed_on": "2026-12-28",
       "source_url": "https://docs.dgrid.ai/ai-gateway/integrations/codex",
       "scope": "Windows CLI guide uses https://api.dgrid.ai/v1, Responses and Model API key; documented example openai/gpt-6-sol, separate Astra catalog openai/gpt-6.3-astra. Actual grant key/model, region and tool-loop access untested; official supported regions exclude mainland China from list. Do not bypass."
+    },
+    {
+      "provider": "Wiro",
+      "name": "Ignition startup API credits",
+      "record_sha256": "9452bb4edb480e88de826acfa70789b6836d737971997f4c0e7757cd6f4ac263",
+      "level": "responses_endpoint",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://wiro.ai/docs/completions-api/",
+      "scope": "Direct gateway https://llm.wiro.ai/v1. No-key public model detail HTTP200 for openai/gpt-6-astra and openai/gpt-6-3-astra; metadata advertises Responses and function/custom tools. Not runtime, account/grant access, or explicit Codex tool-loop test. Project key and model-specific rights required."
     }
   ]
 }

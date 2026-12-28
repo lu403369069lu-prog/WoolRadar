@@ -1,0 +1,35 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "reviewed_on": "2026-12-28",
+  "method": "Documented public no-key model detail GET; no inference or account",
+  "rows": [
+    {
+      "source_url": "https://llm.wiro.ai/v1/models/openai/gpt-6-astra",
+      "http_status": 200,
+      "body_sha256": "35d87719118655152799916cedfb1446c588b05e9928d2994300c1377314f91a",
+      "model_id": "openai/gpt-6-astra",
+      "advertised_endpoints": [
+        "anthropic",
+        "chat",
+        "cursor",
+        "responses"
+      ],
+      "function_tools": true,
+      "custom_tools": true
+    },
+    {
+      "source_url": "https://llm.wiro.ai/v1/models/openai/gpt-6-3-astra",
+      "http_status": 200,
+      "body_sha256": "deedf2688c601cc9bc959dbb69aa2ec327f2c5fb6e5ddd439e2efe5b1e8e5557",
+      "model_id": "openai/gpt-6-3-astra",
+      "advertised_endpoints": [
+        "anthropic",
+        "chat",
+        "cursor",
+        "responses"
+      ],
+      "function_tools": true,
+      "custom_tools": true
+    }
+  ]
+}

@@ -913,6 +913,26 @@
       "card_requirement": "unknown",
       "value_usd": 5000,
       "value_basis": "reviewed_maximum"
+    },
+    {
+      "provider": "Wiro",
+      "name": "Ignition startup API credits",
+      "amount": "$200 reviewed startup credit; higher tiers $1,000/$5,000 not included",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "Current official startup page explicitly says Ignition $200 for registered startups with a live product; no minimum financing stated for that tier; applications reviewed and no card required to apply.",
+      "evidence_url": "https://wiro.ai/startups",
+      "notes": "Real registered company and live product required; current official page does not offer Ignition to ordinary hobbyists. Use existing or new authorized Wiro account and truthful legal company name, registration country, product website, company and personal LinkedIn, stage and monthly AI spend, specific use case; application is a message, no card to apply, actual grant/account/card/region and expiry unconfirmed. Higher Velocity $1,000 funded teams and Hyperdrive $5,000 real monthly AI spend are distinct, not additive or guaranteed. Program says no automatic charge from grant exhaustion; optional Auto Top-up under https://wiro.ai/agreement/service-credit-terms/ and existing paid subscriptions remain separate, do not enable; promotion-specific expiration not published, do not assume purchased-credit expiration applies. Credit nontransferable, no cash. Legal terms 18+, export/sanctions, third-party model terms https://wiro.ai/agreement/terms-of-service/; do not bypass restrictions or use private content. Direct gateway docs https://wiro.ai/docs/completions-api/ describe Responses at https://llm.wiro.ai/v1 and model-dependent controls. Actual public no-key model detail GET HTTP200 for openai/gpt-6-astra and openai/gpt-6-3-astra, both report Responses and function/custom tools; public metadata is not model inference, verified model identity, account/grant eligibility, or complete Codex tool loop. No fixed cutoff published; no registration, message, key, model call or spend.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "model-api",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "reviewed_startup",
+      "card_requirement": "unknown",
+      "value_usd": 200,
+      "value_basis": "reviewed_credit"
     }
   ],
   "schema_version": 1,

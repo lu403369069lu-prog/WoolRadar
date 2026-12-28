@@ -673,3 +673,14 @@ test("unreviewed region snapshot does not claim existing support, legacy does no
  f.value="unreviewed";f.events.change();assert.ok(h.visible().length>0);
  const legacy=harness({initial:cat,body:cat,now:time,legacyHTML:true});await api.mount(legacy.win);assert.equal(legacy.visible().length,cat.offers.length);assert.ok(!legacy.ids["filter-region"]);
 });
+
+test("Wiro direct gateway metadata never implies tested Codex or access",()=>{
+ const o={...protoData.offers[0],provider:"Wiro",name:"Synthetic startup",evidence_url:"https://wiro.ai/startups"};
+ const row={...protoSnap.protocols[0],provider:o.provider,name:o.name,level:"responses_endpoint",source_url:"https://wiro.ai/docs/completions-api/",scope:"Public model detail metadata only; no runtime or account test"};
+ const snap={schema_version:1,protocols:[row]},ix=api.protocolIndex(snap,[o]),st=api.effective(o,protoAt);
+ assert.equal(ix.size,1);
+ assert.equal(api.matches(o,st,{protocol:"responses_any"},protoAt,undefined,ix),true);
+ assert.equal(api.matches(o,st,{protocol:"codex_guide"},protoAt,undefined,ix),false);
+ const p=api.protocolInfo(o,protoAt,ix);assert.match(api.protocolLabel(p),/no runtime or account test/);
+ assert.equal(api.protocolIndex({...snap,protocols:[{...row,source_url:"https://wiro.ai.evil.example/docs/completions-api/"}]},[o]).size,0);
+});

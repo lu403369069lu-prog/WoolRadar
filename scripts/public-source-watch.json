@@ -206,6 +206,17 @@
       "additional_urls": [
         "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories"
       ]
+    },
+    {
+      "provider": "Wiro",
+      "name": "Ignition startup API credits",
+      "next_review_on": "2027-01-04",
+      "reason": "Manual re-read current grant eligibility/promo terms; no automated website monitoring for this provider or inference. Only current registered company, not stale hobbyist claim.",
+      "additional_urls": [
+        "https://wiro.ai/agreement/service-credit-terms/",
+        "https://wiro.ai/agreement/terms-of-service/",
+        "https://wiro.ai/docs/completions-api/"
+      ]
     }
   ]
 }

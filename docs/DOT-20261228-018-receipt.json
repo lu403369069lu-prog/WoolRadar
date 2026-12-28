@@ -1,0 +1,51 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "status": "STAGED_NOT_PUBLISHED",
+  "base_sha256": "37aa1a6134f62ca6ca5abffa677dc7f299d57240862100f178e30354f91c5be2",
+  "packet_sha256": "8c7400ae3c20494ae2f302c3b6d13e6109f43c3e49e2ac94f5e31201c9837a98",
+  "candidate_sha256": "46821ebdd7bd28d986cec7752ea2465dc83410305b10adb890ef67088c77fd2a",
+  "reviewed_on": "2026-12-28",
+  "existing_records": 32,
+  "added_pending": 3,
+  "reviewed_hosts": [
+    "epochal.com",
+    "www.akamai.com",
+    "www.firecrawl.dev"
+  ],
+  "new_records": [
+    {
+      "provider": "Epochal",
+      "name": "Open-source maintainer API credits",
+      "value_usd": 1000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "Official https://docs.epochal.com/docs/get-started/pricing and https://epochal.com/legal/terms-of-service; country list unavailable; no access or OAuth test.",
+      "source": "https://epochal.com/open-source",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_project"
+    },
+    {
+      "provider": "Firecrawl",
+      "name": "Founding 100 ambassador initial activity grant",
+      "value_usd": 149.75,
+      "value_basis": "price_equivalent",
+      "review_note": "https://www.firecrawl.dev/blog/firecrawl-ambassadors and https://www.firecrawl.dev/pricing (effective Dec21). $149.75=250000*599/1000000, conservative published annual unit price. Not guaranteed, not account entitlement.",
+      "source": "https://www.firecrawl.dev/ambassadors",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_application"
+    },
+    {
+      "provider": "Akamai Cloud",
+      "name": "First eligible AI cloud project promotion",
+      "value_usd": 100,
+      "value_basis": "direct_credit",
+      "review_note": "Official https://www.akamai.com/legal/promotion-redemption-rules-conditions; campaign credit expiry 60 days distinct from general promo code expiry. Direct page, no referral or account claim.",
+      "source": "https://www.akamai.com/lp/build-ai-apps-agents",
+      "card_requirement": "required",
+      "claim_route": "account_verification"
+    }
+  ],
+  "warnings": [
+    "offers[10] 'Free with ChatGPT promotion': status=pending expires 2027-01-03 (within 7 days)",
+    "offers[11] 'Holiday two-month Pro offer': status=pending expires 2027-01-01 (within 7 days)"
+  ]
+}

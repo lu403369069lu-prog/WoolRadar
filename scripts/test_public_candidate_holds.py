@@ -1,0 +1,59 @@
+import copy,hashlib,json,pathlib,unittest
+from datetime import date
+from public_candidate_holds import DEFAULT,validated,matches,reject_pending,report
+from intake_offers import review
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+RAW=DEFAULT.read_bytes();REG=json.loads(RAW);DAY=date(2026,12,28)
+BASE=(ROOT/"scripts/fixtures/offer-status-20261228.json").read_bytes()
+def offer(provider="Cline",url="https://cline.bot/oss-grant",status="pending"):
+ return dict(provider=provider,name="Synthetic legacy grant candidate",amount="$1000",status=status,expires_at=None,evidence="Old official announcement",evidence_url=url,notes="Synthetic negative test",source_type="official_terms",source_access="public_source",evidence_date="2026-12-28",category="coding-agent",deadline_at=None,deadline_source=None)
+def enc(x):return json.dumps(x).encode()
+class HoldTests(unittest.TestCase):
+ def setUp(self):self.holds=validated(RAW,DAY)
+ def test_four_actual_public_holds(self):self.assertEqual(len(self.holds),4)
+ def test_cline_existing_form_even_if_renamed(self):
+  o=offer("Unrelated title","https://docs.google.com/forms/d/e/1FAIpQLSfiwFaFEsXgz3UVrPbVLV_zzohDG-GpfojqSUGb_CdQGAC2hg/viewform?utm_source=old")
+  self.assertEqual(matches(o,self.holds)[0]["id"],"cline-hosted-credit-winddown")
+  with self.assertRaises(ValueError):reject_pending(o,self.holds)
+ def test_provider_scope_alias_alternate_source(self):
+  with self.assertRaises(ValueError):reject_pending(offer(" CLINEPASS ","https://cline.bot/new-credits"),self.holds)
+ def test_only_exact_source_scope_preserves_distinct_new_campaign(self):
+  reject_pending(offer("Akash","https://akash.network/new-future-initiative"),self.holds)
+  with self.assertRaises(ValueError):reject_pending(offer("Akash","https://akash.network/roadmap/aep-72?utm_source=old"),self.holds)
+ def test_trailing_slash_and_anchor(self):
+  with self.assertRaises(ValueError):reject_pending(offer("Trelis","https://trelis.com/trelis-ai-grants#apply"),self.holds)
+ def test_future_recheck_never_lifts_hold(self):
+  hs=validated(RAW,date(2027,2,1));r=report({"offers":[]},RAW,date(2027,2,1));self.assertTrue(all(x["review_due"] and x["hold_remains"] for x in r["holds"]))
+  with self.assertRaises(ValueError):reject_pending(offer(),hs)
+ def test_dead_and_historical_preserved(self):
+  for status in ["dead","verified"]:reject_pending(offer(status=status),self.holds)
+ def test_other_provider_not_blocked(self):
+  reject_pending(offer("Replit","https://replit.com/holiday-promo-2026"),self.holds)
+ def test_duplicate_source_or_id_rejected(self):
+  for variant in ("id","source"):
+   d=copy.deepcopy(REG);row=copy.deepcopy(d["holds"][0])
+   if variant=="id":d["holds"].append(row)
+   else:d["holds"][1]["candidate_sources"].append(row["candidate_sources"][0])
+   with self.assertRaises(ValueError):validated(enc(d),DAY)
+ def test_invalid_current_evidence_url(self):
+  d=copy.deepcopy(REG);d["holds"][0]["current_evidence_url"]="https://docs.cline.bot@bad.example/joining-replit"
+  with self.assertRaises(ValueError):validated(enc(d),DAY)
+ def test_future_review_rejected(self):
+  d=copy.deepcopy(REG);d["holds"][0]["reviewed_on"]="2026-12-29"
+  with self.assertRaises(ValueError):validated(enc(d),DAY)
+ def test_bad_state_and_empty_alias_rejected(self):
+  for k,v in [("state","confirmed_active"),("provider_aliases",[]),("release_condition","")]:
+   d=copy.deepcopy(REG);d["holds"][0][k]=v
+   with self.assertRaises(ValueError):validated(enc(d),DAY)
+ def test_no_conflicts_in_real_catalogue(self):
+  data=json.loads((ROOT/"offers.json").read_bytes())
+  r=report(data,RAW,DAY);self.assertEqual(r["catalogue_conflict_count"],0);self.assertEqual(r["mode"],"PUBLIC_SOURCE_REVIEW_HOLDS_NOT_ELIGIBILITY")
+ def test_conflicting_pending_catalogue_rejected(self):
+  with self.assertRaisesRegex(ValueError,"held"):report({"offers":[offer()]},RAW,DAY)
+ def test_intake_fails_for_stale_but_official_announcement(self):
+  pkt={"base_sha256":hashlib.sha256(BASE).hexdigest(),"reviewed_on":"2026-12-28","candidates":[{"offer":offer(),"value_usd":1000,"value_basis":"reviewed_credit","review_note":"Old form accessible but not approved."}]}
+  with self.assertRaisesRegex(ValueError,"held"):review(BASE,enc(pkt),DAY,["cline.bot"])
+ def test_intake_accepts_unrelated_positive(self):
+  pkt={"base_sha256":hashlib.sha256(BASE).hexdigest(),"reviewed_on":"2026-12-28","candidates":[{"offer":offer("New example","https://example.org/legitimate"),"value_usd":1000,"value_basis":"reviewed_credit","review_note":"Synthetic review."}]}
+  b,_=review(BASE,enc(pkt),DAY,["example.org"]);self.assertTrue(json.loads(b)["offers"][-1]["provider"]=="New example")
+if __name__=="__main__":unittest.main(verbosity=2)

@@ -40,6 +40,8 @@ def canonical_source(url):
 def ensure_fields(obj,fields,label):
     if not isinstance(obj,dict) or set(obj)!=fields: fail(f"{label}: exact fields required")
 def review(base_raw, packet_raw, today, trusted_hosts, excluded=()):
+    from public_candidate_holds import DEFAULT,validated,reject_pending
+    holds=validated(DEFAULT.read_bytes(),today)
     base=load(base_raw);packet=load(packet_raw)
     ensure_fields(packet,PACKET_FIELDS,"packet")
     if packet["base_sha256"]!=digest(base_raw): fail("base SHA-256 mismatch; rebase and re-review")
@@ -70,6 +72,7 @@ def review(base_raw, packet_raw, today, trusted_hosts, excluded=()):
         errs,_=validate({**base,"offers":[o]},today)
         if errs: fail(f"candidate {i}: "+errs[0])
         if normalized(o["provider"]) in excluded: fail(f"candidate {i}: excluded provider")
+        reject_pending(o,holds)
         for url in (o["evidence_url"],o["deadline_source"]):
             if url is None: continue
             if check_url(url) or urlsplit(url).hostname.casefold() not in hosts: fail(f"candidate {i}: source host not reviewed")
@@ -77,6 +80,7 @@ def review(base_raw, packet_raw, today, trusted_hosts, excluded=()):
         if k in existing or u in sources: fail(f"candidate {i}: duplicate identity/source; manual review required")
         existing.add(k);sources.add(u);added.append({**o,"value_usd":v,"value_basis":item["value_basis"]})
     output={**base,"generated_at":str(max(parse_date(base["generated_at"]),checked)),"offers":base["offers"]+added}
+    for o in output["offers"]:reject_pending(o,holds)
     errors,warnings=validate(output,today)
     if errors: fail("candidate validation failed: "+errors[0])
     if output["offers"][:len(base["offers"])]!=base["offers"]: fail("unexpected historical change")

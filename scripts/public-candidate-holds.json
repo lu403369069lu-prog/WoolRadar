@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "holds": [
+    {
+      "id": "cline-hosted-credit-winddown",
+      "provider_aliases": ["Cline", "ClinePass", "Cline OSS"],
+      "scope": "provider_review",
+      "state": "service_winddown",
+      "candidate_sources": [
+        "https://cline.bot/oss-grant",
+        "https://cline.bot/blog/5m-installs-1m-open-source-grant-program",
+        "https://cline.bot/blog/clawcon-sf-clines-1m-open-source-grant-meets-openclaw-builders",
+        "https://docs.google.com/forms/d/e/1FAIpQLSfiwFaFEsXgz3UVrPbVLV_zzohDG-GpfojqSUGb_CdQGAC2hg/viewform"
+      ],
+      "current_evidence_url": "https://docs.cline.bot/joining-replit",
+      "reviewed_on": "2026-12-28",
+      "recheck_on": "2027-01-16",
+      "reason": "Legacy official $1k-$10k grant announcement and still-accessible application form conflict with newer hosted service winddown. New accounts closed Dec 16, existing credits usable only until Jan 15, 2027. New grant delivery/access unconfirmed. Does not imply BYOK extension is discontinued.",
+      "release_condition": "New first-party evidence specifically confirms a presently usable grant path and current hosted account/credit service. Re-evaluate actual applicant access; no automatic lift."
+    },
+    {
+      "id": "trelis-paused-grants",
+      "provider_aliases": ["Trelis", "Trelis AI"],
+      "scope": "source_review",
+      "state": "applications_paused",
+      "candidate_sources": ["https://trelis.com/trelis-ai-grants/"],
+      "current_evidence_url": "https://trelis.com/trelis-ai-grants/",
+      "reviewed_on": "2026-12-28",
+      "recheck_on": "2027-01-02",
+      "reason": "Official grant page states applications are paused until 2027. Old $500 quarterly offer is not an active application route today.",
+      "release_condition": "Current official page explicitly confirms applications have reopened and states updated conditions; calendar rollover alone is not sufficient."
+    },
+    {
+      "id": "akash-console-legacy-trial",
+      "provider_aliases": ["Akash", "Akash Console", "Akash Network"],
+      "scope": "source_review",
+      "state": "superseded_value",
+      "candidate_sources": [
+        "https://akash.network/roadmap/aep-72/",
+        "https://akash.network/blog/akash-2025-year-in-review/",
+        "https://claw.akash.network/"
+      ],
+      "current_evidence_url": "https://akash.network/docs/getting-started/console-onboarding/",
+      "reviewed_on": "2026-12-28",
+      "recheck_on": "2027-01-05",
+      "reason": "Older $100 trial claims conflict with current Console onboarding specifying $1 CPU-only trial, GPUs requiring added credits. Do not treat old roadmap or AkashClaw marketing as live $100.",
+      "release_condition": "Current authoritative onboarding/offer terms substantiate a distinct $100+ promotion and current eligibility."
+    },
+    {
+      "id": "akashml-legacy-inference-credit",
+      "provider_aliases": ["AkashML", "Akash ML"],
+      "scope": "provider_review",
+      "state": "current_amount_unconfirmed",
+      "candidate_sources": [
+        "https://akash.network/blog/akashml-managed-ai-inference-on-the-decentralized-supercloud/",
+        "https://akashml.com/"
+      ],
+      "current_evidence_url": "https://akashml.com/",
+      "reviewed_on": "2026-12-28",
+      "recheck_on": "2027-01-05",
+      "reason": "Old $100 inference credit claim not corroborated by current official homepage; free tier limited to selected playground models and additional credits unlock keys/all models, current dollar value unspecified.",
+      "release_condition": "Currently dated official promotion confirms the value, eligibility and usable API access. No conflation with the separate Console trial."
+    }
+  ]
+}

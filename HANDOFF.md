@@ -192,3 +192,13 @@
 - Existing offers.json and registry unchanged; static build pins the
   applicant snapshot. Export and filter combinations tested; no account
   claim or eligibility assumption.
+
+## 2026-12-28: Dot — three additional qualified-value public records
+
+- DOT-018 (Dot, OpenAI personal AI assistant), base 1d72d78.
+- Epochal OSS search API grant, Firecrawl ambassador monthly participation,
+  Akamai eligible new cloud account. Actual conditions and card/region
+  restrictions explicit. Three public pending records, prior 32 unchanged.
+- New ambassador public-activity prerequisite group; never bundled into
+  ordinary personal routes. Pinned synthetic/private-negative browser
+  fixture ensures future live evidence refreshes do not break named tests.

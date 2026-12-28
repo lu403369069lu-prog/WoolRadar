@@ -50,6 +50,11 @@ class TestScreen(unittest.TestCase):
  def test_under_threshold_excluded(self):
   d=copy.deepcopy(DATA);o=next(x for x in d['offers'] if x['provider']=='Keenable');o['value_usd']=99
   self.assertNotIn('Keenable',[x['provider'] for x in run([row()],d)['records']])
+ def test_ambassador_requires_distinct_route(self):
+  r=run([row(route="ambassador_activity_required")]);o=lookup(r)
+  self.assertEqual(o["applicant_route"],"ambassador_activity_required")
+  self.assertEqual(r["groups"]["ordinary_account"],0)
+  self.assertEqual(o["individual_eligibility"],"not_established")
  def test_no_route_from_card(self):
   r=run();self.assertTrue(all(x['applicant_route']=='unreviewed_or_changed' for x in r['records'] if x['card_requirement']=='not_required'))
  def test_cli_readonly_and_invalid_registry(self):

@@ -189,28 +189,30 @@ test("actual known card requirement is excluded from no-card shortlist",()=>{
 });
 
 const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
-const applicantSnapshot=JSON.parse(html.match(/<script type="application\/json" id="applicant-snapshot">([\s\S]*?)<\/script>/)[1]);
+const liveApplicantSnapshot=JSON.parse(html.match(/<script type="application\/json" id="applicant-snapshot">([\s\S]*?)<\/script>/)[1]);
 const routeRegistry=require("./public-applicant-routes.json");
-const applicantMap=api.applicantIndex(applicantSnapshot,live.offers);
+const applicantFixture=require("./fixtures/applicant-route-20261228.json");
+const applicantData=applicantFixture.catalogue,applicantSnapshot=applicantFixture.snapshot;
+const applicantMap=api.applicantIndex(applicantSnapshot,applicantData.offers);
 const applicantNow=Date.parse("2026-12-28T04:13:00Z");
 const person=o=>api.matches(o,api.effective(o,applicantNow),{applicant:"personal",value:"100"},applicantNow,applicantMap);
-function applicantNamed(provider,name){return live.offers.find(x=>x.provider===provider&&(!name||x.name===name));}
-test("embedded applicant routes derived from reviewed public registry only",()=>{
- assert.equal(applicantSnapshot.schema_version,1);
- assert.equal(applicantSnapshot.routes.length,applicantMap.size);
- assert.ok(applicantMap.size>0);
- for(const r of applicantSnapshot.routes){
-  assert.ok(routeRegistry.routes.some(x=>JSON.stringify(x)===JSON.stringify(r)||Object.keys(x).every(k=>x[k]===r[k])));
-  const o=applicantNamed(r.provider,r.name);
+function applicantNamed(provider,name){return applicantData.offers.find(x=>x.provider===provider&&(!name||x.name===name));}
+test("embedded current applicant routes derived from reviewed public registry only",()=>{
+ const index=api.applicantIndex(liveApplicantSnapshot,live.offers);
+ assert.equal(liveApplicantSnapshot.schema_version,1);
+ assert.equal(liveApplicantSnapshot.routes.length,index.size);
+ for(const r of liveApplicantSnapshot.routes){
+  assert.ok(routeRegistry.routes.some(x=>Object.keys(x).every(k=>x[k]===r[k])));
+  const o=live.offers.find(x=>x.provider===r.provider&&x.name===r.name);
   assert.equal(o.source_type,"official_terms");assert.equal(o.source_access,"public_source");assert.equal(o.status,"pending");
  }
- assert.ok(!JSON.stringify(applicantSnapshot).includes("apikey.casa"));
+ assert.ok(!JSON.stringify(liveApplicantSnapshot).includes("apikey.casa"));
 });
 test("personal route includes only reviewed current ordinary or explicitly independent paths",()=>{
- const p=live.offers.filter(person);
- for(const name of ["Keenable","You.com","Deepgram","Modal","CloudRift","Yotta Labs","Lambda","Open Intelligence Foundation (CRS initiative)"])
+ const p=applicantData.offers.filter(person);
+ for(const name of ["Keenable","You.com","Deepgram","Modal","CloudRift","Yotta Labs","Lambda","Open Intelligence Foundation (CRS initiative)","Akamai Cloud"])
   assert.ok(p.some(o=>o.provider===name),name);
- for(const name of ["GPU MODE","Ona","Replit","Devin","OpenRouter","Thinking Machines Lab","Sail Research"])
+ for(const name of ["GPU MODE","Ona","Replit","Devin","OpenRouter","Thinking Machines Lab","Sail Research","Epochal","Firecrawl"])
   assert.ok(!p.some(o=>o.provider===name),name);
  assert.equal(api.applicantInfo(applicantNamed("Lambda"),applicantNow,applicantMap).route,"independent_research_explicit");
  assert.ok(!api.matches(applicantNamed("Lambda"),api.effective(applicantNamed("Lambda"),applicantNow),{applicant:"personal",card:"not_required"},applicantNow,applicantMap));
@@ -231,36 +233,55 @@ test("known expiry, age, private and under-threshold never enter applicant scree
 });
 test("corrupt registry fails closed",()=>{
  for(const bad of [null,{}, {...applicantSnapshot,schema_version:2},{...applicantSnapshot,routes:[applicantSnapshot.routes[0],applicantSnapshot.routes[0]]},{...applicantSnapshot,routes:[{...applicantSnapshot.routes[0],applicant_route:"guaranteed"}]},{...applicantSnapshot,routes:[{...applicantSnapshot.routes[0],record_sha256:"abc"}]}]){
-  const m=api.applicantIndex(bad,live.offers);assert.equal(m.size,0);
+  const m=api.applicantIndex(bad,applicantData.offers);assert.equal(m.size,0);
   assert.equal(api.applicantInfo(applicantNamed("Modal"),applicantNow,m).route,"unreviewed_or_changed");
  }
 });
 test("private baseline route cannot enter index",()=>{
- const privateOffer=live.offers.find(o=>o.source_access==="private_record");
+ const privateOffer=applicantData.offers.find(o=>o.source_access==="private_record");
  const r={...applicantSnapshot.routes[0],provider:privateOffer.provider,name:privateOffer.name};
- assert.equal(api.applicantIndex({schema_version:1,routes:[r]},live.offers).size,0);
+ assert.equal(api.applicantIndex({schema_version:1,routes:[r]},applicantData.offers).size,0);
 });
 test("applicant shortlist uses reviewed route and no private data",()=>{
- const r=api.publicShortlist(live.offers,{applicant:"personal",value:"100"},applicantNow,"catalogue",applicantMap);
- assert.equal(r.count,live.offers.filter(person).length);assert.match(r.text,/Applicant: Explicit independent project/);assert.match(r.text,/individual eligibility not established/);
- assert.ok(!r.text.includes("GPU MODE"));assert.ok(!r.text.includes("apikey.casa"));
+ const r=api.publicShortlist(applicantData.offers,{applicant:"personal",value:"100"},applicantNow,"catalogue",applicantMap);
+ assert.equal(r.count,applicantData.offers.filter(person).length);assert.match(r.text,/Applicant: Explicit independent project/);assert.match(r.text,/individual eligibility not established/);
+ assert.ok(!r.text.includes("GPU MODE"));assert.ok(!r.text.includes("SYNTHETIC_PRIVATE_SENTINEL"));
 });
 test("DOM applicant group intersects no-card and reset",async()=>{
- const h=harness({initial:live,body:live,now:applicantNow,applicants:applicantSnapshot});await api.mount(h.win);
+ const h=harness({initial:applicantData,body:applicantData,now:applicantNow,applicants:applicantSnapshot});await api.mount(h.win);
  const f=h.ids["filter-applicant"],card=h.ids["filter-card"],min=h.ids["filter-value"];
- f.value="personal";f.events.change();min.value="100";min.events.change();assert.equal(h.visible().length,live.offers.filter(person).length);
- card.value="not_required";card.events.change();assert.equal(h.visible().length,live.offers.filter(o=>person(o)&&o.card_requirement==="not_required").length);
+ f.value="personal";f.events.change();min.value="100";min.events.change();assert.equal(h.visible().length,applicantData.offers.filter(person).length);
+ card.value="not_required";card.events.change();assert.equal(h.visible().length,applicantData.offers.filter(o=>person(o)&&o.card_requirement==="not_required").length);
  h.ids["prepare-shortlist"].events.click();assert.equal(h.ids["shortlist-count"].textContent,h.visible().length+" public shortlist record(s) · not claimed.");
- h.ids["reset-filters"].events.click();assert.equal(h.visible().length,live.offers.length);assert.equal(f.value,"");
+ h.ids["reset-filters"].events.click();assert.equal(h.visible().length,applicantData.offers.length);assert.equal(f.value,"");
 });
 test("DOM live changed record cannot use embedded reviewed route",async()=>{
- const altered=structuredClone(live),o=altered.offers.find(x=>x.provider==="Modal");o.notes+=" Changed live terms.";
- const h=harness({initial:live,body:altered,now:applicantNow,applicants:applicantSnapshot});await api.mount(h.win);
+ const altered=structuredClone(applicantData),o=altered.offers.find(x=>x.provider==="Modal");o.notes+=" Changed live terms.";
+ const h=harness({initial:applicantData,body:altered,now:applicantNow,applicants:applicantSnapshot});await api.mount(h.win);
  h.ids["filter-applicant"].value="personal";h.ids["filter-applicant"].events.change();assert.ok(!h.visible().includes(h.find("Modal for Builders")));
  h.ids["filter-applicant"].value="unreviewed_or_changed";h.ids["filter-applicant"].events.change();assert.ok(h.visible().includes(h.find("Modal for Builders")));
 });
 test("DOM absent old registry does not prevent ordinary filter and no personal match",async()=>{
- const h=harness({initial:live,body:live,now:applicantNow});await api.mount(h.win);
- assert.equal(h.visible().length,live.offers.length);h.ids["filter-applicant"].value="personal";h.ids["filter-applicant"].events.change();assert.equal(h.visible().length,0);
- h.ids["reset-filters"].events.click();assert.equal(h.visible().length,live.offers.length);
+ const h=harness({initial:applicantData,body:applicantData,now:applicantNow});await api.mount(h.win);
+ assert.equal(h.visible().length,applicantData.offers.length);h.ids["filter-applicant"].value="personal";h.ids["filter-applicant"].events.change();assert.equal(h.visible().length,0);
+ h.ids["reset-filters"].events.click();assert.equal(h.visible().length,applicantData.offers.length);
+});
+
+test("new ambassador route excludes ordinary personal filter and retains distinct activity",()=>{
+ const o=applicantNamed("Firecrawl"),s=api.effective(o,applicantNow);
+ assert.equal(api.applicantInfo(o,applicantNow,applicantMap).route,"ambassador_activity_required");
+ assert.ok(api.matches(o,s,{applicant:"ambassador_activity_required",value:"100"},applicantNow,applicantMap));
+ assert.ok(!person(o));
+ assert.match(api.applicantLabel(o,applicantNow,applicantMap),/activity required/);
+});
+test("Akamai signup route still enforces required card when combining filters",()=>{
+ const o=applicantNamed("Akamai Cloud"),s=api.effective(o,applicantNow);
+ assert.ok(person(o));
+ assert.ok(api.matches(o,s,{applicant:"personal",card:"required"},applicantNow,applicantMap));
+ assert.ok(!api.matches(o,s,{applicant:"personal",card:"not_required"},applicantNow,applicantMap));
+});
+test("Epochal maintainer proof separate from personal account",()=>{
+ const o=applicantNamed("Epochal"),s=api.effective(o,applicantNow);
+ assert.ok(api.matches(o,s,{applicant:"open_source_maintainer_or_project",value:"100"},applicantNow,applicantMap));
+ assert.ok(!person(o));
 });

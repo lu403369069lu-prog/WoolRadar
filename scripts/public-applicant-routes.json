@@ -175,6 +175,27 @@
       "record_sha256": "157b32f27cdb3c82752258ceeeb3b1f8f37a57d76e10cce6dce9ad628e288194",
       "applicant_route": "open_source_maintainer_or_project",
       "public_condition": "Maintainer/core contributor of active, established OSS project; actual reach matters."
+    },
+    {
+      "provider": "Epochal",
+      "name": "Open-source maintainer API credits",
+      "record_sha256": "b36a0f9eaf80b49aa96ceda1fe965dbc2078b194a24cf0bc6d40bf4604e67f22",
+      "applicant_route": "open_source_maintainer_or_project",
+      "public_condition": "Maintainer or organization member of active public OSI-licensed GitHub project; no minimum stars stated."
+    },
+    {
+      "provider": "Firecrawl",
+      "name": "Founding 100 ambassador initial activity grant",
+      "record_sha256": "3a89e1f196d6e57771af7035944cc87fd0dd82fe079eefc13a9e21807af2e6ab",
+      "applicant_route": "ambassador_activity_required",
+      "public_condition": "Public builder/content ambassador review; monthly genuine posts, demos or event and disclosures required."
+    },
+    {
+      "provider": "Akamai Cloud",
+      "name": "First eligible AI cloud project promotion",
+      "record_sha256": "13c6b5ad2f71490afead821d25d4845877341af8ce6a677f7ab28d522b235243",
+      "applicant_route": "ordinary_account",
+      "public_condition": "Eligible brand-new verified account and valid payment method; GPU excluded."
     }
   ]
 }

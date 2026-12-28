@@ -1,0 +1,53 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "status": "STAGED_NOT_PUBLISHED",
+  "base_sha256": "b8e14c89b0c546e2aea81d752ea8ce205cb027f18f452b9ef082904b501499c5",
+  "packet_sha256": "3fa4d4faa7ec02cf293b32a8b17c4820888f7f1b89c20af41bfbc638b01619ef",
+  "candidate_sha256": "effb33e2641e943bf36739ac15d127444f55b473ac30046ffc48fe39981958c4",
+  "reviewed_on": "2026-12-28",
+  "existing_records": 7,
+  "added_pending": 4,
+  "reviewed_hosts": [
+    "docs.devin.ai",
+    "docs.keenable.ai",
+    "inference.net",
+    "www.openhands.dev"
+  ],
+  "new_records": [
+    {
+      "provider": "Keenable",
+      "name": "Monthly search and fetch API allowance",
+      "value_usd": 400,
+      "value_basis": "price_equivalent",
+      "review_note": "Official source reread 2026-12-28; no account claim or personal eligibility verified.",
+      "source": "https://docs.keenable.ai/credits"
+    },
+    {
+      "provider": "Inference.net",
+      "name": "Open-source AI compute grant",
+      "value_usd": 10000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "Official source reread 2026-12-28; no account claim or personal eligibility verified.",
+      "source": "https://inference.net/grants/"
+    },
+    {
+      "provider": "OpenHands",
+      "name": "OpenHands and micro1 coding credits",
+      "value_usd": 100,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official source reread 2026-12-28; no account claim or personal eligibility verified.",
+      "source": "https://www.openhands.dev/freetokens"
+    },
+    {
+      "provider": "Devin",
+      "name": "Free with ChatGPT promotion",
+      "value_usd": 200,
+      "value_basis": "direct_credit",
+      "review_note": "Official source reread 2026-12-28; no account claim or personal eligibility verified.",
+      "source": "https://docs.devin.ai/admin/billing/chatgpt"
+    }
+  ],
+  "warnings": [
+    "offers[10] 'Free with ChatGPT promotion': status=pending expires 2027-01-03 (within 7 days)"
+  ]
+}

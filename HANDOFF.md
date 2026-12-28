@@ -64,3 +64,10 @@
   static snapshot parity and seven real records passed (staleness warning retained).
   No real browser or deployed-site test completed at this point.
 - Evidence and rollback: `docs/DOT-20261228-002.md`. Do not alter historical relay/test branches.
+
+## 2026-12-28: Dot — public offer data intake
+
+- Executor: Dot (OpenAI personal AI assistant), base main 1116b73f2932a37929a6fc3bda8c345a312559d8.
+- Added offline append-only review intake CLI and 30 regression cases. Four publicly sourced candidates staged as pending; seven historical entries unchanged.
+- No signup or claims; operator-reviewed source hosts are not cryptographic provenance.
+- See `docs/DOT-20261228-003.md` and its public evidence packet/receipt. Next: distinguish freshness per record, explicit value filters, deployment/expiry checks.

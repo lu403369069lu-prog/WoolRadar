@@ -1,0 +1,90 @@
+{
+  "base_sha256": "b8e14c89b0c546e2aea81d752ea8ce205cb027f18f452b9ef082904b501499c5",
+  "reviewed_on": "2026-12-28",
+  "candidates": [
+    {
+      "offer": {
+        "provider": "Keenable",
+        "name": "Monthly search and fetch API allowance",
+        "amount": "100,000 requests per month ($400 equivalent at standard pricing)",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official billing documentation describes the monthly request allowance and $4 per 1,000 standard rate.",
+        "evidence_url": "https://docs.keenable.ai/credits",
+        "notes": "Normal email and API key; no payment method required for standard free tier; organization-shared allowance, resets monthly. Some accounts may have lower allowance. Not an LLM inference credit. Account and region eligibility not tested.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "ai-credits",
+        "deadline_at": null,
+        "deadline_source": null
+      },
+      "value_usd": 400,
+      "value_basis": "price_equivalent",
+      "review_note": "Official source reread 2026-12-28; no account claim or personal eligibility verified."
+    },
+    {
+      "offer": {
+        "provider": "Inference.net",
+        "name": "Open-source AI compute grant",
+        "amount": "Up to $10,000 in compute resources",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official grant page describes rolling awards for open-source AI apps, inference optimization and development tools.",
+        "evidence_url": "https://inference.net/grants/",
+        "notes": "Reviewed grant, maximum not guaranteed; eligible open-source project required. No fixed application deadline published; account region, payment requirements and credit duration need confirmation.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "ai-credits",
+        "deadline_at": null,
+        "deadline_source": null
+      },
+      "value_usd": 10000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "Official source reread 2026-12-28; no account claim or personal eligibility verified."
+    },
+    {
+      "offer": {
+        "provider": "OpenHands",
+        "name": "OpenHands and micro1 coding credits",
+        "amount": "$100 in coding-agent credits",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official application page describes $100 for approved participants.",
+        "evidence_url": "https://www.openhands.dev/freetokens",
+        "notes": "Approval required; interaction data shared with micro1 for model training. Use only code and data authorized for such sharing. No private repositories, proprietary engineering or secrets. No fixed deadline published; payment and region eligibility unconfirmed.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "ai-credits",
+        "deadline_at": null,
+        "deadline_source": null
+      },
+      "value_usd": 100,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official source reread 2026-12-28; no account claim or personal eligibility verified."
+    },
+    {
+      "offer": {
+        "provider": "Devin",
+        "name": "Free with ChatGPT promotion",
+        "amount": "$200 Devin Cloud credit for 30 days",
+        "status": "pending",
+        "expires_at": "2027-01-03",
+        "evidence": "Official billing documentation describes one-time limited promotion for eligible individual Devin Free accounts.",
+        "evidence_url": "https://docs.devin.ai/admin/billing/chatgpt",
+        "notes": "Requires supported paid ChatGPT plan with sharing enabled and connected GitHub account; redeem through the promotion page by Jan 3, 2027 (exact time zone unspecified). No card. Covers cloud usage; GPT inference still draws from ChatGPT plan and can pause at its limit. Not general-purpose inference credit.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "other",
+        "deadline_at": null,
+        "deadline_source": null
+      },
+      "value_usd": 200,
+      "value_basis": "direct_credit",
+      "review_note": "Official source reread 2026-12-28; no account claim or personal eligibility verified."
+    }
+  ]
+}

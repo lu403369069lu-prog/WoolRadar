@@ -35,9 +35,12 @@ def render(data,periods=None):
 <p class="source-type">Source: {esc(SOURCE[o["source_type"]])} · Evidence date: {esc(o["evidence_date"] or "unknown")} · {esc(ACCESS[o["source_access"]])}</p>
 <p class="expiry">Expiry: {esc(exp)}{link}</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="meta">Recorded status: {esc(status)}; current availability not checked.</p>
+<details class="offer-details" open>
+<summary>Full evidence, limitations and source / 完整证据与限制（申请前必读）</summary>
 <p class="evidence">Evidence: {esc(o["evidence"])}</p>
 <p class="meta">{esc(o["notes"])} <a href="{esc(o["evidence_url"])}">source / reference</a></p>
-<p class="meta">Recorded status: {esc(status)}; current availability not checked.</p>
+</details>
 </article>''')
     # prevent escaping the raw script-text container, even with hostile values
     snapshot=json.dumps(data,ensure_ascii=False,indent=2).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")

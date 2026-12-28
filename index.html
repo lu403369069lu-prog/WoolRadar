@@ -25,6 +25,8 @@
   .shortlist { border:1px solid #ddd; border-radius:8px; padding:.8rem; margin:.75rem 0; }
   .shortlist textarea { display:block; width:100%; box-sizing:border-box; min-height:14rem; font:inherit; white-space:pre-wrap; margin:.5rem 0; }
   .shortlist button { font:inherit; padding:.4rem; }
+  .quick-views { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:.75rem 0; }
+  .quick-views a { padding:.3rem .55rem; border:1px solid #c8d1dd; border-radius:.4rem; text-decoration:underline; overflow-wrap:anywhere; }
 </style>
 <script src="https://browser.sentry-cdn.com/8.55.0/bundle.min.js" crossorigin="anonymous"></script>
 <script>
@@ -37,10 +39,23 @@
 <p class="meta">Last updated: <time id="snapshot-date">2026-12-28</time> (data snapshot; not re-verification) · <a href="https://github.com/lu403369069lu-prog/WoolRadar">Source code</a></p>
 <p class="rule"><strong>Evidence policy:</strong> historical first-hand evidence is not a guarantee of current availability. Official terms are distinct from a successful claim. Private records and login-gated sources are not publicly reproducible. Dead offers remain in history; deadlines without a confirmed time are shown as date-only. Evidence older than seven UTC calendar days is flagged for re-check, not automatically pronounced dead. Nominal values are not cash, guaranteed awards or account balances; unknown and dead records are excluded from value filters.</p>
 <p class="meta" id="source-status" role="status">Historical static snapshot; current availability not checked. Enable JavaScript for effective expiry and filtering.</p>
+<nav class="quick-views" aria-label="Quick public views">
+<strong>Quick views / 快速查看（非资格确认）:</strong>
+<a href="?view=personal-no-card">个人途径且免卡</a>
+<a href="?view=individual-project">个人项目</a>
+<a href="?view=independent-research">独立科研</a>
+<a href="?view=oss">开源项目</a>
+<a href="?view=model-api">模型 API</a>
+<a href="?view=sharing-required">数据共享要求</a>
+<a href="?view=soon">临期机会</a>
+<a href="?">全部记录</a>
+</nav>
+<p id="preset-status" class="meta" role="status"></p>
 <div id="filters" class="filters" hidden aria-label="Filter offers">
 <label>Search / 搜索<input id="filter-q" type="search" placeholder="Provider, offer, amount"></label>
 <label>Status / 状态<select id="filter-status"><option value="">All</option><option value="verified">Historical verified</option><option value="pending">Pending</option><option value="dead">Dead / expired</option></select></label>
 <label>Source / 来源<select id="filter-source"><option value="">All</option><option value="first_hand">First-hand</option><option value="account_decision">Account / decision</option><option value="official_terms">Official terms</option><option value="unverified">Unverified</option></select></label>
+<label>Access / 证据可访问性<select id="filter-access"><option value="">All</option><option value="public_source">Public source</option><option value="login_required">Login required</option><option value="private_record">Private record</option><option value="unknown">Unknown</option></select></label>
 <label>Category / 类别<select id="filter-category"><option value="">All</option><option value="ai-all">All AI / API</option><option value="model-api">Model inference API</option><option value="search-api">Search &amp; research API</option><option value="coding-agent">Coding agent</option><option value="compute">Cloud compute</option><option value="voice-api">Voice API</option><option value="ai-credits">AI / API (unclassified)</option><option value="residential-ip">Residential IP</option><option value="games">Games</option><option value="community">Community</option><option value="other">Other</option></select></label>
 <label>Claim route / 领取条件<select id="filter-route"><option value="">All</option><option value="signup">New signup</option><option value="account_verification">Signup + verification</option><option value="business_email">Eligible business email</option><option value="existing_subscription">Existing eligible subscription</option><option value="eligible_account_opt_in">Eligible API account + data-sharing opt-in</option><option value="reviewed_project">Project review</option><option value="reviewed_application">Application review</option><option value="reviewed_startup">Startup review</option><option value="reviewed_research">Research proposal &amp; eligibility</option><option value="backed_startup">VC / accelerator backing</option></select></label>
 <label>Applicant / 申请人条件<select id="filter-applicant"><option value="">All</option><option value="personal">Personal account or expressly independent / 个人途径</option><option value="ordinary_account">Ordinary account / 普通账号</option><option value="existing_subscription">Eligible existing subscription / 已有订阅</option><option value="individual_project_explicit">Explicit independent project / 个人项目</option><option value="independent_research_explicit">Explicit independent research / 独立科研</option><option value="open_source_maintainer_or_project">OSS project or maintainer</option><option value="team_project_solo_unknown">Team; solo unclear</option><option value="startup_required">Startup required</option><option value="investor_backing_required">Qualifying investor backing</option><option value="business_email_required">Business email required</option><option value="institutional_research_required">Research affiliation required</option><option value="ambassador_activity_required">Ambassador public activity required</option><option value="data_sharing_required">Training data sharing required / 数据共享</option><option value="application_eligibility_unclear">Application eligibility unclear</option><option value="unreviewed_or_changed">Route not reviewed or changed</option></select></label>
@@ -1415,6 +1430,6 @@
   ]
 }
 </script>
-<script src="offer-status.js?v=20261228-019"></script>
+<script src="offer-status.js?v=20261228-020"></script>
 </body>
 </html>

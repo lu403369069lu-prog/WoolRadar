@@ -1,0 +1,42 @@
+{
+  "base_sha256": "8bfb52160a2f17cdb704b8255ca5ef4d2713a64d6b43dfc80dc25cd6abea0bea",
+  "reviewed_at": "2026-12-28T04:54:58.749339+00:00",
+  "changes": [
+    {
+      "provider": "Sail Research",
+      "name": "Sail for Startups shared inference and compute credits",
+      "old_sha256": "9bd42015e88457ea5b5e4486593bc6339c245bc49b2b60b8d1be176b138c7241",
+      "action": "refresh_public_terms",
+      "reason": "Official startup FAQ and linked embedded form first question viewed, no personal data entered.",
+      "new_evidence": "Official startup FAQ explicitly accepts bootstrapped and funded startups, reviewed individually; credits can pay for open-model inference and persistent compute.",
+      "new_notes": "Requires genuine startup building with Sail; provide account email, company and intended workload. No fixed deadline or startup grant expiration published; card requirement for the grant not established (regular Starter $5/month requires payment method). Official docs describe /v1/responses, chat and messages and DeepSeek/GLM models; actual client/account access untested. Flex requires background Responses or Batch; not foreground Codex. No account or grant verified. Officially linked embedded form reached first required first-name question (1 of 17); later fields not inspected. Public startup FAQ permits bootstrapped companies, but individual legal eligibility and corporate email domain requirement not established.",
+      "new_source": "https://www.sailresearch.com/startups",
+      "new_amount": "Up to $10,000 shared inference and Sailbox credits",
+      "value_usd": 10000,
+      "value_basis": "reviewed_maximum",
+      "expires_at": null,
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "reviewed_startup",
+      "card_requirement": "unknown"
+    },
+    {
+      "provider": "Massive",
+      "name": "Startup web-data bandwidth program",
+      "old_sha256": "8d43ce6c8bf7c2f95ef6bbd56a8f53d67940749d15d3c89b33e09e82fa7ee2e1",
+      "action": "refresh_public_terms",
+      "reason": "Official bootstrapped tab and linked form https://forms.fillout.com/t/nJWhVFFEiUus opened; required fields observed, nothing entered.",
+      "new_evidence": "Official startup page names bootstrapped founders, indie hackers and self-funded teams with a real product/prototype alongside backed startups. Grant is up to 1 TB/month of residential Web Access for three months.",
+      "new_notes": "Genuine early-stage product or prototype for public web data, actual eligibility evidence and provider review; backed routes require proof. No card or automatic paid conversion per program; production access has separate identity/use-case and compliance checks. Public data collection only with authorization, respect site terms, rate limits, applicable law and privacy. No account/verification evasion or prohibited destinations. Separate render/search access not included by default. 1,000 GB times provider advertised enterprise starting $3.20/GB gives $3,200 monthly equivalent at full use, not cash/credit or guaranteed usage. No fixed application deadline. The linked bootstrapped public form requires company name, website URL, email, funding declaration, MRR bracket and actual product proof/use-case description. Small grants/angel funding are permitted; over $50k MRR ineligible on that route. No company-domain email or incorporation field explicitly shown, but individual legal eligibility and region remain unconfirmed.",
+      "new_source": "https://www.joinmassive.com/massive-for-startups",
+      "new_amount": "Up to 1 TB/month for 3 months (up to $3,200/month nominal usage equivalent)",
+      "value_usd": 3200,
+      "value_basis": "price_equivalent",
+      "expires_at": null,
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "reviewed_startup",
+      "card_requirement": "not_required"
+    }
+  ]
+}

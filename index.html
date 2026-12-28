@@ -45,6 +45,7 @@
 <a href="?view=individual-project">个人项目</a>
 <a href="?view=independent-research">独立科研</a>
 <a href="?view=oss">开源项目</a>
+<a href="?view=bootstrapped">自筹产品审核</a>
 <a href="?view=model-api">模型 API</a>
 <a href="?view=sharing-required">数据共享要求</a>
 <a href="?view=soon">临期机会</a>
@@ -58,7 +59,7 @@
 <label>Access / 证据可访问性<select id="filter-access"><option value="">All</option><option value="public_source">Public source</option><option value="login_required">Login required</option><option value="private_record">Private record</option><option value="unknown">Unknown</option></select></label>
 <label>Category / 类别<select id="filter-category"><option value="">All</option><option value="ai-all">All AI / API</option><option value="model-api">Model inference API</option><option value="search-api">Search &amp; research API</option><option value="coding-agent">Coding agent</option><option value="compute">Cloud compute</option><option value="voice-api">Voice API</option><option value="ai-credits">AI / API (unclassified)</option><option value="residential-ip">Residential IP</option><option value="games">Games</option><option value="community">Community</option><option value="other">Other</option></select></label>
 <label>Claim route / 领取条件<select id="filter-route"><option value="">All</option><option value="signup">New signup</option><option value="account_verification">Signup + verification</option><option value="business_email">Eligible business email</option><option value="existing_subscription">Existing eligible subscription</option><option value="eligible_account_opt_in">Eligible API account + data-sharing opt-in</option><option value="reviewed_project">Project review</option><option value="reviewed_application">Application review</option><option value="reviewed_startup">Startup review</option><option value="reviewed_research">Research proposal &amp; eligibility</option><option value="backed_startup">VC / accelerator backing</option></select></label>
-<label>Applicant / 申请人条件<select id="filter-applicant"><option value="">All</option><option value="personal">Personal account or expressly independent / 个人途径</option><option value="ordinary_account">Ordinary account / 普通账号</option><option value="existing_subscription">Eligible existing subscription / 已有订阅</option><option value="individual_project_explicit">Explicit independent project / 个人项目</option><option value="independent_research_explicit">Explicit independent research / 独立科研</option><option value="open_source_maintainer_or_project">OSS project or maintainer</option><option value="team_project_solo_unknown">Team; solo unclear</option><option value="startup_required">Startup required</option><option value="investor_backing_required">Qualifying investor backing</option><option value="business_email_required">Business email required</option><option value="institutional_research_required">Research affiliation required</option><option value="specialized_project_required">Specific specialized project required</option><option value="ambassador_activity_required">Ambassador public activity required</option><option value="data_sharing_required">Training data sharing required / 数据共享</option><option value="application_eligibility_unclear">Application eligibility unclear</option><option value="unreviewed_or_changed">Route not reviewed or changed</option></select></label>
+<label>Applicant / 申请人条件<select id="filter-applicant"><option value="">All</option><option value="personal">Personal account or expressly independent / 个人途径</option><option value="ordinary_account">Ordinary account / 普通账号</option><option value="existing_subscription">Eligible existing subscription / 已有订阅</option><option value="individual_project_explicit">Explicit independent project / 个人项目</option><option value="independent_research_explicit">Explicit independent research / 独立科研</option><option value="open_source_maintainer_or_project">OSS project or maintainer</option><option value="team_project_solo_unknown">Team; solo unclear</option><option value="startup_required">Startup required</option><option value="bootstrapped_product_review">Bootstrapped product review / 自筹产品审核</option><option value="investor_backing_required">Qualifying investor backing</option><option value="business_email_required">Business email required</option><option value="institutional_research_required">Research affiliation required</option><option value="specialized_project_required">Specific specialized project required</option><option value="ambassador_activity_required">Ambassador public activity required</option><option value="data_sharing_required">Training data sharing required / 数据共享</option><option value="application_eligibility_unclear">Application eligibility unclear</option><option value="unreviewed_or_changed">Route not reviewed or changed</option></select></label>
 <label>Card / 绑卡要求<select id="filter-card"><option value="">All</option><option value="not_required">No card in published terms</option><option value="required">Card required by terms</option><option value="conditional">Card depends on conditions</option><option value="unknown">Card requirement unconfirmed</option></select></label>
 <label>Expiry / 到期<select id="filter-expiry"><option value="">All</option><option value="known">Known date</option><option value="unknown">Unknown</option><option value="soon">Within 7 days</option></select></label>
 <label>Evidence age / 证据时效<select id="filter-freshness"><option value="">All</option><option value="recent">Within 7 UTC days (not a claim)</option><option value="recheck">Needs re-check / unknown</option><option value="archive">Dead / expired history</option></select></label>
@@ -244,8 +245,8 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
-<p class="evidence">Evidence: Official startup page accepts both bootstrapped and funded startups, reviewed individually; the advertised credit balance can pay for open-model inference and persistent compute.</p>
-<p class="meta">Requires genuine startup building with Sail; provide account email, company and intended workload. No fixed deadline or startup grant expiration published; card requirement for the grant not established (regular Starter $5/month requires payment method). Official docs describe /v1/responses, chat and messages and DeepSeek/GLM models; actual client/account access untested. Flex requires background Responses or Batch; not foreground Codex. No account or grant verified. <a href="https://www.sailresearch.com/startups">source / reference</a></p>
+<p class="evidence">Evidence: Official startup FAQ explicitly accepts bootstrapped and funded startups, reviewed individually; credits can pay for open-model inference and persistent compute.</p>
+<p class="meta">Requires genuine startup building with Sail; provide account email, company and intended workload. No fixed deadline or startup grant expiration published; card requirement for the grant not established (regular Starter $5/month requires payment method). Official docs describe /v1/responses, chat and messages and DeepSeek/GLM models; actual client/account access untested. Flex requires background Responses or Batch; not foreground Codex. No account or grant verified. Officially linked embedded form reached first required first-name question (1 of 17); later fields not inspected. Public startup FAQ permits bootstrapped companies, but individual legal eligibility and corporate email domain requirement not established. <a href="https://www.sailresearch.com/startups">source / reference</a></p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 </article>
 <article class="offer">
@@ -364,8 +365,8 @@
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
-<p class="evidence">Evidence: Official startup page offers eligible bootstrapped and backed startups up to 1 TB/month of residential Web Access bandwidth for three months.</p>
-<p class="meta">Genuine early-stage product or prototype for public web data, actual eligibility evidence and provider review; backed routes require proof. No card or automatic paid conversion per program; production access has separate identity/use-case and compliance checks. Public data collection only with authorization, respect site terms, rate limits, applicable law and privacy. No account/verification evasion or prohibited destinations. Separate render/search access not included by default. 1,000 GB times provider advertised enterprise starting $3.20/GB gives $3,200 monthly equivalent at full use, not cash/credit or guaranteed usage. No fixed application deadline. <a href="https://www.joinmassive.com/massive-for-startups">source / reference</a></p>
+<p class="evidence">Evidence: Official startup page names bootstrapped founders, indie hackers and self-funded teams with a real product/prototype alongside backed startups. Grant is up to 1 TB/month of residential Web Access for three months.</p>
+<p class="meta">Genuine early-stage product or prototype for public web data, actual eligibility evidence and provider review; backed routes require proof. No card or automatic paid conversion per program; production access has separate identity/use-case and compliance checks. Public data collection only with authorization, respect site terms, rate limits, applicable law and privacy. No account/verification evasion or prohibited destinations. Separate render/search access not included by default. 1,000 GB times provider advertised enterprise starting $3.20/GB gives $3,200 monthly equivalent at full use, not cash/credit or guaranteed usage. No fixed application deadline. The linked bootstrapped public form requires company name, website URL, email, funding declaration, MRR bracket and actual product proof/use-case description. Small grants/angel funding are permitted; over $50k MRR ineligible on that route. No company-domain email or incorporation field explicitly shown, but individual legal eligibility and region remain unconfirmed. <a href="https://www.joinmassive.com/massive-for-startups">source / reference</a></p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 </article>
 <article class="offer">
@@ -781,9 +782,9 @@
       "amount": "Up to $10,000 shared inference and Sailbox credits",
       "status": "pending",
       "expires_at": null,
-      "evidence": "Official startup page accepts both bootstrapped and funded startups, reviewed individually; the advertised credit balance can pay for open-model inference and persistent compute.",
+      "evidence": "Official startup FAQ explicitly accepts bootstrapped and funded startups, reviewed individually; credits can pay for open-model inference and persistent compute.",
       "evidence_url": "https://www.sailresearch.com/startups",
-      "notes": "Requires genuine startup building with Sail; provide account email, company and intended workload. No fixed deadline or startup grant expiration published; card requirement for the grant not established (regular Starter $5/month requires payment method). Official docs describe /v1/responses, chat and messages and DeepSeek/GLM models; actual client/account access untested. Flex requires background Responses or Batch; not foreground Codex. No account or grant verified.",
+      "notes": "Requires genuine startup building with Sail; provide account email, company and intended workload. No fixed deadline or startup grant expiration published; card requirement for the grant not established (regular Starter $5/month requires payment method). Official docs describe /v1/responses, chat and messages and DeepSeek/GLM models; actual client/account access untested. Flex requires background Responses or Batch; not foreground Codex. No account or grant verified. Officially linked embedded form reached first required first-name question (1 of 17); later fields not inspected. Public startup FAQ permits bootstrapped companies, but individual legal eligibility and corporate email domain requirement not established.",
       "source_type": "official_terms",
       "source_access": "public_source",
       "evidence_date": "2026-12-28",
@@ -981,9 +982,9 @@
       "amount": "Up to 1 TB/month for 3 months (up to $3,200/month nominal usage equivalent)",
       "status": "pending",
       "expires_at": null,
-      "evidence": "Official startup page offers eligible bootstrapped and backed startups up to 1 TB/month of residential Web Access bandwidth for three months.",
+      "evidence": "Official startup page names bootstrapped founders, indie hackers and self-funded teams with a real product/prototype alongside backed startups. Grant is up to 1 TB/month of residential Web Access for three months.",
       "evidence_url": "https://www.joinmassive.com/massive-for-startups",
-      "notes": "Genuine early-stage product or prototype for public web data, actual eligibility evidence and provider review; backed routes require proof. No card or automatic paid conversion per program; production access has separate identity/use-case and compliance checks. Public data collection only with authorization, respect site terms, rate limits, applicable law and privacy. No account/verification evasion or prohibited destinations. Separate render/search access not included by default. 1,000 GB times provider advertised enterprise starting $3.20/GB gives $3,200 monthly equivalent at full use, not cash/credit or guaranteed usage. No fixed application deadline.",
+      "notes": "Genuine early-stage product or prototype for public web data, actual eligibility evidence and provider review; backed routes require proof. No card or automatic paid conversion per program; production access has separate identity/use-case and compliance checks. Public data collection only with authorization, respect site terms, rate limits, applicable law and privacy. No account/verification evasion or prohibited destinations. Separate render/search access not included by default. 1,000 GB times provider advertised enterprise starting $3.20/GB gives $3,200 monthly equivalent at full use, not cash/credit or guaranteed usage. No fixed application deadline. The linked bootstrapped public form requires company name, website URL, email, funding declaration, MRR bracket and actual product proof/use-case description. Small grants/angel funding are permitted; over $50k MRR ineligible on that route. No company-domain email or incorporation field explicitly shown, but individual legal eligibility and region remain unconfirmed.",
       "source_type": "official_terms",
       "source_access": "public_source",
       "evidence_date": "2026-12-28",
@@ -1408,13 +1409,6 @@
       "public_condition": "Teams and public systems working group described; solo acceptance not stated."
     },
     {
-      "provider": "Massive",
-      "name": "Startup web-data bandwidth program",
-      "record_sha256": "8d43ce6c8bf7c2f95ef6bbd56a8f53d67940749d15d3c89b33e09e82fa7ee2e1",
-      "applicant_route": "startup_required",
-      "public_condition": "Genuine early-stage product/prototype and provider review; lawful public web data only."
-    },
-    {
       "provider": "OpenRouter",
       "name": "Startup inference credits with partner referral",
       "record_sha256": "10a042cac7e27ec76c59c48b6a5c537314d9f7f4083d18b7bbcaf1885d49abab",
@@ -1443,11 +1437,18 @@
       "public_condition": "Real company with live usable product and company email; truthful zero funding may be stated."
     },
     {
+      "provider": "Massive",
+      "name": "Startup web-data bandwidth program",
+      "record_sha256": "3951199e76b89908adbe2cebe37b4500f84db45dcb0b568c718c5b2f013ebd86",
+      "applicant_route": "bootstrapped_product_review",
+      "public_condition": "Bootstrapped product route explicitly welcomes indie hackers, with real product/prototype, company name, website, proof and honest revenue/funding fields; no VC required. Independent legal eligibility not established; lawful public web data only."
+    },
+    {
       "provider": "Sail Research",
       "name": "Sail for Startups shared inference and compute credits",
-      "record_sha256": "9bd42015e88457ea5b5e4486593bc6339c245bc49b2b60b8d1be176b138c7241",
-      "applicant_route": "startup_required",
-      "public_condition": "Genuine startup building with Sail; company and intended workload."
+      "record_sha256": "9dee2e4f053635c1b54de92fa80d1172a8109acc0cef53622eef52198b00d8cc",
+      "applicant_route": "bootstrapped_product_review",
+      "public_condition": "Bootstrapped and funded genuine startups welcomed; company, Sail account email, intended workload and review. No funding prerequisite stated; standalone individual eligibility unconfirmed."
     },
     {
       "provider": "Requesty",

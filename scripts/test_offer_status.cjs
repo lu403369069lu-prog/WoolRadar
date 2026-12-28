@@ -321,7 +321,7 @@ test("known fixed preset returns only allowlisted filter state",()=>{
  const p=api.presetFromSearch("?view=personal-no-card&q=private-phrase&rev=123");
  assert.deepEqual(p.filters,{status:"pending",source:"official_terms",access:"public_source",freshness:"recent",value:"100",applicant:"personal",card:"not_required"});
  assert.ok(!JSON.stringify(p).includes("private-phrase"));
- for(const id of ["individual-project","independent-research","oss","model-api","sharing-required","soon"]){
+ for(const id of ["individual-project","independent-research","oss","bootstrapped","model-api","sharing-required","soon"]){
   const x=api.presetFromSearch("?view="+id);
   assert.equal(x.id,id);assert.equal(x.filters.status,"pending");assert.equal(x.filters.value,"100");
  }
@@ -356,7 +356,7 @@ test("DOM sharing preset keeps explicit commitment and does not infer no card",a
 test("fixed quick links cannot carry user search text",()=>{
  const h=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
  const links=[...h.matchAll(/href="\?view=([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(links,["personal-no-card","individual-project","independent-research","oss","model-api","sharing-required","soon"]);
+ assert.deepEqual(links,["personal-no-card","individual-project","independent-research","oss","bootstrapped","model-api","sharing-required","soon"]);
  assert.ok(links.every(x=>api.presetFromSearch("?view="+x)));
 });
 
@@ -401,4 +401,29 @@ test("Devin OSS under-fork threshold consideration not guaranteed",()=>{
  assert.match(oss.notes,/smaller repos considered, no guaranteed approval/);
  const r=api.publicShortlist(devinData.offers,{applicant:"open_source_maintainer_or_project"},sharingAt,"fixture",devinIndex);
  assert.equal(r.count,1);assert.match(r.text,/\$500/);assert.ok(!r.text.includes("Indie game"));
+});
+
+const bootTerms=require("../docs/DOT-20261228-024-terms-receipt.json");
+const bootReview=require("../docs/DOT-20261228-024-applicant-review.json");
+const bootData={...sharingData,offers:bootTerms.events.map(e=>e.after)};
+const bootSnapshot={schema_version:1,routes:bootReview.reviews.map(({provider,name,record_sha256,applicant_route,public_condition})=>({provider,name,record_sha256,applicant_route,public_condition}))};
+const bootIndex=api.applicantIndex(bootSnapshot,bootData.offers);
+test("self-funded product route requires review and never joins ordinary personal route",()=>{
+ const t=Date.parse("2026-12-28T05:00:00Z");assert.ok(api.validate(bootData,t));assert.equal(bootIndex.size,2);
+ for(const o of bootData.offers){
+  const s=api.effective(o,t);
+  assert.ok(api.matches(o,s,api.presetFromSearch("?view=bootstrapped").filters,t,bootIndex));
+  assert.ok(!api.matches(o,s,{applicant:"personal"},t,bootIndex));
+  assert.equal(api.applicantInfo({...o,notes:o.notes+" Changed."},t,bootIndex).route,"unreviewed_or_changed");
+ }
+ const r=api.publicShortlist(bootData.offers,{applicant:"bootstrapped_product_review",card:"not_required"},t,"fixture",bootIndex);
+ assert.equal(r.count,1);assert.match(r.text,/Massive/);assert.ok(!r.text.includes("Sail Research"));
+});
+test("direct self-funded shortcut and export preserve applicant constraints",async()=>{
+ const h=harness({initial:bootData,body:bootData,now:Date.parse("2026-12-28T05:00:00Z"),applicants:bootSnapshot,search:"?view=bootstrapped"});
+ await api.mount(h.win);
+ assert.equal(h.visible().length,2);assert.equal(h.ids["filter-applicant"].value,"bootstrapped_product_review");
+ h.ids["prepare-shortlist"].events.click();
+ assert.equal(h.ids["shortlist-count"].textContent,"2 public shortlist record(s) · not claimed.");
+ h.ids["filter-card"].value="not_required";h.ids["filter-card"].events.change();assert.equal(h.visible().length,1);
 });

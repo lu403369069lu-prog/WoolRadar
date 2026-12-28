@@ -43,7 +43,7 @@
 <label>Source / 来源<select id="filter-source"><option value="">All</option><option value="first_hand">First-hand</option><option value="account_decision">Account / decision</option><option value="official_terms">Official terms</option><option value="unverified">Unverified</option></select></label>
 <label>Category / 类别<select id="filter-category"><option value="">All</option><option value="ai-all">All AI / API</option><option value="model-api">Model inference API</option><option value="search-api">Search &amp; research API</option><option value="coding-agent">Coding agent</option><option value="compute">Cloud compute</option><option value="voice-api">Voice API</option><option value="ai-credits">AI / API (unclassified)</option><option value="residential-ip">Residential IP</option><option value="games">Games</option><option value="community">Community</option><option value="other">Other</option></select></label>
 <label>Claim route / 领取条件<select id="filter-route"><option value="">All</option><option value="signup">New signup</option><option value="account_verification">Signup + verification</option><option value="business_email">Eligible business email</option><option value="existing_subscription">Existing eligible subscription</option><option value="reviewed_project">Project review</option><option value="reviewed_application">Application review</option><option value="reviewed_startup">Startup review</option><option value="reviewed_research">Research proposal &amp; eligibility</option><option value="backed_startup">VC / accelerator backing</option></select></label>
-<label>Applicant / 申请人条件<select id="filter-applicant"><option value="">All</option><option value="personal">Personal account or expressly independent / 个人途径</option><option value="ordinary_account">Ordinary account / 普通账号</option><option value="existing_subscription">Eligible existing subscription / 已有订阅</option><option value="individual_project_explicit">Explicit independent project / 个人项目</option><option value="independent_research_explicit">Explicit independent research / 独立科研</option><option value="open_source_maintainer_or_project">OSS project or maintainer</option><option value="team_project_solo_unknown">Team; solo unclear</option><option value="startup_required">Startup required</option><option value="investor_backing_required">Qualifying investor backing</option><option value="business_email_required">Business email required</option><option value="institutional_research_required">Research affiliation required</option><option value="application_eligibility_unclear">Application eligibility unclear</option><option value="unreviewed_or_changed">Route not reviewed or changed</option></select></label>
+<label>Applicant / 申请人条件<select id="filter-applicant"><option value="">All</option><option value="personal">Personal account or expressly independent / 个人途径</option><option value="ordinary_account">Ordinary account / 普通账号</option><option value="existing_subscription">Eligible existing subscription / 已有订阅</option><option value="individual_project_explicit">Explicit independent project / 个人项目</option><option value="independent_research_explicit">Explicit independent research / 独立科研</option><option value="open_source_maintainer_or_project">OSS project or maintainer</option><option value="team_project_solo_unknown">Team; solo unclear</option><option value="startup_required">Startup required</option><option value="investor_backing_required">Qualifying investor backing</option><option value="business_email_required">Business email required</option><option value="institutional_research_required">Research affiliation required</option><option value="ambassador_activity_required">Ambassador public activity required</option><option value="application_eligibility_unclear">Application eligibility unclear</option><option value="unreviewed_or_changed">Route not reviewed or changed</option></select></label>
 <label>Card / 绑卡要求<select id="filter-card"><option value="">All</option><option value="not_required">No card in published terms</option><option value="required">Card required by terms</option><option value="conditional">Card depends on conditions</option><option value="unknown">Card requirement unconfirmed</option></select></label>
 <label>Expiry / 到期<select id="filter-expiry"><option value="">All</option><option value="known">Known date</option><option value="unknown">Unknown</option><option value="soon">Within 7 days</option></select></label>
 <label>Evidence age / 证据时效<select id="filter-freshness"><option value="">All</option><option value="recent">Within 7 UTC days (not a claim)</option><option value="recheck">Needs re-check / unknown</option><option value="archive">Dead / expired history</option></select></label>
@@ -447,6 +447,42 @@
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Official open-source page offers monthly coding credits to maintainers and core contributors; award depends on actual contributions.</p>
 <p class="meta">Maintain or be a core contributor to at least one active, established open-source project. Submit GitHub profile and repositories for eligibility review; no guaranteed approval or $200 amount. Most applications are said to be processed in a few days; no fixed deadline, grant duration/renewal, applicable country and card terms published. Credits are for Ona open-source engineering workflows, not general model API credits. Small new projects should not assume eligibility. Do not provide private repositories without specific permission. <a href="https://ona.com/open-source">source / reference</a></p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+</article>
+<article class="offer">
+<h2>Open-source maintainer API credits <span class="badge pending">历史记录 Historical record</span></h2>
+<p class="meta">Epochal · Up to $1,000 API promotional credits (12 months) · Search &amp; research API / 搜索研究</p>
+<p class="meta nominal-value">Approval-based maximum: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
+<p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
+<p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="evidence">Evidence: Official maintainer grant allows active public OSI-licensed GitHub projects to apply; individual maintainer can receive credits on their personal organization.</p>
+<p class="meta">No minimum stars published. Apply with GitHub, verified maintainer/org membership, public licensed repository and real use. Provider says it requests read:user and read:org only and revokes OAuth token after verification; inspect actual permissions before authorizing. Up to 3 maintainers/repo or 10/org, individual grant reviewed, not guaranteed. Credits expire 12 months from issue; live/historical search and fetch plus sandboxes, not LLM inference. Personal account requires age 18 and supported residence; legal page country list could not be verified. Basic plan is no-card and requests stop on insufficient credit; grant-specific card requirements unknown. General ToS permits certain input/model-training uses; no confidential project data. No fixed cutoff. <a href="https://epochal.com/open-source">source / reference</a></p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+</article>
+<article class="offer">
+<h2>Founding 100 ambassador initial activity grant <span class="badge pending">历史记录 Historical record</span></h2>
+<p class="meta">Firecrawl · 250,000 credits initial 6 months; up to 500K–1M/year conditional on ongoing activity · Search &amp; research API / 搜索研究</p>
+<p class="meta nominal-value">Usage equivalent: US$149.75 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Application review · Card requirement unconfirmed · eligibility not established</p>
+<p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
+<p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="evidence">Evidence: Official Dec 14 announcement and applications-open program page: initial 250K distributed monthly while active, cohort review, continued benefits depend on participation.</p>
+<p class="meta">100 founding spots total in waves. Firecrawl account email, X/GitHub/portfolio, city, genuine content/project plan. No minimum follower count. Monthly continued credit requires 2 regular posts/demos OR 3 short posts OR 1 community event; own voice and disclosure of ambassador status where required. Do not post without authorization. First 250K units at lowest published noncustom annual Scale rate ($599/1M credits) yields $149.75 usage equivalent, not a cash or subscription grant; renewal/upgrades not counted. Specific card, region, monthly expiration unknown. Program launch Q1, no fixed application cutoff published. Paid overages have separate settings; avoid paid conversion. <a href="https://www.firecrawl.dev/ambassadors">source / reference</a></p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+</article>
+<article class="offer">
+<h2>First eligible AI cloud project promotion <span class="badge pending">历史记录 Historical record</span></h2>
+<p class="meta">Akamai Cloud · US$100 cloud promotional credit (60 days) · Cloud compute / 算力</p>
+<p class="meta nominal-value">Advertised credit: US$100 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Signup + verification · Card required by terms · eligibility not established</p>
+<p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
+<p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="evidence">Evidence: Official AI projects landing page lists $100 for eligible new customers through this campaign, requires valid payment method and explicitly excludes GPU.</p>
+<p class="meta">New verified account from linked campaign, valid payment method required. Credit expires 60 days after activation; one promotional code per individual/business, no repeat or transfer. GPU, Marketplace and third-party services excluded; select eligible CPU MCP/agent/RAG workloads instead. General promotional discretion; account location eligibility unconfirmed and no fixed campaign cutoff published. Ongoing billable resources can incur charges; do not add payment or launch without authorization. Not general model API credit. <a href="https://www.akamai.com/lp/build-ai-apps-agents">source / reference</a></p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 </article>
 <!-- offers-end -->
@@ -1067,6 +1103,66 @@
       "card_requirement": "unknown",
       "value_usd": 200,
       "value_basis": "reviewed_maximum"
+    },
+    {
+      "provider": "Epochal",
+      "name": "Open-source maintainer API credits",
+      "amount": "Up to $1,000 API promotional credits (12 months)",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "Official maintainer grant allows active public OSI-licensed GitHub projects to apply; individual maintainer can receive credits on their personal organization.",
+      "evidence_url": "https://epochal.com/open-source",
+      "notes": "No minimum stars published. Apply with GitHub, verified maintainer/org membership, public licensed repository and real use. Provider says it requests read:user and read:org only and revokes OAuth token after verification; inspect actual permissions before authorizing. Up to 3 maintainers/repo or 10/org, individual grant reviewed, not guaranteed. Credits expire 12 months from issue; live/historical search and fetch plus sandboxes, not LLM inference. Personal account requires age 18 and supported residence; legal page country list could not be verified. Basic plan is no-card and requests stop on insufficient credit; grant-specific card requirements unknown. General ToS permits certain input/model-training uses; no confidential project data. No fixed cutoff.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "search-api",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "reviewed_project",
+      "card_requirement": "unknown",
+      "value_usd": 1000,
+      "value_basis": "reviewed_maximum"
+    },
+    {
+      "provider": "Firecrawl",
+      "name": "Founding 100 ambassador initial activity grant",
+      "amount": "250,000 credits initial 6 months; up to 500K–1M/year conditional on ongoing activity",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "Official Dec 14 announcement and applications-open program page: initial 250K distributed monthly while active, cohort review, continued benefits depend on participation.",
+      "evidence_url": "https://www.firecrawl.dev/ambassadors",
+      "notes": "100 founding spots total in waves. Firecrawl account email, X/GitHub/portfolio, city, genuine content/project plan. No minimum follower count. Monthly continued credit requires 2 regular posts/demos OR 3 short posts OR 1 community event; own voice and disclosure of ambassador status where required. Do not post without authorization. First 250K units at lowest published noncustom annual Scale rate ($599/1M credits) yields $149.75 usage equivalent, not a cash or subscription grant; renewal/upgrades not counted. Specific card, region, monthly expiration unknown. Program launch Q1, no fixed application cutoff published. Paid overages have separate settings; avoid paid conversion.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "search-api",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "reviewed_application",
+      "card_requirement": "unknown",
+      "value_usd": 149.75,
+      "value_basis": "price_equivalent"
+    },
+    {
+      "provider": "Akamai Cloud",
+      "name": "First eligible AI cloud project promotion",
+      "amount": "US$100 cloud promotional credit (60 days)",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "Official AI projects landing page lists $100 for eligible new customers through this campaign, requires valid payment method and explicitly excludes GPU.",
+      "evidence_url": "https://www.akamai.com/lp/build-ai-apps-agents",
+      "notes": "New verified account from linked campaign, valid payment method required. Credit expires 60 days after activation; one promotional code per individual/business, no repeat or transfer. GPU, Marketplace and third-party services excluded; select eligible CPU MCP/agent/RAG workloads instead. General promotional discretion; account location eligibility unconfirmed and no fixed campaign cutoff published. Ongoing billable resources can incur charges; do not add payment or launch without authorization. Not general model API credit.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "compute",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "account_verification",
+      "card_requirement": "required",
+      "value_usd": 100,
+      "value_basis": "direct_credit"
     }
   ],
   "schema_version": 1,
@@ -1081,6 +1177,13 @@
 {
   "schema_version": 1,
   "routes": [
+    {
+      "provider": "Akamai Cloud",
+      "name": "First eligible AI cloud project promotion",
+      "record_sha256": "13c6b5ad2f71490afead821d25d4845877341af8ce6a677f7ab28d522b235243",
+      "applicant_route": "ordinary_account",
+      "public_condition": "Eligible brand-new verified account and valid payment method; GPU excluded."
+    },
     {
       "provider": "Deepgram",
       "name": "New account voice API credits",
@@ -1143,6 +1246,13 @@
       "record_sha256": "c72d9d3f0db1370d9ebe2f3396427829b30307342ab9227e2b59a0691dfac843",
       "applicant_route": "independent_research_explicit",
       "public_condition": "Independent researchers expressly eligible for academic/non-commercial proposals."
+    },
+    {
+      "provider": "Epochal",
+      "name": "Open-source maintainer API credits",
+      "record_sha256": "b36a0f9eaf80b49aa96ceda1fe965dbc2078b194a24cf0bc6d40bf4604e67f22",
+      "applicant_route": "open_source_maintainer_or_project",
+      "public_condition": "Maintainer or organization member of active public OSI-licensed GitHub project; no minimum stars stated."
     },
     {
       "provider": "Exa",
@@ -1243,6 +1353,13 @@
       "public_condition": "Affiliation and supported country noted in catalogue; verify current application terms."
     },
     {
+      "provider": "Firecrawl",
+      "name": "Founding 100 ambassador initial activity grant",
+      "record_sha256": "3a89e1f196d6e57771af7035944cc87fd0dd82fe079eefc13a9e21807af2e6ab",
+      "applicant_route": "ambassador_activity_required",
+      "public_condition": "Public builder/content ambassador review; monthly genuine posts, demos or event and disclosures required."
+    },
+    {
       "provider": "OpenHands",
       "name": "OpenHands and micro1 coding credits",
       "record_sha256": "5d01de08df793e321ea9a85796902b5d3451d45a09089a6b4ccb7b1298c266f5",
@@ -1259,6 +1376,6 @@
   ]
 }
 </script>
-<script src="offer-status.js?v=20261228-017"></script>
+<script src="offer-status.js?v=20261228-018"></script>
 </body>
 </html>

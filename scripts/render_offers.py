@@ -8,6 +8,7 @@ from report_offer_health import dt
 from public_protocols import snapshot as protocol_snapshot
 from public_value_periods import snapshot as period_snapshot,LABELS
 from public_candidate_holds import validated as validate_holds,reject_pending
+from public_region_reviews import snapshot as region_snapshot, LABELS as REGION_LABELS
 
 def esc(x):return html.escape(str(x),quote=True)
 SOURCE={"first_hand":"First-hand test / 历史实测","account_decision":"Account or decision record / 账户或决定","official_terms":"Official terms / 官方条款","unverified":"Unverified / 待核"}
@@ -16,9 +17,10 @@ VALUE={"direct_credit":"Advertised credit","price_equivalent":"Usage equivalent"
 ROUTES={"signup":"New signup","account_verification":"Signup + verification","business_email":"Eligible business email","existing_subscription":"Existing eligible subscription","eligible_account_opt_in":"Eligible API account + data-sharing opt-in","reviewed_project":"Project review","reviewed_application":"Application review","reviewed_startup":"Startup review","reviewed_research":"Research proposal & eligibility","backed_startup":"VC / accelerator backing"}
 CARDS={"not_required":"No card in published terms","required":"Card required by terms","conditional":"Card depends on conditions","unknown":"Card requirement unconfirmed"}
 CAT={"ai-credits":"AI / API (unclassified)","model-api":"Model inference API / 模型推理","search-api":"Search & research API / 搜索研究","coding-agent":"Coding agent / 编程代理","compute":"Cloud compute / 算力","voice-api":"Voice API / 语音","residential-ip":"Residential IP","games":"Games","community":"Community","other":"Other"}
-def render(data,periods=None):
+def render(data,periods=None,regions=None):
     cards=[]
     period_map={(r["provider"],r["name"]):r["period"] for r in (periods or {}).get("periods",[])}
+    region_map={(r["provider"],r["name"]):r for r in (regions or {}).get("reviews",[])}
     for o in data["offers"]:
         status=o["status"];badge="已失效 Dead" if status=="dead" else "历史记录 Historical record";kind="dead" if status=="dead" else "pending"
         exp=("Official campaign cutoff: "+o["deadline_at"].replace("T"," ").replace("Z"," UTC")+" (individual offers may expire sooner)") if o["deadline_at"] else ("Date only: "+o["expires_at"]+" (time unknown; UTC day-end used)" if o["expires_at"] else "Unknown / no confirmed deadline")
@@ -26,6 +28,8 @@ def render(data,periods=None):
         nominal=(VALUE[o["value_basis"]]+": US$"+f'{o["value_usd"]:,.2f}'.rstrip("0").rstrip(".")+" · not a claimed balance; see conditions") if o.get("value_usd") is not None else "Unranked: no reviewed numerical value / 未定量"
         period=LABELS.get(period_map.get((o["provider"],o["name"])),"Period unreviewed / 时段待核") if o.get("value_usd") is not None else "Outside current public review"
         claim=(ROUTES[o["claim_route"]]+" · "+CARDS[o["card_requirement"]]+" · eligibility not established") if "claim_route" in o else "Claim route / card terms unclassified"
+        rr=region_map.get((o["provider"],o["name"]))
+        region_line=f'<p class="meta region-constraint">Mainland China / 中国大陆: {esc(REGION_LABELS[rr["kind"]])} · {esc(rr["scope"])} · static review {esc(rr["reviewed_on"])} UTC; check current terms · <a href="{esc(rr["source_url"])}" rel="noopener noreferrer">Official region source</a></p>' if rr else ""
         cards.append(f'''<article class="offer">
 <h2>{esc(o["name"])} <span class="badge {kind}">{badge}</span></h2>
 <p class="meta">{esc(o["provider"])} · {esc(o["amount"])} · {esc(CAT[o["category"]])}</p>
@@ -34,6 +38,7 @@ def render(data,periods=None):
 <p class="meta claim-requirements">{esc(claim)}</p>
 <p class="source-type">Source: {esc(SOURCE[o["source_type"]])} · Evidence date: {esc(o["evidence_date"] or "unknown")} · {esc(ACCESS[o["source_access"]])}</p>
 <p class="expiry">Expiry: {esc(exp)}{link}</p>
+{region_line}
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="meta">Recorded status: {esc(status)}; current availability not checked.</p>
 <details class="offer-details" open>
@@ -60,8 +65,8 @@ def applicant_snapshot(base_raw,registry_raw,data):
     report=screen(base_raw,registry_raw,dt(data["generated_at"]+"T00:00:00Z"))
     fields=("provider","name","record_sha256","applicant_route","public_condition")
     return {"schema_version":1,"routes":[{k:o[k] for k in fields} for o in report["records"] if o["applicant_route"]!="unreviewed_or_changed"]}
-def update(text,data,applicants=None,protocols=None,script_sha256=None,periods=None,holds_html=None):
-    cards,snapshot=render(data,periods)
+def update(text,data,applicants=None,protocols=None,script_sha256=None,periods=None,holds_html=None,regions=None):
+    cards,snapshot=render(data,periods,regions)
     for tag,content in (("offers-start",cards),("snapshot-start",snapshot)):
         end=tag.replace("start","end");pattern=r"(<!-- "+tag+r" -->).*?(<!-- "+end+r" -->)" if tag.startswith("offers") else r'(<script type="application/json" id="snapshot">).*?(</script>)'
         text,n=re.subn(pattern,lambda m:m[1]+"\n"+content+"\n"+m[2],text,count=1,flags=re.S);assert n==1,tag
@@ -74,6 +79,9 @@ def update(text,data,applicants=None,protocols=None,script_sha256=None,periods=N
     if periods is not None:
         payload=json.dumps(periods,ensure_ascii=False,indent=2).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
         text,n=re.subn(r'(<script type="application/json" id="period-snapshot">).*?(</script>)',lambda m:m[1]+"\n"+payload+"\n"+m[2],text,count=1,flags=re.S);assert n==1
+    if regions is not None:
+        payload=json.dumps(regions,ensure_ascii=False,indent=2).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
+        text,n=re.subn(r'(<script type="application/json" id="region-snapshot">).*?(</script>)',lambda m:m[1]+"\n"+payload+"\n"+m[2],text,count=1,flags=re.S);assert n==1
     if holds_html is not None:
         text,n=re.subn(r'(<!-- holds-start -->).*?(<!-- holds-end -->)',lambda m:m[1]+"\n"+holds_html+"\n"+m[2],text,count=1,flags=re.S);assert n==1
     if script_sha256 is not None:
@@ -89,10 +97,11 @@ def main():
     applicants=applicant_snapshot(raw,(root/"scripts/public-applicant-routes.json").read_bytes(),data)
     protocols=protocol_snapshot(data,(root/"scripts/public-protocols.json").read_bytes())
     periods=period_snapshot(data,(root/"scripts/public-value-periods.json").read_bytes())
+    regions=region_snapshot(data,(root/"scripts/public-region-reviews.json").read_bytes())
     holds_html=render_holds((root/"scripts/public-candidate-holds.json").read_bytes(),datetime.now(timezone.utc).date(),data)
-    index=root/"index.html";old=index.read_text();new=update(old,data,applicants,protocols,hashlib.sha256((root/"offer-status.js").read_bytes()).hexdigest(),periods,holds_html)
+    index=root/"index.html";old=index.read_text();new=update(old,data,applicants,protocols,hashlib.sha256((root/"offer-status.js").read_bytes()).hexdigest(),periods,holds_html,regions)
     if a.check:
         if new!=old:raise SystemExit("ERROR: static fallback or snapshot drift; run scripts/render_offers.py")
-        print("PASS: static fallback, embedded catalogue, applicant and protocol registries match reviewed sources")
+        print("PASS: static fallback, embedded catalogue, applicant, protocol and region registries match reviewed sources")
     else:index.write_text(new)
 if __name__=="__main__":main()

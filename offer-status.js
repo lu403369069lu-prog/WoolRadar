@@ -13,6 +13,13 @@
   const PERSONAL=new Set(["ordinary_account","personal_review_explicit","individual_project_explicit","independent_research_explicit"]);
   const PROTOCOL={native_responses:"First-party Responses docs",codex_guide:"Provider Codex guide",responses_endpoint:"Responses endpoint docs only"};
   const PROTOCOL_HOSTS={"Inference.net":["docs.inference.net"],"Requesty":["docs.requesty.ai"],"OpenRouter":["openrouter.ai","www.openrouter.ai"],"Runware":["runware.ai"],"Sail Research":["docs.sailresearch.com"],"OpenAI":["developers.openai.com"],"Baseten":["docs.baseten.co"],"DGrid":["docs.dgrid.ai"]};
+  const REGION_LABELS={service_unavailable:"Official service unavailable / 官方服务不支持",service_not_listed:"Not in supported service list / 未列入服务支持地区",purchase_region_not_listed:"Not in purchase list / 未列入购买地区",end_use_restricted:"Specific export/end-use limits / 特定出口及用途限制",unreviewed:"Unreviewed, stale or changed; availability unknown / 待复核，不等于可用"};
+  const REGION_RULES={
+    "OpenAI":["service_unavailable","https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories"],
+    "DGrid":["service_not_listed","https://docs.dgrid.ai/ai-gateway/supported-regions"],
+    "Lambda":["purchase_region_not_listed","https://docs.lambda.com/platform/troubleshooting-billing-issues/"],
+    "AMD":["end_use_restricted","https://www.amd.com/zh-cn/developer/resources/cloud-access/amd-developer-cloud.html"]
+  };
   const PRESET_COMMON={status:"pending",source:"official_terms",access:"public_source",freshness:"recent",value:"100"};
   const PRESETS={
     "personal-no-card":{label:"Personal or independent, no card in terms",filters:{applicant:"personal",card:"not_required"}},
@@ -163,7 +170,31 @@
   function periodLabel(o,now,index){
     const p=periodInfo(o,now,index);return p?"Value period: "+PERIOD[p]:"Value period: outside current public review";
   }
-  function matches(o,state,filters,now,applicants,protocols,periods){
+  // Only explicit public mainland-China evidence is reviewed. Never infer support
+  // from lack of a restriction, or a universal service ban from purchase/end-use rules.
+  function regionIndex(snapshot,baseline){
+    const out=new Map();
+    if(!snapshot||Object.keys(snapshot).sort().join(",")!=="reviews,schema_version"||snapshot.schema_version!==1||!Array.isArray(snapshot.reviews)||snapshot.reviews.length>500||!Array.isArray(baseline))return out;
+    const original=new Map(baseline.map(o=>[key(o),o]));
+    for(const r of snapshot.reviews){
+      if(!r||Object.keys(r).sort().join(",")!=="kind,name,provider,record_sha256,reviewed_on,scope,source_url"||![r.provider,r.name,r.scope].every(v=>typeof v==="string"&&v.trim()&&v.length<=2000)||!isDate(r.reviewed_on)||typeof r.record_sha256!=="string"||!/^[a-f0-9]{64}$/.test(r.record_sha256)||!own(REGION_RULES,r.provider)||REGION_RULES[r.provider][0]!==r.kind||REGION_RULES[r.provider][1]!==r.source_url||!cleanURL(r.source_url))return new Map();
+      const k=key(r),o=original.get(k);
+      if(out.has(k)||!o||o.provider!==r.provider||o.name!==r.name||o.status!=="pending"||o.source_type!=="official_terms"||o.source_access!=="public_source"||!knownValue(o)||o.value_usd<100)return new Map();
+      out.set(k,{record:{...o},review:{...r}});
+    }
+    return out;
+  }
+  function regionInfo(o,now,index){
+    if(!o||o.status!=="pending"||o.source_type!=="official_terms"||o.source_access!=="public_source"||!knownValue(o)||o.value_usd<100||effective(o,now).status!=="pending")return null;
+    const r=index instanceof Map?index.get(key(o)):undefined;
+    const age=r?Math.floor(now/86400000)-Math.floor(Date.parse(r.review.reviewed_on+"T00:00:00Z")/86400000):NaN;
+    if(publicApplicant(o,now)&&r&&sameRecord(o,r.record)&&age>=0&&age<=7)return r.review;
+    return {kind:"unreviewed"};
+  }
+  function regionLabel(r){
+    return "Mainland China / 中国大陆: "+REGION_LABELS[r.kind]+(r.kind==="unreviewed"?"":" · "+r.scope+" · checked "+r.reviewed_on+" UTC");
+  }
+  function matches(o,state,filters,now,applicants,protocols,periods,regions){
     const q=(filters.q||"").trim().normalize("NFC").toLowerCase();
     if(q&&![o.name,o.provider,o.amount,SOURCES[o.source_type],CATEGORY[o.category]].some(x=>x&&x.normalize("NFC").toLowerCase().includes(q)))return false;
     if(filters.status&&filters.status!==state.status)return false;
@@ -176,6 +207,7 @@
     if(filters.period&&periodInfo(o,now,periods)!==filters.period)return false;
     if(filters.route&&(state.status==="dead"||o.claim_route!==filters.route))return false;
     if(filters.applicant){const a=applicantInfo(o,now,applicants);if(!a||(filters.applicant==="personal"?!PERSONAL.has(a.route):a.route!==filters.applicant))return false;}
+    if(filters.region){const r=regionInfo(o,now,regions);if(!r||(filters.region==="known_constraint"?r.kind==="unreviewed":r.kind!==filters.region))return false;}
     if(filters.protocol){const p=protocolInfo(o,now,protocols);if(!p||(filters.protocol!=="responses_any"&&p.level!==filters.protocol))return false;}
     if(filters.card&&(state.status==="dead"||(o.card_requirement??"unknown")!==filters.card))return false;
     if(filters.expiry==="known"&&state.end===null)return false;
@@ -184,11 +216,11 @@
     return true;
   }
   // Counts use the same public preset matcher, not the user's active filter or identity.
-  function presetCounts(offers,now,applicants,protocols,periods){
+  function presetCounts(offers,now,applicants,protocols,periods,regions){
     const counts={};
     for(const [id,preset] of Object.entries(PRESETS)){
       const f={...PRESET_COMMON,...preset.filters};
-      counts[id]=offers.filter(o=>matches(o,effective(o,now),f,now,applicants,protocols,periods)).length;
+      counts[id]=offers.filter(o=>matches(o,effective(o,now),f,now,applicants,protocols,periods,regions)).length;
     }
     return counts;
   }
@@ -213,12 +245,12 @@
   }
   // Deliberately narrower than the visual list; no private or account-held
   // records go into a shareable shortlist. Browser never posts or stores it.
-  function publicShortlist(offers,filters={},now=Date.now(),snapshotMode="catalogue snapshot",applicants,protocols,periods){
+  function publicShortlist(offers,filters={},now=Date.now(),snapshotMode="catalogue snapshot",applicants,protocols,periods,regions){
     if(!Array.isArray(offers)||!Number.isFinite(now)||!Number.isFinite(new Date(now).valueOf()))return {count:0,text:"No shortlist: catalogue or clock unavailable."};
     const picked=offers.filter(o=>{
       if(!o||!["name","provider","amount","notes"].every(k=>typeof o[k]==="string"&&o[k].trim())||!own(CATEGORY,o.category)||o.status!=="pending"||o.source_type!=="official_terms"||o.source_access!=="public_source"||!cleanURL(o.evidence_url)||!knownValue(o)||o.value_usd<100)return false;
       const state=effective(o,now);
-      return state.status==="pending"&&freshness(o,state,now).kind==="recent"&&matches(o,state,filters,now,applicants,protocols,periods);
+      return state.status==="pending"&&freshness(o,state,now).kind==="recent"&&matches(o,state,filters,now,applicants,protocols,periods,regions);
     }).sort((a,b)=>compareOffers(a,b,filters.sort,now));
     const line=v=>String(v??"unknown").replace(/[\r\n\t]+/g," ").trim();
     const header=["WoolRadar public-source shortlist","As of "+new Date(now).toISOString()+" · "+line(snapshotMode),"Public terms only; these entries have not been claimed or confirmed usable. No cash/guaranteed funding or individual eligibility implied. Verify terms before acting; do not submit an application, sign up or pay from this list automatically.","Nominal amounts have unlike time bases; never add or annualize them. Only filtered recent official records with reviewed nominal value >= US$100. "+picked.length+" record(s)."];
@@ -226,6 +258,7 @@
       header.push("",(i+1)+". "+line(o.provider)+" — "+line(o.name),"   Benefit: "+line(o.amount),"   Value: "+valueLabel(o),"   Type: "+CATEGORY[o.category],"   Route: "+claimLabel(o),"   Deadline: "+expiryLabel(o),"   Evidence date: "+line(o.evidence_date),"   Source: "+o.evidence_url);
       if(periods instanceof Map)header.push("   "+periodLabel(o,now,periods));
       if(applicants instanceof Map)header.push("   "+applicantLabel(o,now,applicants));
+      if(regions instanceof Map){const review=regionInfo(o,now,regions);if(review){header.push("   "+regionLabel(review));if(review.source_url)header.push("   Region source: "+review.source_url);}}
       const pr=protocolInfo(o,now,protocols);if(pr)header.push("   "+protocolLabel(pr),"   Protocol source: "+pr.source_url);
       if(o.deadline_source&&o.deadline_source!==o.evidence_url&&cleanURL(o.deadline_source))header.push("   Deadline source: "+o.deadline_source);
       header.push("   Conditions: "+line(o.notes),"   Status: official terms read; account not verified.");
@@ -244,6 +277,7 @@
     const exp=p("expiry","Expiry: "+expiryLabel(o));
     if(o.deadline_source){const a=doc.createElement("a");a.href=o.deadline_source;a.textContent=" official deadline source";exp.append(a);}
     const applicant=p("meta applicant-route","");
+    const region=p("meta region-constraint","");
     const protocol=p("meta protocol-docs","");
     const age=p("meta evidence-age","");
     const reason=p("meta derived-reason","");
@@ -251,7 +285,7 @@
     const summary=doc.createElement("summary");summary.textContent="Full evidence, limitations and source / 完整证据与限制（申请前必读）";details.append(summary);
     p("evidence","Evidence: "+o.evidence,details);
     const notes=p("meta",o.notes+" ",details);const a=doc.createElement("a");a.href=o.evidence_url;a.textContent="source / reference";notes.append(a);el.append(details);
-    return {o,el,badge,reason,age,applicant,protocol,period,details};
+    return {o,el,badge,reason,age,applicant,region,protocol,period,details};
   }
   async function mount(win){
     const doc=win.document,list=doc.getElementById("offers"),source=doc.getElementById("source-status"),controls=doc.getElementById("filters"),count=doc.getElementById("result-count"),initial=doc.getElementById("snapshot");
@@ -265,11 +299,13 @@
     if(protocolSnapshot)try{protocols=protocolIndex(JSON.parse(protocolSnapshot.textContent),originals);}catch{}
     let periods=new Map();const periodSnapshot=doc.getElementById("period-snapshot");
     if(periodSnapshot)try{periods=periodIndex(JSON.parse(periodSnapshot.textContent),originals);}catch{}
+    let regions=new Map();const regionSnapshot=doc.getElementById("region-snapshot");
+    if(regionSnapshot)try{regions=regionIndex(JSON.parse(regionSnapshot.textContent),originals);}catch{}
     let records=[],timer,compact=false,observed=win.Date.now(),snapshotMode="historical snapshot dated "+baselineDate;
     const shortlist=doc.getElementById("shortlist"),prepare=doc.getElementById("prepare-shortlist"),shortResult=doc.getElementById("shortlist-result"),shortCount=doc.getElementById("shortlist-count"),shortText=doc.getElementById("shortlist-text");
     const canShortlist=!!(shortlist&&prepare&&shortResult&&shortCount&&shortText);let showShortlist=false;
     const compactToggle=doc.getElementById("compact-toggle"),compactStatus=doc.getElementById("compact-status");
-    const fields=["q","status","source","access","category","expiry","freshness","value","basis","period","route","card","applicant","protocol","sort"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
+    const fields=["q","status","source","access","category","expiry","freshness","value","basis","period","route","card","applicant","protocol","region","sort"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
     const readFilters=()=>Object.fromEntries(fields.map(([k,el])=>[k,el.value]));
     const preset=win.location?presetFromSearch(win.location.search):null;
     const presetStatus=doc.getElementById("preset-status");
@@ -299,19 +335,22 @@
         const fresh=freshness(item.o,state,observed);item.age.textContent=fresh.label;item.age.className="meta evidence-age "+(fresh.kind==="recheck"?"needs-recheck":"");
         item.period.textContent=periodLabel(item.o,observed,periods);
         item.applicant.textContent=applicantLabel(item.o,observed,applicants);
+        const reg=regionInfo(item.o,observed,regions);
+        item.region.textContent="";item.region.hidden=!regionSnapshot||!reg;
+        if(regionSnapshot&&reg){item.region.textContent=regionLabel(reg)+(reg.source_url?" ":"");item.region.className="meta region-constraint "+(reg.kind==="unreviewed"?"":"needs-recheck");if(reg.source_url){const a=doc.createElement("a");a.href=reg.source_url;a.textContent="Official region source";item.region.append(a);}}
         const pr=protocolInfo(item.o,observed,protocols);
         item.protocol.textContent="";item.protocol.hidden=!pr;
         if(pr){item.protocol.textContent=protocolLabel(pr)+" ";const a=doc.createElement("a");a.href=pr.source_url;a.textContent="official API documentation";item.protocol.append(a);}
-        item.el.hidden=!matches(item.o,state,f,observed,applicants,protocols,periods);if(!item.el.hidden)visible++;
+        item.el.hidden=!matches(item.o,state,f,observed,applicants,protocols,periods,regions);if(!item.el.hidden)visible++;
         if(Number.isFinite(state.end)&&state.end>observed)wait=Math.min(wait,state.end-observed);
       }
       count.textContent=visible+" of "+records.length+" records · Filtered records remain in history.";
       if(countLinks.length){
-        const counts=presetCounts(records.map(x=>x.o),observed,applicants,protocols,periods);
+        const counts=presetCounts(records.map(x=>x.o),observed,applicants,protocols,periods,regions);
         for(const [id,el] of countLinks){const label="("+counts[id]+")";if(el.textContent!==label)el.textContent=label;el.hidden=false;}
       }
       if(canShortlist&&showShortlist){
-        const out=publicShortlist(records.map(x=>x.o),f,observed,snapshotMode,applicants,protocols,periods);
+        const out=publicShortlist(records.map(x=>x.o),f,observed,snapshotMode,applicants,protocols,periods,regionSnapshot?regions:undefined);
         shortCount.textContent=out.count+" public shortlist record(s) · not claimed.";
         if(shortText.value!==out.text)shortText.value=out.text;
       }
@@ -348,7 +387,7 @@
       snapshotMode="fetched public catalogue dated "+latest.generated_at;source.textContent="Fetched records dated "+latest.generated_at+"; no new account check.";render(latest);
     }catch{snapshotMode="historical snapshot "+baselineDate+" (fetch or validation failed)";source.textContent="Historical snapshot dated "+baselineDate+"; fetch or validation failed. Current availability not checked.";refresh();}
   }
-  const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,applicantIndex,applicantInfo,applicantLabel,protocolIndex,protocolInfo,protocolLabel,periodIndex,periodInfo,periodLabel,presetFromSearch,presetCounts,publicShortlist,compareOffers,expiryLabel,deadline,mount};
+  const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,applicantIndex,applicantInfo,applicantLabel,protocolIndex,protocolInfo,protocolLabel,periodIndex,periodInfo,periodLabel,regionIndex,regionInfo,regionLabel,presetFromSearch,presetCounts,publicShortlist,compareOffers,expiryLabel,deadline,mount};
   if(typeof module==="object"&&module.exports)module.exports=api;
   else if(root&&root.document){root.WoolOfferStatus=api;mount(root);}
 })(typeof window!=="undefined"?window:globalThis);

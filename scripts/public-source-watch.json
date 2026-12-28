@@ -127,7 +127,8 @@
       "reason": "Check grant expiry anchor and legal eligibility terms, alternative Fireworks not additive; no restricted end-use or geography workaround.",
       "additional_urls": [
         "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
-        "https://developer.amd.com/resources/"
+        "https://developer.amd.com/resources/",
+        "https://www.amd.com/zh-cn/developer/resources/cloud-access/amd-developer-cloud.html"
       ]
     },
     {
@@ -168,6 +169,42 @@
         "https://docs.dgrid.ai/ai-gateway/supported-regions",
         "https://docs.dgrid.ai/ai-gateway/redeem-credit-code",
         "https://docs.dgrid.ai/ai-gateway/integrations/codex"
+      ]
+    },
+    {
+      "provider": "OpenAI",
+      "name": "Researcher Access Program",
+      "next_review_on": "2027-01-04",
+      "reason": "Recheck exact current regional constraint and its scoped applicability; evidence does not establish personal or account eligibility.",
+      "additional_urls": [
+        "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories"
+      ]
+    },
+    {
+      "provider": "OpenAI",
+      "name": "Codex for Open Source maintainer program",
+      "next_review_on": "2027-01-04",
+      "reason": "Recheck exact current regional constraint and its scoped applicability; evidence does not establish personal or account eligibility.",
+      "additional_urls": [
+        "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories"
+      ]
+    },
+    {
+      "provider": "Lambda",
+      "name": "Research grant for qualified independent researchers",
+      "next_review_on": "2027-01-04",
+      "reason": "Recheck exact current regional constraint and its scoped applicability; evidence does not establish personal or account eligibility.",
+      "additional_urls": [
+        "https://docs.lambda.com/platform/troubleshooting-billing-issues/"
+      ]
+    },
+    {
+      "provider": "OpenAI",
+      "name": "API daily tokens for eligible shared traffic",
+      "next_review_on": "2027-01-04",
+      "reason": "Recheck exact current regional constraint and its scoped applicability; evidence does not establish personal or account eligibility.",
+      "additional_urls": [
+        "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories"
       ]
     }
   ]

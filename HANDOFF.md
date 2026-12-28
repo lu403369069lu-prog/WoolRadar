@@ -282,3 +282,7 @@
 
 ## 2026-12-28: Dot — cross-language release snapshot acceptance
 - DOT-041 (docs/DOT-20261228-041.md), base e5233a0aa2573f9056c8a07e6d60a91e6a7089d3. Actual DOT-040 Python registry had 9 records but JS rejected all due to missing DGrid host. Fixed exact host and added actual snapshot parity, negative hosts/changed record, and mounted protocol/export tests. Before 3 new tests failed; after 124 JS pass, original 47 records exact. Do not claim full DOT-040 acceptance before repaired release.
+
+## 2026-12-28: Dot — scoped regional constraints
+- DOT-042 (docs/DOT-20261228-042.md), base c34f84092d3b3e1f102c51d3fb2cd3b35e12569d. Six real mainland-China public reviews (service support, purchase and end-use distinct); filters, visible compact constraints, sources and shortlist. No positive eligibility, no geolocation, no account action. Unknown or changed/stale terms never establish support.
+- Nine Python and five JS tests (including actual generated registry and export/compact); full CI and live verification on PR. Existing 47 records untouched.

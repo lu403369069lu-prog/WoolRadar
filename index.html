@@ -58,7 +58,7 @@
 <label>Access / 证据可访问性<select id="filter-access"><option value="">All</option><option value="public_source">Public source</option><option value="login_required">Login required</option><option value="private_record">Private record</option><option value="unknown">Unknown</option></select></label>
 <label>Category / 类别<select id="filter-category"><option value="">All</option><option value="ai-all">All AI / API</option><option value="model-api">Model inference API</option><option value="search-api">Search &amp; research API</option><option value="coding-agent">Coding agent</option><option value="compute">Cloud compute</option><option value="voice-api">Voice API</option><option value="ai-credits">AI / API (unclassified)</option><option value="residential-ip">Residential IP</option><option value="games">Games</option><option value="community">Community</option><option value="other">Other</option></select></label>
 <label>Claim route / 领取条件<select id="filter-route"><option value="">All</option><option value="signup">New signup</option><option value="account_verification">Signup + verification</option><option value="business_email">Eligible business email</option><option value="existing_subscription">Existing eligible subscription</option><option value="eligible_account_opt_in">Eligible API account + data-sharing opt-in</option><option value="reviewed_project">Project review</option><option value="reviewed_application">Application review</option><option value="reviewed_startup">Startup review</option><option value="reviewed_research">Research proposal &amp; eligibility</option><option value="backed_startup">VC / accelerator backing</option></select></label>
-<label>Applicant / 申请人条件<select id="filter-applicant"><option value="">All</option><option value="personal">Personal account or expressly independent / 个人途径</option><option value="ordinary_account">Ordinary account / 普通账号</option><option value="existing_subscription">Eligible existing subscription / 已有订阅</option><option value="individual_project_explicit">Explicit independent project / 个人项目</option><option value="independent_research_explicit">Explicit independent research / 独立科研</option><option value="open_source_maintainer_or_project">OSS project or maintainer</option><option value="team_project_solo_unknown">Team; solo unclear</option><option value="startup_required">Startup required</option><option value="investor_backing_required">Qualifying investor backing</option><option value="business_email_required">Business email required</option><option value="institutional_research_required">Research affiliation required</option><option value="ambassador_activity_required">Ambassador public activity required</option><option value="data_sharing_required">Training data sharing required / 数据共享</option><option value="application_eligibility_unclear">Application eligibility unclear</option><option value="unreviewed_or_changed">Route not reviewed or changed</option></select></label>
+<label>Applicant / 申请人条件<select id="filter-applicant"><option value="">All</option><option value="personal">Personal account or expressly independent / 个人途径</option><option value="ordinary_account">Ordinary account / 普通账号</option><option value="existing_subscription">Eligible existing subscription / 已有订阅</option><option value="individual_project_explicit">Explicit independent project / 个人项目</option><option value="independent_research_explicit">Explicit independent research / 独立科研</option><option value="open_source_maintainer_or_project">OSS project or maintainer</option><option value="team_project_solo_unknown">Team; solo unclear</option><option value="startup_required">Startup required</option><option value="investor_backing_required">Qualifying investor backing</option><option value="business_email_required">Business email required</option><option value="institutional_research_required">Research affiliation required</option><option value="specialized_project_required">Specific specialized project required</option><option value="ambassador_activity_required">Ambassador public activity required</option><option value="data_sharing_required">Training data sharing required / 数据共享</option><option value="application_eligibility_unclear">Application eligibility unclear</option><option value="unreviewed_or_changed">Route not reviewed or changed</option></select></label>
 <label>Card / 绑卡要求<select id="filter-card"><option value="">All</option><option value="not_required">No card in published terms</option><option value="required">Card required by terms</option><option value="conditional">Card depends on conditions</option><option value="unknown">Card requirement unconfirmed</option></select></label>
 <label>Expiry / 到期<select id="filter-expiry"><option value="">All</option><option value="known">Known date</option><option value="unknown">Unknown</option><option value="soon">Within 7 days</option></select></label>
 <label>Evidence age / 证据时效<select id="filter-freshness"><option value="">All</option><option value="recent">Within 7 UTC days (not a claim)</option><option value="recheck">Needs re-check / unknown</option><option value="archive">Dead / expired history</option></select></label>
@@ -510,6 +510,30 @@
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Official help article updated Dec 20 lists eligible accounts and included models, including gpt-6-astra; token limits by organization tier only for opted-in traffic; not a credit balance.</p>
 <p class="meta">Only if the API organization Data Controls page explicitly shows eligibility; owner consent to sharing traffic for model improvement/training and positive balance required. Enterprise/ZDR may be ineligible. Use only project-scoped authorized public/synthetic data; never sensitive, proprietary, personal or private engineering data. No new payment or data-sharing opt-in without explicit authorization. Original gpt-6-astra is listed; do not assume GPT-6.2/6.3 Astra covered. Input/output share group quota; tool use/training/evals excluded; crossing request can be fully billed at standard rates. Launch/Grow 1M/day × 30 days × $10/M standard uncached short Astra input = $300 usage scenario, not credited amount, not guaranteed usage; Build same scenario $75 (below $100), cached input lower and output higher. Daily quota is not cash, not ChatGPT/Codex subscription. No fixed end; provider says 30-day termination notice. Positive balance not proof of no-card; actual account tier, eligibility and region not tested. <a href="https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai">source / reference</a></p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+</article>
+<article class="offer">
+<h2>Open Source Initiative maintainer credits <span class="badge pending">历史记录 Historical record</span></h2>
+<p class="meta">Devin · $500 Devin ACU/credits on approved project · Coding agent / 编程代理</p>
+<p class="meta nominal-value">Credit subject to approval: US$500 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
+<p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
+<p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="evidence">Evidence: Official May 2025 relaunched program announces $500 for active OSI-licensed GitHub projects with over 100 forks; projects below that threshold still considered. Official linked form remains accessible on Dec 28.</p>
+<p class="meta">Active authorized maintainer, public OSI license and real project; 100+ forks desired but smaller repos considered, no guaranteed approval. $500 in provider credits, not general LLM API or subscription allowance. Existing form landing/first question accessible; no personal information entered; remaining fields and current grant delivery/expiry, card, region eligibility not confirmed. No fixed closing date in public announcement. Do not duplicate existing applications or send private repo code. The published Devin Security region list applies only to restricted security features, not all Devin products. <a href="https://cognition.com/blog/open-source-initiative-is-back">source / reference</a></p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+</article>
+<article class="offer">
+<h2>Indie game development credit grant <span class="badge pending">历史记录 Historical record</span></h2>
+<p class="meta">Devin · $1,337 initial Devin credits on approval · Coding agent / 编程代理</p>
+<p class="meta nominal-value">Credit subject to approval: US$1,337 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
+<p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
+<p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="evidence">Evidence: Official gaming page states $1,337 after approval; $7,500 weekly clip contest is a prize, not an automatic bonus. Official application form shows actual game and personal video requirements.</p>
+<p class="meta">Genuine indie game creator/studio or authorized game team member. Provide actual game link, role, studio/game name, email (studio address if available), proof of account/role, and real 2–3 minute video of applicant voice, running game/engine, tasks and reason. No fake game, generated identity video or inflated traction. Rounds of review, no fixed deadline. $7,500 weekly public clip contest separately judged, requires real tagged clip; up to $65k growth route requires listed traction or institutional financing; neither included in initial value. Card, region and expiry unknown. Devin service credits for game work, not general-purpose API; no claim or publishing. <a href="https://devin.ai/gaming-credits">source / reference</a></p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 </article>
 <!-- offers-end -->
@@ -1210,6 +1234,46 @@
       "card_requirement": "unknown",
       "value_usd": 300,
       "value_basis": "price_equivalent"
+    },
+    {
+      "provider": "Devin",
+      "name": "Open Source Initiative maintainer credits",
+      "amount": "$500 Devin ACU/credits on approved project",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "Official May 2025 relaunched program announces $500 for active OSI-licensed GitHub projects with over 100 forks; projects below that threshold still considered. Official linked form remains accessible on Dec 28.",
+      "evidence_url": "https://cognition.com/blog/open-source-initiative-is-back",
+      "notes": "Active authorized maintainer, public OSI license and real project; 100+ forks desired but smaller repos considered, no guaranteed approval. $500 in provider credits, not general LLM API or subscription allowance. Existing form landing/first question accessible; no personal information entered; remaining fields and current grant delivery/expiry, card, region eligibility not confirmed. No fixed closing date in public announcement. Do not duplicate existing applications or send private repo code. The published Devin Security region list applies only to restricted security features, not all Devin products.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "coding-agent",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "reviewed_project",
+      "card_requirement": "unknown",
+      "value_usd": 500,
+      "value_basis": "reviewed_credit"
+    },
+    {
+      "provider": "Devin",
+      "name": "Indie game development credit grant",
+      "amount": "$1,337 initial Devin credits on approval",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "Official gaming page states $1,337 after approval; $7,500 weekly clip contest is a prize, not an automatic bonus. Official application form shows actual game and personal video requirements.",
+      "evidence_url": "https://devin.ai/gaming-credits",
+      "notes": "Genuine indie game creator/studio or authorized game team member. Provide actual game link, role, studio/game name, email (studio address if available), proof of account/role, and real 2–3 minute video of applicant voice, running game/engine, tasks and reason. No fake game, generated identity video or inflated traction. Rounds of review, no fixed deadline. $7,500 weekly public clip contest separately judged, requires real tagged clip; up to $65k growth route requires listed traction or institutional financing; neither included in initial value. Card, region and expiry unknown. Devin service credits for game work, not general-purpose API; no claim or publishing.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "coding-agent",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "reviewed_project",
+      "card_requirement": "unknown",
+      "value_usd": 1337,
+      "value_basis": "reviewed_credit"
     }
   ],
   "schema_version": 1,
@@ -1293,6 +1357,13 @@
       "record_sha256": "c72d9d3f0db1370d9ebe2f3396427829b30307342ab9227e2b59a0691dfac843",
       "applicant_route": "independent_research_explicit",
       "public_condition": "Independent researchers expressly eligible for academic/non-commercial proposals."
+    },
+    {
+      "provider": "Devin",
+      "name": "Open Source Initiative maintainer credits",
+      "record_sha256": "589c7ff74c09e46436116907eacc6634fc1c4d96e818a8eada38fe7776475c8b",
+      "applicant_route": "open_source_maintainer_or_project",
+      "public_condition": "Active public OSI-licensed GitHub project; more than 100 forks typical route, smaller projects reviewed."
     },
     {
       "provider": "Epochal",
@@ -1400,6 +1471,13 @@
       "public_condition": "Affiliation and supported country noted in catalogue; verify current application terms."
     },
     {
+      "provider": "Devin",
+      "name": "Indie game development credit grant",
+      "record_sha256": "7670e652a00acd574568e3d7e3a01beccc859481930d95806f2543556c5aee43",
+      "applicant_route": "specialized_project_required",
+      "public_condition": "Actual indie game, verified role and real application video; gaming use, not general personal credits."
+    },
+    {
       "provider": "Firecrawl",
       "name": "Founding 100 ambassador initial activity grant",
       "record_sha256": "3a89e1f196d6e57771af7035944cc87fd0dd82fe079eefc13a9e21807af2e6ab",
@@ -1430,6 +1508,6 @@
   ]
 }
 </script>
-<script src="offer-status.js?v=20261228-020"></script>
+<script src="offer-status.js?v=20261228-022"></script>
 </body>
 </html>

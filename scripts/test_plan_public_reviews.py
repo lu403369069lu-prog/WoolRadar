@@ -59,7 +59,7 @@ class TestQueue(unittest.TestCase):
  def test_holds_separate_due_no_release_and_limit(self):
   hrdata=json.loads((ROOT/"scripts/public-candidate-holds.json").read_bytes());hrdata["holds"]=[h for h in hrdata["holds"] if h["id"] not in {"nebius-builder-mixed-value","research-software-catalyst-amount-unconfirmed","gcc-public-fund-form-closed","vonage-startups-form-paused"}];hr=b(hrdata)
   before=plan(BASE,b(watch()),dt("2027-01-01T23:59:59Z"),50,hr)
-  self.assertEqual(before["hold_review"]["due_count"],0);self.assertEqual(before["hold_review"]["hold_count"],8)
+  self.assertEqual(before["hold_review"]["due_count"],0);self.assertEqual(before["hold_review"]["hold_count"],9)
   q=plan(BASE,b(watch()),dt("2027-01-02T00:00:00Z"),50,hr)
   self.assertEqual(q["hold_review"]["due_count"],1);self.assertEqual(q["hold_review"]["items"][0]["provider"],"Trelis")
   self.assertTrue(q["hold_review"]["items"][0]["hold_remains"])
@@ -67,6 +67,13 @@ class TestQueue(unittest.TestCase):
   self.assertEqual(q["hold_review"]["due_count"],7);self.assertEqual(q["hold_review"]["returned_count"],1);self.assertEqual(q["hold_review"]["omitted_by_limit"],6)
   self.assertNotIn("Trelis",[x["provider"] for x in q["items"]]);self.assertNotIn("candidate_sources",q["hold_review"]["items"][0])
   self.assertEqual(q["hold_review"]["registry_sha256"],hashlib.sha256(hr).hexdigest())
+ def test_hanzo_recheck_is_not_automatic_release(self):
+  hr=(ROOT/"scripts/public-candidate-holds.json").read_bytes()
+  for day,want in (("2027-01-07T23:59:59Z",False),("2027-01-08T00:00:00Z",True)):
+   q=plan(BASE,b(watch()),dt(day),50,hr)
+   rows=[x for x in q["hold_review"]["items"] if x["provider"]=="Hanzo AI"]
+   self.assertEqual(bool(rows),want)
+   if rows:self.assertTrue(rows[0]["hold_remains"])
  def test_invalid_hold_registry_fails_closed(self):
   with self.assertRaises(ValueError):plan(BASE,b(watch()),dt("2026-12-28T03:00:00Z"),50,b({"schema_version":1,"holds":[{}]}))
  def test_cli_default_hold_registry_and_actual_watch_targets(self):

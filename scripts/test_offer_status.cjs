@@ -47,7 +47,7 @@ function harness(settings={}){
  if(settings.cores!==undefined&&!settings.legacyHTML){ids["core-snapshot"]=new E();ids["core-snapshot"].textContent=JSON.stringify(settings.cores);ids["filter-core"]=new E();ids["core-summary"]=new E();}
  if(settings.regions!==undefined&&!settings.legacyHTML){ids["region-snapshot"]=new E();ids["region-snapshot"].textContent=JSON.stringify(settings.regions);ids["filter-region"]=new E();}
  if(settings.legacyHTML)for(const k of ["protocol-snapshot","filter-protocol","applicant-snapshot","filter-applicant","filter-access","filter-freshness","filter-value","filter-basis","filter-sort","compact-toggle","compact-status","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"])delete ids[k];
- if(!settings.legacyHTML)for(const k of ["personal-no-card","individual-project","independent-research","oss","bootstrapped","model-api","codex-docs","responses-docs","sharing-required","soon"])ids["view-count-"+k]=new E("span");
+ if(!settings.legacyHTML)for(const k of ["core-candidate","core-unverified","core-excluded","personal-no-card","individual-project","independent-research","oss","bootstrapped","model-api","codex-docs","responses-docs","sharing-required","soon"])ids["view-count-"+k]=new E("span");
  ids.snapshot.textContent=JSON.stringify(settings.initial??data);
  if(ids["protocol-snapshot"])ids["protocol-snapshot"].textContent=JSON.stringify(settings.protocols??{});
  if(ids["applicant-snapshot"])ids["applicant-snapshot"].textContent=JSON.stringify(settings.applicants??{});
@@ -360,7 +360,7 @@ test("DOM sharing preset keeps explicit commitment and does not infer no card",a
 test("fixed quick links cannot carry user search text",()=>{
  const h=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
  const links=[...h.matchAll(/href="\?view=([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(links,["personal-no-card","individual-project","independent-research","oss","bootstrapped","model-api","codex-docs","responses-docs","sharing-required","soon"]);
+ assert.deepEqual(links,["core-candidate","core-unverified","core-excluded","personal-no-card","individual-project","independent-research","oss","bootstrapped","model-api","codex-docs","responses-docs","sharing-required","soon"]);
  assert.ok(links.every(x=>api.presetFromSearch("?view="+x)));
 });
 
@@ -557,7 +557,7 @@ test("quick counts are independent of active filters and match direct personal/i
  h.ids["filter-q"].value="Not a real provider";h.ids["filter-q"].events.input();assert.equal(h.visible().length,0);assert.equal(counter.textContent,"(3)");
  h.ids["reset-filters"].events.click();assert.equal(counter.textContent,"(3)");
 });
-test("quick counts hide unsafe old partial presets and never count stale/login-gated rows",async()=>{
+test("quick candidate counts hide unsafe old partial presets and never count stale/login-gated rows",async()=>{
  const h=harness({initial:applicantData,body:applicantData,now:applicantNow,applicants:applicantSnapshot,search:"?view=personal-no-card"});
  h.ids["filter-card"].options=[{value:""}];h.ids["view-count-personal-no-card"].hidden=true;await api.mount(h.win);
  assert.equal(h.ids["view-count-personal-no-card"].hidden,true);
@@ -565,12 +565,13 @@ test("quick counts hide unsafe old partial presets and never count stale/login-g
  const counts=api.presetCounts(filtered.offers,applicantNow,applicantMap,null,null);
  assert.ok(Object.values(counts).every(v=>v===0));
  const later=Date.parse("2027-01-15T00:00:00Z");const aged=api.presetCounts(applicantData.offers,later,applicantMap,null,null);
- assert.ok(Object.values(aged).every(v=>v===0));
+ assert.ok(Object.entries(aged).filter(([k])=>k!=="core-unverified").every(([,v])=>v===0));
+ assert.equal(aged["core-unverified"],applicantData.offers.filter(o=>api.coreInfo(o,later,new Map())?.screen==="unverified").length);
 });
 test("quick link markup has one hidden count per fixed view and no personal information",()=>{
  const h=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
  const ids=[...h.matchAll(/<span class="quick-count" id="view-count-([a-z-]+)" hidden><\/span>/g)].map(x=>x[1]);
- assert.equal(ids.length,10);assert.equal(new Set(ids).size,10);
+ assert.equal(ids.length,13);assert.equal(new Set(ids).size,13);
 });
 
 test("actual generated metadata registries must all be accepted by browser",()=>{
@@ -737,6 +738,49 @@ test("core evidence not attached to changed offer or malformed registry",async()
  const invalid=structuredClone(core);invalid.reviews[0].checks.personal_no_company.source="javascript:alert(1)";
  h=harness({initial:cat,body:cat,now,cores:invalid});await api.mount(h.win);
  for(const card of h.visible()){const box=coreBox(card);assert.equal(box.hidden,true);assert.equal(box.children.length,0);}
+});
+test("strict quick views count and show candidate, unknown and excluded without conflating broad model APIs",async()=>{
+ const {cat,core}=actualCore(),now=Date.parse(cat.generated_at+"T00:00:00Z");
+ const ix=api.coreIndex(core,cat.offers),expected=api.presetCounts(cat.offers,now,null,null,null,null,ix);
+ assert.equal(expected["core-candidate"],0);assert.equal(expected["core-unverified"],0);assert.equal(expected["core-excluded"],9);
+ for(const [view,rows] of [["core-candidate",0],["core-unverified",0],["core-excluded",9]]){
+  const h=harness({initial:cat,body:cat,now,cores:core,search:"?view="+view});
+  await api.mount(h.win);assert.equal(h.visible().length,rows);
+  assert.equal(h.ids["view-count-"+view].textContent,"("+rows+")");
+  h.ids["prepare-shortlist"].events.click();
+  if(view==="core-candidate"){assert.match(h.ids["shortlist-text"].value,/strict mainstream API public-terms shortlist/);assert.match(h.ids["result-count"].textContent,/No matching strict terms candidate/);}
+  else assert.match(h.ids["shortlist-text"].value,/NOT an eligible shortlist/);
+  h.ids["reset-filters"].events.click();assert.equal(h.visible().length,cat.offers.length);assert.equal(h.lastUrl(),"/WoolRadar/");
+ }
+});
+test("changing strict core preset to broad filters removes strict share URL and label",async()=>{
+ const {cat,core}=actualCore(),now=Date.parse(cat.generated_at+"T00:00:00Z"),h=harness({initial:cat,body:cat,now,cores:core,search:"?view=core-candidate"});
+ await api.mount(h.win);assert.equal(h.visible().length,0);h.ids["filter-core"].value="";h.ids["filter-core"].events.change();
+ assert.equal(h.lastUrl(),"/WoolRadar/");assert.equal(h.ids["preset-status"].textContent,"");
+ h.ids["prepare-shortlist"].events.click();assert.doesNotMatch(h.ids["shortlist-text"].value,/strict mainstream API public-terms shortlist/);
+});
+test("aged strict review view retains unknowns without pretending stale records are exportable",async()=>{
+ const {cat,core}=actualCore(),now=Date.parse(cat.generated_at+"T00:00:00Z")+8*86400000,h=harness({initial:cat,body:cat,now,cores:core,search:"?view=core-unverified"});
+ await api.mount(h.win);
+ const expected=cat.offers.filter(o=>api.coreInfo(o,now,new Map())?.screen==="unverified").length;
+ assert.equal(h.visible().length,expected);assert.equal(h.ids["view-count-core-unverified"].textContent,"("+expected+")");
+ h.ids["prepare-shortlist"].events.click();assert.match(h.ids["shortlist-count"].textContent,/^0 public review/);
+ assert.match(h.ids["shortlist-text"].value,/NOT an eligible shortlist/);
+});
+test("cached page missing core registry fails closed for strict deep link, reset explicitly opens history",async()=>{
+ const {cat}=actualCore(),now=Date.parse(cat.generated_at+"T00:00:00Z"),h=harness({initial:cat,body:cat,now,search:"?view=core-candidate"});
+ await api.mount(h.win);assert.equal(h.visible().length,0);assert.match(h.ids["preset-status"].textContent,/unavailable/);
+ assert.equal(h.ids["view-count-core-candidate"].textContent,"");
+ h.ids["prepare-shortlist"].events.click();assert.match(h.ids["shortlist-text"].value,/no shortlist/);
+ h.ids["reset-filters"].events.click();assert.equal(h.visible().length,cat.offers.length);assert.equal(h.lastUrl(),"/WoolRadar/");
+});
+test("strict missing amount record selectable for review but not exported or ranked",async()=>{
+ const {cat,core}=actualCore(),now=Date.parse(cat.generated_at+"T00:00:00Z"),d=structuredClone(cat),o=d.offers.find(x=>x.provider==="Baseten");
+ delete o.value_usd;delete o.value_basis;
+ const h=harness({initial:cat,body:d,now,cores:core,search:"?view=core-unverified"});
+ await api.mount(h.win);
+ assert.ok(h.visible().includes(h.find(o.name)));assert.match(h.find(o.name).children.find(e=>e.className.includes("core-review")).textContent,/Evidence incomplete/);
+ h.ids["prepare-shortlist"].events.click();assert.doesNotMatch(h.ids["shortlist-text"].value,/Infer This viewer/);
 });
 test("strict core stale/invalid snapshots cannot produce eligibility",()=>{
  const {cat,core}=actualCore(),ix=api.coreIndex(core,cat.offers),row=core.reviews[0],o=cat.offers.find(x=>x.provider===row.provider&&x.name===row.name);

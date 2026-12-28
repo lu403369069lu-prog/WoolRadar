@@ -344,3 +344,9 @@ Sail open-model/compute-only grant and Baseten viewer Model API vs separately
 billed upstream providers now excluded in the strict screen only; 0/0/9.
 Keep the broad catalogue intact. Current five-dimension reasons and sources
 are clickable in the expanded details; aged/drifted reviews clear evidence.
+
+### DOT-052 (2026-12-28, Dot)
+[Strict direct views and Hanzo hold](docs/DOT-20261228-052.md). Three
+shareable core quick views, exact counts and cached-page fail-closed; distinct
+broad history. New source-specific Hanzo hold for missing dollar value and
+external-provider credit policy, not all Hanzo offers. Catalogue unchanged.

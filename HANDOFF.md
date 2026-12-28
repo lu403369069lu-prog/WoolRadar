@@ -381,3 +381,10 @@ the fetched deadline is unchanged or earlier; preserve exact-deadline guard.
 Six tests plus existing precise-deadline guard. Rebuilt static HTML; offers
 unchanged. Run full CI and independently verify deployed bytes before claiming
 success. Modified time/deadline only in harness, not production.
+
+### DOT-057 (2026-12-28, Dot)
+[Search terms/model mentions](docs/DOT-20261228-057.md): old actual catalogue
+search Astra returned zero despite six public textual references. Include
+existing evidence, conditions and fresh exact-record API descriptions; stale
+or changed protocol-only matches disappear. Explicit UI disclosure and README,
+strict criterion unchanged, no catalogue changes. Test actual deployment after CI.

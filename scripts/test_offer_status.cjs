@@ -87,7 +87,7 @@ test("value label distinguishes cap vs equivalent vs approval",()=>{assert.match
 test("nominal threshold excludes dead and unknown",()=>{const o=valued("Keenable"),state=api.effective(o,now);assert.ok(api.matches(o,state,{value:"100"},now));assert.ok(!api.matches(o,state,{value:"500"},now));assert.ok(!api.matches(epic,api.effective(epic,now),{value:"100"},now));assert.ok(!api.matches(o,{status:"dead",end:null},{value:"100"},now));assert.ok(!api.matches(o,state,{value:"bogus"},now));});
 test("sort value ranks nominal, does not rank dead or unknown",()=>{const sorted=[...valueFixture.offers].sort((a,b)=>api.compareOffers(a,b,"value",now));assert.deepEqual(sorted.slice(0,4).map(o=>o.provider),["Inference.net","Keenable","Devin","OpenHands"]);const dead={...valued("Inference.net"),status:"dead"};assert.ok(api.compareOffers(dead,valued("OpenHands"),"value",now)>0);});
 test("DOM actual value filters and sort+reset",async()=>{const h=harness({initial:valueFixture,body:valueFixture});await api.mount(h.win);assert.equal(h.visible().length,11);const min=h.ids["filter-value"],basis=h.ids["filter-basis"],sort=h.ids["filter-sort"];min.value="100";min.events.change();assert.equal(h.visible().length,4);min.value="500";min.events.change();assert.equal(h.visible().length,1);basis.value="price_equivalent";basis.events.change();assert.equal(h.visible().length,0);min.value="100";min.events.change();assert.equal(h.visible().length,1);basis.value="";basis.events.change();sort.value="value";sort.events.change();assert.match(h.visible()[0].children[0].children[0].textContent,/Open-source AI/);h.ids["reset-filters"].events.click();assert.equal(h.visible().length,11);assert.equal(sort.value,"");});
-test("legacy HTML with new schema can still search",async()=>{const h=harness({initial:valueFixture,body:valueFixture,legacyHTML:true});await api.mount(h.win);assert.equal(h.visible().length,11);h.ids["filter-q"].value="Inference";h.ids["filter-q"].events.input();assert.equal(h.visible().length,1);});
+test("legacy HTML with new schema can still search",async()=>{const h=harness({initial:valueFixture,body:valueFixture,legacyHTML:true});await api.mount(h.win);assert.equal(h.visible().length,11);h.ids["filter-q"].value="Inference";h.ids["filter-q"].events.input();assert.equal(h.visible().length,3);h.ids["filter-q"].value="Inference.net";h.ids["filter-q"].events.input();assert.equal(h.visible().length,1);});
 test("catalogue identity is provider plus campaign, not provider alone",()=>{
  const expected=[["OpenAI","Researcher Access Program","model-api"],["OpenAI","Codex for Open Source maintainer program","coding-agent"],["Inference.net","Open-source AI compute grant","compute"],["Keenable","Monthly search and fetch API allowance","search-api"],["OpenHands","OpenHands and micro1 coding credits","coding-agent"],["Devin","Free with ChatGPT promotion","coding-agent"],["Replit","Holiday two-month Pro offer","coding-agent"]];
  for(const [provider,name,category] of expected){const hits=live.offers.filter(o=>o.provider===provider&&o.name===name);assert.equal(hits.length,1);assert.equal(hits[0].category,category);}
@@ -904,3 +904,29 @@ for(const [name,change,accepted] of [
  h.ids["reset-filters"].events.click();
  assert.equal(h.visible().length,live.offers.length);
 });
+
+test("actual catalogue model text search finds Astra references, not offers of access",async()=>{
+ const snap=id=>JSON.parse(html.match(new RegExp('<script type="application/json" id="'+id+'">([\\s\\S]*?)<\\/script>'))[1]);
+ const h=harness({initial:live,body:live,now:liveNow,protocols:snap("protocol-snapshot"),cores:snap("core-snapshot")});
+ await api.mount(h.win);
+ const q=h.ids["filter-q"];q.value="AsTrA";q.events.input();
+ const names=h.visible().map(c=>c.children[0].children[0].textContent.trim());
+ assert.deepEqual(names.sort(),live.offers.filter(o=>["Runware","OpenRouter","OpenAI","Grok","DGrid","Wiro"].includes(o.provider)&&/astra/i.test([o.notes,o.evidence,api.protocolInfo(o,liveNow,api.protocolIndex(snap("protocol-snapshot"),live.offers))?.scope].join(" "))).map(o=>o.name).sort());
+ assert.equal(h.visible().length,6);
+ h.ids["filter-core"].value="public_terms_candidate";h.ids["filter-core"].events.change();
+ assert.equal(h.visible().length,0);
+ h.ids["reset-filters"].events.click();assert.equal(h.visible().length,48);
+});
+test("actual protocol-only Astra text does not survive a changed record or stale review",()=>{
+ const snap=JSON.parse(html.match(/<script type="application\/json" id="protocol-snapshot">([\s\S]*?)<\/script>/)[1]);
+ const index=api.protocolIndex(snap,live.offers);
+ const o=live.offers.find(o=>o.provider==="OpenRouter");
+ assert.ok(o&&!/astra/i.test(o.notes+o.evidence)&&/astra/i.test(api.protocolInfo(o,liveNow,index).scope));
+ assert.equal(api.matches(o,api.effective(o,liveNow),{q:"astra"},liveNow,undefined,index),true);
+ const changed={...o,notes:o.notes+" Modified copy."};
+ assert.equal(api.matches(changed,api.effective(changed,liveNow),{q:"astra"},liveNow,undefined,index),false);
+ const later=liveNow+8*86400000;
+ assert.equal(api.matches(o,api.effective(o,later),{q:"astra"},later,undefined,index),false);
+});
+
+test("text search disclosure distinguishes references from model access",()=>{assert.match(html,/id="search-scope"[^>]*>[^<]*A match is not access/);assert.match(html,/id="filter-q"[^>]*aria-describedby="search-scope"/);assert.match(fs.readFileSync(path.join(__dirname,"../README.md"),"utf8"),/Text matches do not establish access/);});

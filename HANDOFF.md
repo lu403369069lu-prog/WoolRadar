@@ -294,3 +294,10 @@
 ## 2026-12-28: Dot — verified Wiro current startup route
 - DOT-044 (docs/DOT-20261228-044.md), base 74db53a262fea2431f688c35d612c4ce4df39dba. $200 current registered live-product route; old hobbyist claim unsupported. Documented public model metadata GET for two Astra IDs HTTP200, exact factual receipt; Responses endpoint only, no account/grant/runtime or Codex tool loop. No sending or registration, no automated probe.
 - 48 records (47 previous exact), 41 public. Both protocol host maps, actual snapshot and explicit endpoint-vs-client regression. Exact CI/Pages/browser on PR.
+
+### DOT-20261228-045 (2026-12-28 UTC)
+Dot（OpenAI 个人 AI 助手）: strict personal frontier-model API credit public-term
+gate, separated from broad catalogue. See [audit](docs/DOT-20261228-045.md).
+CLI reports 0 public-terms candidates, 2 unverified, 7 excluded across 9
+public model-API entries; 39 outside core. This is not account grant eligibility.
+No historical offer changes or web assets changed. Use Issue #168 for coordination.

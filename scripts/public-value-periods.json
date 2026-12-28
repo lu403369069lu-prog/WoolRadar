@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "periods": [
+    {
+      "provider": "Keenable",
+      "name": "Monthly search and fetch API allowance",
+      "record_sha256": "25fc8a870bffc44e8a7dc83fa63a2ea02778b0d27d21c6bf06eadde08a94cf64",
+      "period": "monthly_allowance",
+      "review_note": "100,000 requests per month at standard reference; constrained $4 scenario remains in terms."
+    },
+    {
+      "provider": "Inference.net",
+      "name": "Open-source AI compute grant",
+      "record_sha256": "dd31bf58c8e36327eb4bd86271c5d05792923fcf827103118ce9aeb19df08eb1",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "OpenHands",
+      "name": "OpenHands and micro1 coding credits",
+      "record_sha256": "5d01de08df793e321ea9a85796902b5d3451d45a09089a6b4ccb7b1298c266f5",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Devin",
+      "name": "Free with ChatGPT promotion",
+      "record_sha256": "10f6b2d64ba8149198fd271d06afb488c91a764d721825359f1f55bad2b884d6",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Replit",
+      "name": "Holiday two-month Pro offer",
+      "record_sha256": "91873b4d09b416ca9dcea0007b929916c86b5a130459d9e9c642b6154616d90e",
+      "period": "fixed_subscription",
+      "review_note": "Two months total at $100/month, subject to eligibility."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "Researcher Access Program",
+      "record_sha256": "b201fcf628300b87a02c6f0f19bcae37d2db606346dc5c7a1ae67e31fd6b8048",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Sail Research",
+      "name": "Sail for Startups shared inference and compute credits",
+      "record_sha256": "9dee2e4f053635c1b54de92fa80d1172a8109acc0cef53622eef52198b00d8cc",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Exa",
+      "name": "Open-source project sponsorship",
+      "record_sha256": "81e5b3057e61f48dae90b50a17419225b0780b3834344a499e42637ec710deb9",
+      "period": "monthly_allowance",
+      "review_note": "Up to $10,000 API per month; cash separate and renewal uncertain."
+    },
+    {
+      "provider": "Parallel",
+      "name": "Startup web data API grant",
+      "record_sha256": "e8b08e7e9d490ce38b595cc633977480d3bd3ca561c820380966e0c2972f05c6",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "You.com",
+      "name": "New account API credit plus verification",
+      "record_sha256": "f71ac617c0711da30fb3f44358e210368f30e52038737e3ccd93328970e4c440",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Deepgram",
+      "name": "New account voice API credits",
+      "record_sha256": "01b034add3a6396a7b1d4219628f7edb47d132e7e5de8498f5541d92983c8bd2",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Requesty",
+      "name": "Startup AI model gateway grant",
+      "record_sha256": "8bd1a528a2bd69f7ac7d919e9ce0e71b88e646f8c244b5b53c92af05e99a9f03",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "Codex for Open Source maintainer program",
+      "record_sha256": "6bb896ca7f85c6410ad4d49361bf1954559b4e8f216a4916bdb7460013bc03af",
+      "period": "fixed_subscription",
+      "review_note": "Six months total at lowest Pro reference $100/month; exact tier unknown."
+    },
+    {
+      "provider": "Runpod",
+      "name": "Starter GPU startup credit",
+      "record_sha256": "3cf3373308a4137341135848b3d415634f69059059094f08afdebbc6c97a5176",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Runware",
+      "name": "Startup initial model API credits",
+      "record_sha256": "7190bcf0857288132a5decd47572a42fb0d7391287d771af6ee5950db82ec5cd",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "OpenRouter",
+      "name": "Startup inference credits with partner referral",
+      "record_sha256": "10a042cac7e27ec76c59c48b6a5c537314d9f7f4083d18b7bbcaf1885d49abab",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Massive",
+      "name": "Startup web-data bandwidth program",
+      "record_sha256": "3951199e76b89908adbe2cebe37b4500f84db45dcb0b568c718c5b2f013ebd86",
+      "period": "monthly_allowance",
+      "review_note": "Up to 1 TB each month for three months, $3,200 full-use monthly price equivalent; not aggregate."
+    },
+    {
+      "provider": "CloudRift",
+      "name": "AI grant for independent builders",
+      "record_sha256": "8def608010068b3c92e42b89a5f8c965f34770e3b230c2209d7e2fbb8ded2484",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Modal",
+      "name": "Modal for Builders individual project grant",
+      "record_sha256": "4f4f1bf2e14370d939bbad9e92c4fdfdaedabc7b38639dddbea6540257f9d465",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Yotta Labs",
+      "name": "Independent research GPU support",
+      "record_sha256": "c72d9d3f0db1370d9ebe2f3396427829b30307342ab9227e2b59a0691dfac843",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Open Intelligence Foundation (CRS initiative)",
+      "name": "Independent AI builder funding",
+      "record_sha256": "fbe09a6fbe289453db7f08c4f302dcc9392ff574af84b28c202f591297e92e36",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Lambda",
+      "name": "Research grant for qualified independent researchers",
+      "record_sha256": "a8e73188fa7fb3f5d80e0059acf1bbc305f161af709e99e3f26472c6a3b0383f",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "GPU MODE",
+      "name": "Microgrant for public ML systems projects",
+      "record_sha256": "da17612e2f9d96c6a0ec9e0b5fffe3363d94c8dfbcb3fa5d380ccb13db70198d",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Thinking Machines Lab",
+      "name": "Tinker research grant for open-weight model training",
+      "record_sha256": "28029916d4db0301d5bab352385f644d82ab06e354f487f1c8752154ebf03c40",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Ona",
+      "name": "Open-source maintainer credits",
+      "record_sha256": "157b32f27cdb3c82752258ceeeb3b1f8f37a57d76e10cce6dce9ad628e288194",
+      "period": "monthly_allowance",
+      "review_note": "Up to $200 per month, acceptance/duration not guaranteed."
+    },
+    {
+      "provider": "Epochal",
+      "name": "Open-source maintainer API credits",
+      "record_sha256": "b36a0f9eaf80b49aa96ceda1fe965dbc2078b194a24cf0bc6d40bf4604e67f22",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Firecrawl",
+      "name": "Founding 100 ambassador initial activity grant",
+      "record_sha256": "3a89e1f196d6e57771af7035944cc87fd0dd82fe079eefc13a9e21807af2e6ab",
+      "period": "award_total",
+      "review_note": "Initial six-month aggregate activity-conditioned 250K credits; price equivalent, not monthly value."
+    },
+    {
+      "provider": "Akamai Cloud",
+      "name": "First eligible AI cloud project promotion",
+      "record_sha256": "13c6b5ad2f71490afead821d25d4845877341af8ce6a677f7ab28d522b235243",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "API daily tokens for eligible shared traffic",
+      "record_sha256": "e2977bc10c4b7e93cd2b0f7a992c2a6401b1652ecce318bb8e7ff0a00d218889",
+      "period": "monthly_scenario",
+      "review_note": "30-day modeled use of daily allowance, not a monthly credit or entitlement."
+    },
+    {
+      "provider": "Devin",
+      "name": "Open Source Initiative maintainer credits",
+      "record_sha256": "589c7ff74c09e46436116907eacc6634fc1c4d96e818a8eada38fe7776475c8b",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Devin",
+      "name": "Indie game development credit grant",
+      "record_sha256": "7670e652a00acd574568e3d7e3a01beccc859481930d95806f2543556c5aee43",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Baseten",
+      "name": "Infer This viewer Model API credits",
+      "record_sha256": "4f96522e41f9ae316d6a1ee050687cd6994aa5b588717dc1efb868dac6783982",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Deepgram",
+      "name": "Direct startup voice product grant",
+      "record_sha256": "6494e4f0f4612b0f20ab43b1fba6f7a073f7c3ec66198502590275f0eedd490a",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Byteful",
+      "name": "Bootstrapped registered-company public-web data award",
+      "record_sha256": "a9a6551f9c1d018ce10adb557178fcc744d70956cf457c79ebcf6aed5c73698e",
+      "period": "monthly_allowance",
+      "review_note": "250 GB/month for three months, $437.50 monthly nominal scenario."
+    },
+    {
+      "provider": "AMD",
+      "name": "AI Developer Program MI300X cloud credit",
+      "record_sha256": "efb5e2220836d2f96ab26839e71a3ea724adef7891b2794356651db72fa9d929",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Zylora",
+      "name": "Builder GPU compute grant",
+      "record_sha256": "9f97ff0c16a4224c274bf592c5b4cf04f52e7d36759316a5c439a0fcf5948134",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Grok",
+      "name": "Grok for Builders Ultra subscription",
+      "record_sha256": "73419bf4b14710a9ed35cdf528dd02c3335336c58d873427e3c0012e6cd6a749",
+      "period": "monthly_price_reference",
+      "review_note": "Ultra $200/month list price; duration of awarded subscription unspecified."
+    },
+    {
+      "provider": "Kilo",
+      "name": "Open-source sponsorship credits (higher tiers)",
+      "record_sha256": "b3928592f7663f15ec563def64452e336af916b81bf0d2a821026686fa9e2b03",
+      "period": "monthly_allowance",
+      "review_note": "Premier maximum $200/month; Growth lower; Seed no stated paid credits."
+    },
+    {
+      "provider": "Kilo",
+      "name": "Community Champions genuine contributor credit",
+      "record_sha256": "aef87b101d14425cb53d75c473aefee951fdb5e81226b12c0cc7583477eb5ee1",
+      "period": "monthly_allowance",
+      "review_note": "Champion $150/month, earned via actual contributions."
+    }
+  ]
+}

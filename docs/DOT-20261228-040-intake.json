@@ -1,0 +1,29 @@
+{
+  "base_sha256": "7f176e6b8e8c0823844d84eb3dd81f07c98a64b247d59e9531bd334c4ed7a460",
+  "reviewed_on": "2026-12-28",
+  "candidates": [
+    {
+      "offer": {
+        "provider": "DGrid",
+        "name": "Early Builders & MVP developer grant",
+        "amount": "$50–$5,000 reviewed API credits (6 months); actual award may be below $100",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official grant site and linked current public application page 1/3 were inspected in Chrome on Dec 28; early-stage and scaling tracks are distinct, with reviewed early-stage awards $50–$5,000 in credit.",
+        "evidence_url": "https://dgrid.ai/grants",
+        "notes": "For a genuine AI app/prototype, research or hackathon project; selection and award amount vary. $5,000 is the early-stage maximum, $50 minimum is below the catalogue threshold, no guaranteed $100; 6 months advertised, no fixed deadline shown. Separate $5k–50k scaling track needs real traction/users and is not included or additive. Actual linked form page 1/3 requires name/email, recommends work or university email, optional personal site/social/Telegram and DGrid wallet address; remaining fields, applicant legal status and grant-specific billing/award delivery unknown. Commercial API supported regions https://docs.dgrid.ai/ai-gateway/supported-regions do not list mainland China, Hong Kong or Macau; do not bypass geographic restrictions. General credit-code redemption https://docs.dgrid.ai/ai-gateway/redeem-credit-code requires wallet login; a grant award's exact delivery method is unverified. Crypto/USDT billing and separate automatic deposit authorization https://docs.dgrid.ai/ai-gateway/auto-deposit exist; do not connect a wallet, sign spending permissions, buy NFT/Premium, fund or enable Auto Deposit for this offer without a separate decision. Card requirement unknown, not classified no-card. Terms https://docs.dgrid.ai/ai-gateway/terms-of-service and architecture https://docs.dgrid.ai/dgrid-solution describe third-party processing and decentralised audit records; never send private data. Codex guide https://docs.dgrid.ai/ai-gateway/integrations/codex uses Model API key with Responses; https://dgrid.ai/models/openai/gpt-6.3-astra/ describes model openai/gpt-6.3-astra. Guide alone does not establish grant-key model access, tool loop or runtime success. No account, application, payment or API run.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "model-api",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_project",
+        "card_requirement": "unknown"
+      },
+      "value_usd": 5000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "Live Chrome grant page and linked form first of three pages; separate official legal, region, wallet redemption, crypto billing, Codex and model docs. Lower $50 possible; no actual award or applicant eligibility confirmed. No account action."
+    }
+  ]
+}

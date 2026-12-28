@@ -275,3 +275,7 @@
 ## 2026-12-28: Dot — quick view counts
 - DOT-039 (docs/DOT-20261228-039.md), base 0a5d1fce6cd503c79596600aca93341874d748ce. Existing 10 fixed public views expose overlapping matching counts computed with the same predicates, independent of active filters, no personal qualification or storage. No catalogue, monitoring account or new network changes.
 - Full validation suite plus quick-view count regressions; exact CI/Pages/actual browser receipts recorded on PR.
+
+## 2026-12-28: Dot — DGrid region and fallback evidence
+- DOT-040 (docs/DOT-20261228-040.md), base 38279848473ebfb4b0040b8ec3396db32dd84a70. Added one reviewed pending early-stage API grant with actual public form, explicit region restriction and wallet/crypto billing caveats; only early maximum, actual award may be below $100. No private data, wallet, account or runtime action. Exact public applicant/protocol/period and recheck pins.
+- Fixed validator's false missing HTML-escaped heading and JSON-only false pass; five CLI regressions, actual generator and validator checks, CI/Pages verification on PR. Existing public records unchanged.

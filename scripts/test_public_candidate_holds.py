@@ -10,7 +10,20 @@ def offer(provider="Cline",url="https://cline.bot/oss-grant",status="pending"):
 def enc(x):return json.dumps(x).encode()
 class HoldTests(unittest.TestCase):
  def setUp(self):self.holds=validated(RAW,DAY)
- def test_ten_actual_public_holds(self):self.assertEqual(len(self.holds),10)
+ def test_twelve_actual_public_holds(self):self.assertEqual(len(self.holds),12)
+ def test_gcc_landing_and_linked_closed_routes_exact(self):
+  for u in ["https://www.gccofficial.org/application/public","https://gccofficial.org/application/public","https://tally.so/r/44MzEb?utm_source=share","https://tally.so/r/nPKbb5"]:
+   with self.assertRaisesRegex(ValueError,"gcc-public-fund-form-closed"):reject_pending(offer("GCC",u),self.holds)
+  reject_pending(offer("GCC","https://www.gccofficial.org/application/special"),self.holds)
+ def test_gcc_arbitrary_form_not_accepted_as_current_evidence(self):
+  d=copy.deepcopy(REG);next(h for h in d["holds"] if h["id"]=="gcc-public-fund-form-closed")["current_evidence_url"]="https://tally.so/r/unrelated"
+  with self.assertRaisesRegex(ValueError,"exact current evidence"):validated(enc(d),DAY)
+ def test_vonage_announcement_and_intake_held_after_reopen_date(self):
+  hs=validated(RAW,date(2027,1,5))
+  for u in ["https://developer.vonage.com/en/startups","https://developer.vonage.com/en/blog/introducing-the-vonage-startup-program"]:
+   with self.assertRaisesRegex(ValueError,"vonage-startups-form-paused"):reject_pending(offer("Vonage",u),hs)
+  reject_pending(offer("Vonage","https://developer.vonage.com/en/distinct-campaign"),hs)
+  r=report({"offers":[]},RAW,date(2027,1,5));h=next(x for x in r["holds"] if x["id"]=="vonage-startups-form-paused");self.assertTrue(h["review_due"] and h["hold_remains"])
  def test_nebius_mixed_bundle_source_not_new_eligibility(self):
   for u in ["https://nebius.com/blog/posts/introducing-the-nebius-ai-builder-program","https://nebius.com/builders-terms-and-conditions"]:
    with self.assertRaisesRegex(ValueError,"nebius-builder-mixed-value"):reject_pending(offer("Nebius",u),self.holds)

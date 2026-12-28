@@ -286,3 +286,7 @@
 ## 2026-12-28: Dot — scoped regional constraints
 - DOT-042 (docs/DOT-20261228-042.md), base c34f84092d3b3e1f102c51d3fb2cd3b35e12569d. Six real mainland-China public reviews (service support, purchase and end-use distinct); filters, visible compact constraints, sources and shortlist. No positive eligibility, no geolocation, no account action. Unknown or changed/stale terms never establish support.
 - Nine Python and five JS tests (including actual generated registry and export/compact); full CI and live verification on PR. Existing 47 records untouched.
+
+## 2026-12-28: Dot — exact GCC and Vonage pending source holds
+- DOT-043 (docs/DOT-20261228-043.md), base 2a64ea0f5084ac3db345d652832ac0995e6a9e3d. Actual linked GCC project form closed despite official landing open label; old individual form closed as well. Vonage official temporarily closed with announced Jan 5 reopening. Exact-source holds only, not whole-provider bans. No account/communication actions.
+- 12 public holds, no candidate conflicts; 3 hold and 1 queue extra regressions, future dates do not auto-release. Exact CI/Pages/browser on PR.

@@ -185,6 +185,45 @@
       "recheck_on": "2026-12-29",
       "reason": "Official sponsor current opportunities page lists the Research Software Catalyst Fund open call. Secondary directories report up to $50,000 and December 31 cutoff, but direct primary terms could not be opened by public search and read-only GET returned HTTP 403. Amount, cutoff/timezone, eligible applicant and application terms not independently confirmed. Not evidence of cancellation; treat as a time-sensitive lead, not a ranked award.",
       "release_condition": "Read current authoritative primary or sponsor grant rules for amount, closing date, applicant and usage/output eligibility before ranking or suggesting a match. Do not bypass access controls; recheck date is not application deadline."
+    },
+    {
+      "id": "gcc-public-fund-form-closed",
+      "provider_aliases": [
+        "GCC",
+        "Global Chinese Community of Universal Digital Commons"
+      ],
+      "scope": "source_review",
+      "state": "applications_paused",
+      "candidate_sources": [
+        "https://www.gccofficial.org/application/public",
+        "https://gccofficial.org/application/public",
+        "https://tally.so/r/44MzEb",
+        "https://tally.so/r/nPKbb5"
+      ],
+      "current_evidence_url": "https://tally.so/r/44MzEb",
+      "reviewed_on": "2026-12-28",
+      "recheck_on": "2027-01-04",
+      "reason": "Official public fund landing claims current intake open, but its exact linked project application says it cannot receive submissions; linked individual form still displays a prior cohort closure. Public past grants show funded projects, not current available award, range or deadline. This hold covers only these routes, not the foundation or separate special funds.",
+      "release_condition": "Current first-party cohort announcement and actual open linked project intake with current award/eligibility/deadline terms. Review exact application evidence; no automatic reopening."
+    },
+    {
+      "id": "vonage-startups-form-paused",
+      "provider_aliases": [
+        "Vonage",
+        "Vonage for Startups"
+      ],
+      "scope": "source_review",
+      "state": "applications_paused",
+      "candidate_sources": [
+        "https://developer.vonage.com/en/startups",
+        "https://developer.vonage.com/startups",
+        "https://developer.vonage.com/en/blog/introducing-the-vonage-startup-program"
+      ],
+      "current_evidence_url": "https://developer.vonage.com/en/startups",
+      "reviewed_on": "2026-12-28",
+      "recheck_on": "2027-01-05",
+      "reason": "Current official startup page states that its application is temporarily closed and announces intended reopening January 5, 2027. Up to $75k reviewed communications API credits over two years, not a personal phone number or general model API. Real early-stage startup, company website/email, Vonage account, not existing managed customer; no VC requirement. Reopen date is a target, not proof that the form is available.",
+      "release_condition": "Official intake actually reopens and current requirements/award terms including date, access, and billing are re-read before ranking. No automatic lift or account creation."
     }
   ]
 }

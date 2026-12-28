@@ -330,3 +330,10 @@ artifact existence or trigger status as final job success; independently
 check terminal job, actual checkout/tree, download and recomputation.
 Scheduled public liveness remains diagnostic only, and PR/push probes are off.
 No website/data change.
+
+### DOT-050 (2026-12-28, Dot)
+[Independent review-bundle consumer](docs/DOT-20261228-050.md) now validates
+terminal job/step observations separately from the producer ZIP and recomputes
+only on exact independently observed sources. It is explicitly offline and
+requires host evidence, not receipt self-report or authority to send.
+No static site changes. Schedule/manual real liveness remains unverified.

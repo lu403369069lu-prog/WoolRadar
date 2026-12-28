@@ -166,3 +166,28 @@ node --test scripts/test_offer_status.cjs
 ```
 
 See [Dot's review](docs/DOT-20261228-005.md).
+
+
+### Review existing public records without losing history
+
+`scripts/review_existing_offers.py` stages reviewed changes with an exact
+base SHA-256 and individual canonical record hashes (sorted JSON keys,
+UTF-8). Supported actions are `refresh_public_terms` (only pending,
+public, official-source records; cannot alter an established deadline or
+promote a claim) and `close_known_deadline` (only at or after the recorded
+exact cutoff, or UTC day-end for a date-only deadline). Dead records cannot
+be reopened. The receipt includes complete old/new record objects and hashes.
+
+```bash
+python3 scripts/review_existing_offers.py --help
+python3 scripts/test_review_existing_offers.py
+python3 scripts/report_offer_health.py offers.json --at 2026-12-28T00:00:00Z --fail-unresolved-expiry
+```
+
+Review packets must be prepared from actual reviewed evidence. The tool
+writes distinct candidate and receipt files only. It does not automatically
+refresh, close, or publish a record. See [DOT-006](docs/DOT-20261228-006.md).
+
+The existing Offers validation workflow now checks health daily (09:17 Beijing,
+best effort), including exact intraday expiry. It only reads data and runs
+tests; it does not edit offers, generate claims or post messages.

@@ -83,3 +83,10 @@
 - DOT-005, executor Dot (OpenAI personal AI assistant), base 58f1423.
 - Added optional paired numeric amount / value basis, populated from exact DOT-003 review receipt for four pending public offers; seven legacy unranked. No source text, original dates, statuses, or claim history changed.
 - Public intake preserves reviewed metadata for new records; filters exclude expired, dead and unknown; nominal sorting distinguishes estimated and conditional grants. 154 local tests passed. See docs/DOT-20261228-005.md.
+
+## 2026-12-28: Dot — review existing records and daily health gate
+
+- DOT-006 (Dot, OpenAI personal AI assistant), base 313bf623.
+- Hash-pinned public pending corrections and reviewed deadline closure CLI; complete before/after receipt; no resurrection, no first-hand overwrite, no current live data modified.
+- Intake identity retains meaningful SPA routes, campaign keys and repeated-query order; known marketing parameters removed, plain anchors conservatively treated as same source. NFC duplicate guard.
+- Read-only daily existing validation workflow, 09:17 Beijing best effort, exact deadline health gate. 182 local tests, actual current data reports 4 dead/4 official pending/3 re-check. See docs/DOT-20261228-006.md.

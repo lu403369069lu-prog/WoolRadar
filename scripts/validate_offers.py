@@ -24,6 +24,7 @@ import json
 import math
 import re
 import sys
+import unicodedata
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
@@ -253,8 +254,7 @@ def validate(data, today, max_stale_days=7, report_expired=False):
                         warnings.append(f"{where}: verified but latest non-future evidence date "
                                         f"{max(past_dates)} is >45 days old; re-verify")
 
-        key = (str(offer.get("provider", "")).strip().casefold(),
-               str(offer.get("name", "")).strip().casefold())
+        key = tuple(unicodedata.normalize("NFC", str(offer.get(k, "")).strip()).casefold() for k in ("provider", "name"))
         if all(key):
             if key in seen_keys:
                 errors.append(f"{where}: duplicate provider+name, also at {seen_keys[key]}")

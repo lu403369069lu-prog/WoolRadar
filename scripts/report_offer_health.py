@@ -34,10 +34,12 @@ def report(data,now):
             "summary":counts,"upcoming":[i["name"] for i in r if i["deadline_within_7d"]],
             "warnings":warnings,"records":r}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("file");p.add_argument("--at",required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("file");p.add_argument("--at",required=True);p.add_argument("--fail-unresolved-expiry",action="store_true",help="emit report and exit 1 if an active record passed a known cutoff");a=p.parse_args()
     try:
         now=dt(a.at);data=json.loads(Path(a.file).read_text(encoding="utf-8"),object_pairs_hook=unique_object,parse_constant=reject_constant)
-        print(json.dumps(report(data,now),ensure_ascii=False,indent=2));return 0
+        result=report(data,now)
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+        return int(a.fail_unresolved_expiry and result["summary"].get("expired_by_known_deadline",0)>0)
     except (ValueError,OSError,TypeError,KeyError,OverflowError,RecursionError) as e:
         print("ERROR:",e,file=sys.stderr);return 1
 if __name__=="__main__":sys.exit(main())

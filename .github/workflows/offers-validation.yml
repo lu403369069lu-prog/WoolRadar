@@ -2,7 +2,7 @@ name: Offers validation
 
 # Lightweight fail-closed check for the live offers page data
 # (offers.json rendered by index.html). Stdlib-only validator, no network
-# link fetching, read-only token. The weekly schedule re-checks expiry /
+# link fetching, read-only token. The daily schedule re-checks expiry /
 # staleness even when nobody commits: a verified offer that passes its
 # expires_at turns this red until it is marked dead or re-verified.
 on:
@@ -19,6 +19,8 @@ on:
       - 'scripts/report_offer_health.py'
       - 'scripts/test_report_offer_health.py'
       - 'scripts/test_value_offers.py'
+      - 'scripts/review_existing_offers.py'
+      - 'scripts/test_review_existing_offers.py'
       - 'scripts/fixtures/offer-value-20261228.json'
       - 'scripts/fixtures/offer-health-20261228.json'
       - 'scripts/fixtures/offer-status-20261228.json'
@@ -38,6 +40,8 @@ on:
       - 'scripts/report_offer_health.py'
       - 'scripts/test_report_offer_health.py'
       - 'scripts/test_value_offers.py'
+      - 'scripts/review_existing_offers.py'
+      - 'scripts/test_review_existing_offers.py'
       - 'scripts/fixtures/offer-value-20261228.json'
       - 'scripts/fixtures/offer-health-20261228.json'
       - 'scripts/fixtures/offer-status-20261228.json'
@@ -45,7 +49,7 @@ on:
       - '.github/workflows/offers-validation.yml'
   workflow_dispatch:
   schedule:
-    - cron: '17 1 * * 1' # Mondays 01:17 UTC (09:17 Asia/Shanghai)
+    - cron: '17 1 * * *' # Daily 01:17 UTC (09:17 Asia/Shanghai); best effort
 
 permissions:
   contents: read
@@ -72,9 +76,6 @@ jobs:
       - name: Validator self-test
         run: python3 scripts/validate_offers.py --self-test
 
-      - name: Validate offers.json against index.html
-        run: python3 scripts/validate_offers.py offers.json --index index.html
-
       - name: Check generated static snapshot
         run: python3 scripts/render_offers.py --check
 
@@ -97,3 +98,12 @@ jobs:
 
       - name: Nominal value regression
         run: python3 scripts/test_value_offers.py
+
+      - name: Existing offer review regression
+        run: python3 scripts/test_review_existing_offers.py
+
+      - name: Report current evidence health and unresolved exact expiry
+        run: python3 scripts/report_offer_health.py offers.json --at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --fail-unresolved-expiry
+
+      - name: Validate offers.json against index.html
+        run: python3 scripts/validate_offers.py offers.json --index index.html

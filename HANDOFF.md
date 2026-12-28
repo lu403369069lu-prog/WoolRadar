@@ -337,3 +337,10 @@ terminal job/step observations separately from the producer ZIP and recomputes
 only on exact independently observed sources. It is explicitly offline and
 requires host evidence, not receipt self-report or authority to send.
 No static site changes. Schedule/manual real liveness remains unverified.
+
+### DOT-051 (2026-12-28, Dot)
+[Exact grant-scope review and in-card evidence](docs/DOT-20261228-051.md):
+Sail open-model/compute-only grant and Baseten viewer Model API vs separately
+billed upstream providers now excluded in the strict screen only; 0/0/9.
+Keep the broad catalogue intact. Current five-dimension reasons and sources
+are clickable in the expanded details; aged/drifted reviews clear evidence.

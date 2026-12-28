@@ -2620,14 +2620,15 @@
     {
       "provider": "Baseten",
       "name": "Infer This viewer Model API credits",
-      "screen": "unverified",
+      "screen": "excluded",
       "reviewed_on": "2026-12-28",
-      "blocked": [],
+      "blocked": [
+        "general_api_credit_100"
+      ],
       "unverified": [
         "no_passport",
         "mainland_api",
-        "upstream_model",
-        "general_api_credit_100"
+        "upstream_model"
       ],
       "vendor": null,
       "upstream_source": null,
@@ -2649,60 +2650,16 @@
         },
         "upstream_model": {
           "state": "unverified",
-          "source": "https://www.baseten.co/products/model-apis/",
-          "reason": "Current Model APIs catalogue advertises open/other models; separate Grid connected frontier providers do not establish free viewer credits for the requested vendors."
+          "source": "https://www.baseten.co/use-case/coding/",
+          "reason": "Model APIs offer hosted open/other models. Grid connects external OpenAI, Anthropic and Vertex AI via customer-owned credentials; no target model included in this hosted viewer-credit offer is established."
         },
         "general_api_credit_100": {
-          "state": "unverified",
-          "source": "https://www.baseten.co/talk-to-us/infer-this-show-credits/",
-          "reason": "USD 250 Model API option exists but target vendor coverage not established; USD 500 dedicated is a separate alternative."
+          "state": "excluded",
+          "source": "https://docs.baseten.co/grid/manage",
+          "reason": "The viewer offer specifies Baseten Model API credits. Baseten bills its Model API usage; connected provider usage is billed separately by the provider. No coverage for those external routes is stated. USD 500 dedicated is a separate option."
         }
       },
       "record_sha256": "4f96522e41f9ae316d6a1ee050687cd6994aa5b588717dc1efb868dac6783982"
-    },
-    {
-      "provider": "Sail Research",
-      "name": "Sail for Startups shared inference and compute credits",
-      "screen": "unverified",
-      "reviewed_on": "2026-12-28",
-      "blocked": [],
-      "unverified": [
-        "personal_no_company",
-        "no_passport",
-        "mainland_api",
-        "upstream_model",
-        "general_api_credit_100"
-      ],
-      "vendor": null,
-      "upstream_source": null,
-      "checks": {
-        "personal_no_company": {
-          "state": "unverified",
-          "source": "https://www.sailresearch.com/startups",
-          "reason": "Startup track accepts bootstrapped teams; individual without legal company not explicitly confirmed."
-        },
-        "no_passport": {
-          "state": "unverified",
-          "source": "https://www.sailresearch.com/startups",
-          "reason": "Published offer does not establish this requirement for the exact grant/account."
-        },
-        "mainland_api": {
-          "state": "unverified",
-          "source": "https://www.sailresearch.com/startups",
-          "reason": "Published offer does not establish this requirement for the exact grant/account."
-        },
-        "upstream_model": {
-          "state": "unverified",
-          "source": "https://docs.sailresearch.com/api-reference/responses-api/create-a-response",
-          "reason": "Responses documentation is not proof of authentic closed-model access; advertised open models do not establish GPT/Claude/Gemini."
-        },
-        "general_api_credit_100": {
-          "state": "unverified",
-          "source": "https://www.sailresearch.com/startups",
-          "reason": "Discretionary maximum, shared with compute; qualifying closed-model spend not established."
-        }
-      },
-      "record_sha256": "9dee2e4f053635c1b54de92fa80d1172a8109acc0cef53622eef52198b00d8cc"
     },
     {
       "provider": "DGrid",
@@ -2811,7 +2768,7 @@
       "checks": {
         "personal_no_company": {
           "state": "excluded",
-          "source": "https://openai.com/form/researcher-access-program/",
+          "source": "https://help.openai.com/en/articles/10139500-researcher-access-program-faq",
           "reason": "Requires an eligible research affiliation; not the ordinary independent-person route."
         },
         "no_passport": {
@@ -2973,6 +2930,51 @@
       "record_sha256": "7190bcf0857288132a5decd47572a42fb0d7391287d771af6ee5950db82ec5cd"
     },
     {
+      "provider": "Sail Research",
+      "name": "Sail for Startups shared inference and compute credits",
+      "screen": "excluded",
+      "reviewed_on": "2026-12-28",
+      "blocked": [
+        "upstream_model"
+      ],
+      "unverified": [
+        "personal_no_company",
+        "no_passport",
+        "mainland_api",
+        "general_api_credit_100"
+      ],
+      "vendor": null,
+      "upstream_source": null,
+      "checks": {
+        "personal_no_company": {
+          "state": "unverified",
+          "source": "https://www.sailresearch.com/startups",
+          "reason": "Startup track accepts bootstrapped teams; individual without legal company not explicitly confirmed."
+        },
+        "no_passport": {
+          "state": "unverified",
+          "source": "https://www.sailresearch.com/startups",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "mainland_api": {
+          "state": "unverified",
+          "source": "https://www.sailresearch.com/startups",
+          "reason": "Published offer does not establish this requirement for the exact grant/account."
+        },
+        "upstream_model": {
+          "state": "excluded",
+          "source": "https://www.sailresearch.com/startups",
+          "reason": "This specific startup grant expressly covers open-model inference and persistent computers, not the requested proprietary GPT/Claude/Gemini APIs. OpenAI-compatible Responses and Google Gemma do not change that scope."
+        },
+        "general_api_credit_100": {
+          "state": "unverified",
+          "source": "https://www.sailresearch.com/startups",
+          "reason": "Discretionary maximum shared between open-model inference and Sailboxes; no qualifying closed-model credit allocation."
+        }
+      },
+      "record_sha256": "9dee2e4f053635c1b54de92fa80d1172a8109acc0cef53622eef52198b00d8cc"
+    },
+    {
       "provider": "Wiro",
       "name": "Ignition startup API credits",
       "screen": "excluded",
@@ -3020,6 +3022,6 @@
   ]
 }
 </script>
-<script src="offer-status.js?v=3267697afc97bd7911f3ada0955bea04609e9407c2992a9fd40d4c1ee8512109"></script>
+<script src="offer-status.js?v=8c047ae5e9e8dca9261b8a793c4e8bf7157e23cf906db64e30d11278f63860ff"></script>
 </body>
 </html>

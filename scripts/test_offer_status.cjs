@@ -716,6 +716,28 @@ test("strict core selector shows exact independent candidate, unknown and exclud
  f.value="public_terms_candidate";f.events.change();assert.equal(h.ids["shortlist-count"].textContent,count("public_terms_candidate")+" public shortlist record(s) · not claimed.");
  h.ids["reset-filters"].events.click();assert.equal(h.visible().length,cat.offers.length);assert.match(h.ids["core-summary"].textContent,/no account or award confirmation/);
 });
+function coreBox(card){return card.children.find(x=>x.className==="offer-details").children.find(x=>x.className.includes("core-evidence"));}
+test("actual disqualified offer card exposes exact five evidence dimensions and direct sources",async()=>{
+ const {cat,core}=actualCore(),now=Date.parse(cat.generated_at+"T00:00:00Z"),h=harness({initial:cat,body:cat,now,cores:core});
+ await api.mount(h.win);
+ const card=h.find("Infer This viewer"),box=coreBox(card);
+ assert.equal(box.hidden,false);const ul=box.children.find(x=>x.tag==="ul");assert.equal(ul.children.length,5);
+ const credit=ul.children.find(x=>x.textContent.includes("Documented mismatch"));
+ assert.match(credit.textContent,/connected provider usage is billed separately/);
+ assert.equal(credit.children[0].href,"https://docs.baseten.co/grid/manage");
+ assert.ok(ul.children.some(x=>x.textContent.includes("Unverified / 待核")));
+ h.events.focus();assert.equal(coreBox(card).children.find(x=>x.tag==="ul"),ul);
+ h.setTime(now+8*86400000);h.events.focus();assert.equal(box.hidden,true);assert.equal(box.children.length,0);
+});
+test("core evidence not attached to changed offer or malformed registry",async()=>{
+ const {cat,core}=actualCore(),now=Date.parse(cat.generated_at+"T00:00:00Z");
+ const shifted=structuredClone(cat);shifted.offers.find(x=>x.provider==="Baseten").notes+=" Synthetic edit";
+ let h=harness({initial:cat,body:shifted,now,cores:core});await api.mount(h.win);
+ assert.equal(coreBox(h.find("Infer This viewer")).hidden,true);
+ const invalid=structuredClone(core);invalid.reviews[0].checks.personal_no_company.source="javascript:alert(1)";
+ h=harness({initial:cat,body:cat,now,cores:invalid});await api.mount(h.win);
+ for(const card of h.visible()){const box=coreBox(card);assert.equal(box.hidden,true);assert.equal(box.children.length,0);}
+});
 test("strict core stale/invalid snapshots cannot produce eligibility",()=>{
  const {cat,core}=actualCore(),ix=api.coreIndex(core,cat.offers),row=core.reviews[0],o=cat.offers.find(x=>x.provider===row.provider&&x.name===row.name);
  const now=Date.parse(row.reviewed_on+"T00:00:00Z");

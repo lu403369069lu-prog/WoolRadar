@@ -9,7 +9,7 @@
       "checks": {
         "personal_no_company": {
           "state": "excluded",
-          "source": "https://openai.com/form/researcher-access-program/",
+          "source": "https://help.openai.com/en/articles/10139500-researcher-access-program-faq",
           "reason": "Requires an eligible research affiliation; not the ordinary independent-person route."
         },
         "no_passport": {
@@ -58,14 +58,14 @@
           "reason": "Published offer does not establish this requirement for the exact grant/account."
         },
         "upstream_model": {
-          "state": "unverified",
-          "source": "https://docs.sailresearch.com/api-reference/responses-api/create-a-response",
-          "reason": "Responses documentation is not proof of authentic closed-model access; advertised open models do not establish GPT/Claude/Gemini."
+          "state": "excluded",
+          "source": "https://www.sailresearch.com/startups",
+          "reason": "This specific startup grant expressly covers open-model inference and persistent computers, not the requested proprietary GPT/Claude/Gemini APIs. OpenAI-compatible Responses and Google Gemma do not change that scope."
         },
         "general_api_credit_100": {
           "state": "unverified",
           "source": "https://www.sailresearch.com/startups",
-          "reason": "Discretionary maximum, shared with compute; qualifying closed-model spend not established."
+          "reason": "Discretionary maximum shared between open-model inference and Sailboxes; no qualifying closed-model credit allocation."
         }
       },
       "vendor": null,
@@ -234,13 +234,13 @@
         },
         "upstream_model": {
           "state": "unverified",
-          "source": "https://www.baseten.co/products/model-apis/",
-          "reason": "Current Model APIs catalogue advertises open/other models; separate Grid connected frontier providers do not establish free viewer credits for the requested vendors."
+          "source": "https://www.baseten.co/use-case/coding/",
+          "reason": "Model APIs offer hosted open/other models. Grid connects external OpenAI, Anthropic and Vertex AI via customer-owned credentials; no target model included in this hosted viewer-credit offer is established."
         },
         "general_api_credit_100": {
-          "state": "unverified",
-          "source": "https://www.baseten.co/talk-to-us/infer-this-show-credits/",
-          "reason": "USD 250 Model API option exists but target vendor coverage not established; USD 500 dedicated is a separate alternative."
+          "state": "excluded",
+          "source": "https://docs.baseten.co/grid/manage",
+          "reason": "The viewer offer specifies Baseten Model API credits. Baseten bills its Model API usage; connected provider usage is billed separately by the provider. No coverage for those external routes is stated. USD 500 dedicated is a separate option."
         }
       },
       "vendor": null,

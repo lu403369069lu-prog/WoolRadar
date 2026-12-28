@@ -224,6 +224,23 @@
       "recheck_on": "2027-01-05",
       "reason": "Current official startup page states that its application is temporarily closed and announces intended reopening January 5, 2027. Up to $75k reviewed communications API credits over two years, not a personal phone number or general model API. Real early-stage startup, company website/email, Vonage account, not existing managed customer; no VC requirement. Reopen date is a target, not proof that the form is available.",
       "release_condition": "Official intake actually reopens and current requirements/award terms including date, access, and billing are re-read before ranking. No automatic lift or account creation."
+    },
+    {
+      "id": "hanzo-grant-external-model-credit-unconfirmed",
+      "provider_aliases": [
+        "Hanzo AI",
+        "Hanzo"
+      ],
+      "scope": "source_review",
+      "state": "current_amount_unconfirmed",
+      "candidate_sources": [
+        "https://hanzo.ai/grants/"
+      ],
+      "current_evidence_url": "https://docs.hanzo.ai/docs/openapi/billing/get-billing-balance/",
+      "reviewed_on": "2026-12-28",
+      "recheck_on": "2027-01-08",
+      "reason": "Official grant page permits genuine individual/open-source contributions and personal email, with weekly review but no published USD floor or exact award terms. Official billing API documentation distinguishes promotional/admin credit from prepaid funds and says granted credit does not normally pay other makers (OpenAI, Anthropic, Google) unless usage policy explicitly allows. The grant-specific exception, actual amount and applicant geography/KYC/card remain unverified. This is not a claim that the provider has stopped grants.",
+      "release_condition": "Current official grant terms establish a qualifying USD 100+ allocation and expressly cover the requested upstream provider class in its usage policy; verify actual personal / mainland eligibility and any payment conditions. Do not infer eligibility from model listings or assume an exception."
     }
   ]
 }

@@ -10,7 +10,7 @@ def offer(provider="Cline",url="https://cline.bot/oss-grant",status="pending"):
 def enc(x):return json.dumps(x).encode()
 class HoldTests(unittest.TestCase):
  def setUp(self):self.holds=validated(RAW,DAY)
- def test_twelve_actual_public_holds(self):self.assertEqual(len(self.holds),12)
+ def test_thirteen_actual_public_holds(self):self.assertEqual(len(self.holds),13)
  def test_gcc_landing_and_linked_closed_routes_exact(self):
   for u in ["https://www.gccofficial.org/application/public","https://gccofficial.org/application/public","https://tally.so/r/44MzEb?utm_source=share","https://tally.so/r/nPKbb5"]:
    with self.assertRaisesRegex(ValueError,"gcc-public-fund-form-closed"):reject_pending(offer("GCC",u),self.holds)
@@ -65,6 +65,14 @@ class HoldTests(unittest.TestCase):
   with self.assertRaises(ValueError):reject_pending(offer(),hs)
  def test_dead_and_historical_preserved(self):
   for status in ["dead","verified"]:reject_pending(offer(status=status),self.holds)
+ def test_hanzo_exact_unquantified_grant_not_ranked_or_future_provider_ban(self):
+  u="https://hanzo.ai/grants"
+  for url in (u,u+"/",u+"?utm_source=old"):
+   with self.assertRaisesRegex(ValueError,"hanzo-grant-external-model-credit-unconfirmed"):reject_pending(offer("Hanzo AI",url),self.holds)
+  reject_pending(offer("Hanzo AI","https://hanzo.ai/unrelated-example"),self.holds)
+  for status in ("dead","verified"):reject_pending(offer("Hanzo AI",u,status),self.holds)
+  d=copy.deepcopy(REG);d["holds"][-1]["current_evidence_url"]="https://docs.hanzo.ai/unrelated-example"
+  with self.assertRaises(ValueError):validated(enc(d),DAY)
  def test_other_provider_not_blocked(self):
   reject_pending(offer("Replit","https://replit.com/holiday-promo-2026"),self.holds)
  def test_duplicate_source_or_id_rejected(self):

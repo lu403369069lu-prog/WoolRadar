@@ -46,6 +46,16 @@ class Bundle(unittest.TestCase):
     def test_schedule_and_manual_with_fixture_transport(self):
         for event in NETWORK:
             o,z,_=self.sample(event);self.assertEqual(self.run_verify(o,z)["liveness_state"],"bounded_observation_recorded_not_availability")
+    def test_independent_network_coverage_propagated_and_tamper_rejected(self):
+        o,z,e=self.sample("schedule");r=self.run_verify(o,z)
+        self.assertEqual(r["liveness_coverage"]["full_response_fingerprint_records"],2)
+        self.assertEqual(r["liveness_coverage"]["terms_verified_records"],0)
+        self.assertEqual(r["liveness_coverage"]["account_verified_records"],0)
+        forged=json.loads(e[0][1]);forged["liveness"]["coverage"]["terms_verified_records"]=2
+        z=self.new_archive(o,[(RECEIPT,canonical(forged)),e[1]])
+        self.rejects(o,z,"receipt_recompute_mismatch")
+    def test_pr_does_not_claim_live_coverage(self):
+        o,z,_=self.sample();self.assertNotIn("liveness_coverage",self.run_verify(o,z))
     def test_trigger_is_not_terminal(self):
         o,z,_=self.sample();o["run"].update(status="queued",conclusion=None);self.rejects(o,z,"run_not_success")
     def test_failed_job_with_existing_zip(self):

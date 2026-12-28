@@ -350,3 +350,10 @@ are clickable in the expanded details; aged/drifted reviews clear evidence.
 shareable core quick views, exact counts and cached-page fail-closed; distinct
 broad history. New source-specific Hanzo hold for missing dollar value and
 external-provider credit policy, not all Hanzo offers. Catalogue unchanged.
+
+### DOT-053 (2026-12-28, Dot)
+[Public liveness coverage](docs/DOT-20261228-053.md). First actual bounded
+local probe observed two HTTP successes, one full response and one prefix.
+The receipt now derives coverage and the independent consumer surfaces it;
+both semantic terms and account verified counters remain zero. No web assets
+changed. Actual scheduled CI still awaits the normal schedule.

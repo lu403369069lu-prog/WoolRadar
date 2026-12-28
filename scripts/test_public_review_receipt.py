@@ -2,7 +2,7 @@ import copy,json,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from report_offer_health import dt
 from public_review_receipt import make, reduce_probe, canonical, digest
-from probe_public_sources import report
+from probe_public_sources import report, PAGE_LIMIT
 ROOT=Path(__file__).resolve().parents[1]
 AT=dt("2026-12-28T07:00:00Z")
 # Freeze fixture clock/data independent of future live catalogue changes.
@@ -30,6 +30,30 @@ class Tests(unittest.TestCase):
     def test_scheduled_real_shape_using_mock_transport(self):
         r=build("schedule",canonical(RAW));p=r["liveness"];self.assertEqual(p["state"],"bounded_observation_recorded_not_availability");self.assertEqual(p["selected_count"],len(p["items"]));self.assertGreater(p["selected_count"],0)
         self.assertTrue(all(x["availability"]=="not_verified" for x in p["items"]));self.assertNotIn("FAKE-PUBLIC-PAGE-BODY",json.dumps(r))
+    def test_actual_shape_mixed_full_and_prefix_is_not_terms_coverage(self):
+        raw=changed(lambda r:r["items"][1].update(fingerprint_kind="bounded_prefix_sha256",bytes_hashed=PAGE_LIMIT))
+        c=build("schedule",raw)["liveness"]["coverage"]
+        self.assertEqual(c,{"due_records":2,"selected_records":2,"not_selected_records":0,"robots_only_records":0,"reported_page_attempt_records":2,"full_response_fingerprint_records":1,"bounded_prefix_fingerprint_records":1,"page_attempt_no_fingerprint_records":0,"terms_verified_records":0,"account_verified_records":0})
+    def test_skips_and_failures_covered_but_not_success(self):
+        def mutate(r):
+            r["items"][0].update(result="robots_disallows_no_page_request",page_http_status=None,page_fingerprint=None,fingerprint_kind=None,bytes_hashed=0)
+            r["items"][1].update(result="page_not_readable_unknown_no_retry",page_http_status=503,page_fingerprint=None,fingerprint_kind=None,bytes_hashed=0)
+        c=build("schedule",changed(mutate))["liveness"]["coverage"]
+        self.assertEqual((c["robots_only_records"],c["reported_page_attempt_records"],c["page_attempt_no_fingerprint_records"],c["full_response_fingerprint_records"]), (1,1,1,0))
+        self.assertEqual(c["terms_verified_records"],0)
+    def test_unselected_due_record_visible_in_coverage(self):
+        d=copy.deepcopy(DATA)
+        d["offers"][-1]["expires_at"]="2026-12-30"
+        b=canonical(d);raw=canonical(report(b,WATCH,AT,True,fake))
+        c=reduce_probe(raw,b,WATCH,AT)["coverage"]
+        self.assertEqual((c["due_records"],c["selected_records"],c["not_selected_records"]),(3,2,1))
+    def test_robot_policy_classification_requires_valid_http_and_no_page(self):
+        for kind in ("robots_disallows_no_page_request","robots_pacing_requires_manual_review_no_page_request"):
+            raw=changed(lambda r:r["items"][0].update(result=kind,robots_http_status=404,page_http_status=None,page_fingerprint=None,fingerprint_kind=None,bytes_hashed=0))
+            with self.assertRaisesRegex(ValueError,"parsed robots rule"):build("schedule",raw)
+    def test_probe_cannot_self_certify_coverage(self):
+        with self.assertRaisesRegex(ValueError,"invalid scheduled probe envelope"):
+            build("schedule",changed(lambda r:r.update(coverage={"terms_verified_records":2})))
     def test_scheduled_missing_output(self):
         with self.assertRaises(ValueError):build("schedule")
         with self.assertRaises(ValueError):build("workflow_dispatch")

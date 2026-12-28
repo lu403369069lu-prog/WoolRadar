@@ -119,7 +119,7 @@ def verify(root,raw,meta_raw):
     # isolation or malicious same-user tampering protection.
     for path,want in x["source_blobs"].items():
         need(sha1_blob(bounded(root/path,MAX_SOURCE))==want,"source_changed_during_verification")
-    return {"schema_version":1,"state":"observed_host_success_and_public_artifact_consistent",
+    result={"schema_version":1,"state":"observed_host_success_and_public_artifact_consistent",
       "repository":x["repository"],"run_id":r["id"],"job_id":x["job"]["id"],"artifact_id":a["id"],"event":r["event"],
       "checkout_sha":c["sha"],"tree_sha":c["tree"],"host_observed_at":x["observed_at"],"artifact_as_of":c["as_of"],
       "archive_sha256":digest(raw),"receipt_sha256":digest(members[RECEIPT]),"observation_sha256":digest(meta_raw),
@@ -127,6 +127,8 @@ def verify(root,raw,meta_raw):
       "limitations":["Caller must obtain metadata independently from the host; this command cannot authenticate it.",
         "Historical result only; not current availability, model authenticity, eligibility, delivery, complete source coverage, or signed attestation.",
         "No external access or sending and no proof of another platform's permissions."]}
+    if r["event"] in NETWORK:result["liveness_coverage"]=actual["liveness"]["coverage"]
+    return result
 
 def bounded(path,max_size):
     with path.open("rb") as f:

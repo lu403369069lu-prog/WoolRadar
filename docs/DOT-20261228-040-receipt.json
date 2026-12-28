@@ -1,0 +1,29 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "status": "STAGED_NOT_PUBLISHED",
+  "base_sha256": "7f176e6b8e8c0823844d84eb3dd81f07c98a64b247d59e9531bd334c4ed7a460",
+  "packet_sha256": "3e330579d35fad35a4bf586e722260779d8f461825ad2adfb83a9fc2d80e536a",
+  "candidate_sha256": "6c25ec14ddabf1f8f934c89b5035383e7e43e1d87f490b87d89a64d815876e33",
+  "reviewed_on": "2026-12-28",
+  "existing_records": 46,
+  "added_pending": 1,
+  "reviewed_hosts": [
+    "dgrid.ai"
+  ],
+  "new_records": [
+    {
+      "provider": "DGrid",
+      "name": "Early Builders & MVP developer grant",
+      "value_usd": 5000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "Live Chrome grant page and linked form first of three pages; separate official legal, region, wallet redemption, crypto billing, Codex and model docs. Lower $50 possible; no actual award or applicant eligibility confirmed. No account action.",
+      "source": "https://dgrid.ai/grants",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_project"
+    }
+  ],
+  "warnings": [
+    "offers[10] 'Free with ChatGPT promotion': status=pending expires 2027-01-03 (within 7 days)",
+    "offers[11] 'Holiday two-month Pro offer': status=pending expires 2027-01-01 (within 7 days)"
+  ]
+}

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import html
 import json
 import math
 import re
@@ -284,15 +285,24 @@ def check_index_drift(data, index_text):
     if not isinstance(data, dict):
         return warnings
     generated = data.get("generated_at")
-    if isinstance(generated, str) and generated not in index_text:
-        warnings.append(f"index.html does not mention generated_at {generated}; "
+    date_match = re.findall(r'<time id="snapshot-date">([^<]*)</time>', index_text)
+    if isinstance(generated, str) and date_match != [html.escape(generated, quote=True)]:
+        warnings.append(f"index.html visible generated_at differs from {generated}; "
                         "static fallback / 'Last updated' may be stale")
     offers = data.get("offers")
     if not isinstance(offers, list):
         return warnings
+    # Only the generated static offer-card block counts. Names in an embedded
+    # JSON snapshot, footer, another offer's notes, or script do not prove a
+    # fallback card exists. Match the generator's escaped heading exactly.
+    blocks = re.findall(r"<!-- offers-start -->(.*?)<!-- offers-end -->", index_text, re.S)
+    if len(blocks) != 1 or index_text.count("<!-- offers-start -->") != 1 or index_text.count("<!-- offers-end -->") != 1:
+        warnings.append("index.html static fallback missing or ambiguous block")
+        return warnings
+    headings = set(re.findall(r'<article class="offer">\s*<h2>([^<]*) <span class="badge (?:dead|pending)">[^<]*</span></h2>', blocks[0]))
     for offer in offers:
         name = offer.get("name") if isinstance(offer, dict) else None
-        if isinstance(name, str) and name not in index_text:
+        if isinstance(name, str) and html.escape(name, quote=True) not in headings:
             warnings.append(f"index.html static fallback lacks offer {name!r}; "
                             "it would be missing if the fetch fails")
     return warnings

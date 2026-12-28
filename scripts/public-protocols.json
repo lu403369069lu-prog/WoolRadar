@@ -72,6 +72,15 @@
       "reviewed_on": "2026-12-28",
       "source_url": "https://docs.baseten.co/reference/inference-api/overview",
       "scope": "Model APIs Responses at https://inference.baseten.co/v1; streaming and function tools documented. Provider Codex Switch beta requires macOS 13+ per coding-agents docs; Windows direct Codex and grant/model access not yet tested. Not Grid or native OpenAI entitlement."
+    },
+    {
+      "provider": "DGrid",
+      "name": "Early Builders & MVP developer grant",
+      "record_sha256": "bd469380e51c8db60368b6af80ae2ceed49531cad92451952224fd9868d802b3",
+      "level": "codex_guide",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://docs.dgrid.ai/ai-gateway/integrations/codex",
+      "scope": "Windows CLI guide uses https://api.dgrid.ai/v1, Responses and Model API key; documented example openai/gpt-6-sol, separate Astra catalog openai/gpt-6.3-astra. Actual grant key/model, region and tool-loop access untested; official supported regions exclude mainland China from list. Do not bypass."
     }
   ]
 }

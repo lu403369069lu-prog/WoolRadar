@@ -273,6 +273,13 @@
       "record_sha256": "aef87b101d14425cb53d75c473aefee951fdb5e81226b12c0cc7583477eb5ee1",
       "period": "monthly_allowance",
       "review_note": "Champion $150/month, earned via actual contributions."
+    },
+    {
+      "provider": "DGrid",
+      "name": "Early Builders & MVP developer grant",
+      "record_sha256": "bd469380e51c8db60368b6af80ae2ceed49531cad92451952224fd9868d802b3",
+      "period": "award_total",
+      "review_note": "Early Builders range $50–$5,000 total for six months; review maximum only; not a monthly allowance, cash, or guaranteed minimum."
     }
   ]
 }

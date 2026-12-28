@@ -158,6 +158,17 @@
       "additional_urls": [
         "https://byteful.com/startup-program"
       ]
+    },
+    {
+      "provider": "DGrid",
+      "name": "Early Builders & MVP developer grant",
+      "next_review_on": "2027-01-04",
+      "reason": "Recheck current early grant, regional access restriction, wallet/redemption and model-specific docs; none establish account eligibility or paid entitlement.",
+      "additional_urls": [
+        "https://docs.dgrid.ai/ai-gateway/supported-regions",
+        "https://docs.dgrid.ai/ai-gateway/redeem-credit-code",
+        "https://docs.dgrid.ai/ai-gateway/integrations/codex"
+      ]
     }
   ]
 }

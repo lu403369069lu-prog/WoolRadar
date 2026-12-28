@@ -70,7 +70,18 @@
   function privateField(field,value){
     if(typeof value!=="string")return false;
     if(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(value)||/\b(?:sk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b/.test(value)||/(?:api[ _-]?key|secret[ _-]?key|access token|invite code|invitation code|redemption code|密钥|邀请码|兑换码)\s*[:=：]\s*[A-Za-z0-9_-]{8,}/i.test(value)||/(?:account balance\s*(?:still\s+)?(?:showed|was|is|[:=])\s*|(?:账户|账号|我的)余额\s*(?:显示|为|是|[:：=])?\s*)(?:USD\s*|[$¥￥])?\s*\d+(?:[.,]\d+)?/i.test(value))return true;
-    if(field==="evidence_url"||field==="deadline_source")try{const u=new URL(value),bad=new Set(["key","apikey","secret","token","accesstoken","refreshtoken","code","invite","invitecode","invitation","invitationcode","redeem","redemptioncode","email","account","accountid","userid","password","referralcode","ref"]);if(u.username||u.password||[...u.searchParams.keys()].some(k=>bad.has(k.toLowerCase().replace(/[^a-z0-9]/g,"")))||/(?:token|key|invite|code|email|password)=/i.test(u.hash))return true;}catch{}
+    if(field==="evidence_url"||field==="deadline_source")try{const u=new URL(value),bad=new Set(["key","apikey","secret","token","accesstoken","refreshtoken","code","invite","invitecode","invitation","invitationcode","redeem","redemptioncode","email","account","accountid","userid","password","referralcode","ref"]);if(u.username||u.password||[...u.searchParams.keys()].some(k=>bad.has(k.toLowerCase().replace(/[^a-z0-9]/g,"")))||/(?:token|key|invite|code|email|password)=/i.test(u.hash))return true;
+      let decoded=value;
+      for(let depth=0;depth<4;depth++){
+        if(privateField("decoded-text",decoded))return true;
+        for(const m of decoded.matchAll(/[?&#;]([^?&#;=]+)=/g))if(bad.has(m[1].toLowerCase().replace(/[^a-z0-9]/g,"")))return true;
+        if(!/%[0-9a-fA-F]{2}/.test(decoded))return false;
+        let next;try{next=decodeURIComponent(decoded.replace(/%(?![0-9a-fA-F]{2})/g,"%25"));}catch{return true;}
+        if(next===decoded)return false;
+        decoded=next;
+      }
+      return true;
+    }catch{}
     return false;
   }
   function validate(data,now=Date.now(),minDate="2026-12-19"){

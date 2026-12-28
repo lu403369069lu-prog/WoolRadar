@@ -28,7 +28,7 @@ import sys
 import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlparse,parse_qsl
+from urllib.parse import urlparse,parse_qsl,unquote
 
 
 def unique_object(pairs):
@@ -118,6 +118,21 @@ def privacy_issue(field,value):
             if u.username or u.password:return "URL credentials"
             for k,v in parse_qsl(u.query,keep_blank_values=True):
                 if re.sub(r"[^a-z0-9]","",k.casefold()) in _PRIVATE_QUERY_KEYS:return "private URL parameter"
+            # Decode URL data conservatively, including nested return URLs and
+            # hash-router parameters. Never print decoded values in errors.
+            decoded=value
+            for _ in range(4):
+                if any(pattern.search(decoded) for _,pattern in _PRIVACY_PATTERNS):
+                    return "private encoded URL data"
+                for k in re.findall(r"[?&#;]([^?&#;=]+)=",decoded):
+                    if re.sub(r"[^a-z0-9]","",k.casefold()) in _PRIVATE_QUERY_KEYS:
+                        return "private URL parameter or fragment"
+                if not re.search(r"%[0-9a-fA-F]{2}",decoded):break
+                try:next_value=unquote(decoded,errors="strict")
+                except UnicodeError:return "undecodable URL data"
+                if next_value==decoded:break
+                decoded=next_value
+            else:return "deeply encoded URL data"
             if re.search(r"(?i)(?:token|key|invite|code|email|password)=",u.fragment):return "private URL fragment"
         except ValueError:pass # format validation later
     return None

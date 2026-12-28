@@ -1,4 +1,4 @@
-import copy,json,pathlib,unittest
+import copy,json,pathlib,re,unittest
 from public_core_review import screen,DIMENSIONS
 from report_offer_health import dt
 from review_existing_offers import record_hash
@@ -19,6 +19,18 @@ def synthetic():
     return d,{"schema_version":1,"reviews":[r]}
 def one(d,r,at=AT):return run(d,r,at)["records"][0]
 class Core(unittest.TestCase):
+    def test_embedded_public_snapshot_matches_exact_screen_and_excludes_stale(self):
+        from render_offers import core_snapshot,update
+        h=(ROOT/"index.html").read_text()
+        payload=json.loads(re.search(r'<script type="application/json" id="core-snapshot">(.*?)</script>',h,re.S)[1])
+        self.assertEqual(payload,core_snapshot(DATA,enc(REG)))
+        d,reg=synthetic();d["offers"][0]["notes"]+=" changed"
+        self.assertEqual(core_snapshot(d,enc(reg))["reviews"],[])
+        d,reg=synthetic();reg["reviews"][0]["checks"]["mainland_api"]["reason"]="</script><script>synthetic()</script> &"
+        snapshot=core_snapshot(d,enc(reg)); rendered=update(h,d,cores=snapshot)
+        escaped=re.search(r'<script type="application/json" id="core-snapshot">(.*?)</script>',rendered,re.S)[1]
+        self.assertEqual(json.loads(escaped),snapshot);self.assertNotIn("</script><script>",escaped)
+
     def test_real_catalogue_no_fabricated_match(self):
         at=dt(DATA["generated_at"]+"T12:00:00Z");report=run(DATA,REG,at)
         self.assertEqual(report["total"],len(DATA["offers"]))

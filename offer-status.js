@@ -194,7 +194,46 @@
   function regionLabel(r){
     return "Mainland China / 中国大陆: "+REGION_LABELS[r.kind]+(r.kind==="unreviewed"?"":" · "+r.scope+" · checked "+r.reviewed_on+" UTC");
   }
-  function matches(o,state,filters,now,applicants,protocols,periods,regions){
+  // Derived strict review is distinct from nominal value and protocol labels.
+  const CORE_DIMS=["personal_no_company","no_passport","mainland_api","upstream_model","general_api_credit_100"];
+  const CORE_NAMES={personal_no_company:"Personal without company / 无公司个人",no_passport:"No passport / 无护照",mainland_api:"Mainland API access / 大陆API",upstream_model:"Genuine upstream / 原厂真模型",general_api_credit_100:"General API credit ≥US$100 / 通用额度"};
+  const CORE_STATES={public_terms_candidate:"Public terms candidate / 五项条款满足",unverified:"Evidence incomplete / 待核",excluded:"Documented mismatch / 不符合"};
+  const CORE_VENDOR_HOSTS={OpenAI:["openai.com","www.openai.com","help.openai.com","developers.openai.com","platform.openai.com"],Anthropic:["anthropic.com","www.anthropic.com","support.anthropic.com","docs.anthropic.com","platform.claude.com","support.claude.com"],Google:["google.com","ai.google.dev","cloud.google.com","developers.google.com","support.google.com"]};
+  const coreFloor=o=>knownValue(o)&&o.value_usd>=100&&["direct_credit","reviewed_credit"].includes(o.value_basis);
+  const coreSource=s=>cleanURL(s)&&!new URL(s).search&&!new URL(s).hash;
+  function coreIndex(snapshot,baseline){
+    const out=new Map();
+    if(!snapshot||Object.keys(snapshot).sort().join(",")!=="reviews,schema_version"||snapshot.schema_version!==1||!Array.isArray(snapshot.reviews)||snapshot.reviews.length>500||!Array.isArray(baseline))return out;
+    const original=new Map(baseline.map(o=>[key(o),o]));
+    for(const r of snapshot.reviews){
+      if(!r||Object.keys(r).sort().join(",")!=="blocked,checks,name,provider,record_sha256,reviewed_on,screen,unverified,upstream_source,vendor"||![r.provider,r.name].every(v=>typeof v==="string"&&v.trim())||!isDate(r.reviewed_on)||typeof r.record_sha256!=="string"||!/^[a-f0-9]{64}$/.test(r.record_sha256)||!own(CORE_STATES,r.screen)||!Array.isArray(r.blocked)||!Array.isArray(r.unverified)||!r.checks||Object.keys(r.checks).sort().join(",")!==[...CORE_DIMS].sort().join(","))return new Map();
+      const k=key(r),o=original.get(k);
+      if(out.has(k)||!o||r.provider!==o.provider||r.name!==o.name||o.category!=="model-api"||o.status!=="pending"||o.source_type!=="official_terms"||o.source_access!=="public_source")return new Map();
+      for(const d of CORE_DIMS){const c=r.checks[d];if(!c||Object.keys(c).sort().join(",")!=="reason,source,state"||!["supported","unverified","excluded"].includes(c.state)||typeof c.reason!=="string"||!c.reason.trim()||c.reason.length>1000||(c.source===null?c.state!=="unverified":!coreSource(c.source)))return new Map();}
+      const blocked=CORE_DIMS.filter(d=>r.checks[d].state==="excluded");
+      const missing=CORE_DIMS.filter(d=>r.checks[d].state==="unverified");
+      if(!coreFloor(o)&&!blocked.includes("general_api_credit_100")&&!missing.includes("general_api_credit_100"))missing.push("general_api_credit_100");
+      const derived=blocked.length?"excluded":missing.length?"unverified":"public_terms_candidate";
+      if(JSON.stringify(blocked)!==JSON.stringify(r.blocked)||JSON.stringify(missing)!==JSON.stringify(r.unverified)||r.screen!==derived)return new Map();
+      if(r.checks.upstream_model.state==="supported"){
+        if(!own(CORE_VENDOR_HOSTS,r.vendor)||!coreSource(r.upstream_source)||!CORE_VENDOR_HOSTS[r.vendor].includes(new URL(r.upstream_source).hostname))return new Map();
+      }else if(r.vendor!==null||r.upstream_source!==null)return new Map();
+      out.set(k,{record:{...o},review:{...r}});
+    }
+    return out;
+  }
+  function coreInfo(o,now,index){
+    if(!o||o.category!=="model-api"||o.status!=="pending"||o.source_type!=="official_terms"||o.source_access!=="public_source"||effective(o,now).status!=="pending")return null;
+    const r=index instanceof Map?index.get(key(o)):undefined;
+    const age=r?Math.floor(now/86400000)-Math.floor(Date.parse(r.review.reviewed_on+"T00:00:00Z")/86400000):NaN;
+    if(freshness(o,effective(o,now),now).kind==="recent"&&r&&sameRecord(o,r.record)&&age>=0&&age<=7)return r.review;
+    return {screen:"unverified",blocked:[],unverified:[...CORE_DIMS],reviewed_on:null,checks:{},vendor:null,upstream_source:null};
+  }
+  function coreLabel(c){
+    const labels=ids=>ids.map(d=>CORE_NAMES[d]).join("; ");
+    return "Core API / 核心："+CORE_STATES[c.screen]+(c.blocked.length?" · Blocked: "+labels(c.blocked):"")+(c.unverified.length?" · Missing: "+labels(c.unverified):"")+(c.reviewed_on?" · checked "+c.reviewed_on+" UTC":" · Recheck current record")+" · No account, award or runtime confirmation.";
+  }
+  function matches(o,state,filters,now,applicants,protocols,periods,regions,cores){
     const q=(filters.q||"").trim().normalize("NFC").toLowerCase();
     if(q&&![o.name,o.provider,o.amount,SOURCES[o.source_type],CATEGORY[o.category]].some(x=>x&&x.normalize("NFC").toLowerCase().includes(q)))return false;
     if(filters.status&&filters.status!==state.status)return false;
@@ -207,6 +246,7 @@
     if(filters.period&&periodInfo(o,now,periods)!==filters.period)return false;
     if(filters.route&&(state.status==="dead"||o.claim_route!==filters.route))return false;
     if(filters.applicant){const a=applicantInfo(o,now,applicants);if(!a||(filters.applicant==="personal"?!PERSONAL.has(a.route):a.route!==filters.applicant))return false;}
+    if(filters.core){const c=coreInfo(o,now,cores);if(!c||c.screen!==filters.core)return false;}
     if(filters.region){const r=regionInfo(o,now,regions);if(!r||(filters.region==="known_constraint"?r.kind==="unreviewed":r.kind!==filters.region))return false;}
     if(filters.protocol){const p=protocolInfo(o,now,protocols);if(!p||(filters.protocol!=="responses_any"&&p.level!==filters.protocol))return false;}
     if(filters.card&&(state.status==="dead"||(o.card_requirement??"unknown")!==filters.card))return false;
@@ -245,20 +285,23 @@
   }
   // Deliberately narrower than the visual list; no private or account-held
   // records go into a shareable shortlist. Browser never posts or stores it.
-  function publicShortlist(offers,filters={},now=Date.now(),snapshotMode="catalogue snapshot",applicants,protocols,periods,regions){
+  function publicShortlist(offers,filters={},now=Date.now(),snapshotMode="catalogue snapshot",applicants,protocols,periods,regions,cores){
     if(!Array.isArray(offers)||!Number.isFinite(now)||!Number.isFinite(new Date(now).valueOf()))return {count:0,text:"No shortlist: catalogue or clock unavailable."};
     const picked=offers.filter(o=>{
       if(!o||!["name","provider","amount","notes"].every(k=>typeof o[k]==="string"&&o[k].trim())||!own(CATEGORY,o.category)||o.status!=="pending"||o.source_type!=="official_terms"||o.source_access!=="public_source"||!cleanURL(o.evidence_url)||!knownValue(o)||o.value_usd<100)return false;
       const state=effective(o,now);
-      return state.status==="pending"&&freshness(o,state,now).kind==="recent"&&matches(o,state,filters,now,applicants,protocols,periods,regions);
+      return state.status==="pending"&&freshness(o,state,now).kind==="recent"&&matches(o,state,filters,now,applicants,protocols,periods,regions,cores);
     }).sort((a,b)=>compareOffers(a,b,filters.sort,now));
     const line=v=>String(v??"unknown").replace(/[\r\n\t]+/g," ").trim();
-    const header=["WoolRadar public-source shortlist","As of "+new Date(now).toISOString()+" · "+line(snapshotMode),"Public terms only; these entries have not been claimed or confirmed usable. No cash/guaranteed funding or individual eligibility implied. Verify terms before acting; do not submit an application, sign up or pay from this list automatically.","Nominal amounts have unlike time bases; never add or annualize them. Only filtered recent official records with reviewed nominal value >= US$100. "+picked.length+" record(s)."];
+    const coreReviewExport=filters.core==="unverified"||filters.core==="excluded";
+    const header=[coreReviewExport?"WoolRadar core screening evidence — NOT an eligible shortlist":"WoolRadar public-source shortlist","As of "+new Date(now).toISOString()+" · "+line(snapshotMode),"Public terms only; these entries have not been claimed or confirmed usable. No cash/guaranteed funding or individual eligibility implied. Verify terms before acting; do not submit an application, sign up or pay from this list automatically.","Nominal amounts have unlike time bases; never add or annualize them. Only filtered recent official records with reviewed nominal value >= US$100. "+picked.length+" record(s)."];
+    if(coreReviewExport)header.push("Review queue / exclusion evidence only; these rows do NOT satisfy the strict core conditions. Do not treat as application recommendations.");
     for(const [i,o] of picked.entries()){
       header.push("",(i+1)+". "+line(o.provider)+" — "+line(o.name),"   Benefit: "+line(o.amount),"   Value: "+valueLabel(o),"   Type: "+CATEGORY[o.category],"   Route: "+claimLabel(o),"   Deadline: "+expiryLabel(o),"   Evidence date: "+line(o.evidence_date),"   Source: "+o.evidence_url);
       if(periods instanceof Map)header.push("   "+periodLabel(o,now,periods));
       if(applicants instanceof Map)header.push("   "+applicantLabel(o,now,applicants));
       if(regions instanceof Map){const review=regionInfo(o,now,regions);if(review){header.push("   "+regionLabel(review));if(review.source_url)header.push("   Region source: "+review.source_url);}}
+      if(cores instanceof Map){const core=coreInfo(o,now,cores);if(core){header.push("   "+coreLabel(core));for(const d of CORE_DIMS){const c=core.checks[d];if(c)header.push("   Core "+CORE_NAMES[d]+": "+c.state+" · "+line(c.reason)+(c.source?" · "+c.source:""));}if(core.upstream_source)header.push("   Upstream source: "+core.upstream_source);}}
       const pr=protocolInfo(o,now,protocols);if(pr)header.push("   "+protocolLabel(pr),"   Protocol source: "+pr.source_url);
       if(o.deadline_source&&o.deadline_source!==o.evidence_url&&cleanURL(o.deadline_source))header.push("   Deadline source: "+o.deadline_source);
       header.push("   Conditions: "+line(o.notes),"   Status: official terms read; account not verified.");
@@ -278,6 +321,7 @@
     if(o.deadline_source){const a=doc.createElement("a");a.href=o.deadline_source;a.textContent=" official deadline source";exp.append(a);}
     const applicant=p("meta applicant-route","");
     const region=p("meta region-constraint","");
+    const core=p("meta core-review","");
     const protocol=p("meta protocol-docs","");
     const age=p("meta evidence-age","");
     const reason=p("meta derived-reason","");
@@ -285,7 +329,7 @@
     const summary=doc.createElement("summary");summary.textContent="Full evidence, limitations and source / 完整证据与限制（申请前必读）";details.append(summary);
     p("evidence","Evidence: "+o.evidence,details);
     const notes=p("meta",o.notes+" ",details);const a=doc.createElement("a");a.href=o.evidence_url;a.textContent="source / reference";notes.append(a);el.append(details);
-    return {o,el,badge,reason,age,applicant,region,protocol,period,details};
+    return {o,el,badge,reason,age,applicant,region,core,protocol,period,details};
   }
   async function mount(win){
     const doc=win.document,list=doc.getElementById("offers"),source=doc.getElementById("source-status"),controls=doc.getElementById("filters"),count=doc.getElementById("result-count"),initial=doc.getElementById("snapshot");
@@ -301,11 +345,13 @@
     if(periodSnapshot)try{periods=periodIndex(JSON.parse(periodSnapshot.textContent),originals);}catch{}
     let regions=new Map();const regionSnapshot=doc.getElementById("region-snapshot");
     if(regionSnapshot)try{regions=regionIndex(JSON.parse(regionSnapshot.textContent),originals);}catch{}
+    let cores=new Map();const coreSnapshot=doc.getElementById("core-snapshot"),coreSummary=doc.getElementById("core-summary");
+    if(coreSnapshot)try{cores=coreIndex(JSON.parse(coreSnapshot.textContent),originals);}catch{}
     let records=[],timer,compact=false,observed=win.Date.now(),snapshotMode="historical snapshot dated "+baselineDate;
     const shortlist=doc.getElementById("shortlist"),prepare=doc.getElementById("prepare-shortlist"),shortResult=doc.getElementById("shortlist-result"),shortCount=doc.getElementById("shortlist-count"),shortText=doc.getElementById("shortlist-text");
     const canShortlist=!!(shortlist&&prepare&&shortResult&&shortCount&&shortText);let showShortlist=false;
     const compactToggle=doc.getElementById("compact-toggle"),compactStatus=doc.getElementById("compact-status");
-    const fields=["q","status","source","access","category","expiry","freshness","value","basis","period","route","card","applicant","protocol","region","sort"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
+    const fields=["q","status","source","access","category","expiry","freshness","value","basis","period","route","card","applicant","protocol","region","core","sort"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
     const readFilters=()=>Object.fromEntries(fields.map(([k,el])=>[k,el.value]));
     const preset=win.location?presetFromSearch(win.location.search):null;
     const presetStatus=doc.getElementById("preset-status");
@@ -338,20 +384,22 @@
         const reg=regionInfo(item.o,observed,regions);
         item.region.textContent="";item.region.hidden=!regionSnapshot||!reg;
         if(regionSnapshot&&reg){item.region.textContent=regionLabel(reg)+(reg.source_url?" ":"");item.region.className="meta region-constraint "+(reg.kind==="unreviewed"?"":"needs-recheck");if(reg.source_url){const a=doc.createElement("a");a.href=reg.source_url;a.textContent="Official region source";item.region.append(a);}}
+        const ci=coreInfo(item.o,observed,cores);item.core.hidden=!coreSnapshot||!ci;item.core.textContent=coreSnapshot&&ci?coreLabel(ci):"";
         const pr=protocolInfo(item.o,observed,protocols);
         item.protocol.textContent="";item.protocol.hidden=!pr;
         if(pr){item.protocol.textContent=protocolLabel(pr)+" ";const a=doc.createElement("a");a.href=pr.source_url;a.textContent="official API documentation";item.protocol.append(a);}
-        item.el.hidden=!matches(item.o,state,f,observed,applicants,protocols,periods,regions);if(!item.el.hidden)visible++;
+        item.el.hidden=!matches(item.o,state,f,observed,applicants,protocols,periods,regions,cores);if(!item.el.hidden)visible++;
         if(Number.isFinite(state.end)&&state.end>observed)wait=Math.min(wait,state.end-observed);
       }
+      if(coreSummary&&coreSnapshot){const c={public_terms_candidate:0,unverified:0,excluded:0};for(const x of records){const i=coreInfo(x.o,observed,cores);if(i)c[i.screen]++;}coreSummary.textContent="Core API / 御三家严格筛查（与当前其它筛选无关）: "+c.public_terms_candidate+" public terms candidates / 条款候选 · "+c.unverified+" evidence incomplete / 待核 · "+c.excluded+" documented mismatches / 不符合. Personal/no company/no passport, mainland access, genuine upstream and USD100+ general API must all be evidenced; no account or award confirmation.";}
       count.textContent=visible+" of "+records.length+" records · Filtered records remain in history.";
       if(countLinks.length){
         const counts=presetCounts(records.map(x=>x.o),observed,applicants,protocols,periods,regions);
         for(const [id,el] of countLinks){const label="("+counts[id]+")";if(el.textContent!==label)el.textContent=label;el.hidden=false;}
       }
       if(canShortlist&&showShortlist){
-        const out=publicShortlist(records.map(x=>x.o),f,observed,snapshotMode,applicants,protocols,periods,regionSnapshot?regions:undefined);
-        shortCount.textContent=out.count+" public shortlist record(s) · not claimed.";
+        const out=publicShortlist(records.map(x=>x.o),f,observed,snapshotMode,applicants,protocols,periods,regionSnapshot?regions:undefined,coreSnapshot?cores:undefined);
+        shortCount.textContent=out.count+(f.core==="unverified"||f.core==="excluded"?" public review record(s) · not candidates.":" public shortlist record(s) · not claimed.");
         if(shortText.value!==out.text)shortText.value=out.text;
       }
       timer=win.setTimeout(refresh,Math.max(1,wait));
@@ -387,7 +435,7 @@
       snapshotMode="fetched public catalogue dated "+latest.generated_at;source.textContent="Fetched records dated "+latest.generated_at+"; no new account check.";render(latest);
     }catch{snapshotMode="historical snapshot "+baselineDate+" (fetch or validation failed)";source.textContent="Historical snapshot dated "+baselineDate+"; fetch or validation failed. Current availability not checked.";refresh();}
   }
-  const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,applicantIndex,applicantInfo,applicantLabel,protocolIndex,protocolInfo,protocolLabel,periodIndex,periodInfo,periodLabel,regionIndex,regionInfo,regionLabel,presetFromSearch,presetCounts,publicShortlist,compareOffers,expiryLabel,deadline,mount};
+  const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,applicantIndex,applicantInfo,applicantLabel,protocolIndex,protocolInfo,protocolLabel,periodIndex,periodInfo,periodLabel,regionIndex,regionInfo,regionLabel,coreIndex,coreInfo,coreLabel,presetFromSearch,presetCounts,publicShortlist,compareOffers,expiryLabel,deadline,mount};
   if(typeof module==="object"&&module.exports)module.exports=api;
   else if(root&&root.document){root.WoolOfferStatus=api;mount(root);}
 })(typeof window!=="undefined"?window:globalThis);

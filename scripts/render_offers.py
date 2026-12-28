@@ -9,6 +9,8 @@ from public_protocols import snapshot as protocol_snapshot
 from public_value_periods import snapshot as period_snapshot,LABELS
 from public_candidate_holds import validated as validate_holds,reject_pending
 from public_region_reviews import snapshot as region_snapshot, LABELS as REGION_LABELS
+from public_core_review import screen as core_screen
+from review_existing_offers import record_hash
 
 def esc(x):return html.escape(str(x),quote=True)
 SOURCE={"first_hand":"First-hand test / 历史实测","account_decision":"Account or decision record / 账户或决定","official_terms":"Official terms / 官方条款","unverified":"Unverified / 待核"}
@@ -65,7 +67,12 @@ def applicant_snapshot(base_raw,registry_raw,data):
     report=screen(base_raw,registry_raw,dt(data["generated_at"]+"T00:00:00Z"))
     fields=("provider","name","record_sha256","applicant_route","public_condition")
     return {"schema_version":1,"routes":[{k:o[k] for k in fields} for o in report["records"] if o["applicant_route"]!="unreviewed_or_changed"]}
-def update(text,data,applicants=None,protocols=None,script_sha256=None,periods=None,holds_html=None,regions=None):
+def core_snapshot(data,raw):
+    r=core_screen(data,raw,dt(data['generated_at']+'T00:00:00Z'))
+    hashes={(o['provider'],o['name']):record_hash(o) for o in data['offers']}
+    fields=('provider','name','screen','reviewed_on','blocked','unverified','vendor','upstream_source','checks')
+    return {'schema_version':1,'reviews':[{**{k:x[k] for k in fields},'record_sha256':hashes[(x['provider'],x['name'])]} for x in r['records'] if x['reviewed_on'] is not None and x['screen']!='expired']}
+def update(text,data,applicants=None,protocols=None,script_sha256=None,periods=None,holds_html=None,regions=None,cores=None):
     cards,snapshot=render(data,periods,regions)
     for tag,content in (("offers-start",cards),("snapshot-start",snapshot)):
         end=tag.replace("start","end");pattern=r"(<!-- "+tag+r" -->).*?(<!-- "+end+r" -->)" if tag.startswith("offers") else r'(<script type="application/json" id="snapshot">).*?(</script>)'
@@ -82,6 +89,9 @@ def update(text,data,applicants=None,protocols=None,script_sha256=None,periods=N
     if regions is not None:
         payload=json.dumps(regions,ensure_ascii=False,indent=2).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
         text,n=re.subn(r'(<script type="application/json" id="region-snapshot">).*?(</script>)',lambda m:m[1]+"\n"+payload+"\n"+m[2],text,count=1,flags=re.S);assert n==1
+    if cores is not None:
+        payload=json.dumps(cores,ensure_ascii=False,indent=2).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
+        text,n=re.subn(r'(<script type="application/json" id="core-snapshot">).*?(</script>)',lambda m:m[1]+"\n"+payload+"\n"+m[2],text,count=1,flags=re.S);assert n==1
     if holds_html is not None:
         text,n=re.subn(r'(<!-- holds-start -->).*?(<!-- holds-end -->)',lambda m:m[1]+"\n"+holds_html+"\n"+m[2],text,count=1,flags=re.S);assert n==1
     if script_sha256 is not None:
@@ -98,10 +108,11 @@ def main():
     protocols=protocol_snapshot(data,(root/"scripts/public-protocols.json").read_bytes())
     periods=period_snapshot(data,(root/"scripts/public-value-periods.json").read_bytes())
     regions=region_snapshot(data,(root/"scripts/public-region-reviews.json").read_bytes())
+    cores=core_snapshot(data,(root/"scripts/public-core-reviews.json").read_bytes())
     holds_html=render_holds((root/"scripts/public-candidate-holds.json").read_bytes(),datetime.now(timezone.utc).date(),data)
-    index=root/"index.html";old=index.read_text();new=update(old,data,applicants,protocols,hashlib.sha256((root/"offer-status.js").read_bytes()).hexdigest(),periods,holds_html,regions)
+    index=root/"index.html";old=index.read_text();new=update(old,data,applicants,protocols,hashlib.sha256((root/"offer-status.js").read_bytes()).hexdigest(),periods,holds_html,regions,cores)
     if a.check:
         if new!=old:raise SystemExit("ERROR: static fallback or snapshot drift; run scripts/render_offers.py")
-        print("PASS: static fallback, embedded catalogue, applicant, protocol and region registries match reviewed sources")
+        print("PASS: static fallback, embedded catalogue, applicant, protocol, region and core registries match reviewed sources")
     else:index.write_text(new)
 if __name__=="__main__":main()

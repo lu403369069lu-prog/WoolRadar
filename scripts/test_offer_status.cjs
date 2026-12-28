@@ -41,9 +41,9 @@ class E {
  addEventListener(k,v){this.events[k]=v;}
 }
 function harness(settings={}){
- const ids=Object.fromEntries(["offers","source-status","filters","result-count","snapshot","filter-q","filter-status","filter-source","filter-category","filter-expiry","filter-freshness","reset-filters"].map(k=>[k,new E()]));
- if(settings.legacyHTML)delete ids["filter-freshness"];
- ids.snapshot.textContent=JSON.stringify(data);
+ const ids=Object.fromEntries(["offers","source-status","filters","result-count","snapshot","filter-q","filter-status","filter-source","filter-category","filter-expiry","filter-freshness","filter-value","filter-basis","filter-sort","reset-filters"].map(k=>[k,new E()]));
+ if(settings.legacyHTML)for(const k of ["filter-freshness","filter-value","filter-basis","filter-sort"])delete ids[k];
+ ids.snapshot.textContent=JSON.stringify(settings.initial??data);
  const timers=new Map(),events={};let n=0,t=settings.now??now;
  const doc={getElementById:k=>ids[k],createElement:k=>new E(k),createTextNode:text=>({tag:"#text",textContent:text}),addEventListener:(k,v)=>events[k]=v};
  const win={document:doc,Date:{now:()=>t},setTimeout:(f,n)=>{timers.set(++seq,{f,n});return seq;},clearTimeout:i=>timers.delete(i),addEventListener:(k,v)=>events[k]=v,fetch:async(...args)=>{assert.deepEqual(args,["offers.json",{cache:"no-store",redirect:"error"}]);if(settings.offline)throw Error("offline");return {ok:settings.http!==503,status:settings.http??200,json:async()=>settings.body??clone()};}};
@@ -63,3 +63,17 @@ test("fresh official terms clearly not claimed",()=>{const o={...epic,status:"pe
 test("DOM evidence freshness filter, reset and archive",async()=>{const h=harness();await api.mount(h.win);const f=h.ids["filter-freshness"];f.value="recheck";f.events.change();assert.equal(h.visible().length,3);f.value="archive";f.events.change();assert.equal(h.visible().length,4);f.value="recent";f.events.change();assert.equal(h.visible().length,0);h.ids["reset-filters"].events.click();assert.equal(h.visible().length,7);});
 test("cached older HTML with no freshness control still works",async()=>{const h=harness({legacyHTML:true});await api.mount(h.win);assert.equal(h.visible().length,7);h.ids["filter-q"].value="Epic";h.ids["filter-q"].events.input();assert.equal(h.visible().length,1);});
 test("new actual snapshot has 4 recent official and 3 recheck",()=>{const counts={recent:0,recheck:0,archive:0};for(const o of require("./fixtures/offer-health-20261228.json").offers)counts[api.freshness(o,api.effective(o,now),now).kind]++;assert.deepEqual(counts,{recent:4,recheck:3,archive:4});});
+const valueFixture=require("./fixtures/offer-value-20261228.json");
+const valued=name=>valueFixture.offers.find(o=>o.provider===name);
+test("value fixture supports old and new records, exact 4 valued",()=>{assert.equal(api.validate(valueFixture,now),true);assert.equal(valueFixture.offers.filter(api.knownValue).length,4);assert.equal(api.validate(data,now),true);});
+for(const [name,fn] of [
+ ["missing basis",o=>delete o.value_basis],["missing amount",o=>delete o.value_usd],["negative",o=>o.value_usd=-1],
+ ["infinite",o=>o.value_usd=Infinity],["boolean",o=>o.value_usd=true],["numeric string",o=>o.value_usd="100"],
+ ["unpaired null",o=>o.value_basis=null],["unknown basis",o=>o.value_basis="cash"],["too large",o=>o.value_usd=1e9],
+])test("reject value "+name,()=>{const d=structuredClone(valueFixture);fn(d.offers[7]);assert.equal(api.validate(d,now),false);});
+test("both value fields null remains unranked",()=>{const d=structuredClone(valueFixture);Object.assign(d.offers[7],{value_usd:null,value_basis:null});assert.ok(api.validate(d,now));assert.equal(api.knownValue(d.offers[7]),false);});
+test("value label distinguishes cap vs equivalent vs approval",()=>{assert.match(api.valueLabel(valued("Inference.net")),/Approval-based maximum/);assert.match(api.valueLabel(valued("Keenable")),/Usage equivalent/);assert.match(api.valueLabel(valued("OpenHands")),/subject to approval/);assert.match(api.valueLabel(valued("Devin")),/not a claimed balance/);assert.match(api.valueLabel(epic),/Unranked/);});
+test("nominal threshold excludes dead and unknown",()=>{const o=valued("Keenable"),state=api.effective(o,now);assert.ok(api.matches(o,state,{value:"100"},now));assert.ok(!api.matches(o,state,{value:"500"},now));assert.ok(!api.matches(epic,api.effective(epic,now),{value:"100"},now));assert.ok(!api.matches(o,{status:"dead",end:null},{value:"100"},now));assert.ok(!api.matches(o,state,{value:"bogus"},now));});
+test("sort value ranks nominal, does not rank dead or unknown",()=>{const sorted=[...valueFixture.offers].sort((a,b)=>api.compareOffers(a,b,"value",now));assert.deepEqual(sorted.slice(0,4).map(o=>o.provider),["Inference.net","Keenable","Devin","OpenHands"]);const dead={...valued("Inference.net"),status:"dead"};assert.ok(api.compareOffers(dead,valued("OpenHands"),"value",now)>0);});
+test("DOM actual value filters and sort+reset",async()=>{const h=harness({initial:valueFixture,body:valueFixture});await api.mount(h.win);assert.equal(h.visible().length,11);const min=h.ids["filter-value"],basis=h.ids["filter-basis"],sort=h.ids["filter-sort"];min.value="100";min.events.change();assert.equal(h.visible().length,4);min.value="500";min.events.change();assert.equal(h.visible().length,1);basis.value="price_equivalent";basis.events.change();assert.equal(h.visible().length,0);min.value="100";min.events.change();assert.equal(h.visible().length,1);basis.value="";basis.events.change();sort.value="value";sort.events.change();assert.match(h.visible()[0].children[0].children[0].textContent,/Open-source AI/);h.ids["reset-filters"].events.click();assert.equal(h.visible().length,11);assert.equal(sort.value,"");});
+test("legacy HTML with new schema can still search",async()=>{const h=harness({initial:valueFixture,body:valueFixture,legacyHTML:true});await api.mount(h.win);assert.equal(h.visible().length,11);h.ids["filter-q"].value="Inference";h.ids["filter-q"].events.input();assert.equal(h.visible().length,1);});

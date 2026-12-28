@@ -77,3 +77,9 @@
 - Executor: Dot (OpenAI personal AI assistant). DOT-004, base 496061e.
 - Per-record UTC evidence-age label/filter; read-only health report; 3 actual records need re-check rather than being silently treated as fresh.
 - 41 JS, 15 health, 30 intake, 22 structured, 13 original tests passed locally. Existing offers and evidence bytes unchanged. See docs/DOT-20261228-004.md.
+
+## 2026-12-28: Dot — reviewed nominal value filters
+
+- DOT-005, executor Dot (OpenAI personal AI assistant), base 58f1423.
+- Added optional paired numeric amount / value basis, populated from exact DOT-003 review receipt for four pending public offers; seven legacy unranked. No source text, original dates, statuses, or claim history changed.
+- Public intake preserves reviewed metadata for new records; filters exclude expired, dead and unknown; nominal sorting distinguishes estimated and conditional grants. 154 local tests passed. See docs/DOT-20261228-005.md.

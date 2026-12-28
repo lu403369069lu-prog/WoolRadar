@@ -57,7 +57,7 @@ class TestQueue(unittest.TestCase):
    r=subprocess.run([*cmd,"--limit","0"],capture_output=True);self.assertEqual(r.returncode,1);self.assertNotIn(b"Traceback",r.stderr)
    self.assertEqual(f.read_bytes(),BASE);self.assertEqual(w.read_bytes(),b(watch()))
  def test_holds_separate_due_no_release_and_limit(self):
-  hrdata=json.loads((ROOT/"scripts/public-candidate-holds.json").read_bytes());hrdata["holds"]=[h for h in hrdata["holds"] if h["id"] not in {"nebius-builder-mixed-value","research-software-catalyst-amount-unconfirmed"}];hr=b(hrdata)
+  hrdata=json.loads((ROOT/"scripts/public-candidate-holds.json").read_bytes());hrdata["holds"]=[h for h in hrdata["holds"] if h["id"] not in {"nebius-builder-mixed-value","research-software-catalyst-amount-unconfirmed","gcc-public-fund-form-closed","vonage-startups-form-paused"}];hr=b(hrdata)
   before=plan(BASE,b(watch()),dt("2027-01-01T23:59:59Z"),50,hr)
   self.assertEqual(before["hold_review"]["due_count"],0);self.assertEqual(before["hold_review"]["hold_count"],8)
   q=plan(BASE,b(watch()),dt("2027-01-02T00:00:00Z"),50,hr)
@@ -76,4 +76,13 @@ class TestQueue(unittest.TestCase):
   self.assertTrue(any(x["provider"]=="Baseten" and any("source watch due" in r for r in x["reasons"]) for x in q["items"]))
   self.assertTrue(any(x["provider"]=="Grok" and any("source watch due" in r for r in x["reasons"]) for x in q["items"]))
   self.assertTrue(any(x["id"]=="research-software-catalyst-amount-unconfirmed" and x["hold_remains"] for x in q["hold_review"]["items"]))
+ def test_actual_closed_gcc_vonage_follow_up_dates(self):
+  base=(ROOT/"offers.json").read_bytes();wr=(ROOT/"scripts/public-source-watch.json").read_bytes();hr=(ROOT/"scripts/public-candidate-holds.json").read_bytes()
+  before=plan(base,wr,dt("2027-01-03T23:59:59Z"),50,hr)
+  self.assertFalse(any(h["id"]=="gcc-public-fund-form-closed" for h in before["hold_review"]["items"]))
+  on=plan(base,wr,dt("2027-01-04T00:00:00Z"),50,hr)
+  self.assertTrue(any(h["id"]=="gcc-public-fund-form-closed" and h["hold_remains"] for h in on["hold_review"]["items"]))
+  self.assertFalse(any(h["id"]=="vonage-startups-form-paused" for h in on["hold_review"]["items"]))
+  on2=plan(base,wr,dt("2027-01-05T00:00:00Z"),50,hr)
+  self.assertTrue(any(h["id"]=="vonage-startups-form-paused" and h["hold_remains"] for h in on2["hold_review"]["items"]))
 if __name__=="__main__":unittest.main(verbosity=2)

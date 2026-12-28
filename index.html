@@ -20,6 +20,7 @@
   .source-type,.expiry { font-size:.9rem; color:#374151; margin:.5rem 0; overflow-wrap:anywhere; }
   .expiry { font-weight:600; }
   .needs-recheck { color:#8a4b00; font-weight:600; }
+  .nominal-value { font-weight:600; }
   .offer { overflow-wrap:anywhere; }
 </style>
 <script src="https://browser.sentry-cdn.com/8.55.0/bundle.min.js" crossorigin="anonymous"></script>
@@ -31,7 +32,7 @@
 <h1>WoolRadar — Verified Developer Offers</h1>
 <p>Developer offers with traceable evidence, known deadlines and honest limitations.</p>
 <p class="meta">Last updated: <time id="snapshot-date">2026-12-28</time> (data snapshot; not re-verification) · <a href="https://github.com/lu403369069lu-prog/WoolRadar">Source code</a></p>
-<p class="rule"><strong>Evidence policy:</strong> historical first-hand evidence is not a guarantee of current availability. Official terms are distinct from a successful claim. Private records and login-gated sources are not publicly reproducible. Dead offers remain in history; deadlines without a confirmed time are shown as date-only. Evidence older than seven UTC calendar days is flagged for re-check, not automatically pronounced dead.</p>
+<p class="rule"><strong>Evidence policy:</strong> historical first-hand evidence is not a guarantee of current availability. Official terms are distinct from a successful claim. Private records and login-gated sources are not publicly reproducible. Dead offers remain in history; deadlines without a confirmed time are shown as date-only. Evidence older than seven UTC calendar days is flagged for re-check, not automatically pronounced dead. Nominal values are not cash, guaranteed awards or account balances; unknown and dead records are excluded from value filters.</p>
 <p class="meta" id="source-status" role="status">Historical static snapshot; current availability not checked. Enable JavaScript for effective expiry and filtering.</p>
 <div id="filters" class="filters" hidden aria-label="Filter offers">
 <label>Search / 搜索<input id="filter-q" type="search" placeholder="Provider, offer, amount"></label>
@@ -40,6 +41,9 @@
 <label>Category / 类别<select id="filter-category"><option value="">All</option><option value="ai-credits">AI / API credits</option><option value="residential-ip">Residential IP</option><option value="games">Games</option><option value="community">Community</option><option value="other">Other</option></select></label>
 <label>Expiry / 到期<select id="filter-expiry"><option value="">All</option><option value="known">Known date</option><option value="unknown">Unknown</option><option value="soon">Within 7 days</option></select></label>
 <label>Evidence age / 证据时效<select id="filter-freshness"><option value="">All</option><option value="recent">Within 7 UTC days (not a claim)</option><option value="recheck">Needs re-check / unknown</option><option value="archive">Dead / expired history</option></select></label>
+<label>Nominal value / 价值下限<select id="filter-value"><option value="">All (including unknown)</option><option value="100">US$100+</option><option value="500">US$500+</option><option value="1000">US$1,000+</option><option value="5000">US$5,000+</option></select></label>
+<label>Value basis / 价值性质<select id="filter-basis"><option value="">All</option><option value="direct_credit">Advertised credit</option><option value="reviewed_credit">Approval-based credit</option><option value="reviewed_maximum">Approval-based maximum</option><option value="price_equivalent">Usage equivalent</option><option value="subscription_value">Subscription value</option></select></label>
+<label>Sort / 排序<select id="filter-sort"><option value="">Deadline (default)</option><option value="value">Nominal value descending (not entitlement)</option></select></label>
 <button type="button" id="reset-filters">Reset / 清除筛选</button>
 </div>
 <p id="result-count" class="meta" role="status"></p>
@@ -48,6 +52,7 @@
 <article class="offer">
 <h2>Rainproxy residential proxy trial <span class="badge dead">已失效 Dead</span></h2>
 <p class="meta">Rainproxy · 250 MB (125 MB Premium + 125 MB Exclusive) · Residential IP</p>
+<p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -58,6 +63,7 @@
 <article class="offer">
 <h2>Nebius AI Builder Program credits <span class="badge dead">已失效 Dead</span></h2>
 <p class="meta">Nebius · $75 ($25 AI Cloud + $25 Token Factory + $25 Tavily) · AI / API credits</p>
+<p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
 <p class="source-type">Source: Account or decision record / 账户或决定 · Evidence date: 2026-12-15 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -68,6 +74,7 @@
 <article class="offer">
 <h2>Luxor Agent Cloud Shipmas signup credits <span class="badge dead">已失效 Dead</span></h2>
 <p class="meta">Luxor · $150 on signup (+$100 more with card, not claimed) · AI / API credits</p>
+<p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
 <p class="source-type">Source: Account or decision record / 账户或决定 · Evidence date: 2026-12-19 · Evidence requires login; not publicly reproducible</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -78,6 +85,7 @@
 <article class="offer">
 <h2>Merry Shipmas OpenAI API credits <span class="badge dead">已失效 Dead</span></h2>
 <p class="meta">OpenAI (via Merry Shipmas) · $100 API credits · AI / API credits</p>
+<p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: unknown · Evidence requires login; not publicly reproducible</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -88,6 +96,7 @@
 <article class="offer">
 <h2>apikey.casa daily check-in API credit <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">apikey.casa · Daily check-in credit (amount varies by program terms) · AI / API credits</p>
+<p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -98,6 +107,7 @@
 <article class="offer">
 <h2>Epic Games Store holiday free game (daily) <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Epic Games Store · 1 free game per day during the holiday promotion · Games</p>
+<p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Official campaign cutoff: 2027-01-07 16:00:00 UTC (individual offers may expire sooner) <a href="https://store.epicgames.com/sales-and-specials/holiday-sale">official deadline source</a></p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -108,6 +118,7 @@
 <article class="offer">
 <h2>NodeSeek daily check-in points <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">NodeSeek · Daily check-in points toward account levels · Community</p>
+<p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -118,6 +129,7 @@
 <article class="offer">
 <h2>Monthly search and fetch API allowance <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Keenable · 100,000 requests per month ($400 equivalent at standard pricing) · AI / API credits</p>
+<p class="meta nominal-value">Usage equivalent: US$400 · not a claimed balance; see conditions</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -128,6 +140,7 @@
 <article class="offer">
 <h2>Open-source AI compute grant <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Inference.net · Up to $10,000 in compute resources · AI / API credits</p>
+<p class="meta nominal-value">Approval-based maximum: US$10,000 · not a claimed balance; see conditions</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -138,6 +151,7 @@
 <article class="offer">
 <h2>OpenHands and micro1 coding credits <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">OpenHands · $100 in coding-agent credits · AI / API credits</p>
+<p class="meta nominal-value">Credit subject to approval: US$100 · not a claimed balance; see conditions</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -148,6 +162,7 @@
 <article class="offer">
 <h2>Free with ChatGPT promotion <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Devin · $200 Devin Cloud credit for 30 days · Other</p>
+<p class="meta nominal-value">Advertised credit: US$200 · not a claimed balance; see conditions</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Date only: 2027-01-03 (time unknown; UTC day-end used)</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -288,7 +303,9 @@
       "evidence_date": "2026-12-28",
       "category": "ai-credits",
       "deadline_at": null,
-      "deadline_source": null
+      "deadline_source": null,
+      "value_usd": 400,
+      "value_basis": "price_equivalent"
     },
     {
       "provider": "Inference.net",
@@ -304,7 +321,9 @@
       "evidence_date": "2026-12-28",
       "category": "ai-credits",
       "deadline_at": null,
-      "deadline_source": null
+      "deadline_source": null,
+      "value_usd": 10000,
+      "value_basis": "reviewed_maximum"
     },
     {
       "provider": "OpenHands",
@@ -320,7 +339,9 @@
       "evidence_date": "2026-12-28",
       "category": "ai-credits",
       "deadline_at": null,
-      "deadline_source": null
+      "deadline_source": null,
+      "value_usd": 100,
+      "value_basis": "reviewed_credit"
     },
     {
       "provider": "Devin",
@@ -336,7 +357,9 @@
       "evidence_date": "2026-12-28",
       "category": "other",
       "deadline_at": null,
-      "deadline_source": null
+      "deadline_source": null,
+      "value_usd": 200,
+      "value_basis": "direct_credit"
     }
   ],
   "schema_version": 1,
@@ -347,6 +370,6 @@
   }
 }
 </script>
-<script src="offer-status.js?v=20261228-004"></script>
+<script src="offer-status.js?v=20261228-005"></script>
 </body>
 </html>

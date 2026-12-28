@@ -10,11 +10,10 @@ import argparse, hashlib, json, math, re, sys, unicodedata
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
-from validate_offers import validate, parse_date, check_url, unique_object, reject_constant, OFFER_FIELDS, META_FIELDS
+from validate_offers import validate, parse_date, check_url, unique_object, reject_constant, OFFER_FIELDS, META_FIELDS, VALUE_BASIS
 
 PACKET_FIELDS={"base_sha256","reviewed_on","candidates"}
 ITEM_FIELDS={"offer","value_usd","value_basis","review_note"}
-VALUE_BASIS={"direct_credit","price_equivalent","reviewed_credit","reviewed_maximum","subscription_value"}
 DROP_TRACKING={"utm_source","utm_medium","utm_term","utm_content","gclid","fbclid"}
 def fail(msg): raise ValueError(msg)
 def digest(b): return hashlib.sha256(b).hexdigest()
@@ -64,7 +63,7 @@ def review(base_raw, packet_raw, today, trusted_hosts, excluded=()):
             if check_url(url) or urlsplit(url).hostname.casefold() not in hosts: fail(f"candidate {i}: source host not reviewed")
         k=identity(o);u=(normalized(o["provider"]),canonical_source(o["evidence_url"]))
         if k in existing or u in sources: fail(f"candidate {i}: duplicate identity/source; manual review required")
-        existing.add(k);sources.add(u);added.append(o)
+        existing.add(k);sources.add(u);added.append({**o,"value_usd":v,"value_basis":item["value_basis"]})
     output={**base,"generated_at":str(max(parse_date(base["generated_at"]),checked)),"offers":base["offers"]+added}
     errors,warnings=validate(output,today)
     if errors: fail("candidate validation failed: "+errors[0])

@@ -48,7 +48,7 @@ is implied by this UI change. See [Dot's change record](docs/DOT-20261228-002.md
 Use `scripts/intake_offers.py` with a signed-off review packet containing the
 current offers.json SHA-256, review date, and candidates. Only pending, official
 public-source entries with documented value of at least USD 100 are accepted.
-The explicit reviewed-host list is an operator assertion, not automated proof
+The reviewed value `value_usd` and `value_basis` are carried into newly staged records; they are nominal values, not realized balances. The explicit reviewed-host list is an operator assertion, not automated proof
 of vendor identity. Duplicate identities and likely same-source campaigns
 require review; the tool never rewrites historical records or publishes.
 
@@ -149,3 +149,20 @@ python3 scripts/test_report_offer_health.py
 
 Use an explicit time zone; the report flags records needing re-check and
 known deadlines, without changing records or asserting that a claim is active.
+
+
+### Value and prioritization
+
+The optional pair `value_usd` / `value_basis` stores a reviewed advertised
+amount, usage equivalent, conditional approval credit, maximum reviewed grant,
+or subscription value. It is never parsed from marketing prose or assumed to
+be cash. Legacy records without a reviewed number remain unranked. Threshold
+and value-basis filters exclude dead/expired records and unknown values; value
+sort is explicitly nominal, not entitlement or probability of approval.
+
+```bash
+python3 scripts/test_value_offers.py
+node --test scripts/test_offer_status.cjs
+```
+
+See [Dot's review](docs/DOT-20261228-005.md).

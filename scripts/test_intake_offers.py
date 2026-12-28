@@ -16,7 +16,7 @@ class Intake(unittest.TestCase):
         with self.assertRaises((ValueError,TypeError)):run(d)
     def test_append_and_preserve(self):
         result,receipt=run();old=json.loads(BASE);new=json.loads(result)
-        self.assertEqual(old["offers"],new["offers"][:-1]);self.assertEqual(new["offers"][-1],sample)
+        self.assertEqual(old["offers"],new["offers"][:-1]);self.assertEqual(new["offers"][-1],{**sample,"value_usd":200,"value_basis":"direct_credit"})
         self.assertEqual(new["generated_at"],"2026-12-28");self.assertEqual(receipt["candidate_sha256"],hashlib.sha256(result).hexdigest());self.assertEqual(receipt["status"],"STAGED_NOT_PUBLISHED")
     def test_sha_mismatch(self):self.reject(lambda d:d.update(base_sha256="0"*64))
     def test_future_date(self):self.reject(lambda d:d.update(reviewed_on="2026-12-29"))

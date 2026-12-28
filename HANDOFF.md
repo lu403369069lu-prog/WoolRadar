@@ -357,3 +357,10 @@ local probe observed two HTTP successes, one full response and one prefix.
 The receipt now derives coverage and the independent consumer surfaces it;
 both semantic terms and account verified counters remain zero. No web assets
 changed. Actual scheduled CI still awaits the normal schedule.
+
+### DOT-054 (2026-12-28, Dot)
+[Quick-view projection parity](docs/DOT-20261228-054.md): README had only
+7/13 views and conflated broad model API with strict candidates. All 13
+documented now; exact README/page/runtime parity and critical labels are
+regression-tested, including README-only workflow trigger. No site data,
+HTML or runtime change. Do not redeploy unchanged assets.

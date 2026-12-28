@@ -8,6 +8,7 @@ name: Offers validation
 on:
   pull_request:
     paths:
+      - 'README.md'
       - 'offers.json'
       - 'index.html'
       - 'scripts/validate_offers.py'
@@ -72,6 +73,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'README.md'
       - 'offers.json'
       - 'index.html'
       - 'scripts/validate_offers.py'

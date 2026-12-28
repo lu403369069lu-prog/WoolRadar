@@ -4,9 +4,9 @@
     {
       "provider": "Keenable",
       "name": "Monthly search and fetch API allowance",
-      "record_sha256": "02157caa257dc8d5aa2e4b62b6161019272635e1964b8aa62b89093c849b47f9",
+      "record_sha256": "25fc8a870bffc44e8a7dc83fa63a2ea02778b0d27d21c6bf06eadde08a94cf64",
       "applicant_route": "ordinary_account",
-      "public_condition": "Normal account and API key; free allowance shared with the organization, eligibility not tested."
+      "public_condition": "Ordinary account and API key, standard organization allowance not universal; disposable/privacy email without saved card gets 1,000 requests/month ($4). Actual account eligibility and allowance not established."
     },
     {
       "provider": "Inference.net",

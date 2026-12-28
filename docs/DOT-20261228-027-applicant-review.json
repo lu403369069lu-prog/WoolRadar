@@ -1,0 +1,17 @@
+{
+  "catalogue_sha256": "119faaa599a20f15771d46feb64572dc7f7e6ce48409ec5882ea2c8db96884d5",
+  "registry_sha256": "d282a259107ff430dd1a4e74fa41c5f5e692cabd491b16b53b074179ff698ef1",
+  "reviewed_at": "2026-12-28T05:10:54.082548+00:00",
+  "reviews": [
+    {
+      "provider": "Keenable",
+      "name": "Monthly search and fetch API allowance",
+      "record_sha256": "25fc8a870bffc44e8a7dc83fa63a2ea02778b0d27d21c6bf06eadde08a94cf64",
+      "previous_route_sha256": "ff5d86e39d8c089b7d6b359d9f4855501ddf7f910d48bfabc7140930f3daa9f8",
+      "applicant_route": "ordinary_account",
+      "public_condition": "Ordinary account and API key, standard organization allowance not universal; disposable/privacy email without saved card gets 1,000 requests/month ($4). Actual account eligibility and allowance not established.",
+      "source_url": "https://docs.keenable.ai/credits",
+      "review_note": "Current official cost guide https://docs.keenable.ai/guides/cost-at-volume explicitly distinguishes 1,000 monthly requests if disposable/privacy email domain and no saved card; $4 alternative, not $400."
+    }
+  ]
+}

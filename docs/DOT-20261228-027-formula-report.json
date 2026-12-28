@@ -1,0 +1,124 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "mode": "REFERENCE_ARITHMETIC_ONLY",
+  "as_of": "2026-12-28",
+  "count": 5,
+  "rows": [
+    {
+      "provider": "Keenable",
+      "name": "Monthly search and fetch API allowance",
+      "record_sha256": "25fc8a870bffc44e8a7dc83fa63a2ea02778b0d27d21c6bf06eadde08a94cf64",
+      "horizon": "monthly_reference",
+      "quantity_unit": "requests",
+      "reviewed_on": "2026-12-28",
+      "stale": false,
+      "rate_source": "https://docs.keenable.ai/guides/cost-at-volume",
+      "term_source": "https://docs.keenable.ai/credits",
+      "ranked_scenario": {
+        "formula": "100000 × 1 × US$4 / 1000",
+        "scenario_value_usd": "400",
+        "condition": "Standard monthly org allowance at published rate, full use.",
+        "below_100": false
+      },
+      "alternative_scenarios_not_ranked": [
+        {
+          "formula": "1000 × 1 × US$4 / 1000",
+          "scenario_value_usd": "4",
+          "condition": "Disposable/privacy email domain without saved card; do not infer 100k.",
+          "below_100": true
+        }
+      ],
+      "account_entitlement": "not_established"
+    },
+    {
+      "provider": "Massive",
+      "name": "Startup web-data bandwidth program",
+      "record_sha256": "3951199e76b89908adbe2cebe37b4500f84db45dcb0b568c718c5b2f013ebd86",
+      "horizon": "monthly_reference",
+      "quantity_unit": "GB",
+      "reviewed_on": "2026-12-28",
+      "stale": false,
+      "rate_source": "https://www.joinmassive.com/massive-for-startups",
+      "term_source": "https://www.joinmassive.com/massive-for-startups",
+      "ranked_scenario": {
+        "formula": "1000 × 1 × US$3.2 / 1",
+        "scenario_value_usd": "3200",
+        "condition": "Monthly full use of up to 1 TB (decimal 1,000 GB), three months; enterprise starting rate, not cash.",
+        "below_100": false
+      },
+      "alternative_scenarios_not_ranked": [],
+      "account_entitlement": "not_established"
+    },
+    {
+      "provider": "Firecrawl",
+      "name": "Founding 100 ambassador initial activity grant",
+      "record_sha256": "3a89e1f196d6e57771af7035944cc87fd0dd82fe079eefc13a9e21807af2e6ab",
+      "horizon": "initial_six_month_term",
+      "quantity_unit": "credits",
+      "reviewed_on": "2026-12-28",
+      "stale": false,
+      "rate_source": "https://www.firecrawl.dev/pricing",
+      "term_source": "https://www.firecrawl.dev/ambassadors",
+      "ranked_scenario": {
+        "formula": "250000 × 1 × US$599 / 1000000",
+        "scenario_value_usd": "149.75",
+        "condition": "Initial six-month grant delivered monthly only while active; annual Scale list unit-price reference, not subscription entitlement.",
+        "below_100": false
+      },
+      "alternative_scenarios_not_ranked": [],
+      "account_entitlement": "not_established"
+    },
+    {
+      "provider": "OpenAI",
+      "name": "API daily tokens for eligible shared traffic",
+      "record_sha256": "e2977bc10c4b7e93cd2b0f7a992c2a6401b1652ecce318bb8e7ff0a00d218889",
+      "horizon": "30_day_reference",
+      "quantity_unit": "standard uncached short input tokens/day",
+      "reviewed_on": "2026-12-28",
+      "stale": false,
+      "rate_source": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+      "term_source": "https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai",
+      "ranked_scenario": {
+        "formula": "1000000 × 30 × US$10 / 1000000",
+        "scenario_value_usd": "300",
+        "condition": "Launch/Grow eligible shared traffic, original Astra, all 30 days uncached standard short input, positive balance and consent; not guaranteed.",
+        "below_100": false
+      },
+      "alternative_scenarios_not_ranked": [
+        {
+          "formula": "250000 × 30 × US$10 / 1000000",
+          "scenario_value_usd": "75",
+          "condition": "Build eligible tier, same assumptions; below threshold.",
+          "below_100": true
+        },
+        {
+          "formula": "1000000 × 30 × US$1 / 1000000",
+          "scenario_value_usd": "30",
+          "condition": "Launch/Grow all cached input reference (not mix); below threshold.",
+          "below_100": true
+        }
+      ],
+      "account_entitlement": "not_established"
+    },
+    {
+      "provider": "Byteful",
+      "name": "Bootstrapped registered-company public-web data award",
+      "record_sha256": "a9a6551f9c1d018ce10adb557178fcc744d70956cf457c79ebcf6aed5c73698e",
+      "horizon": "monthly_reference",
+      "quantity_unit": "GB",
+      "reviewed_on": "2026-12-28",
+      "stale": false,
+      "rate_source": "https://byteful.com/proxy-service/residential-proxies",
+      "term_source": "https://byteful.com/startup-program",
+      "ranked_scenario": {
+        "formula": "250 × 1 × US$1.75 / 1",
+        "scenario_value_usd": "437.5",
+        "condition": "Monthly full use, three-month bootstrapped award; starting advertised rate, not an exact 250GB quote.",
+        "below_100": false
+      },
+      "alternative_scenarios_not_ranked": [],
+      "account_entitlement": "not_established"
+    }
+  ],
+  "note": "No sum across unequal periods, no grant approval, no claim, no account balance. Source review remains manual; stale arithmetic is not live terms verification."
+}

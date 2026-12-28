@@ -127,3 +127,13 @@
 - Intake accepts pair and records it in receipt; reviewed update requires
   explicit re-review of previously annotated requirements. 204 local tests.
   See docs/DOT-20261228-010.md.
+
+## 2026-12-28: Dot — further reviewed data batch and source rejection
+
+- DOT-011 (Dot, OpenAI personal AI assistant), base 7f55627.
+- 5 new pending: Codex OSS, Runpod Starter, Runware, OpenRouter and
+  Massive. 19 old records unchanged. Separate actual grant conditions,
+  sponsor/deposit/usage caveats and official conflicts. 24 total.
+- Real test collision for same provider and different campaign fixed;
+  204 passing tests. WisGate expired despite Available headline; other
+  negative checks documented in docs/DOT-20261228-011.md.

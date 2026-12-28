@@ -1,0 +1,73 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "status": "STAGED_NOT_PUBLISHED",
+  "base_sha256": "2e209b64f4c56586c5a0228e9f2384e7debe73920d7f25ae06016f05f1afe07a",
+  "packet_sha256": "d45e308dabc665861a935b49aec6ebf251ff736304286fb51f28fbc1ec87ea22",
+  "candidate_sha256": "0168694dc4e4fed8da791ac9b09f79ad2f45658b40141504ce1ad77c3d16d6a8",
+  "reviewed_on": "2026-12-28",
+  "existing_records": 19,
+  "added_pending": 5,
+  "reviewed_hosts": [
+    "developers.openai.com",
+    "openrouter.ai",
+    "runware.ai",
+    "www.joinmassive.com",
+    "www.runpod.io"
+  ],
+  "new_records": [
+    {
+      "provider": "OpenAI",
+      "name": "Codex for Open Source maintainer program",
+      "value_usd": 600,
+      "value_basis": "subscription_value",
+      "review_note": "https://learn.chatgpt.com/docs/codex-for-oss-terms and https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers; conservative 6×100 reference only, no guaranteed award or specific tier; separate API amount not counted.",
+      "source": "https://developers.openai.com/community/codex-for-oss",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_project"
+    },
+    {
+      "provider": "Runpod",
+      "name": "Starter GPU startup credit",
+      "value_usd": 1000,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official Startup and https://docs.runpod.io/accounts-billing/billing. Starter route only; actual funding and company eligibility not verified, no card/account actions.",
+      "source": "https://www.runpod.io/startup-program",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_startup"
+    },
+    {
+      "provider": "Runware",
+      "name": "Startup initial model API credits",
+      "value_usd": 1000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "Official program FAQ: free startup credit up to $1k, paid top-up match separate. Do not count matching funds as unconditional value.",
+      "source": "https://runware.ai/startup-program",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_startup"
+    },
+    {
+      "provider": "OpenRouter",
+      "name": "Startup inference credits with partner referral",
+      "value_usd": 3000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "https://openrouter.ai/startup-program-terms (legal up to $5k vs current $3k landing); conservative rank $3k; confirm written award. Referral is mandatory even if no VC.",
+      "source": "https://openrouter.ai/startups",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_startup"
+    },
+    {
+      "provider": "Massive",
+      "name": "Startup web-data bandwidth program",
+      "value_usd": 3200,
+      "value_basis": "price_equivalent",
+      "review_note": "https://www.joinmassive.com/massive-for-startups/bootstrapped-builders and https://www.joinmassive.com/best-practices; no card in offer, production checks separate, equivalent based on $3.20/GB enterprise starting reference; three months not summed.",
+      "source": "https://www.joinmassive.com/massive-for-startups",
+      "card_requirement": "not_required",
+      "claim_route": "reviewed_startup"
+    }
+  ],
+  "warnings": [
+    "offers[10] 'Free with ChatGPT promotion': status=pending expires 2027-01-03 (within 7 days)",
+    "offers[11] 'Holiday two-month Pro offer': status=pending expires 2027-01-01 (within 7 days)"
+  ]
+}

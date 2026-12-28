@@ -10,15 +10,23 @@ def offer(provider="Cline",url="https://cline.bot/oss-grant",status="pending"):
 def enc(x):return json.dumps(x).encode()
 class HoldTests(unittest.TestCase):
  def setUp(self):self.holds=validated(RAW,DAY)
- def test_six_actual_public_holds(self):self.assertEqual(len(self.holds),6)
+ def test_eight_actual_public_holds(self):self.assertEqual(len(self.holds),8)
+ def test_atlascloud_source_only_not_permanent_provider_ban(self):
+  for url in ["https://atlascloud.ai/oss-program","https://www.atlascloud.ai/docs/oss-program"]:
+   with self.assertRaisesRegex(ValueError,"atlascloud-oss-current-route"):reject_pending(offer("Atlas Cloud",url),self.holds)
+  reject_pending(offer("Atlas Cloud","https://www.atlascloud.ai/new-campaign"),self.holds)
+ def test_anyscale_conflicting_offer_and_blog_not_ranked(self):
+  for url in ["https://www.anyscale.com/pricing","https://www.anyscale.com/blog/announcing-anyscale-connect-for-kuberay?utm_source=old"]:
+   with self.assertRaisesRegex(ValueError,"anyscale-trial-route-conflict"):reject_pending(offer("Anyscale",url),self.holds)
+  reject_pending(offer("Anyscale","https://www.anyscale.com/new-campaign"),self.holds)
  def test_minirouter_paused_exact_source(self):
   with self.assertRaisesRegex(ValueError,"minirouter-startup-paused"):reject_pending(offer("MiniRouter","https://minirouter.sh/startups?utm_source=old"),self.holds)
   reject_pending(offer("MiniRouter","https://minirouter.sh/different-campaign"),self.holds)
  def test_asari_both_form_urls_and_homepage_held(self):
-  for url in REG["holds"][-1]["candidate_sources"]:
+  for url in next(h for h in REG["holds"] if h["id"]=="asari-initial-credits-claimed")["candidate_sources"]:
    with self.assertRaisesRegex(ValueError,"asari-initial-credits-claimed"):reject_pending(offer("New title",url),self.holds)
  def test_asari_arbitrary_google_form_not_evidence(self):
-  d=copy.deepcopy(REG);d["holds"][-1]["current_evidence_url"]="https://docs.google.com/forms/d/e/unrelated/viewform"
+  d=copy.deepcopy(REG);next(h for h in d["holds"] if h["id"]=="asari-initial-credits-claimed")["current_evidence_url"]="https://docs.google.com/forms/d/e/unrelated/viewform"
   with self.assertRaisesRegex(ValueError,"exact current evidence"):validated(enc(d),DAY)
  def test_cline_existing_form_even_if_renamed(self):
   o=offer("Unrelated title","https://docs.google.com/forms/d/e/1FAIpQLSfiwFaFEsXgz3UVrPbVLV_zzohDG-GpfojqSUGb_CdQGAC2hg/viewform?utm_source=old")

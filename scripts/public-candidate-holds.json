@@ -111,6 +111,43 @@
       "recheck_on": "2027-01-05",
       "reason": "Actual form reached via official homepage banner identifies Asari AI and says initial promotional credits are all claimed. Possible case-by-case credits/discount or future promotion list has no stated dollar amount; no $100+ current award confirmed.",
       "release_condition": "Current first-party promotion establishes a $100+ available offer with current eligibility and amount. A live form or possible discretionary discount alone is insufficient."
+    },
+    {
+      "id": "atlascloud-oss-current-route-unconfirmed",
+      "provider_aliases": [
+        "Atlas Cloud",
+        "AtlasCloud"
+      ],
+      "scope": "source_review",
+      "state": "current_amount_unconfirmed",
+      "candidate_sources": [
+        "https://www.atlascloud.ai/docs/oss-program",
+        "https://www.atlascloud.ai/oss-program",
+        "https://atlascloud.ai/docs/oss-program",
+        "https://atlascloud.ai/oss-program"
+      ],
+      "current_evidence_url": "https://www.atlascloud.ai/",
+      "reviewed_on": "2026-12-28",
+      "recheck_on": "2027-01-05",
+      "reason": "Older indexed official docs describe up to $1,500/month OSS credits. Current search open of the application link redirected to the official homepage; direct docs open unavailable; read-only GET of the two www paths returned 403. Current application route/amount not confirmed. This is not evidence of cancellation or a provider-wide ban.",
+      "release_condition": "Current accessible first-party program terms and an actual current application link corroborate the award and eligibility. Respect access controls; no bypass or automatic lift."
+    },
+    {
+      "id": "anyscale-trial-route-conflict",
+      "provider_aliases": [
+        "Anyscale"
+      ],
+      "scope": "source_review",
+      "state": "current_amount_unconfirmed",
+      "candidate_sources": [
+        "https://www.anyscale.com/pricing",
+        "https://www.anyscale.com/blog/announcing-anyscale-connect-for-kuberay"
+      ],
+      "current_evidence_url": "https://www.anyscale.com/pricing",
+      "reviewed_on": "2026-12-28",
+      "recheck_on": "2027-01-05",
+      "reason": "Public pricing general CTA says $100, top-nav KubeRay promotion up to $500; blog body $500/footer $100. Actual pricing CTA reached sign-in screen labeled work email for up to $500 free credits. Current separate $100 route/eligibility, card, expiry, and applicability of $500 not established. Do not infer personal no-card entitlement or cancelled program.",
+      "release_condition": "Current authoritative terms reconcile general $100 trial vs $500 KubeRay offer and confirm actual application route, eligibility, validity and billing. Manual review; no auto-lift."
     }
   ]
 }

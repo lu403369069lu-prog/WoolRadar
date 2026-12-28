@@ -1,0 +1,17 @@
+{
+  "catalogue_sha256": "58683fa7f09564f7432ea9df8a3e3d432e1508eb9ed6f3ac7d562c855f6a4585",
+  "registry_sha256": "7e9c71725fcc2f6f1bc93824d762385131bb9bed8c9a54c3cc09001a68f3a6b9",
+  "reviewed_at": "2026-12-28T06:39:16.271600+00:00",
+  "reviews": [
+    {
+      "provider": "Wiro",
+      "name": "Ignition startup API credits",
+      "record_sha256": "9452bb4edb480e88de826acfa70789b6836d737971997f4c0e7757cd6f4ac263",
+      "previous_route_sha256": null,
+      "applicant_route": "startup_required",
+      "public_condition": "Registered company with a live product, legal name/registration country/company and personal LinkedIn; no card to apply, actual award/billing/region unknown. Not hobbyist or personal account entitlement.",
+      "source_url": "https://wiro.ai/startups",
+      "review_note": "Official current startup rules and public credit terms, documented public metadata read only; no account or application."
+    }
+  ]
+}

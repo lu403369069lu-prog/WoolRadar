@@ -1,0 +1,22 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "mode": "STAGED_PUBLIC_ROUTE_REVIEW_NOT_ELIGIBILITY",
+  "catalogue_sha256": "58683fa7f09564f7432ea9df8a3e3d432e1508eb9ed6f3ac7d562c855f6a4585",
+  "base_registry_sha256": "7e9c71725fcc2f6f1bc93824d762385131bb9bed8c9a54c3cc09001a68f3a6b9",
+  "packet_sha256": "d436c8a52d9b5b339db7b6d4f959bf4696b3bc332adb184ccc5c264290faa7d2",
+  "candidate_registry_sha256": "bff0c925fa72675287a9fa0189371cbff25f12cccfa109fa18632460613fd915",
+  "reviewed_at": "2026-12-28T06:39:16.271600+00:00",
+  "events": [
+    {
+      "provider": "Wiro",
+      "name": "Ignition startup API credits",
+      "previous_route_sha256": null,
+      "candidate_route_sha256": "1bf5691a41a6fd5242956950f038d9deda3e1a140880f2a4295a1503791f60a0",
+      "record_sha256": "9452bb4edb480e88de826acfa70789b6836d737971997f4c0e7757cd6f4ac263",
+      "applicant_route": "startup_required",
+      "public_source": "https://wiro.ai/startups",
+      "review_note": "Official current startup rules and public credit terms, documented public metadata read only; no account or application."
+    }
+  ],
+  "scope": "No source verification by this tool; operator-reviewed public metadata only. Catalogue evidence dates, status and account eligibility unchanged."
+}

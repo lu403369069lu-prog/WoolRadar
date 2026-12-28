@@ -290,3 +290,7 @@
 ## 2026-12-28: Dot — exact GCC and Vonage pending source holds
 - DOT-043 (docs/DOT-20261228-043.md), base 2a64ea0f5084ac3db345d652832ac0995e6a9e3d. Actual linked GCC project form closed despite official landing open label; old individual form closed as well. Vonage official temporarily closed with announced Jan 5 reopening. Exact-source holds only, not whole-provider bans. No account/communication actions.
 - 12 public holds, no candidate conflicts; 3 hold and 1 queue extra regressions, future dates do not auto-release. Exact CI/Pages/browser on PR.
+
+## 2026-12-28: Dot — verified Wiro current startup route
+- DOT-044 (docs/DOT-20261228-044.md), base 74db53a262fea2431f688c35d612c4ce4df39dba. $200 current registered live-product route; old hobbyist claim unsupported. Documented public model metadata GET for two Astra IDs HTTP200, exact factual receipt; Responses endpoint only, no account/grant/runtime or Codex tool loop. No sending or registration, no automated probe.
+- 48 records (47 previous exact), 41 public. Both protocol host maps, actual snapshot and explicit endpoint-vs-client regression. Exact CI/Pages/browser on PR.

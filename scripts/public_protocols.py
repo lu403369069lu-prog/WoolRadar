@@ -18,6 +18,7 @@ HOSTS={
     "OpenAI":{"developers.openai.com"},
     "Baseten":{"docs.baseten.co"},
     "DGrid":{"docs.dgrid.ai"},
+    "Wiro":{"wiro.ai"},
 }
 def snapshot(data,registry_raw):
     reg=load(registry_raw)

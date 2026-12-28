@@ -252,3 +252,18 @@ at static build time, and matches the entire currently loaded record to the
 reviewed snapshot. A changed, unreviewed, expired, stale or nonpublic record
 cannot inherit an independent applicant label. The public shortlist uses the
 same filter. This is public prerequisite evidence, never account approval.
+
+Quick links for reviewing public prerequisites without repeating filter setup:
+
+- [Personal or independent, no card in published terms](https://lu403369069lu-prog.github.io/WoolRadar/?view=personal-no-card)
+- [Independent projects](https://lu403369069lu-prog.github.io/WoolRadar/?view=individual-project)
+- [Independent research](https://lu403369069lu-prog.github.io/WoolRadar/?view=independent-research)
+- [Open-source projects and maintainers](https://lu403369069lu-prog.github.io/WoolRadar/?view=oss)
+- [Model API candidates](https://lu403369069lu-prog.github.io/WoolRadar/?view=model-api)
+- [Mandatory training data sharing](https://lu403369069lu-prog.github.io/WoolRadar/?view=sharing-required)
+- [Known deadline within seven days](https://lu403369069lu-prog.github.io/WoolRadar/?view=soon)
+
+These links select only recent public pending terms with reviewed nominal value
+of $100 or more; filters remain editable. Account qualification and usage
+restrictions still apply. Fixed presets do not serialize user search text,
+personal information or account state. Reset clears the preset.

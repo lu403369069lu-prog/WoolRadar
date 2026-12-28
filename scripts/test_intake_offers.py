@@ -84,4 +84,8 @@ class Intake(unittest.TestCase):
         self.assertEqual(r["new_records"][0]["claim_route"],"signup");self.assertEqual(r["new_records"][0]["card_requirement"],"not_required")
     def test_claim_pair_rejects_partial_metadata(self):self.reject(lambda d:d["candidates"][0]["offer"].update(claim_route="signup"))
     def test_claim_pair_rejects_unknown_enum(self):self.reject(lambda d:d["candidates"][0]["offer"].update(claim_route="signup",card_requirement="guaranteed"))
+    def test_typical_value_reference_survives_exact_intake(self):
+        d=packet();d["candidates"][0].update(value_basis="typical_lower_reference",value_usd=1000)
+        result,r=run(d);self.assertEqual(json.loads(result)["offers"][-1]["value_basis"],"typical_lower_reference")
+        self.assertEqual(r["new_records"][0]["value_basis"],"typical_lower_reference")
 if __name__=="__main__":unittest.main(verbosity=2)

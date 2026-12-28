@@ -145,3 +145,13 @@
   still pending; explicit source provenance, conditions and deadlines, no
   private/historical or automatic claim action. Actual 24 records unchanged.
 - 210 local cases. See docs/DOT-20261228-012.md.
+
+## 2026-12-28: Dot — independent developer/research grant expansion
+
+- DOT-013 (Dot, OpenAI personal AI assistant), base 222b5d2.
+- CloudRift, Modal Builders, Yotta Labs, Open Intelligence Foundation (CRS)
+  and Lambda: 5 public pending entries, prior 24 unchanged. Independent
+  eligibility and actual card/region blockers included.
+- New typical_lower_reference value basis avoids false maximum for Modal's
+  published typical range. 213 tests; negative sources in
+  docs/DOT-20261228-013.md.

@@ -1,0 +1,121 @@
+{
+  "base_sha256": "0168694dc4e4fed8da791ac9b09f79ad2f45658b40141504ce1ad77c3d16d6a8",
+  "reviewed_on": "2026-12-28",
+  "candidates": [
+    {
+      "offer": {
+        "provider": "CloudRift",
+        "name": "AI grant for independent builders",
+        "amount": "$100–$1,000 reviewed compute credits",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official grant page accepts independent GPU builders, researchers, open-source maintainers and creative projects; applicants reviewed every two weeks with Emmy priority.",
+        "evidence_url": "https://www.cloudrift.ai/ai-grant",
+        "notes": "Real GPU project and community value; email, project description, requested amount and GPU needs; past work optional. Awarded credits usable across CloudRift services (hosted inference docs describe Chat Completions, not confirmed Responses). Mention CloudRift in published work. No fixed cutoff; decisions second/fourth Tuesdays. At least 18; current October 19 terms restrict commercial/revenue use unless approved, new terms effective Feb 1 2027 change commercial rules; do not assume future rules apply today. Grants expiry, card and region eligibility unconfirmed. No runtime/account test.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "compute",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_project",
+        "card_requirement": "unknown"
+      },
+      "value_usd": 1000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "https://www.cloudrift.ai/terms and https://docs.cloudrift.ai/Inference/Overview. Award max $1k, not guaranteed; current vs future terms separated; independent builder route no company requirement stated."
+    },
+    {
+      "offer": {
+        "provider": "Modal",
+        "name": "Modal for Builders individual project grant",
+        "amount": "Typical $1,000–$5,000 compute credits; awards may be lower or higher",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official Builders FAQ says anyone with a specific AI project may apply; most requests are in $1k–5k range, lower awards and staged larger grants possible.",
+        "evidence_url": "https://modal.com/builders",
+        "notes": "No venture backing required for this individual-project route. Provide actual project, what runs on Modal (inference/training/sandboxes/batch), realistic compute estimate and expected demo date. Selective; public demo/write-up/video encouraged and mention Modal if posting. Award card requirements, region and expiry unknown; no fixed closing date. Rank $1,000 as lower typical reference, not a guaranteed minimum, maximum or balance. Not native general-purpose API credit.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "compute",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_project",
+        "card_requirement": "unknown"
+      },
+      "value_usd": 1000,
+      "value_basis": "typical_lower_reference",
+      "review_note": "Official Builders FAQ typical range, not binding; independent project and possible award below $1k. This value basis explicitly distinguishes reported typical range from maximum or fixed credit."
+    },
+    {
+      "offer": {
+        "provider": "Yotta Labs",
+        "name": "Independent research GPU support",
+        "amount": "$1,000 research compute credits on approval",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official research program includes independent researchers, $1,000 credits and discounted compute; next review Jan–Feb 2027.",
+        "evidence_url": "https://www.yottalabs.ai/research-credit",
+        "notes": "Applicants may conduct their own research without institution, but academic/non-commercial intent is required: clear goals, novel GPU/AI/data use, feasible impact and transparent budget. 10–15 per cohort, reviews Jan–Feb and Jul–Aug; rolling applications, deferred applications auto-considered, no repeat while awaiting. Six months discounted usage separate from credit validity; no stacking. General paid quickstart involves card and prepaid credit; research-grant exception not confirmed, card/region/expiry unknown. No claim.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "compute",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_research",
+        "card_requirement": "unknown"
+      },
+      "value_usd": 1000,
+      "value_basis": "reviewed_credit",
+      "review_note": "https://www.yottalabs.ai/research-credit and https://docs.yottalabs.ai/products. Independent applicants expressly listed, academic-only non-commercial; general card setup not assumed grant requirement."
+    },
+    {
+      "offer": {
+        "provider": "Open Intelligence Foundation (CRS initiative)",
+        "name": "Independent AI builder funding",
+        "amount": "Up to $10,000 per standard grant; selected larger awards possible",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "The initiative site advertises funding for independent researchers and open AI builders; founding sponsor CRS publicly confirms its launch and an initial recipient.",
+        "evidence_url": "https://openintelligencefoundation.ai/",
+        "notes": "Genuine independent AI project and public work links, requested amount and specific use; no VC or lab backing stated. Weekly review, no fixed cutoff. Could be hardware, compute or funding rather than transferable cash; award and disbursement terms not independently confirmed. Site says independently operated and not yet 501(c)(3). Confirm actual award terms and privacy before submitting optional documents; no fees or payment info in the public form. Do not share private code, identity/payment documents, or pay a fee based on this page.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "other",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_project",
+        "card_requirement": "unknown"
+      },
+      "value_usd": 10000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "https://openintelligencefoundation.ai/request-funding.html and sponsor confirmation https://crscreditapi.com/open-intelligence-foundation-first-grantee-prince-canuma; same initiative, not similarly named foundation at another domain. No actual applicant outcome."
+    },
+    {
+      "offer": {
+        "provider": "Lambda",
+        "name": "Research grant for qualified independent researchers",
+        "amount": "Up to $5,000 in cloud GPU credits",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official research program offers cloud credits for qualified researchers; official ICLR post explicitly includes independent researchers.",
+        "evidence_url": "https://lambda.com/research",
+        "notes": "Research on Lambda Instances, develop and showcase work; selection and detailed eligibility, deadline and credit expiry not published. General launch billing docs require major card with $10 refundable preauthorization. Mainland China not listed in supported purchase regions; no confirmed account exception. Do not attempt bypass. Credit balance may lag weekly billing, running instances/filesystems incur charges. Not a no-card offer or general LLM API balance.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "compute",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_research",
+        "card_requirement": "required"
+      },
+      "value_usd": 5000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "https://lambda.com/blog/iclr-2026-12-papers, https://docs.lambda.com/platform/setting-up-billing/, https://docs.lambda.com/platform/troubleshooting-billing-issues/. Independent investigator lane yes, card and region limitations explicit."
+    }
+  ]
+}

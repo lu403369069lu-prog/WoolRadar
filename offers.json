@@ -10,7 +10,13 @@
       "name": "Rainproxy residential proxy trial",
       "notes": "Fail-closed: previously verified, now expired. Kept visible instead of silently dropped. Check current terms before relying on any new trial.",
       "provider": "Rainproxy",
-      "status": "dead"
+      "status": "dead",
+      "source_type": "first_hand",
+      "source_access": "private_record",
+      "evidence_date": "2026-12-19",
+      "category": "residential-ip",
+      "deadline_at": null,
+      "deadline_source": null
     },
     {
       "amount": "$75 ($25 AI Cloud + $25 Token Factory + $25 Tavily)",
@@ -20,7 +26,13 @@
       "name": "Nebius AI Builder Program credits",
       "notes": "Fail-closed: rejected, so the advertised $75 is not usable. Kept visible instead of silently dropped. Evidence is the rejection email on file (2026-12-15); the public link is the provider homepage for reference only.",
       "provider": "Nebius",
-      "status": "dead"
+      "status": "dead",
+      "source_type": "account_decision",
+      "source_access": "private_record",
+      "evidence_date": "2026-12-15",
+      "category": "ai-credits",
+      "deadline_at": null,
+      "deadline_source": null
     },
     {
       "amount": "$150 on signup (+$100 more with card, not claimed)",
@@ -30,7 +42,13 @@
       "name": "Luxor Agent Cloud Shipmas signup credits",
       "notes": "Fail-closed: advertised $150 was never confirmed usable and is now expired. Card-linked $100 intentionally not claimed. Evidence is the account balance record and unanswered follow-up on file; the public link requires login and is for reference only.",
       "provider": "Luxor",
-      "status": "dead"
+      "status": "dead",
+      "source_type": "account_decision",
+      "source_access": "login_required",
+      "evidence_date": "2026-12-19",
+      "category": "ai-credits",
+      "deadline_at": null,
+      "deadline_source": null
     },
     {
       "amount": "$100 API credits",
@@ -40,7 +58,13 @@
       "name": "Merry Shipmas OpenAI API credits",
       "notes": "Example of a headline offer that is unusable for online builders — kept visible instead of silently dropped. Evidence is the event resources page text quoted above; the link requires event login and is for reference only.",
       "provider": "OpenAI (via Merry Shipmas)",
-      "status": "dead"
+      "status": "dead",
+      "source_type": "official_terms",
+      "source_access": "login_required",
+      "evidence_date": null,
+      "category": "ai-credits",
+      "deadline_at": null,
+      "deadline_source": null
     },
     {
       "amount": "Daily check-in credit (amount varies by program terms)",
@@ -50,17 +74,29 @@
       "name": "apikey.casa daily check-in API credit",
       "notes": "Everyday sample: a recurring check-in credit, re-verified on a daily cadence rather than a one-off headline offer.",
       "provider": "apikey.casa",
-      "status": "verified"
+      "status": "verified",
+      "source_type": "first_hand",
+      "source_access": "private_record",
+      "evidence_date": "2026-12-19",
+      "category": "ai-credits",
+      "deadline_at": null,
+      "deadline_source": null
     },
     {
       "amount": "1 free game per day during the holiday promotion",
       "evidence": "Claimed first-hand on 2026-12-19: the day's holiday title (PlateUp!) was added to the library at 100% off, no payment method required, with an email receipt. Each day's title is claimable for a limited window.",
       "evidence_url": "https://store.epicgames.com/en-US/free-games",
-      "expires_at": null,
+      "expires_at": "2027-01-07",
       "name": "Epic Games Store holiday free game (daily)",
-      "notes": "Everyday sample: time-boxed free claims verified at checkout (0.00 total), not from store marketing copy.",
+      "notes": "Everyday sample: time-boxed free claims verified at checkout (0.00 total), not from store marketing copy. Official campaign limit checked 2026-12-27: 2027-01-07 11:00 ET (16:00 UTC); individual titles rotate sooner. Not a new checkout verification.",
       "provider": "Epic Games Store",
-      "status": "verified"
+      "status": "verified",
+      "source_type": "first_hand",
+      "source_access": "private_record",
+      "evidence_date": "2026-12-19",
+      "category": "games",
+      "deadline_at": "2027-01-07T16:00:00Z",
+      "deadline_source": "https://store.epicgames.com/sales-and-specials/holiday-sale"
     },
     {
       "amount": "Daily check-in points toward account levels",
@@ -70,13 +106,19 @@
       "name": "NodeSeek daily check-in points",
       "notes": "Everyday sample: small recurring community points, tracked because level gates unlock further offers.",
       "provider": "NodeSeek",
-      "status": "verified"
+      "status": "verified",
+      "source_type": "first_hand",
+      "source_access": "private_record",
+      "evidence_date": "2026-12-19",
+      "category": "community",
+      "deadline_at": null,
+      "deadline_source": null
     }
   ],
   "schema_version": 1,
   "status_legend": {
     "dead": "已失效 — expired, exhausted, or disproven by testing",
     "pending": "待核实 — claimed or applied for, not yet confirmed usable",
-    "verified": "已实测 — first-hand evidence confirms it works as described"
+    "verified": "已实测 — historical first-hand evidence; not a current availability guarantee"
   }
 }

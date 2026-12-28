@@ -205,3 +205,12 @@ Reviewed public intake accepts the pair when both are supplied; receipts include
 the two fields. A refresh of an already annotated record requires both fields
 again, based on actual source review, so old card terms cannot be silently kept.
 Older records can omit them. See [DOT-010](docs/DOT-20261228-010.md).
+
+### Prepare a public shortlist
+Select filters, then choose **Prepare public shortlist**. Copy the readonly
+text into a review workflow. The export is intentionally narrower than the
+visual catalogue: only recent, still-pending public official sources with a
+reviewed nominal value of at least US$100. It excludes private/login-gated
+records, historical first-hand claims, dead/expired entries and stale evidence.
+It includes conditions, deadline and source date. It is not approval to claim,
+sign up or pay; no automatic network submission or clipboard read/write.

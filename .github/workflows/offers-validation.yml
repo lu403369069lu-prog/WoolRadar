@@ -26,6 +26,8 @@ on:
       - 'scripts/test_plan_public_reviews.py'
       - 'scripts/screen_public_applicants.py'
       - 'scripts/test_screen_public_applicants.py'
+      - 'scripts/stage_applicant_reviews.py'
+      - 'scripts/test_stage_applicant_reviews.py'
       - 'scripts/public-applicant-routes.json'
       - 'scripts/public-source-watch.json'
       - 'scripts/fixtures/offer-value-20261228.json'
@@ -56,6 +58,8 @@ on:
       - 'scripts/test_plan_public_reviews.py'
       - 'scripts/screen_public_applicants.py'
       - 'scripts/test_screen_public_applicants.py'
+      - 'scripts/stage_applicant_reviews.py'
+      - 'scripts/test_stage_applicant_reviews.py'
       - 'scripts/public-applicant-routes.json'
       - 'scripts/public-source-watch.json'
       - 'scripts/fixtures/offer-value-20261228.json'
@@ -131,6 +135,9 @@ jobs:
 
       - name: Public applicant route regression
         run: python3 scripts/test_screen_public_applicants.py
+
+      - name: Explicit applicant review staging regression
+        run: python3 scripts/test_stage_applicant_reviews.py
 
       - name: Screen public applicant prerequisites (not eligibility)
         run: python3 scripts/screen_public_applicants.py offers.json --registry scripts/public-applicant-routes.json --at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"

@@ -267,3 +267,23 @@ These links select only recent public pending terms with reviewed nominal value
 of $100 or more; filters remain editable. Account qualification and usage
 restrictions still apply. Fixed presets do not serialize user search text,
 personal information or account state. Reset clears the preset.
+
+### Explicit applicant route review staging
+
+After reading the current official public source, an operator may prepare a
+review packet for one or more exact current records, then run:
+
+```sh
+python3 scripts/stage_applicant_reviews.py \
+  --catalogue offers.json --registry scripts/public-applicant-routes.json \
+  --packet review-packet.json --output candidate-routes.json \
+  --receipt review-receipt.json --at 2026-12-28T04:39:00Z
+```
+
+The packet pins catalogue and registry SHA-256, review timestamp, record
+SHA-256, previous route SHA-256 (null for new classification), exact official
+source URL and operator-reviewed route, condition and note. It stages a
+separate candidate and provenance receipt; no input overwrite. Stale, dead,
+nonpublic, changed, duplicate and under-threshold targets fail closed.
+Do not equate a staged result with source verification, individual eligibility
+or publication. Review and test the candidate before any merge.

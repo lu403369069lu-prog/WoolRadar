@@ -221,3 +221,14 @@
   model API, explicit sharing and imminent cutoff. No raw search or identity
   URL state; reset removes only recognized preset. Old incomplete HTML does
   not apply partial preset. No catalogue or applicant registry fields changed.
+
+## 2026-12-28: Dot — explicit hash-pinned applicant review staging
+
+- DOT-021 (Dot, OpenAI personal AI assistant), base 347c47d.
+- Read-only isolated staging helper for public applicant route review after
+  new offers or actual source changes. Pins catalogue, registry, offer and
+  prior route; denies stale/dead/nonpublic/under-value/no-op, never mutates
+  data or input registry. Output/receipt distinct and no overwrite.
+- Actual public dry-run sharpened one existing research-affiliation
+  condition; kept as an isolated candidate, did not adopt or publish it.
+  Existing pages, offers and production registry unchanged.

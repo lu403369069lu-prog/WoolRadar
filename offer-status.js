@@ -10,6 +10,8 @@
   const CARDS={"not_required":"No card in published terms","required":"Card required by terms","conditional":"Card depends on conditions","unknown":"Card requirement unconfirmed"};
   const APPLICANT={ordinary_account:"Ordinary account",existing_subscription:"Eligible existing subscription",individual_project_explicit:"Explicit independent project",independent_research_explicit:"Explicit independent research",open_source_maintainer_or_project:"OSS project or maintainer",team_project_solo_unknown:"Team; solo unclear",startup_required:"Startup required",bootstrapped_product_review:"Bootstrapped product review / 自筹产品审核",investor_backing_required:"Qualifying investor backing",business_email_required:"Business email required",institutional_research_required:"Research affiliation required",specialized_project_required:"Specific specialized project required",ambassador_activity_required:"Ambassador public activity required",data_sharing_required:"Training data sharing required",application_eligibility_unclear:"Application eligibility unclear",unreviewed_or_changed:"Route unreviewed or changed"};
   const PERSONAL=new Set(["ordinary_account","individual_project_explicit","independent_research_explicit"]);
+  const PROTOCOL={native_responses:"First-party Responses docs",codex_guide:"Provider Codex guide",responses_endpoint:"Responses endpoint docs only"};
+  const PROTOCOL_HOSTS={"Inference.net":["docs.inference.net"],"Requesty":["docs.requesty.ai"],"OpenRouter":["openrouter.ai","www.openrouter.ai"],"Runware":["runware.ai"],"Sail Research":["docs.sailresearch.com"],"OpenAI":["developers.openai.com"]};
   const PRESET_COMMON={status:"pending",source:"official_terms",access:"public_source",freshness:"recent",value:"100"};
   const PRESETS={
     "personal-no-card":{label:"Personal or independent, no card in terms",filters:{applicant:"personal",card:"not_required"}},
@@ -18,6 +20,8 @@
     "oss":{label:"Open-source project or maintainer",filters:{applicant:"open_source_maintainer_or_project"}},
     "bootstrapped":{label:"Bootstrapped product review; independent eligibility not established",filters:{applicant:"bootstrapped_product_review"}},
     "model-api":{label:"Model API candidates; check conditions",filters:{category:"model-api"}},
+    "codex-docs":{label:"Third-party Codex setup documented; not runtime-tested",filters:{protocol:"codex_guide"}},
+    "responses-docs":{label:"Responses API documented; not runtime-tested",filters:{protocol:"responses_any"}},
     "sharing-required":{label:"Mandatory training data sharing",filters:{applicant:"data_sharing_required"}},
     "soon":{label:"Known cutoff within seven days",filters:{expiry:"soon"}}
   };
@@ -115,7 +119,29 @@
     const r=applicantInfo(o,now,index);
     return r?"Applicant: "+APPLICANT[r.route]+" · "+r.condition+" · individual eligibility not established":"Applicant: outside current public screen";
   }
-  function matches(o,state,filters,now,applicants){
+  // Documentation is independent from grant eligibility, model access and runtime validation.
+  function protocolIndex(snapshot,baseline){
+    const out=new Map();
+    if(!snapshot||Object.keys(snapshot).sort().join(",")!=="protocols,schema_version"||snapshot.schema_version!==1||!Array.isArray(snapshot.protocols)||snapshot.protocols.length>500||!Array.isArray(baseline))return out;
+    const original=new Map(baseline.map(o=>[key(o),o]));
+    for(const p of snapshot.protocols){
+      if(!p||Object.keys(p).sort().join(",")!=="level,name,provider,record_sha256,reviewed_on,scope,source_url"||![p.provider,p.name,p.scope].every(x=>typeof x==="string"&&x.trim()&&x.length<=2000)||!own(PROTOCOL,p.level)||!isDate(p.reviewed_on)||typeof p.record_sha256!=="string"||!/^[a-f0-9]{64}$/.test(p.record_sha256)||!cleanURL(p.source_url)||!own(PROTOCOL_HOSTS,p.provider)||!PROTOCOL_HOSTS[p.provider].includes(new URL(p.source_url).hostname))return new Map();
+      const k=key(p),o=original.get(k);
+      if(out.has(k)||!o||p.provider!==o.provider||p.name!==o.name||o.status!=="pending"||o.source_type!=="official_terms"||o.source_access!=="public_source"||!knownValue(o)||o.value_usd<100||!["compute","model-api"].includes(o.category))return new Map();
+      out.set(k,{record:{...o},review:{...p}});
+    }
+    return out;
+  }
+  function protocolInfo(o,now,index){
+    if(!publicApplicant(o,now)||!(index instanceof Map))return null;
+    const p=index.get(key(o));if(!p||!sameRecord(o,p.record))return null;
+    const age=Math.floor(now/86400000)-Math.floor(Date.parse(p.review.reviewed_on+"T00:00:00Z")/86400000);
+    return age>=0&&age<=7?p.review:null;
+  }
+  function protocolLabel(p){
+    return "API docs: "+PROTOCOL[p.level]+" · checked "+p.reviewed_on+" UTC · no runtime or account test · "+p.scope;
+  }
+  function matches(o,state,filters,now,applicants,protocols){
     const q=(filters.q||"").trim().normalize("NFC").toLowerCase();
     if(q&&![o.name,o.provider,o.amount,SOURCES[o.source_type],CATEGORY[o.category]].some(x=>x&&x.normalize("NFC").toLowerCase().includes(q)))return false;
     if(filters.status&&filters.status!==state.status)return false;
@@ -127,6 +153,7 @@
     if(filters.basis&&(!knownValue(o)||state.status==="dead"||o.value_basis!==filters.basis))return false;
     if(filters.route&&(state.status==="dead"||o.claim_route!==filters.route))return false;
     if(filters.applicant){const a=applicantInfo(o,now,applicants);if(!a||(filters.applicant==="personal"?!PERSONAL.has(a.route):a.route!==filters.applicant))return false;}
+    if(filters.protocol){const p=protocolInfo(o,now,protocols);if(!p||(filters.protocol!=="responses_any"&&p.level!==filters.protocol))return false;}
     if(filters.card&&(state.status==="dead"||(o.card_requirement??"unknown")!==filters.card))return false;
     if(filters.expiry==="known"&&state.end===null)return false;
     if(filters.expiry==="unknown"&&state.end!==null)return false;
@@ -154,18 +181,19 @@
   }
   // Deliberately narrower than the visual list; no private or account-held
   // records go into a shareable shortlist. Browser never posts or stores it.
-  function publicShortlist(offers,filters={},now=Date.now(),snapshotMode="catalogue snapshot",applicants){
+  function publicShortlist(offers,filters={},now=Date.now(),snapshotMode="catalogue snapshot",applicants,protocols){
     if(!Array.isArray(offers)||!Number.isFinite(now)||!Number.isFinite(new Date(now).valueOf()))return {count:0,text:"No shortlist: catalogue or clock unavailable."};
     const picked=offers.filter(o=>{
       if(!o||!["name","provider","amount","notes"].every(k=>typeof o[k]==="string"&&o[k].trim())||!own(CATEGORY,o.category)||o.status!=="pending"||o.source_type!=="official_terms"||o.source_access!=="public_source"||!cleanURL(o.evidence_url)||!knownValue(o)||o.value_usd<100)return false;
       const state=effective(o,now);
-      return state.status==="pending"&&freshness(o,state,now).kind==="recent"&&matches(o,state,filters,now,applicants);
+      return state.status==="pending"&&freshness(o,state,now).kind==="recent"&&matches(o,state,filters,now,applicants,protocols);
     }).sort((a,b)=>compareOffers(a,b,filters.sort,now));
     const line=v=>String(v??"unknown").replace(/[\r\n\t]+/g," ").trim();
     const header=["WoolRadar public-source shortlist","As of "+new Date(now).toISOString()+" · "+line(snapshotMode),"Public terms only; these entries have not been claimed or confirmed usable. No cash/guaranteed funding or individual eligibility implied. Verify terms before acting; do not submit an application, sign up or pay from this list automatically.","Only filtered recent official records with reviewed nominal value >= US$100. "+picked.length+" record(s)."];
     for(const [i,o] of picked.entries()){
       header.push("",(i+1)+". "+line(o.provider)+" — "+line(o.name),"   Benefit: "+line(o.amount),"   Value: "+valueLabel(o),"   Type: "+CATEGORY[o.category],"   Route: "+claimLabel(o),"   Deadline: "+expiryLabel(o),"   Evidence date: "+line(o.evidence_date),"   Source: "+o.evidence_url);
       if(applicants instanceof Map)header.push("   "+applicantLabel(o,now,applicants));
+      const pr=protocolInfo(o,now,protocols);if(pr)header.push("   "+protocolLabel(pr),"   Protocol source: "+pr.source_url);
       if(o.deadline_source&&o.deadline_source!==o.evidence_url&&cleanURL(o.deadline_source))header.push("   Deadline source: "+o.deadline_source);
       header.push("   Conditions: "+line(o.notes),"   Status: official terms read; account not verified.");
     }
@@ -184,9 +212,10 @@
     p("evidence","Evidence: "+o.evidence);
     const notes=p("meta",o.notes+" ");const a=doc.createElement("a");a.href=o.evidence_url;a.textContent="source / reference";notes.append(a);
     const applicant=p("meta applicant-route","");
+    const protocol=p("meta protocol-docs","");
     const age=p("meta evidence-age","");
     const reason=p("meta derived-reason","");
-    return {o,el,badge,reason,age,applicant};
+    return {o,el,badge,reason,age,applicant,protocol};
   }
   async function mount(win){
     const doc=win.document,list=doc.getElementById("offers"),source=doc.getElementById("source-status"),controls=doc.getElementById("filters"),count=doc.getElementById("result-count"),initial=doc.getElementById("snapshot");
@@ -196,10 +225,12 @@
     const originals=data.offers,baselineDate=data.generated_at;
     let applicants=new Map();const applicantSnapshot=doc.getElementById("applicant-snapshot");
     if(applicantSnapshot)try{applicants=applicantIndex(JSON.parse(applicantSnapshot.textContent),originals);}catch{}
+    let protocols=new Map();const protocolSnapshot=doc.getElementById("protocol-snapshot");
+    if(protocolSnapshot)try{protocols=protocolIndex(JSON.parse(protocolSnapshot.textContent),originals);}catch{}
     let records=[],timer,observed=win.Date.now(),snapshotMode="historical snapshot dated "+baselineDate;
     const shortlist=doc.getElementById("shortlist"),prepare=doc.getElementById("prepare-shortlist"),shortResult=doc.getElementById("shortlist-result"),shortCount=doc.getElementById("shortlist-count"),shortText=doc.getElementById("shortlist-text");
     const canShortlist=!!(shortlist&&prepare&&shortResult&&shortCount&&shortText);let showShortlist=false;
-    const fields=["q","status","source","access","category","expiry","freshness","value","basis","route","card","applicant","sort"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
+    const fields=["q","status","source","access","category","expiry","freshness","value","basis","route","card","applicant","protocol","sort"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
     const readFilters=()=>Object.fromEntries(fields.map(([k,el])=>[k,el.value]));
     const preset=win.location?presetFromSearch(win.location.search):null;
     const presetStatus=doc.getElementById("preset-status");
@@ -226,12 +257,15 @@
         item.badge.className="badge "+state.status;item.badge.textContent=state.label;item.reason.textContent=state.reason;
         const fresh=freshness(item.o,state,observed);item.age.textContent=fresh.label;item.age.className="meta evidence-age "+(fresh.kind==="recheck"?"needs-recheck":"");
         item.applicant.textContent=applicantLabel(item.o,observed,applicants);
-        item.el.hidden=!matches(item.o,state,f,observed,applicants);if(!item.el.hidden)visible++;
+        const pr=protocolInfo(item.o,observed,protocols);
+        item.protocol.textContent="";item.protocol.hidden=!pr;
+        if(pr){item.protocol.textContent=protocolLabel(pr)+" ";const a=doc.createElement("a");a.href=pr.source_url;a.textContent="official API documentation";item.protocol.append(a);}
+        item.el.hidden=!matches(item.o,state,f,observed,applicants,protocols);if(!item.el.hidden)visible++;
         if(Number.isFinite(state.end)&&state.end>observed)wait=Math.min(wait,state.end-observed);
       }
       count.textContent=visible+" of "+records.length+" records · Filtered records remain in history.";
       if(canShortlist&&showShortlist){
-        const out=publicShortlist(records.map(x=>x.o),f,observed,snapshotMode,applicants);
+        const out=publicShortlist(records.map(x=>x.o),f,observed,snapshotMode,applicants,protocols);
         shortCount.textContent=out.count+" public shortlist record(s) · not claimed.";
         if(shortText.value!==out.text)shortText.value=out.text;
       }
@@ -259,7 +293,7 @@
       snapshotMode="fetched public catalogue dated "+latest.generated_at;source.textContent="Fetched records dated "+latest.generated_at+"; no new account check.";render(latest);
     }catch{snapshotMode="historical snapshot "+baselineDate+" (fetch or validation failed)";source.textContent="Historical snapshot dated "+baselineDate+"; fetch or validation failed. Current availability not checked.";refresh();}
   }
-  const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,applicantIndex,applicantInfo,applicantLabel,presetFromSearch,publicShortlist,compareOffers,expiryLabel,deadline,mount};
+  const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,applicantIndex,applicantInfo,applicantLabel,protocolIndex,protocolInfo,protocolLabel,presetFromSearch,publicShortlist,compareOffers,expiryLabel,deadline,mount};
   if(typeof module==="object"&&module.exports)module.exports=api;
   else if(root&&root.document){root.WoolOfferStatus=api;mount(root);}
 })(typeof window!=="undefined"?window:globalThis);

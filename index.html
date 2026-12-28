@@ -47,6 +47,8 @@
 <a href="?view=oss">开源项目</a>
 <a href="?view=bootstrapped">自筹产品审核</a>
 <a href="?view=model-api">模型 API</a>
+<a href="?view=codex-docs">Codex 接入文档</a>
+<a href="?view=responses-docs">Responses 接口文档</a>
 <a href="?view=sharing-required">数据共享要求</a>
 <a href="?view=soon">临期机会</a>
 <a href="?">全部记录</a>
@@ -61,6 +63,7 @@
 <label>Claim route / 领取条件<select id="filter-route"><option value="">All</option><option value="signup">New signup</option><option value="account_verification">Signup + verification</option><option value="business_email">Eligible business email</option><option value="existing_subscription">Existing eligible subscription</option><option value="eligible_account_opt_in">Eligible API account + data-sharing opt-in</option><option value="reviewed_project">Project review</option><option value="reviewed_application">Application review</option><option value="reviewed_startup">Startup review</option><option value="reviewed_research">Research proposal &amp; eligibility</option><option value="backed_startup">VC / accelerator backing</option></select></label>
 <label>Applicant / 申请人条件<select id="filter-applicant"><option value="">All</option><option value="personal">Personal account or expressly independent / 个人途径</option><option value="ordinary_account">Ordinary account / 普通账号</option><option value="existing_subscription">Eligible existing subscription / 已有订阅</option><option value="individual_project_explicit">Explicit independent project / 个人项目</option><option value="independent_research_explicit">Explicit independent research / 独立科研</option><option value="open_source_maintainer_or_project">OSS project or maintainer</option><option value="team_project_solo_unknown">Team; solo unclear</option><option value="startup_required">Startup required</option><option value="bootstrapped_product_review">Bootstrapped product review / 自筹产品审核</option><option value="investor_backing_required">Qualifying investor backing</option><option value="business_email_required">Business email required</option><option value="institutional_research_required">Research affiliation required</option><option value="specialized_project_required">Specific specialized project required</option><option value="ambassador_activity_required">Ambassador public activity required</option><option value="data_sharing_required">Training data sharing required / 数据共享</option><option value="application_eligibility_unclear">Application eligibility unclear</option><option value="unreviewed_or_changed">Route not reviewed or changed</option></select></label>
 <label>Card / 绑卡要求<select id="filter-card"><option value="">All</option><option value="not_required">No card in published terms</option><option value="required">Card required by terms</option><option value="conditional">Card depends on conditions</option><option value="unknown">Card requirement unconfirmed</option></select></label>
+<label>Protocol / 接口文档<select id="filter-protocol"><option value="">All</option><option value="codex_guide">Provider Codex guide / 第三方接入指南</option><option value="native_responses">First-party Responses docs</option><option value="responses_endpoint">Endpoint only / 仅接口文档</option><option value="responses_any">Any reviewed Responses documentation</option></select></label>
 <label>Expiry / 到期<select id="filter-expiry"><option value="">All</option><option value="known">Known date</option><option value="unknown">Unknown</option><option value="soon">Within 7 days</option></select></label>
 <label>Evidence age / 证据时效<select id="filter-freshness"><option value="">All</option><option value="recent">Within 7 UTC days (not a claim)</option><option value="recheck">Needs re-check / unknown</option><option value="archive">Dead / expired history</option></select></label>
 <label>Nominal value / 价值下限<select id="filter-value"><option value="">All (including unknown)</option><option value="100">US$100+</option><option value="500">US$500+</option><option value="1000">US$1,000+</option><option value="5000">US$5,000+</option></select></label>
@@ -68,7 +71,7 @@
 <label>Sort / 排序<select id="filter-sort"><option value="">Deadline (default)</option><option value="value">Nominal value descending (not entitlement)</option></select></label>
 <button type="button" id="reset-filters">Reset / 清除筛选</button>
 </div>
-<p class="meta">Applicant routes reflect public prerequisites only, not individual eligibility. The personal group includes ordinary account, explicitly independent project or research routes; region, card, review and other requirements still apply. Changed or missing route evidence stays unreviewed.</p>
+<p class="meta">Applicant routes reflect public prerequisites only, not individual eligibility. The personal group includes ordinary account, explicitly independent project or research routes; region, card, review and other requirements still apply. Changed or missing route evidence stays unreviewed. API protocol documentation does not establish client success, grant access, model access or a tested tool loop; never send sensitive or proprietary inputs to unapproved providers.</p>
 <p id="result-count" class="meta" role="status"></p>
 <section id="shortlist" class="shortlist" hidden aria-label="Public shortlist">
 <button type="button" id="prepare-shortlist" aria-expanded="false" aria-controls="shortlist-result">Prepare public shortlist / 生成可复制清单</button>
@@ -1283,6 +1286,76 @@
     "pending": "待核实 — claimed or applied for, not yet confirmed usable",
     "verified": "已实测 — historical first-hand evidence; not a current availability guarantee"
   }
+}
+</script>
+<script type="application/json" id="protocol-snapshot">
+{
+  "schema_version": 1,
+  "protocols": [
+    {
+      "provider": "Inference.net",
+      "name": "Open-source AI compute grant",
+      "record_sha256": "dd31bf58c8e36327eb4bd86271c5d05792923fcf827103118ce9aeb19df08eb1",
+      "level": "codex_guide",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://docs.inference.net/tools/codex",
+      "scope": "Direct Codex guide for API project key and paid plan; base https://api.inference.net/d/codex/v1 or /v1, Responses, DeepSeek V4.1 Flash example; disable server-side web search. Grant key/model and full tool loop untested."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "Researcher Access Program",
+      "record_sha256": "b201fcf628300b87a02c6f0f19bcae37d2db606346dc5c7a1ae67e31fd6b8048",
+      "level": "native_responses",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "scope": "First-party API Responses documentation. Award and API account model access not verified; not a ChatGPT/Codex subscription or automatic grant."
+    },
+    {
+      "provider": "Sail Research",
+      "name": "Sail for Startups shared inference and compute credits",
+      "record_sha256": "9dee2e4f053635c1b54de92fa80d1172a8109acc0cef53622eef52198b00d8cc",
+      "level": "responses_endpoint",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://docs.sailresearch.com/api-reference/responses-api/create-a-response",
+      "scope": "Foreground Responses SSE documented at https://api.sailresearch.com/v1; Flex requires background or Batch. Sailbox remote Codex is separate from inference provider. No direct Codex provider guide or client run established."
+    },
+    {
+      "provider": "Requesty",
+      "name": "Startup AI model gateway grant",
+      "record_sha256": "8bd1a528a2bd69f7ac7d919e9ce0e71b88e646f8c244b5b53c92af05e99a9f03",
+      "level": "codex_guide",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://docs.requesty.ai/integrations/openai-codex",
+      "scope": "Provider guide uses Responses router at https://router.requesty.ai/v1 and disables reasoning summaries. Do not replace native OpenAI auth; use an isolated authorized profile. Model routing/fallback, actual grant key/model and tool loop untested."
+    },
+    {
+      "provider": "Runware",
+      "name": "Startup initial model API credits",
+      "record_sha256": "7190bcf0857288132a5decd47572a42fb0d7391287d771af6ee5950db82ec5cd",
+      "level": "responses_endpoint",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://runware.ai/docs/tools/compatible-apis",
+      "scope": "OpenAI Responses endpoint documented at https://api.runware.ai/v1; model AIR IDs, original Astra openai:gpt@6-astra docs. Responses pass-through only listed models; GPT-6.3 Astra public landing says coming soon. Grant key availability and actual Codex tool loop unknown."
+    },
+    {
+      "provider": "OpenRouter",
+      "name": "Startup inference credits with partner referral",
+      "record_sha256": "10a042cac7e27ec76c59c48b6a5c537314d9f7f4083d18b7bbcaf1885d49abab",
+      "level": "codex_guide",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://www.openrouter.ai/docs/cookbook/coding-agents/codex-desktop",
+      "scope": "Provider documents Codex CLI/Desktop shared config, Responses at https://openrouter.ai/api/v1. Original Astra catalog ID openai/gpt-6-astra; model metadata warning or selected provider restrictions possible. Actual grant key/model and tool loop untested."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "API daily tokens for eligible shared traffic",
+      "record_sha256": "e2977bc10c4b7e93cd2b0f7a992c2a6401b1652ecce318bb8e7ff0a00d218889",
+      "level": "native_responses",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "scope": "First-party API Responses; sharing program model eligibility checked separately, original Astra only as listed, eligible account/positive balance/consent required. No private data; no opt-in or account test."
+    }
+  ]
 }
 </script>
 <script type="application/json" id="applicant-snapshot">

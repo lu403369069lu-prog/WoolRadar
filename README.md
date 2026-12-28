@@ -243,3 +243,12 @@ routes are distinct from startup, established OSS, business email, team and
 institutional routes. A changed record hash becomes unreviewed, and stale,
 expired, private, login-gated or unvalued entries never enter the screen.
 No signup, application or payment is performed.
+
+The public page also has an **Applicant** filter. The personal group includes
+ordinary-account routes and explicitly independent project or research routes;
+it intentionally does not include an existing paid subscription or a team
+whose solo eligibility is uncertain. The browser uses the registry resolved
+at static build time, and matches the entire currently loaded record to the
+reviewed snapshot. A changed, unreviewed, expired, stale or nonpublic record
+cannot inherit an independent applicant label. The public shortlist uses the
+same filter. This is public prerequisite evidence, never account approval.

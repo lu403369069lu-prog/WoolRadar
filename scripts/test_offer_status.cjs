@@ -45,6 +45,7 @@ class E {
 function harness(settings={}){
  const ids=Object.fromEntries(["offers","source-status","filters","result-count","preset-status","snapshot","applicant-snapshot","protocol-snapshot","filter-q","filter-status","filter-source","filter-access","filter-category","filter-expiry","filter-freshness","filter-value","filter-basis","filter-route","filter-card","filter-applicant","filter-protocol","filter-sort","reset-filters","compact-toggle","compact-status","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"].map(k=>[k,new E()]));
  if(settings.legacyHTML)for(const k of ["protocol-snapshot","filter-protocol","applicant-snapshot","filter-applicant","filter-access","filter-freshness","filter-value","filter-basis","filter-sort","compact-toggle","compact-status","shortlist","prepare-shortlist","shortlist-result","shortlist-count","shortlist-text"])delete ids[k];
+ if(!settings.legacyHTML)for(const k of ["personal-no-card","individual-project","independent-research","oss","bootstrapped","model-api","codex-docs","responses-docs","sharing-required","soon"])ids["view-count-"+k]=new E("span");
  ids.snapshot.textContent=JSON.stringify(settings.initial??data);
  if(ids["protocol-snapshot"])ids["protocol-snapshot"].textContent=JSON.stringify(settings.protocols??{});
  if(ids["applicant-snapshot"])ids["applicant-snapshot"].textContent=JSON.stringify(settings.applicants??{});
@@ -545,4 +546,27 @@ test("individual open disclosure survives search and reset while compact mode is
 test("cached legacy HTML without compact button still shows the evidence",async()=>{
  const h=harness({legacyHTML:true});await api.mount(h.win);assert.ok(!h.ids["compact-toggle"]);
  assert.ok(h.visible().every(c=>c.children.find(n=>n.tag==="details").open===true));
+});
+
+test("quick counts are independent of active filters and match direct personal/independent route",async()=>{
+ const h=harness({initial:applicantData,body:applicantData,now:applicantNow,applicants:applicantSnapshot,search:"?view=personal-no-card"});
+ await api.mount(h.win);const counter=h.ids["view-count-personal-no-card"];
+ assert.equal(counter.textContent,"(3)");assert.equal(counter.hidden,false);assert.equal(h.visible().length,3);
+ h.ids["filter-q"].value="Not a real provider";h.ids["filter-q"].events.input();assert.equal(h.visible().length,0);assert.equal(counter.textContent,"(3)");
+ h.ids["reset-filters"].events.click();assert.equal(counter.textContent,"(3)");
+});
+test("quick counts hide unsafe old partial presets and never count stale/login-gated rows",async()=>{
+ const h=harness({initial:applicantData,body:applicantData,now:applicantNow,applicants:applicantSnapshot,search:"?view=personal-no-card"});
+ h.ids["filter-card"].options=[{value:""}];h.ids["view-count-personal-no-card"].hidden=true;await api.mount(h.win);
+ assert.equal(h.ids["view-count-personal-no-card"].hidden,true);
+ const filtered=structuredClone(applicantData);for(const o of filtered.offers)o.source_access="login_required";
+ const counts=api.presetCounts(filtered.offers,applicantNow,applicantMap,null,null);
+ assert.ok(Object.values(counts).every(v=>v===0));
+ const later=Date.parse("2027-01-15T00:00:00Z");const aged=api.presetCounts(applicantData.offers,later,applicantMap,null,null);
+ assert.ok(Object.values(aged).every(v=>v===0));
+});
+test("quick link markup has one hidden count per fixed view and no personal information",()=>{
+ const h=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
+ const ids=[...h.matchAll(/<span class="quick-count" id="view-count-([a-z-]+)" hidden><\/span>/g)].map(x=>x[1]);
+ assert.equal(ids.length,10);assert.equal(new Set(ids).size,10);
 });

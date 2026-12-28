@@ -35,6 +35,7 @@
   .hold-entry p { margin:.35rem 0; }
   .quick-views { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:.75rem 0; }
   .quick-views a { padding:.3rem .55rem; border:1px solid #c8d1dd; border-radius:.4rem; text-decoration:underline; overflow-wrap:anywhere; }
+  .quick-count { display:inline-block; font-variant-numeric:tabular-nums; margin-left:.25rem; font-weight:600; }
 </style>
 <script src="https://browser.sentry-cdn.com/8.55.0/bundle.min.js" crossorigin="anonymous"></script>
 <script>
@@ -49,18 +50,19 @@
 <p class="meta" id="source-status" role="status">Historical static snapshot; current availability not checked. Enable JavaScript for effective expiry and filtering.</p>
 <nav class="quick-views" aria-label="Quick public views">
 <strong>Quick views / 快速查看（非资格确认）:</strong>
-<a href="?view=personal-no-card">个人途径且免卡</a>
-<a href="?view=individual-project">个人项目</a>
-<a href="?view=independent-research">独立科研</a>
-<a href="?view=oss">开源项目</a>
-<a href="?view=bootstrapped">自筹产品审核</a>
-<a href="?view=model-api">模型 API</a>
-<a href="?view=codex-docs">Codex 接入文档</a>
-<a href="?view=responses-docs">Responses 接口文档</a>
-<a href="?view=sharing-required">数据共享要求</a>
-<a href="?view=soon">临期机会</a>
+<a href="?view=personal-no-card">个人途径且免卡<span class="quick-count" id="view-count-personal-no-card" hidden></span></a>
+<a href="?view=individual-project">个人项目<span class="quick-count" id="view-count-individual-project" hidden></span></a>
+<a href="?view=independent-research">独立科研<span class="quick-count" id="view-count-independent-research" hidden></span></a>
+<a href="?view=oss">开源项目<span class="quick-count" id="view-count-oss" hidden></span></a>
+<a href="?view=bootstrapped">自筹产品审核<span class="quick-count" id="view-count-bootstrapped" hidden></span></a>
+<a href="?view=model-api">模型 API<span class="quick-count" id="view-count-model-api" hidden></span></a>
+<a href="?view=codex-docs">Codex 接入文档<span class="quick-count" id="view-count-codex-docs" hidden></span></a>
+<a href="?view=responses-docs">Responses 接口文档<span class="quick-count" id="view-count-responses-docs" hidden></span></a>
+<a href="?view=sharing-required">数据共享要求<span class="quick-count" id="view-count-sharing-required" hidden></span></a>
+<a href="?view=soon">临期机会<span class="quick-count" id="view-count-soon" hidden></span></a>
 <a href="?">全部记录</a>
 </nav>
+<p class="meta">Quick counts describe matching recent public terms, not eligibility or claim; views overlap. / 快捷数量为公开条款匹配数，可重叠，不是个人可领数量。</p>
 <p id="preset-status" class="meta" role="status"></p>
 <div id="filters" class="filters" hidden aria-label="Filter offers">
 <label>Search / 搜索<input id="filter-q" type="search" placeholder="Provider, offer, amount"></label>
@@ -2380,6 +2382,6 @@
   ]
 }
 </script>
-<script src="offer-status.js?v=a268b0174a9d5aa2681be628ec19ae2e5f6dbae69cd70a4a74e88f04a51c1cd6"></script>
+<script src="offer-status.js?v=6e118889aec3921bf7a171cf49df7aed3230aae5178da4db7d0b4e4c1a56df30"></script>
 </body>
 </html>

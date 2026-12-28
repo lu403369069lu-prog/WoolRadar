@@ -63,6 +63,15 @@
       "reviewed_on": "2026-12-28",
       "source_url": "https://developers.openai.com/api/reference/resources/responses/methods/create",
       "scope": "First-party API Responses; sharing program model eligibility checked separately, original Astra only as listed, eligible account/positive balance/consent required. No private data; no opt-in or account test."
+    },
+    {
+      "provider": "Baseten",
+      "name": "Infer This viewer Model API credits",
+      "record_sha256": "4f96522e41f9ae316d6a1ee050687cd6994aa5b588717dc1efb868dac6783982",
+      "level": "responses_endpoint",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://docs.baseten.co/reference/inference-api/overview",
+      "scope": "Model APIs Responses at https://inference.baseten.co/v1; streaming and function tools documented. Provider Codex Switch beta requires macOS 13+ per coding-agents docs; Windows direct Codex and grant/model access not yet tested. Not Grid or native OpenAI entitlement."
     }
   ]
 }

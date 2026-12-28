@@ -61,7 +61,7 @@
 <label>Access / 证据可访问性<select id="filter-access"><option value="">All</option><option value="public_source">Public source</option><option value="login_required">Login required</option><option value="private_record">Private record</option><option value="unknown">Unknown</option></select></label>
 <label>Category / 类别<select id="filter-category"><option value="">All</option><option value="ai-all">All AI / API</option><option value="model-api">Model inference API</option><option value="search-api">Search &amp; research API</option><option value="coding-agent">Coding agent</option><option value="compute">Cloud compute</option><option value="voice-api">Voice API</option><option value="ai-credits">AI / API (unclassified)</option><option value="residential-ip">Residential IP</option><option value="games">Games</option><option value="community">Community</option><option value="other">Other</option></select></label>
 <label>Claim route / 领取条件<select id="filter-route"><option value="">All</option><option value="signup">New signup</option><option value="account_verification">Signup + verification</option><option value="business_email">Eligible business email</option><option value="existing_subscription">Existing eligible subscription</option><option value="eligible_account_opt_in">Eligible API account + data-sharing opt-in</option><option value="reviewed_project">Project review</option><option value="reviewed_application">Application review</option><option value="reviewed_startup">Startup review</option><option value="reviewed_research">Research proposal &amp; eligibility</option><option value="backed_startup">VC / accelerator backing</option></select></label>
-<label>Applicant / 申请人条件<select id="filter-applicant"><option value="">All</option><option value="personal">Personal account or expressly independent / 个人途径</option><option value="ordinary_account">Ordinary account / 普通账号</option><option value="existing_subscription">Eligible existing subscription / 已有订阅</option><option value="individual_project_explicit">Explicit independent project / 个人项目</option><option value="independent_research_explicit">Explicit independent research / 独立科研</option><option value="open_source_maintainer_or_project">OSS project or maintainer</option><option value="team_project_solo_unknown">Team; solo unclear</option><option value="startup_required">Startup required</option><option value="bootstrapped_product_review">Bootstrapped product review / 自筹产品审核</option><option value="investor_backing_required">Qualifying investor backing</option><option value="business_email_required">Business email required</option><option value="institutional_research_required">Research affiliation required</option><option value="specialized_project_required">Specific specialized project required</option><option value="ambassador_activity_required">Ambassador public activity required</option><option value="data_sharing_required">Training data sharing required / 数据共享</option><option value="application_eligibility_unclear">Application eligibility unclear</option><option value="unreviewed_or_changed">Route not reviewed or changed</option></select></label>
+<label>Applicant / 申请人条件<select id="filter-applicant"><option value="">All</option><option value="personal">Personal account or expressly independent / 个人途径</option><option value="ordinary_account">Ordinary account / 普通账号</option><option value="existing_subscription">Eligible existing subscription / 已有订阅</option><option value="personal_review_explicit">Personal use accepted for review / 个人审核</option><option value="individual_project_explicit">Explicit independent project / 个人项目</option><option value="independent_research_explicit">Explicit independent research / 独立科研</option><option value="open_source_maintainer_or_project">OSS project or maintainer</option><option value="team_project_solo_unknown">Team; solo unclear</option><option value="startup_required">Startup required</option><option value="bootstrapped_product_review">Bootstrapped product review / 自筹产品审核</option><option value="investor_backing_required">Qualifying investor backing</option><option value="business_email_required">Business email required</option><option value="institutional_research_required">Research affiliation required</option><option value="specialized_project_required">Specific specialized project required</option><option value="ambassador_activity_required">Ambassador public activity required</option><option value="data_sharing_required">Training data sharing required / 数据共享</option><option value="application_eligibility_unclear">Application eligibility unclear</option><option value="unreviewed_or_changed">Route not reviewed or changed</option></select></label>
 <label>Card / 绑卡要求<select id="filter-card"><option value="">All</option><option value="not_required">No card in published terms</option><option value="required">Card required by terms</option><option value="conditional">Card depends on conditions</option><option value="unknown">Card requirement unconfirmed</option></select></label>
 <label>Protocol / 接口文档<select id="filter-protocol"><option value="">All</option><option value="codex_guide">Provider Codex guide / 第三方接入指南</option><option value="native_responses">First-party Responses docs</option><option value="responses_endpoint">Endpoint only / 仅接口文档</option><option value="responses_any">Any reviewed Responses documentation</option></select></label>
 <label>Expiry / 到期<select id="filter-expiry"><option value="">All</option><option value="known">Known date</option><option value="unknown">Unknown</option><option value="soon">Within 7 days</option></select></label>
@@ -71,7 +71,7 @@
 <label>Sort / 排序<select id="filter-sort"><option value="">Deadline (default)</option><option value="value">Nominal value descending (not entitlement)</option></select></label>
 <button type="button" id="reset-filters">Reset / 清除筛选</button>
 </div>
-<p class="meta">Applicant routes reflect public prerequisites only, not individual eligibility. The personal group includes ordinary account, explicitly independent project or research routes; region, card, review and other requirements still apply. Changed or missing route evidence stays unreviewed. API protocol documentation does not establish client success, grant access, model access or a tested tool loop; never send sensitive or proprietary inputs to unapproved providers.</p>
+<p class="meta">Applicant routes reflect public prerequisites only, not individual eligibility. The personal group includes ordinary account, expressly accepted personal-use review, independent project or research routes; region, card, review and other requirements still apply. Changed or missing route evidence stays unreviewed. API protocol documentation does not establish client success, grant access, model access or a tested tool loop; never send sensitive or proprietary inputs to unapproved providers.</p>
 <p id="result-count" class="meta" role="status"></p>
 <section id="shortlist" class="shortlist" hidden aria-label="Public shortlist">
 <button type="button" id="prepare-shortlist" aria-expanded="false" aria-controls="shortlist-result">Prepare public shortlist / 生成可复制清单</button>
@@ -538,6 +538,42 @@
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Official gaming page states $1,337 after approval; $7,500 weekly clip contest is a prize, not an automatic bonus. Official application form shows actual game and personal video requirements.</p>
 <p class="meta">Genuine indie game creator/studio or authorized game team member. Provide actual game link, role, studio/game name, email (studio address if available), proof of account/role, and real 2–3 minute video of applicant voice, running game/engine, tasks and reason. No fake game, generated identity video or inflated traction. Rounds of review, no fixed deadline. $7,500 weekly public clip contest separately judged, requires real tagged clip; up to $65k growth route requires listed traction or institutional financing; neither included in initial value. Card, region and expiry unknown. Devin service credits for game work, not general-purpose API; no claim or publishing. <a href="https://devin.ai/gaming-credits">source / reference</a></p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+</article>
+<article class="offer">
+<h2>Infer This viewer Model API credits <span class="badge pending">历史记录 Historical record</span></h2>
+<p class="meta">Baseten · $250 Model API credits OR $500 Dedicated Inference; one choice · Model inference API / 模型推理</p>
+<p class="meta nominal-value">Credit subject to approval: US$250 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Application review · Card requirement unconfirmed · eligibility not established</p>
+<p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
+<p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="evidence">Evidence: Official viewer-credit application page advertises $250 Model API or $500 dedicated, first-time users only; actual form offers personal use.</p>
+<p class="meta">For genuine early viewers of Infer This and first-time Baseten users; team follows up after truthful form with name, email, use case, one product choice and Business/Personal selector. No company name or work-email label visible; personal email domain acceptance, viewer cutoff/current intake, card and country eligibility not established. Credits expire one month after redemption; no fixed application deadline shown. Rank only $250 model API choice; $500 dedicated alternative is not additive and not general model API. Official Model APIs supports Responses including streaming and function tools; documented Codex Switch is macOS-only beta, not established on Windows; no actual key/client test. <a href="https://www.baseten.co/talk-to-us/infer-this-show-credits/">source / reference</a></p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+</article>
+<article class="offer">
+<h2>Direct startup voice product grant <span class="badge pending">历史记录 Historical record</span></h2>
+<p class="meta">Deepgram · $1,000 starter credit on approved direct application; growth tiers up to $100,000 not counted · Voice API / 语音</p>
+<p class="meta nominal-value">Credit subject to approval: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
+<p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
+<p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="evidence">Evidence: Official direct program FAQ says direct applicants normally begin at $1,000, with higher conditional tiers; separate from standard signup credit.</p>
+<p class="meta">Genuine AI builder or early-stage startup (under $10M raised), in production or launching in next six months, building own voice product; not agency/consultant work. Active console account and User/Project IDs; truthful funding/product/team details and review. Program TOS allows use only on PAYG project after standard signup credits exhausted; 12 months from issue unless written agreement, nontransferable and product development only. Applying/participating implies program terms, including perpetual marketing license to company&#x27;s name, website and logo; review before applying. Company legal status, regional/card eligibility unknown; no fixed cutoff. No automatic award, no generic LLM API; not the existing $200 signup offer; not assumed stackable until approved. <a href="https://deepgram.com/startup-program/lvl1">source / reference</a></p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+</article>
+<article class="offer">
+<h2>Bootstrapped registered-company public-web data award <span class="badge pending">历史记录 Historical record</span></h2>
+<p class="meta">Byteful · 250 GB/month for 3 months; $437.50/month nominal usage example · Residential IP</p>
+<p class="meta nominal-value">Usage equivalent: US$437.5 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Startup review · No card in published terms · eligibility not established</p>
+<p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
+<p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="evidence">Evidence: Official startup track: self-funded registered company/domain, no external investment/required revenue, new customer under five years old, 250 GB residential proxy data/month for three months.</p>
+<p class="meta">Genuine registered company and domain, new customer, age under five years, no external funding or investment; company email, website, incorporation date and real proposed use case required. Product KYC required. No card to join; additional data purchase requires billing details. 250 GB × provider residential advertised starting $1.75/GB gives $437.50/month full-use price scenario, not a quote for 250 GB, not cash or balance, no later discount counted; no fixed application deadline. More generous backed tracks require separate qualification; no stacking. Only lawful, permitted public data collection with applicable terms, access limits and privacy respected. No authentication, account or geography restriction evasion. Individual legal eligibility not established. <a href="https://byteful.com/startup-program">source / reference</a></p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 </article>
 <!-- offers-end -->
@@ -1278,6 +1314,66 @@
       "card_requirement": "unknown",
       "value_usd": 1337,
       "value_basis": "reviewed_credit"
+    },
+    {
+      "provider": "Baseten",
+      "name": "Infer This viewer Model API credits",
+      "amount": "$250 Model API credits OR $500 Dedicated Inference; one choice",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "Official viewer-credit application page advertises $250 Model API or $500 dedicated, first-time users only; actual form offers personal use.",
+      "evidence_url": "https://www.baseten.co/talk-to-us/infer-this-show-credits/",
+      "notes": "For genuine early viewers of Infer This and first-time Baseten users; team follows up after truthful form with name, email, use case, one product choice and Business/Personal selector. No company name or work-email label visible; personal email domain acceptance, viewer cutoff/current intake, card and country eligibility not established. Credits expire one month after redemption; no fixed application deadline shown. Rank only $250 model API choice; $500 dedicated alternative is not additive and not general model API. Official Model APIs supports Responses including streaming and function tools; documented Codex Switch is macOS-only beta, not established on Windows; no actual key/client test.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "model-api",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "reviewed_application",
+      "card_requirement": "unknown",
+      "value_usd": 250,
+      "value_basis": "reviewed_credit"
+    },
+    {
+      "provider": "Deepgram",
+      "name": "Direct startup voice product grant",
+      "amount": "$1,000 starter credit on approved direct application; growth tiers up to $100,000 not counted",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "Official direct program FAQ says direct applicants normally begin at $1,000, with higher conditional tiers; separate from standard signup credit.",
+      "evidence_url": "https://deepgram.com/startup-program/lvl1",
+      "notes": "Genuine AI builder or early-stage startup (under $10M raised), in production or launching in next six months, building own voice product; not agency/consultant work. Active console account and User/Project IDs; truthful funding/product/team details and review. Program TOS allows use only on PAYG project after standard signup credits exhausted; 12 months from issue unless written agreement, nontransferable and product development only. Applying/participating implies program terms, including perpetual marketing license to company's name, website and logo; review before applying. Company legal status, regional/card eligibility unknown; no fixed cutoff. No automatic award, no generic LLM API; not the existing $200 signup offer; not assumed stackable until approved.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "voice-api",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "reviewed_project",
+      "card_requirement": "unknown",
+      "value_usd": 1000,
+      "value_basis": "reviewed_credit"
+    },
+    {
+      "provider": "Byteful",
+      "name": "Bootstrapped registered-company public-web data award",
+      "amount": "250 GB/month for 3 months; $437.50/month nominal usage example",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "Official startup track: self-funded registered company/domain, no external investment/required revenue, new customer under five years old, 250 GB residential proxy data/month for three months.",
+      "evidence_url": "https://byteful.com/startup-program",
+      "notes": "Genuine registered company and domain, new customer, age under five years, no external funding or investment; company email, website, incorporation date and real proposed use case required. Product KYC required. No card to join; additional data purchase requires billing details. 250 GB × provider residential advertised starting $1.75/GB gives $437.50/month full-use price scenario, not a quote for 250 GB, not cash or balance, no later discount counted; no fixed application deadline. More generous backed tracks require separate qualification; no stacking. Only lawful, permitted public data collection with applicable terms, access limits and privacy respected. No authentication, account or geography restriction evasion. Individual legal eligibility not established.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "residential-ip",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "reviewed_startup",
+      "card_requirement": "not_required",
+      "value_usd": 437.5,
+      "value_basis": "price_equivalent"
     }
   ],
   "schema_version": 1,
@@ -1354,6 +1450,15 @@
       "reviewed_on": "2026-12-28",
       "source_url": "https://developers.openai.com/api/reference/resources/responses/methods/create",
       "scope": "First-party API Responses; sharing program model eligibility checked separately, original Astra only as listed, eligible account/positive balance/consent required. No private data; no opt-in or account test."
+    },
+    {
+      "provider": "Baseten",
+      "name": "Infer This viewer Model API credits",
+      "record_sha256": "4f96522e41f9ae316d6a1ee050687cd6994aa5b588717dc1efb868dac6783982",
+      "level": "responses_endpoint",
+      "reviewed_on": "2026-12-28",
+      "source_url": "https://docs.baseten.co/reference/inference-api/overview",
+      "scope": "Model APIs Responses at https://inference.baseten.co/v1; streaming and function tools documented. Provider Codex Switch beta requires macOS 13+ per coding-agents docs; Windows direct Codex and grant/model access not yet tested. Not Grid or native OpenAI entitlement."
     }
   ]
 }
@@ -1396,6 +1501,13 @@
       "record_sha256": "10f6b2d64ba8149198fd271d06afb488c91a764d721825359f1f55bad2b884d6",
       "applicant_route": "existing_subscription",
       "public_condition": "Eligible paid ChatGPT subscription and GitHub connection; existing subscription/account checks required."
+    },
+    {
+      "provider": "Baseten",
+      "name": "Infer This viewer Model API credits",
+      "record_sha256": "4f96522e41f9ae316d6a1ee050687cd6994aa5b588717dc1efb868dac6783982",
+      "applicant_route": "personal_review_explicit",
+      "public_condition": "Form explicitly accepts Personal; first-time user, genuine early viewer and approved use case still required; email domain/region/card/current intake unknown."
     },
     {
       "provider": "CloudRift",
@@ -1510,6 +1622,13 @@
       "public_condition": "Real company with live usable product and company email; truthful zero funding may be stated."
     },
     {
+      "provider": "Byteful",
+      "name": "Bootstrapped registered-company public-web data award",
+      "record_sha256": "a9a6551f9c1d018ce10adb557178fcc744d70956cf457c79ebcf6aed5c73698e",
+      "applicant_route": "bootstrapped_product_review",
+      "public_condition": "No external investment but registered company/domain and age under five years, company email and incorporation date, KYC and lawful public-web data use. Not personal eligibility."
+    },
+    {
       "provider": "Massive",
       "name": "Startup web-data bandwidth program",
       "record_sha256": "3951199e76b89908adbe2cebe37b4500f84db45dcb0b568c718c5b2f013ebd86",
@@ -1543,6 +1662,13 @@
       "record_sha256": "b201fcf628300b87a02c6f0f19bcae37d2db606346dc5c7a1ae67e31fd6b8048",
       "applicant_route": "institutional_research_required",
       "public_condition": "Affiliation and supported country noted in catalogue; verify current application terms."
+    },
+    {
+      "provider": "Deepgram",
+      "name": "Direct startup voice product grant",
+      "record_sha256": "6494e4f0f4612b0f20ab43b1fba6f7a073f7c3ec66198502590275f0eedd490a",
+      "applicant_route": "specialized_project_required",
+      "public_condition": "Genuine own voice-enabled product in production or launch within six months; account/project IDs, review and marketing terms; not ordinary personal use."
     },
     {
       "provider": "Devin",
@@ -1582,6 +1708,6 @@
   ]
 }
 </script>
-<script src="offer-status.js?v=20261228-022"></script>
+<script src="offer-status.js?v=2f0c741b98b6664465af5000287daf6d9d53d6611d0cd61cc4dfe14c3027b613"></script>
 </body>
 </html>

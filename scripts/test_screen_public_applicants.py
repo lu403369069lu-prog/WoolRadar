@@ -66,6 +66,11 @@ class TestScreen(unittest.TestCase):
   self.assertEqual(r["groups"]["ordinary_account"],0)
   self.assertEqual(r["groups"]["individual_project_explicit"],0)
   self.assertEqual(o["individual_eligibility"],"not_established")
+ def test_explicit_personal_review_not_ordinary(self):
+  r=run([row(route="personal_review_explicit")]);o=lookup(r)
+  self.assertEqual(o["applicant_route"],"personal_review_explicit")
+  self.assertEqual(r["groups"]["ordinary_account"],0)
+  self.assertEqual(o["individual_eligibility"],"not_established")
  def test_no_route_from_card(self):
   r=run();self.assertTrue(all(x['applicant_route']=='unreviewed_or_changed' for x in r['records'] if x['card_requirement']=='not_required'))
  def test_cli_readonly_and_invalid_registry(self):

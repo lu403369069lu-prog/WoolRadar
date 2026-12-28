@@ -1,0 +1,57 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "as_of": "2026-12-28T04:00:00+00:00",
+  "base_sha256": "6598314ebc50258d31fd6549b529919dc65592b3752e2b82d485e214cb3e40b4",
+  "watch_sha256": "ceb3a850aef71bbad0bc553c76af9d3cd7122ac3c202b493e682ade1f2850081",
+  "mode": "READ_ONLY_REVIEW_QUEUE_NOT_ACCOUNT_CHECK",
+  "eligible_public_pending": 22,
+  "due_count": 2,
+  "returned_count": 2,
+  "omitted_by_limit": 0,
+  "items": [
+    {
+      "priority": 1,
+      "provider": "Replit",
+      "name": "Holiday two-month Pro offer",
+      "category": "coding-agent",
+      "record_sha256": "91873b4d09b416ca9dcea0007b929916c86b5a130459d9e9c642b6154616d90e",
+      "recorded_deadline_utc": "2027-01-01T07:59:00+00:00",
+      "deadline_precision": "exact_utc",
+      "evidence_date": "2026-12-28",
+      "evidence_age_days": 0,
+      "reviewed_nominal_value_usd": 200,
+      "value_basis": "subscription_value",
+      "reasons": [
+        "recorded deadline within 7 days; check actual terms"
+      ],
+      "public_sources": [
+        "https://replit.com/holiday-promo-2026"
+      ],
+      "suggested_action": "review_public_terms",
+      "not_claimed": true
+    },
+    {
+      "priority": 1,
+      "provider": "Devin",
+      "name": "Free with ChatGPT promotion",
+      "category": "coding-agent",
+      "record_sha256": "10f6b2d64ba8149198fd271d06afb488c91a764d721825359f1f55bad2b884d6",
+      "recorded_deadline_utc": "2027-01-04T00:00:00+00:00",
+      "deadline_precision": "date_only_utc_day_end",
+      "evidence_date": "2026-12-28",
+      "evidence_age_days": 0,
+      "reviewed_nominal_value_usd": 200,
+      "value_basis": "direct_credit",
+      "reasons": [
+        "recorded deadline within 7 days; check actual terms"
+      ],
+      "public_sources": [
+        "https://docs.devin.ai/admin/billing/chatgpt",
+        "https://app.devin.ai/chatgpt"
+      ],
+      "suggested_action": "review_public_terms",
+      "not_claimed": true
+    }
+  ],
+  "note": "Re-read official public sources; never auto-claim, close, refresh, post or send private data. A queue entry is not verification."
+}

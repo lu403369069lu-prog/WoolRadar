@@ -570,3 +570,45 @@ test("quick link markup has one hidden count per fixed view and no personal info
  const ids=[...h.matchAll(/<span class="quick-count" id="view-count-([a-z-]+)" hidden><\/span>/g)].map(x=>x[1]);
  assert.equal(ids.length,10);assert.equal(new Set(ids).size,10);
 });
+
+test("actual generated metadata registries must all be accepted by browser",()=>{
+ const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
+ const load=name=>JSON.parse(html.match(new RegExp('<script type="application/json" id="'+name+'">([\\s\\S]*?)</script>'))[1]);
+ const catalogue=load("snapshot");assert.deepEqual(catalogue,live);
+ const time=Date.parse(catalogue.generated_at+"T00:00:00Z");
+ const apps=load("applicant-snapshot"),protocols=load("protocol-snapshot"),periods=load("period-snapshot");
+ const ai=api.applicantIndex(apps,catalogue.offers),pi=api.protocolIndex(protocols,catalogue.offers),vi=api.periodIndex(periods,catalogue.offers);
+ assert.equal(ai.size,apps.routes.length,"actual applicant registry rejected");
+ assert.equal(pi.size,protocols.protocols.length,"actual protocol registry rejected");
+ assert.equal(vi.size,periods.periods.length,"actual value period registry rejected");
+ for(const row of protocols.protocols){
+  const o=catalogue.offers.find(x=>x.provider===row.provider&&x.name===row.name);
+  assert.equal(api.protocolInfo(o,time,pi)?.source_url,row.source_url);
+ }
+});
+
+test("DGrid protocol accepts exact host only; changed offer invalidates pin",()=>{
+ const o={...protoData.offers[0],provider:"DGrid",name:"Synthetic DGrid project",evidence_url:"https://dgrid.ai/grants"};
+ const row={...protoSnap.protocols[0],provider:o.provider,name:o.name,level:"codex_guide",source_url:"https://docs.dgrid.ai/ai-gateway/integrations/codex",scope:"Documentation only; no runtime or account test"};
+ const snap={schema_version:1,protocols:[row]},ix=api.protocolIndex(snap,[o]);
+ assert.equal(ix.size,1);assert.equal(api.protocolInfo(o,protoAt,ix)?.level,"codex_guide");
+ for(const source_url of ["https://docs.dgrid.ai.evil.example/","https://dgrid.ai/","https://evil.example/"]){
+  assert.equal(api.protocolIndex({...snap,protocols:[{...row,source_url}]},[o]).size,0);
+ }
+ assert.equal(api.protocolInfo({...o,notes:o.notes+" changed"},protoAt,ix),null);
+});
+
+test("actual generated protocol page quick views and export match snapshot on mount",async()=>{
+ const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
+ const load=name=>JSON.parse(html.match(new RegExp('<script type="application/json" id="'+name+'">([\\s\\S]*?)</script>'))[1]);
+ const p=load("protocol-snapshot"),a=load("applicant-snapshot"),cat=load("snapshot");
+ const time=Date.parse(cat.generated_at+"T00:00:00Z");
+ const eligible=p.protocols.filter(row=>cat.offers.some(o=>o.name===row.name&&o.provider===row.provider&&api.effective(o,time).status==="pending"&&api.freshness(o,api.effective(o,time),time).kind==="recent"));
+ const count=eligible.filter(x=>x.level==="codex_guide").length;
+ const h=harness({initial:cat,body:cat,now:time,protocols:p,applicants:a,search:"?view=codex-docs"});
+ await api.mount(h.win);assert.equal(h.visible().length,count);
+ assert.equal(h.ids["view-count-codex-docs"].textContent,"("+count+")");
+ h.ids["prepare-shortlist"].events.click();assert.match(h.ids["shortlist-count"].textContent,new RegExp("^"+count+" public shortlist"));
+ if(eligible.some(x=>x.provider==="DGrid"))assert.match(h.ids["shortlist-text"].value,/DGrid/);
+ h.ids["filter-protocol"].value="responses_any";h.ids["filter-protocol"].events.change();assert.equal(h.visible().length,eligible.length);
+});

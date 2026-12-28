@@ -279,3 +279,6 @@
 ## 2026-12-28: Dot — DGrid region and fallback evidence
 - DOT-040 (docs/DOT-20261228-040.md), base 38279848473ebfb4b0040b8ec3396db32dd84a70. Added one reviewed pending early-stage API grant with actual public form, explicit region restriction and wallet/crypto billing caveats; only early maximum, actual award may be below $100. No private data, wallet, account or runtime action. Exact public applicant/protocol/period and recheck pins.
 - Fixed validator's false missing HTML-escaped heading and JSON-only false pass; five CLI regressions, actual generator and validator checks, CI/Pages verification on PR. Existing public records unchanged.
+
+## 2026-12-28: Dot — cross-language release snapshot acceptance
+- DOT-041 (docs/DOT-20261228-041.md), base e5233a0aa2573f9056c8a07e6d60a91e6a7089d3. Actual DOT-040 Python registry had 9 records but JS rejected all due to missing DGrid host. Fixed exact host and added actual snapshot parity, negative hosts/changed record, and mounted protocol/export tests. Before 3 new tests failed; after 124 JS pass, original 47 records exact. Do not claim full DOT-040 acceptance before repaired release.

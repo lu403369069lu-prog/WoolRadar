@@ -1,0 +1,48 @@
+{
+  "base_sha256": "db319e739cd3549db0cf40e7dcc600dd27200df931965cd04cb07715c6556c7e",
+  "reviewed_on": "2026-12-28",
+  "candidates": [
+    {
+      "offer": {
+        "provider": "Replit",
+        "name": "Holiday two-month Pro offer",
+        "amount": "Two months of Pro (about $200 subscription value)",
+        "status": "pending",
+        "expires_at": "2027-01-01",
+        "evidence": "Official holiday terms specify two free months beginning at verified eligible signup. The official Pro launch page (updated September 30) lists entry monthly price $100.",
+        "evidence_url": "https://replit.com/holiday-promo-2026",
+        "notes": "New signups using an eligible employer business email only; personal addresses and addresses tied to existing subscriptions excluded. Verify email; no card required, one per person, subject to employer policies and local restrictions. Eligibility untested. Not general-purpose API credit. Deadline Dec 31 23:59 PST (Jan 1 15:59 Beijing); conservative cutoff at start of stated final minute. Check usage budgets and paid continuation before expiry.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "other",
+        "deadline_at": "2027-01-01T07:59:00Z",
+        "deadline_source": "https://replit.com/holiday-promo-2026"
+      },
+      "value_usd": 200,
+      "value_basis": "subscription_value",
+      "review_note": "Official promotion terms and official pricing explanation https://replit.com/blog/pro-plan; $100/month minimum monthly pricing × 2; no cash value, not guaranteed usage credit. Account not tested."
+    },
+    {
+      "offer": {
+        "provider": "OpenAI",
+        "name": "Researcher Access Program",
+        "amount": "Up to $1,000 OpenAI API credits",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official program and FAQ describe discretionary API-credit awards for research on safe AI deployment, risk mitigation or societal impacts, with quarterly review.",
+        "evidence_url": "https://openai.com/form/researcher-access-program/",
+        "notes": "Active academic/research organization affiliation or research-performing nonprofit; based in an API-supported country (mainland China not listed). Proposal and institutional verification required. Applications year-round; review Mar/Jun/Sep/Dec; typically 4–6 weeks after quarterly review for approved grants. Credits generally valid one year; Japanese awards after Nov 13 2026 use 180 days. Not subscription or cash; Free/Explore may require a payment method to upgrade for rate increases. Eligibility and award unconfirmed.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "ai-credits",
+        "deadline_at": null,
+        "deadline_source": null
+      },
+      "value_usd": 1000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "Official FAQ https://help.openai.com/en/articles/10139500-researcher-access-program-faq and supported country list https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories; no fixed cutoff, no account verification."
+    }
+  ]
+}

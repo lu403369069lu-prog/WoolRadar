@@ -1,0 +1,36 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "status": "STAGED_NOT_PUBLISHED",
+  "base_sha256": "db319e739cd3549db0cf40e7dcc600dd27200df931965cd04cb07715c6556c7e",
+  "packet_sha256": "132dd0630c78ad946406eec7d39ea96eb148ff859a284a78b2901fde85d8d0bd",
+  "candidate_sha256": "89e1ab8e28d36359c5ee2b066b18a773ca73fc00a9899be4a744c152a07c7c1c",
+  "reviewed_on": "2026-12-28",
+  "existing_records": 11,
+  "added_pending": 2,
+  "reviewed_hosts": [
+    "openai.com",
+    "replit.com"
+  ],
+  "new_records": [
+    {
+      "provider": "Replit",
+      "name": "Holiday two-month Pro offer",
+      "value_usd": 200,
+      "value_basis": "subscription_value",
+      "review_note": "Official promotion terms and official pricing explanation https://replit.com/blog/pro-plan; $100/month minimum monthly pricing × 2; no cash value, not guaranteed usage credit. Account not tested.",
+      "source": "https://replit.com/holiday-promo-2026"
+    },
+    {
+      "provider": "OpenAI",
+      "name": "Researcher Access Program",
+      "value_usd": 1000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "Official FAQ https://help.openai.com/en/articles/10139500-researcher-access-program-faq and supported country list https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories; no fixed cutoff, no account verification.",
+      "source": "https://openai.com/form/researcher-access-program/"
+    }
+  ],
+  "warnings": [
+    "offers[10] 'Free with ChatGPT promotion': status=pending expires 2027-01-03 (within 7 days)",
+    "offers[11] 'Holiday two-month Pro offer': status=pending expires 2027-01-01 (within 7 days)"
+  ]
+}

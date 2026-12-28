@@ -1,0 +1,82 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "mode": "PUBLIC_SOURCE_REVIEW_HOLDS_NOT_ELIGIBILITY",
+  "as_of": "2026-12-28",
+  "catalogue_conflict_count": 0,
+  "hold_count": 8,
+  "holds": [
+    {
+      "id": "cline-hosted-credit-winddown",
+      "state": "service_winddown",
+      "current_source": "https://docs.cline.bot/joining-replit",
+      "review_due": false,
+      "hold_remains": true,
+      "reason": "Legacy official $1k-$10k grant announcement and still-accessible application form conflict with newer hosted service winddown. New accounts closed Dec 16, existing credits usable only until Jan 15, 2027. New grant delivery/access unconfirmed. Does not imply BYOK extension is discontinued.",
+      "release_condition": "New first-party evidence specifically confirms a presently usable grant path and current hosted account/credit service. Re-evaluate actual applicant access; no automatic lift."
+    },
+    {
+      "id": "trelis-paused-grants",
+      "state": "applications_paused",
+      "current_source": "https://trelis.com/trelis-ai-grants/",
+      "review_due": false,
+      "hold_remains": true,
+      "reason": "Official grant page states applications are paused until 2027. Old $500 quarterly offer is not an active application route today.",
+      "release_condition": "Current official page explicitly confirms applications have reopened and states updated conditions; calendar rollover alone is not sufficient."
+    },
+    {
+      "id": "akash-console-legacy-trial",
+      "state": "superseded_value",
+      "current_source": "https://akash.network/docs/getting-started/console-onboarding/",
+      "review_due": false,
+      "hold_remains": true,
+      "reason": "Older $100 trial claims conflict with current Console onboarding specifying $1 CPU-only trial, GPUs requiring added credits. Do not treat old roadmap or AkashClaw marketing as live $100.",
+      "release_condition": "Current authoritative onboarding/offer terms substantiate a distinct $100+ promotion and current eligibility."
+    },
+    {
+      "id": "akashml-legacy-inference-credit",
+      "state": "current_amount_unconfirmed",
+      "current_source": "https://akashml.com/",
+      "review_due": false,
+      "hold_remains": true,
+      "reason": "Old $100 inference credit claim not corroborated by current official homepage; free tier limited to selected playground models and additional credits unlock keys/all models, current dollar value unspecified.",
+      "release_condition": "Currently dated official promotion confirms the value, eligibility and usable API access. No conflation with the separate Console trial."
+    },
+    {
+      "id": "minirouter-startup-paused",
+      "state": "applications_paused",
+      "current_source": "https://minirouter.sh/startups",
+      "review_due": false,
+      "hold_remains": true,
+      "reason": "Current official page explicitly says applications are paused and new applications are not accepted. Previously advertised up to $10k is not an available application route.",
+      "release_condition": "Current first-party application page explicitly confirms reopening and current amount/terms. No auto-lift."
+    },
+    {
+      "id": "asari-initial-credits-claimed",
+      "state": "current_amount_unconfirmed",
+      "current_source": "https://docs.google.com/forms/d/e/1FAIpQLSfYzaGx6A_4GLOxIr95TMdwt9FVRbwLWSMQWWebvIvvRNcRsg/viewform",
+      "review_due": false,
+      "hold_remains": true,
+      "reason": "Actual form reached via official homepage banner identifies Asari AI and says initial promotional credits are all claimed. Possible case-by-case credits/discount or future promotion list has no stated dollar amount; no $100+ current award confirmed.",
+      "release_condition": "Current first-party promotion establishes a $100+ available offer with current eligibility and amount. A live form or possible discretionary discount alone is insufficient."
+    },
+    {
+      "id": "atlascloud-oss-current-route-unconfirmed",
+      "state": "current_amount_unconfirmed",
+      "current_source": "https://www.atlascloud.ai/",
+      "review_due": false,
+      "hold_remains": true,
+      "reason": "Older indexed official docs describe up to $1,500/month OSS credits. Current search open of the application link redirected to the official homepage; direct docs open unavailable; read-only GET of the two www paths returned 403. Current application route/amount not confirmed. This is not evidence of cancellation or a provider-wide ban.",
+      "release_condition": "Current accessible first-party program terms and an actual current application link corroborate the award and eligibility. Respect access controls; no bypass or automatic lift."
+    },
+    {
+      "id": "anyscale-trial-route-conflict",
+      "state": "current_amount_unconfirmed",
+      "current_source": "https://www.anyscale.com/pricing",
+      "review_due": false,
+      "hold_remains": true,
+      "reason": "Public pricing general CTA says $100, top-nav KubeRay promotion up to $500; blog body $500/footer $100. Actual pricing CTA reached sign-in screen labeled work email for up to $500 free credits. Current separate $100 route/eligibility, card, expiry, and applicability of $500 not established. Do not infer personal no-card entitlement or cancelled program.",
+      "release_condition": "Current authoritative terms reconcile general $100 trial vs $500 KubeRay offer and confirm actual application route, eligibility, validity and billing. Manual review; no auto-lift."
+    }
+  ],
+  "note": "Re-check date never lifts a hold; newer authoritative evidence and explicit review required. Not a complete provider blacklist, no claims or automatic mutation."
+}

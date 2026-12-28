@@ -285,3 +285,30 @@ test("Epochal maintainer proof separate from personal account",()=>{
  assert.ok(api.matches(o,s,{applicant:"open_source_maintainer_or_project",value:"100"},applicantNow,applicantMap));
  assert.ok(!person(o));
 });
+
+const sharingFixture=require("./fixtures/applicant-sharing-20261228.json");
+const sharingData=sharingFixture.catalogue,sharingMap=api.applicantIndex(sharingFixture.snapshot,sharingData.offers);
+const sharingAt=Date.parse("2026-12-28T04:28:00Z");
+test("training data sharing prerequisite explicitly separate from ordinary applicant",()=>{
+ assert.equal(sharingMap.size,2);
+ for(const o of sharingData.offers){
+  assert.equal(api.applicantInfo(o,sharingAt,sharingMap).route,"data_sharing_required");
+  assert.match(api.applicantLabel(o,sharingAt,sharingMap),/Training data sharing required/);
+  assert.ok(!api.matches(o,api.effective(o,sharingAt),{applicant:"personal"},sharingAt,sharingMap));
+ }
+});
+test("OpenAI complimentary tokens require eligible existing account opt-in, not signup or no card",()=>{
+ const o=sharingData.offers.find(x=>x.provider==="OpenAI"),s=api.effective(o,sharingAt);
+ assert.ok(api.validate(sharingData,sharingAt));
+ assert.ok(api.matches(o,s,{route:"eligible_account_opt_in",applicant:"data_sharing_required"},sharingAt,sharingMap));
+ assert.ok(!api.matches(o,s,{route:"signup"},sharingAt,sharingMap));
+ assert.ok(!api.matches(o,s,{card:"not_required"},sharingAt,sharingMap));
+ assert.equal(o.value_usd,300);assert.equal(o.value_basis,"price_equivalent");
+ assert.match(o.notes,/Build same scenario \$75/);assert.match(o.notes,/positive balance/);assert.match(o.notes,/never sensitive/);
+});
+test("sharing offers are not included by personal shortcut or no-card filter",()=>{
+ const r=api.publicShortlist(sharingData.offers,{applicant:"data_sharing_required"},sharingAt,"fixture",sharingMap);
+ assert.equal(r.count,2);assert.match(r.text,/Training data sharing required/);assert.match(r.text,/private engineering data/);
+ assert.equal(api.publicShortlist(sharingData.offers,{applicant:"personal"},sharingAt,"fixture",sharingMap).count,0);
+ assert.equal(api.publicShortlist(sharingData.offers,{applicant:"data_sharing_required",card:"not_required"},sharingAt,"fixture",sharingMap).count,0);
+});

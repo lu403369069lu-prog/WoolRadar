@@ -42,8 +42,8 @@
 <label>Status / 状态<select id="filter-status"><option value="">All</option><option value="verified">Historical verified</option><option value="pending">Pending</option><option value="dead">Dead / expired</option></select></label>
 <label>Source / 来源<select id="filter-source"><option value="">All</option><option value="first_hand">First-hand</option><option value="account_decision">Account / decision</option><option value="official_terms">Official terms</option><option value="unverified">Unverified</option></select></label>
 <label>Category / 类别<select id="filter-category"><option value="">All</option><option value="ai-all">All AI / API</option><option value="model-api">Model inference API</option><option value="search-api">Search &amp; research API</option><option value="coding-agent">Coding agent</option><option value="compute">Cloud compute</option><option value="voice-api">Voice API</option><option value="ai-credits">AI / API (unclassified)</option><option value="residential-ip">Residential IP</option><option value="games">Games</option><option value="community">Community</option><option value="other">Other</option></select></label>
-<label>Claim route / 领取条件<select id="filter-route"><option value="">All</option><option value="signup">New signup</option><option value="account_verification">Signup + verification</option><option value="business_email">Eligible business email</option><option value="existing_subscription">Existing eligible subscription</option><option value="reviewed_project">Project review</option><option value="reviewed_application">Application review</option><option value="reviewed_startup">Startup review</option><option value="reviewed_research">Research proposal &amp; eligibility</option><option value="backed_startup">VC / accelerator backing</option></select></label>
-<label>Applicant / 申请人条件<select id="filter-applicant"><option value="">All</option><option value="personal">Personal account or expressly independent / 个人途径</option><option value="ordinary_account">Ordinary account / 普通账号</option><option value="existing_subscription">Eligible existing subscription / 已有订阅</option><option value="individual_project_explicit">Explicit independent project / 个人项目</option><option value="independent_research_explicit">Explicit independent research / 独立科研</option><option value="open_source_maintainer_or_project">OSS project or maintainer</option><option value="team_project_solo_unknown">Team; solo unclear</option><option value="startup_required">Startup required</option><option value="investor_backing_required">Qualifying investor backing</option><option value="business_email_required">Business email required</option><option value="institutional_research_required">Research affiliation required</option><option value="ambassador_activity_required">Ambassador public activity required</option><option value="application_eligibility_unclear">Application eligibility unclear</option><option value="unreviewed_or_changed">Route not reviewed or changed</option></select></label>
+<label>Claim route / 领取条件<select id="filter-route"><option value="">All</option><option value="signup">New signup</option><option value="account_verification">Signup + verification</option><option value="business_email">Eligible business email</option><option value="existing_subscription">Existing eligible subscription</option><option value="eligible_account_opt_in">Eligible API account + data-sharing opt-in</option><option value="reviewed_project">Project review</option><option value="reviewed_application">Application review</option><option value="reviewed_startup">Startup review</option><option value="reviewed_research">Research proposal &amp; eligibility</option><option value="backed_startup">VC / accelerator backing</option></select></label>
+<label>Applicant / 申请人条件<select id="filter-applicant"><option value="">All</option><option value="personal">Personal account or expressly independent / 个人途径</option><option value="ordinary_account">Ordinary account / 普通账号</option><option value="existing_subscription">Eligible existing subscription / 已有订阅</option><option value="individual_project_explicit">Explicit independent project / 个人项目</option><option value="independent_research_explicit">Explicit independent research / 独立科研</option><option value="open_source_maintainer_or_project">OSS project or maintainer</option><option value="team_project_solo_unknown">Team; solo unclear</option><option value="startup_required">Startup required</option><option value="investor_backing_required">Qualifying investor backing</option><option value="business_email_required">Business email required</option><option value="institutional_research_required">Research affiliation required</option><option value="ambassador_activity_required">Ambassador public activity required</option><option value="data_sharing_required">Training data sharing required / 数据共享</option><option value="application_eligibility_unclear">Application eligibility unclear</option><option value="unreviewed_or_changed">Route not reviewed or changed</option></select></label>
 <label>Card / 绑卡要求<select id="filter-card"><option value="">All</option><option value="not_required">No card in published terms</option><option value="required">Card required by terms</option><option value="conditional">Card depends on conditions</option><option value="unknown">Card requirement unconfirmed</option></select></label>
 <label>Expiry / 到期<select id="filter-expiry"><option value="">All</option><option value="known">Known date</option><option value="unknown">Unknown</option><option value="soon">Within 7 days</option></select></label>
 <label>Evidence age / 证据时效<select id="filter-freshness"><option value="">All</option><option value="recent">Within 7 UTC days (not a claim)</option><option value="recheck">Needs re-check / unknown</option><option value="archive">Dead / expired history</option></select></label>
@@ -483,6 +483,18 @@
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Official AI projects landing page lists $100 for eligible new customers through this campaign, requires valid payment method and explicitly excludes GPU.</p>
 <p class="meta">New verified account from linked campaign, valid payment method required. Credit expires 60 days after activation; one promotional code per individual/business, no repeat or transfer. GPU, Marketplace and third-party services excluded; select eligible CPU MCP/agent/RAG workloads instead. General promotional discretion; account location eligibility unconfirmed and no fixed campaign cutoff published. Ongoing billable resources can incur charges; do not add payment or launch without authorization. Not general model API credit. <a href="https://www.akamai.com/lp/build-ai-apps-agents">source / reference</a></p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+</article>
+<article class="offer">
+<h2>API daily tokens for eligible shared traffic <span class="badge pending">历史记录 Historical record</span></h2>
+<p class="meta">OpenAI · Launch/Grow up to 1M flagship + 10M lower-group tokens/day; Build 250K + 2.5M/day · Model inference API / 模型推理</p>
+<p class="meta nominal-value">Usage equivalent: US$300 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Eligible API account + data-sharing opt-in · Card requirement unconfirmed · eligibility not established</p>
+<p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
+<p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="evidence">Evidence: Official help article updated Dec 20 lists eligible accounts and included models, including gpt-6-astra; token limits by organization tier only for opted-in traffic; not a credit balance.</p>
+<p class="meta">Only if the API organization Data Controls page explicitly shows eligibility; owner consent to sharing traffic for model improvement/training and positive balance required. Enterprise/ZDR may be ineligible. Use only project-scoped authorized public/synthetic data; never sensitive, proprietary, personal or private engineering data. No new payment or data-sharing opt-in without explicit authorization. Original gpt-6-astra is listed; do not assume GPT-6.2/6.3 Astra covered. Input/output share group quota; tool use/training/evals excluded; crossing request can be fully billed at standard rates. Launch/Grow 1M/day × 30 days × $10/M standard uncached short Astra input = $300 usage scenario, not credited amount, not guaranteed usage; Build same scenario $75 (below $100), cached input lower and output higher. Daily quota is not cash, not ChatGPT/Codex subscription. No fixed end; provider says 30-day termination notice. Positive balance not proof of no-card; actual account tier, eligibility and region not tested. <a href="https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai">source / reference</a></p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 </article>
 <!-- offers-end -->
@@ -1163,6 +1175,26 @@
       "card_requirement": "required",
       "value_usd": 100,
       "value_basis": "direct_credit"
+    },
+    {
+      "provider": "OpenAI",
+      "name": "API daily tokens for eligible shared traffic",
+      "amount": "Launch/Grow up to 1M flagship + 10M lower-group tokens/day; Build 250K + 2.5M/day",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "Official help article updated Dec 20 lists eligible accounts and included models, including gpt-6-astra; token limits by organization tier only for opted-in traffic; not a credit balance.",
+      "evidence_url": "https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai",
+      "notes": "Only if the API organization Data Controls page explicitly shows eligibility; owner consent to sharing traffic for model improvement/training and positive balance required. Enterprise/ZDR may be ineligible. Use only project-scoped authorized public/synthetic data; never sensitive, proprietary, personal or private engineering data. No new payment or data-sharing opt-in without explicit authorization. Original gpt-6-astra is listed; do not assume GPT-6.2/6.3 Astra covered. Input/output share group quota; tool use/training/evals excluded; crossing request can be fully billed at standard rates. Launch/Grow 1M/day × 30 days × $10/M standard uncached short Astra input = $300 usage scenario, not credited amount, not guaranteed usage; Build same scenario $75 (below $100), cached input lower and output higher. Daily quota is not cash, not ChatGPT/Codex subscription. No fixed end; provider says 30-day termination notice. Positive balance not proof of no-card; actual account tier, eligibility and region not tested.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "model-api",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "eligible_account_opt_in",
+      "card_requirement": "unknown",
+      "value_usd": 300,
+      "value_basis": "price_equivalent"
     }
   ],
   "schema_version": 1,
@@ -1360,11 +1392,18 @@
       "public_condition": "Public builder/content ambassador review; monthly genuine posts, demos or event and disclosures required."
     },
     {
+      "provider": "OpenAI",
+      "name": "API daily tokens for eligible shared traffic",
+      "record_sha256": "e2977bc10c4b7e93cd2b0f7a992c2a6401b1652ecce318bb8e7ff0a00d218889",
+      "applicant_route": "data_sharing_required",
+      "public_condition": "Eligible API organization, owner opt-in to model-training data sharing, positive balance; project-scoped public/synthetic data only."
+    },
+    {
       "provider": "OpenHands",
       "name": "OpenHands and micro1 coding credits",
       "record_sha256": "5d01de08df793e321ea9a85796902b5d3451d45a09089a6b4ccb7b1298c266f5",
-      "applicant_route": "application_eligibility_unclear",
-      "public_condition": "Application approval and interaction data shared for training; no private data."
+      "applicant_route": "data_sharing_required",
+      "public_condition": "Program application and approved interaction data shared with micro1 for model training; public or synthetic data only; other eligibility unclear."
     },
     {
       "provider": "Thinking Machines Lab",
@@ -1376,6 +1415,6 @@
   ]
 }
 </script>
-<script src="offer-status.js?v=20261228-018"></script>
+<script src="offer-status.js?v=20261228-019"></script>
 </body>
 </html>

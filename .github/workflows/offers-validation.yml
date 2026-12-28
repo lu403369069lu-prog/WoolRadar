@@ -32,6 +32,7 @@ on:
       - 'scripts/fixtures/offer-health-20261228.json'
       - 'scripts/fixtures/offer-status-20261228.json'
       - 'scripts/fixtures/applicant-route-20261228.json'
+      - 'scripts/fixtures/applicant-sharing-20261228.json'
       - 'offer-status.js'
       - '.github/workflows/offers-validation.yml'
   push:
@@ -61,6 +62,7 @@ on:
       - 'scripts/fixtures/offer-health-20261228.json'
       - 'scripts/fixtures/offer-status-20261228.json'
       - 'scripts/fixtures/applicant-route-20261228.json'
+      - 'scripts/fixtures/applicant-sharing-20261228.json'
       - 'offer-status.js'
       - '.github/workflows/offers-validation.yml'
   workflow_dispatch:

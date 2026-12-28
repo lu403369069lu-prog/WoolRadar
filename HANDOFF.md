@@ -372,3 +372,12 @@ source host/port. Both now fail closed with generic errors and actual valid
 nine reviews retained. Real old/new tests and full 515 local cases; static
 script version changed, data unchanged. Local Chromium binary unavailable;
 actual Pages/Chrome required after green CI, no claim of full secret scanning.
+
+### DOT-056 (2026-12-28, Dot)
+[Date-only cutoff consistency](docs/DOT-20261228-056.md): actual catalogue
+mixed-snapshot negative cases caused Devin Expired -> Pending after removing or
+extending the embedded date-only deadline. Keep the embedded threshold unless
+the fetched deadline is unchanged or earlier; preserve exact-deadline guard.
+Six tests plus existing precise-deadline guard. Rebuilt static HTML; offers
+unchanged. Run full CI and independently verify deployed bytes before claiming
+success. Modified time/deadline only in harness, not production.

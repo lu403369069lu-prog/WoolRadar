@@ -481,7 +481,7 @@
       const r=await win.fetch("offers.json",{cache:"no-store",redirect:"error"});if(!r.ok)throw Error("HTTP "+r.status);
       const latest=await r.json();if(!validate(latest,win.Date.now(),baselineDate))throw Error("Schema or date mismatch");
       const incoming=new Map(latest.offers.map(o=>[key(o),o]));
-      for(const [k,o] of saved){const next=incoming.get(k);if(!next||(o.status==="dead"&&next.status!=="dead")||(o.deadline_at&&next.deadline_at!==o.deadline_at))throw Error("History or deadline changed");}
+      for(const [k,o] of saved){const next=incoming.get(k);if(!next||(o.status==="dead"&&next.status!=="dead")||(o.deadline_at&&next.deadline_at!==o.deadline_at)||(!o.deadline_at&&o.expires_at&&(deadline(next)===null||deadline(next)>deadline(o))))throw Error("History or deadline changed");}
       snapshotMode="fetched public catalogue dated "+latest.generated_at;source.textContent="Fetched records dated "+latest.generated_at+"; no new account check.";render(latest);
     }catch{snapshotMode="historical snapshot "+baselineDate+" (fetch or validation failed)";source.textContent="Historical snapshot dated "+baselineDate+"; fetch or validation failed. Current availability not checked.";refresh();}
   }

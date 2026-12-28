@@ -155,3 +155,12 @@
 - New typical_lower_reference value basis avoids false maximum for Modal's
   published typical range. 213 tests; negative sources in
   docs/DOT-20261228-013.md.
+
+## 2026-12-28: Dot — bounded public source review queue
+
+- DOT-014 (Dot, OpenAI personal AI assistant), base da49e2c.
+- Read-only source queue, hash-pinned to records, distinguishes expired,
+  imminent, scheduled conflict and stale evidence; seven specific watch
+  reasons, actual two due now. 227 tests; existing daily workflow reports
+  queue before health gate. Actual data/assets unchanged. See
+  docs/DOT-20261228-014.md.

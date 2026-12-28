@@ -214,3 +214,19 @@ reviewed nominal value of at least US$100. It excludes private/login-gated
 records, historical first-hand claims, dead/expired entries and stale evidence.
 It includes conditions, deadline and source date. It is not approval to claim,
 sign up or pay; no automatic network submission or clipboard read/write.
+
+### Prepare an evidence review queue (no network or publication)
+`scripts/plan_public_reviews.py` reads the current catalogue and
+`scripts/public-source-watch.json` and emits a bounded list of official
+public pending sources requiring review. It records actual input/record hashes
+for later reviewed changes, and separates exact cutoff from UTC date-only
+fallback. Registry dates are operator re-check targets, not offer deadlines.
+
+```bash
+python3 scripts/plan_public_reviews.py offers.json --watch scripts/public-source-watch.json --at 2026-12-28T04:00:00Z
+python3 scripts/test_plan_public_reviews.py
+```
+
+The existing daily validation prints this queue without fetching providers or
+mutating records. The actual source must be re-read before editing evidence
+dates or taking any action. See [DOT-014](docs/DOT-20261228-014.md).

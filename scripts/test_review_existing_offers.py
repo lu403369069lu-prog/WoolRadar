@@ -77,4 +77,16 @@ class R(unittest.TestCase):
    t=pathlib.Path(d);base=t/"base.json";base.write_bytes(BASE);p=t/"packet.json";p.write_text(json.dumps(packet([refresh()])))
    cmd=[sys.executable,str(ROOT/"scripts/review_existing_offers.py"),"--base",str(base),"--packet",str(p),"--output",str(base),"--receipt",str(t/"receipt.json"),"--as-of","2026-12-29T12:00:00Z","--trusted-host","docs.keenable.ai"]
    r=subprocess.run(cmd,capture_output=True);self.assertNotEqual(r.returncode,0);self.assertEqual(base.read_bytes(),BASE)
+ def test_refresh_existing_requirements_must_be_explicit(self):
+  d=copy.deepcopy(DATA);o=next(o for o in d["offers"] if o["provider"]=="Keenable");o.update(claim_route="signup",card_requirement="not_required");raw=json.dumps(d).encode()
+  c=refresh();c["old_sha256"]=record_hash(o);p=packet([c]);p["base_sha256"]=hashlib.sha256(raw).hexdigest()
+  with self.assertRaisesRegex(ValueError,"explicitly reviewed"):stage(raw,json.dumps(p).encode(),dt("2026-12-29T12:00:00Z"),["docs.keenable.ai"])
+  c.update(claim_route="signup",card_requirement="unknown");payload,r=stage(raw,json.dumps(p).encode(),dt("2026-12-29T12:00:00Z"),["docs.keenable.ai"])
+  self.assertEqual(r["events"][0]["before"]["card_requirement"],"not_required");self.assertEqual(r["events"][0]["after"]["card_requirement"],"unknown")
+ def test_refresh_adds_reviewed_pair_only(self):
+  c=refresh();c.update(claim_route="account_verification",card_requirement="not_required");p,r=run([c])
+  self.assertEqual(r["events"][0]["after"]["claim_route"],"account_verification")
+ def test_refresh_rejects_partial_claim_pair(self):
+  c=refresh();c["claim_route"]="signup"
+  with self.assertRaises(ValueError):run([c])
 if __name__=="__main__":unittest.main(verbosity=2)

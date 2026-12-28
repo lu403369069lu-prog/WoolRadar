@@ -77,4 +77,11 @@ class Intake(unittest.TestCase):
             t=pathlib.Path(td);base=t/'base.json';pa=t/'packet.json';base.write_bytes(BASE);pa.write_bytes(b(packet()));receipt=t/'receipt.json';out=t/'candidate.json'
             cmd=[sys.executable,str(ROOT/'scripts/intake_offers.py'),'--base',str(base),'--packet',str(pa),'--output',str(out),'--receipt',str(receipt),'--trusted-host','example.com','--today','2026-12-28']
             self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,0);before=out.read_bytes();self.assertNotEqual(subprocess.run(cmd,capture_output=True).returncode,0);self.assertEqual(out.read_bytes(),before)
+    def test_claim_fields_in_new_record_and_receipt(self):
+        d=packet();d["candidates"][0]["offer"].update(claim_route="signup",card_requirement="not_required")
+        result,r=run(d);o=json.loads(result)["offers"][-1]
+        self.assertEqual(o["claim_route"],"signup");self.assertEqual(o["card_requirement"],"not_required")
+        self.assertEqual(r["new_records"][0]["claim_route"],"signup");self.assertEqual(r["new_records"][0]["card_requirement"],"not_required")
+    def test_claim_pair_rejects_partial_metadata(self):self.reject(lambda d:d["candidates"][0]["offer"].update(claim_route="signup"))
+    def test_claim_pair_rejects_unknown_enum(self):self.reject(lambda d:d["candidates"][0]["offer"].update(claim_route="signup",card_requirement="guaranteed"))
 if __name__=="__main__":unittest.main(verbosity=2)

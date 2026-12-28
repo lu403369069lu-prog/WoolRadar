@@ -10,7 +10,7 @@ import argparse, hashlib, json, math, re, sys, unicodedata
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
-from validate_offers import validate, parse_date, check_url, unique_object, reject_constant, OFFER_FIELDS, META_FIELDS, VALUE_BASIS
+from validate_offers import validate, parse_date, check_url, unique_object, reject_constant, OFFER_FIELDS, META_FIELDS, VALUE_BASIS, CLAIM_FIELDS
 
 PACKET_FIELDS={"base_sha256","reviewed_on","candidates"}
 ITEM_FIELDS={"offer","value_usd","value_basis","review_note"}
@@ -58,7 +58,9 @@ def review(base_raw, packet_raw, today, trusted_hosts, excluded=()):
     added=[]
     for i,item in enumerate(incoming):
         ensure_fields(item,ITEM_FIELDS,f"candidate {i}")
-        o=item["offer"];ensure_fields(o,OFFER_FIELDS|META_FIELDS,f"offer {i}")
+        o=item["offer"]
+        if isinstance(o,dict) and CLAIM_FIELDS & o.keys():ensure_fields(o,OFFER_FIELDS|META_FIELDS|CLAIM_FIELDS,f"offer {i}")
+        else:ensure_fields(o,OFFER_FIELDS|META_FIELDS,f"offer {i}")
         if o.get("status")!="pending" or o.get("source_type")!="official_terms" or o.get("source_access")!="public_source": fail(f"candidate {i}: public official-source pending only")
         if o.get("evidence_date")!=packet["reviewed_on"]: fail(f"candidate {i}: evidence_date must equal reviewed_on")
         if not isinstance(item["review_note"],str) or not item["review_note"].strip(): fail(f"candidate {i}: review note required")
@@ -79,7 +81,7 @@ def review(base_raw, packet_raw, today, trusted_hosts, excluded=()):
     if errors: fail("candidate validation failed: "+errors[0])
     if output["offers"][:len(base["offers"])]!=base["offers"]: fail("unexpected historical change")
     payload=(json.dumps(output,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
-    receipt={"executor":"Dot (OpenAI personal AI assistant)","status":"STAGED_NOT_PUBLISHED","base_sha256":digest(base_raw),"packet_sha256":digest(packet_raw),"candidate_sha256":digest(payload),"reviewed_on":str(checked),"existing_records":len(base["offers"]),"added_pending":len(added),"reviewed_hosts":sorted(hosts),"new_records":[{"provider":x["offer"]["provider"],"name":x["offer"]["name"],"value_usd":x["value_usd"],"value_basis":x["value_basis"],"review_note":x["review_note"],"source":x["offer"]["evidence_url"]} for x in incoming],"warnings":warnings}
+    receipt={"executor":"Dot (OpenAI personal AI assistant)","status":"STAGED_NOT_PUBLISHED","base_sha256":digest(base_raw),"packet_sha256":digest(packet_raw),"candidate_sha256":digest(payload),"reviewed_on":str(checked),"existing_records":len(base["offers"]),"added_pending":len(added),"reviewed_hosts":sorted(hosts),"new_records":[{"provider":x["offer"]["provider"],"name":x["offer"]["name"],"value_usd":x["value_usd"],"value_basis":x["value_basis"],"review_note":x["review_note"],"source":x["offer"]["evidence_url"],**{k:x["offer"][k] for k in sorted(CLAIM_FIELDS) if k in x["offer"]}} for x in incoming],"warnings":warnings}
     return payload,receipt
 
 def main(argv=None):

@@ -6,10 +6,13 @@
   const CATEGORY = {"ai-credits":"AI / API (unclassified)","model-api":"Model inference API / 模型推理","search-api":"Search & research API / 搜索研究","coding-agent":"Coding agent / 编程代理","compute":"Cloud compute / 算力","voice-api":"Voice API / 语音","residential-ip":"Residential IP","games":"Games","community":"Community","other":"Other"};
   const AI_CATEGORIES=new Set(["ai-credits","model-api","search-api","coding-agent","compute","voice-api"]);
   const VALUE_BASIS={direct_credit:"Advertised credit",price_equivalent:"Usage equivalent",reviewed_credit:"Credit subject to approval",reviewed_maximum:"Approval-based maximum",subscription_value:"Subscription value"};
+  const ROUTES={"signup":"New signup","account_verification":"Signup + verification","business_email":"Eligible business email","existing_subscription":"Existing eligible subscription","reviewed_project":"Project review","reviewed_application":"Application review","reviewed_startup":"Startup review","reviewed_research":"Research affiliation & proposal","backed_startup":"VC / accelerator backing"};
+  const CARDS={"not_required":"No card in published terms","required":"Card required by terms","conditional":"Card depends on conditions","unknown":"Card requirement unconfirmed"};
+  const CLAIM=["claim_route","card_requirement"];
   const VALUE=["value_usd","value_basis"];
   const BASIC = ["name","provider","amount","status","expires_at","evidence","evidence_url","notes"];
   const META = ["source_type","source_access","evidence_date","category","deadline_at","deadline_source"];
-  const own = (obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);
+  const own = (obj,k)=>typeof k==="string"&&Object.prototype.hasOwnProperty.call(obj,k);
   const isDate = s => typeof s==="string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !s.startsWith("0000") && Number.isFinite(Date.parse(s+"T00:00:00Z")) && new Date(Date.parse(s+"T00:00:00Z")).toISOString().slice(0,10)===s;
   const isInstant = s => typeof s==="string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(s) && isDate(s.slice(0,10)) && Number.isFinite(Date.parse(s)) && new Date(Date.parse(s)).toISOString()===s.replace("Z",".000Z");
   const norm=s=>s.trim().normalize("NFC").toLowerCase();
@@ -31,9 +34,9 @@
     if(!data||typeof data!=="object"||Array.isArray(data)||Object.keys(data).sort().join(",")!=="fail_closed_rule,generated_at,offers,schema_version,status_legend"||data.schema_version!==1||
       !isDate(data.generated_at)||data.generated_at<minDate||Date.parse(data.generated_at+"T00:00:00Z")>now||!Number.isFinite(now)||!Array.isArray(data.offers)||!data.offers.length||data.offers.length>500||
       typeof data.fail_closed_rule!=="string"||!data.fail_closed_rule.trim()||!data.status_legend||Object.keys(data.status_legend).sort().join(",")!=="dead,pending,verified"||!Object.values(data.status_legend).every(v=>typeof v==="string"&&v.trim()))return false;
-    const seen=new Set(),fields=[...BASIC,...META].sort().join(","),valueFields=[...BASIC,...META,...VALUE].sort().join(",");
+    const seen=new Set(),fieldSets=[[],VALUE,CLAIM,[...VALUE,...CLAIM]].map(extra=>[...BASIC,...META,...extra].sort().join(","));
     for(const o of data.offers){
-      if(!o||typeof o!=="object"||Array.isArray(o)||![fields,valueFields].includes(Object.keys(o).sort().join(","))||
+      if(!o||typeof o!=="object"||Array.isArray(o)||!fieldSets.includes(Object.keys(o).sort().join(","))||
         !["name","provider","amount","evidence","notes"].every(k=>typeof o[k]==="string"&&o[k].trim()&&o[k].length<=20000)||
         !STATUS.includes(o.status)||!cleanURL(o.evidence_url)||!(o.expires_at===null||isDate(o.expires_at))||
         !own(SOURCES,o.source_type)||!own(ACCESS,o.source_access)||!own(CATEGORY,o.category)||
@@ -44,6 +47,7 @@
         ((o.deadline_at===null)!==(o.deadline_source===null)))return false;
       if(own(o,"value_usd")&&((o.value_usd===null)!==(o.value_basis===null)||
         (o.value_usd!==null&&(!Number.isFinite(o.value_usd)||o.value_usd<=0||o.value_usd>100000000||!own(VALUE_BASIS,o.value_basis)))))return false;
+      if(own(o,"claim_route")&&(!own(ROUTES,o.claim_route)||!own(CARDS,o.card_requirement)||!["official_terms","first_hand"].includes(o.source_type)))return false;
       const k=key(o);if(seen.has(k))return false;seen.add(k);
     }
     return true;
@@ -68,12 +72,15 @@
     if(filters.freshness&&filters.freshness!==freshness(o,state,now).kind)return false;
     if(filters.value){const min=Number(filters.value);if(!Number.isFinite(min)||min<=0||!knownValue(o)||state.status==="dead"||o.value_usd<min)return false;}
     if(filters.basis&&(!knownValue(o)||state.status==="dead"||o.value_basis!==filters.basis))return false;
+    if(filters.route&&(state.status==="dead"||o.claim_route!==filters.route))return false;
+    if(filters.card&&(state.status==="dead"||(o.card_requirement??"unknown")!==filters.card))return false;
     if(filters.expiry==="known"&&state.end===null)return false;
     if(filters.expiry==="unknown"&&state.end!==null)return false;
     if(filters.expiry==="soon"&&(state.status==="dead"||state.end===null||state.end<=now||state.end-now>7*86400000))return false;
     return true;
   }
   function knownValue(o){return !!o&&Number.isFinite(o.value_usd)&&o.value_usd>0&&o.value_usd<=100000000&&own(VALUE_BASIS,o.value_basis);}
+  function claimLabel(o){return own(ROUTES,o.claim_route)?ROUTES[o.claim_route]+" · "+CARDS[o.card_requirement]+" · eligibility not established":"Claim route / card terms unclassified";}
   function valueLabel(o){
     if(!knownValue(o))return "Unranked: no reviewed numerical value / 未定量";
     return VALUE_BASIS[o.value_basis]+": US$"+o.value_usd.toLocaleString("en-US",{maximumFractionDigits:2})+" · not a claimed balance; see conditions";
@@ -97,6 +104,7 @@
     const p=(cls,text)=>{const n=doc.createElement("p");n.className=cls;n.textContent=text;el.append(n);return n;};
     p("meta",o.provider+" · "+o.amount+" · "+CATEGORY[o.category]);
     p("meta nominal-value",valueLabel(o));
+    p("meta claim-requirements",claimLabel(o));
     p("source-type","Source: "+SOURCES[o.source_type]+" · Evidence date: "+(o.evidence_date??"unknown")+" · "+ACCESS[o.source_access]);
     const exp=p("expiry","Expiry: "+expiryLabel(o));
     if(o.deadline_source){const a=doc.createElement("a");a.href=o.deadline_source;a.textContent=" official deadline source";exp.append(a);}
@@ -112,7 +120,7 @@
     let data;try{data=JSON.parse(initial.textContent);}catch{return;}
     if(!validate(data,win.Date.now()))return;
     const originals=data.offers,baselineDate=data.generated_at;let records=[],timer,observed=win.Date.now();
-    const fields=["q","status","source","category","expiry","freshness","value","basis","sort"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
+    const fields=["q","status","source","category","expiry","freshness","value","basis","route","card","sort"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
     const readFilters=()=>Object.fromEntries(fields.map(([k,el])=>[k,el.value]));
     function refresh(){
       if(timer!==undefined)win.clearTimeout(timer);
@@ -148,7 +156,7 @@
       source.textContent="Fetched records dated "+latest.generated_at+"; no new account check.";render(latest);
     }catch{source.textContent="Historical snapshot dated "+baselineDate+"; fetch or validation failed. Current availability not checked.";refresh();}
   }
-  const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,compareOffers,expiryLabel,deadline,mount};
+  const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,compareOffers,expiryLabel,deadline,mount};
   if(typeof module==="object"&&module.exports)module.exports=api;
   else if(root&&root.document){root.WoolOfferStatus=api;mount(root);}
 })(typeof window!=="undefined"?window:globalThis);

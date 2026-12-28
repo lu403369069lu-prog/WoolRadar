@@ -130,7 +130,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 400,
-      "value_basis": "price_equivalent"
+      "value_basis": "price_equivalent",
+      "claim_route": "signup",
+      "card_requirement": "not_required"
     },
     {
       "provider": "Inference.net",
@@ -148,7 +150,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 10000,
-      "value_basis": "reviewed_maximum"
+      "value_basis": "reviewed_maximum",
+      "claim_route": "reviewed_project",
+      "card_requirement": "unknown"
     },
     {
       "provider": "OpenHands",
@@ -166,7 +170,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 100,
-      "value_basis": "reviewed_credit"
+      "value_basis": "reviewed_credit",
+      "claim_route": "reviewed_application",
+      "card_requirement": "unknown"
     },
     {
       "provider": "Devin",
@@ -184,7 +190,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 200,
-      "value_basis": "direct_credit"
+      "value_basis": "direct_credit",
+      "claim_route": "existing_subscription",
+      "card_requirement": "not_required"
     },
     {
       "provider": "Replit",
@@ -202,7 +210,9 @@
       "deadline_at": "2027-01-01T07:59:00Z",
       "deadline_source": "https://replit.com/holiday-promo-2026",
       "value_usd": 200,
-      "value_basis": "subscription_value"
+      "value_basis": "subscription_value",
+      "claim_route": "business_email",
+      "card_requirement": "not_required"
     },
     {
       "provider": "OpenAI",
@@ -220,7 +230,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 1000,
-      "value_basis": "reviewed_maximum"
+      "value_basis": "reviewed_maximum",
+      "claim_route": "reviewed_research",
+      "card_requirement": "unknown"
     },
     {
       "provider": "Sail Research",
@@ -238,7 +250,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 10000,
-      "value_basis": "reviewed_maximum"
+      "value_basis": "reviewed_maximum",
+      "claim_route": "reviewed_startup",
+      "card_requirement": "unknown"
     },
     {
       "provider": "Exa",
@@ -256,7 +270,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 10000,
-      "value_basis": "reviewed_maximum"
+      "value_basis": "reviewed_maximum",
+      "claim_route": "reviewed_project",
+      "card_requirement": "unknown"
     },
     {
       "provider": "Parallel",
@@ -274,7 +290,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 250,
-      "value_basis": "reviewed_maximum"
+      "value_basis": "reviewed_maximum",
+      "claim_route": "reviewed_startup",
+      "card_requirement": "not_required"
     },
     {
       "provider": "You.com",
@@ -292,7 +310,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 100,
-      "value_basis": "direct_credit"
+      "value_basis": "direct_credit",
+      "claim_route": "account_verification",
+      "card_requirement": "not_required"
     },
     {
       "provider": "Deepgram",
@@ -310,7 +330,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 200,
-      "value_basis": "direct_credit"
+      "value_basis": "direct_credit",
+      "claim_route": "signup",
+      "card_requirement": "not_required"
     },
     {
       "provider": "Requesty",
@@ -328,7 +350,9 @@
       "deadline_at": null,
       "deadline_source": null,
       "value_usd": 1000,
-      "value_basis": "reviewed_credit"
+      "value_basis": "reviewed_credit",
+      "claim_route": "backed_startup",
+      "card_requirement": "unknown"
     }
   ],
   "schema_version": 1,

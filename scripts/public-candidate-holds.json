@@ -148,6 +148,43 @@
       "recheck_on": "2027-01-05",
       "reason": "Public pricing general CTA says $100, top-nav KubeRay promotion up to $500; blog body $500/footer $100. Actual pricing CTA reached sign-in screen labeled work email for up to $500 free credits. Current separate $100 route/eligibility, card, expiry, and applicability of $500 not established. Do not infer personal no-card entitlement or cancelled program.",
       "release_condition": "Current authoritative terms reconcile general $100 trial vs $500 KubeRay offer and confirm actual application route, eligibility, validity and billing. Manual review; no auto-lift."
+    },
+    {
+      "id": "nebius-builder-mixed-value",
+      "provider_aliases": [
+        "Nebius",
+        "Nebius AI Builder Program"
+      ],
+      "scope": "source_review",
+      "state": "current_amount_unconfirmed",
+      "candidate_sources": [
+        "https://nebius.com/blog/posts/introducing-the-nebius-ai-builder-program",
+        "https://nebius.com/builders-terms-and-conditions"
+      ],
+      "current_evidence_url": "https://nebius.com/builders-terms-and-conditions",
+      "reviewed_on": "2026-12-28",
+      "recheck_on": "2027-01-05",
+      "reason": "Official launch advertises $400+ combined credits and discounts. Section C.1 of Service-Specific Terms enumerates $25 Token Factory and $25 Tavily upon successful registration/verification (90 days); other discount/partner package value is not a confirmed $400 inference credit and specified direct credits total below $100. This is a distinct source review, not a cancellation or account decision.",
+      "release_condition": "Current official terms establish a distinct $100+ award and its actual eligibility/credit type. Do not combine discounts, duplicate registrations or separate campaigns."
+    },
+    {
+      "id": "research-software-catalyst-amount-unconfirmed",
+      "provider_aliases": [
+        "Research Software Catalyst Fund"
+      ],
+      "scope": "source_review",
+      "state": "current_amount_unconfirmed",
+      "candidate_sources": [
+        "https://researchsoftwarecatalyst.fund/",
+        "https://researchsoftwarecatalyst.fund/apply",
+        "https://researchsoftwarecatalyst.fund/apply.md",
+        "https://researchsoftwarecatalyst.fund/faq"
+      ],
+      "current_evidence_url": "https://www.schmidtsciences.org/opportunities/",
+      "reviewed_on": "2026-12-28",
+      "recheck_on": "2026-12-29",
+      "reason": "Official sponsor current opportunities page lists the Research Software Catalyst Fund open call. Secondary directories report up to $50,000 and December 31 cutoff, but direct primary terms could not be opened by public search and read-only GET returned HTTP 403. Amount, cutoff/timezone, eligible applicant and application terms not independently confirmed. Not evidence of cancellation; treat as a time-sensitive lead, not a ranked award.",
+      "release_condition": "Read current authoritative primary or sponsor grant rules for amount, closing date, applicant and usage/output eligibility before ranking or suggesting a match. Do not bypass access controls; recheck date is not application deadline."
     }
   ]
 }

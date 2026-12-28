@@ -10,7 +10,15 @@ def offer(provider="Cline",url="https://cline.bot/oss-grant",status="pending"):
 def enc(x):return json.dumps(x).encode()
 class HoldTests(unittest.TestCase):
  def setUp(self):self.holds=validated(RAW,DAY)
- def test_eight_actual_public_holds(self):self.assertEqual(len(self.holds),8)
+ def test_ten_actual_public_holds(self):self.assertEqual(len(self.holds),10)
+ def test_nebius_mixed_bundle_source_not_new_eligibility(self):
+  for u in ["https://nebius.com/blog/posts/introducing-the-nebius-ai-builder-program","https://nebius.com/builders-terms-and-conditions"]:
+   with self.assertRaisesRegex(ValueError,"nebius-builder-mixed-value"):reject_pending(offer("Nebius",u),self.holds)
+  for state in ["dead","verified"]:reject_pending(offer("Nebius","https://nebius.com/builders-terms-and-conditions",state),self.holds)
+ def test_catalyst_source_only_pending_rules_not_cancellation(self):
+  with self.assertRaisesRegex(ValueError,"research-software-catalyst-amount-unconfirmed"):reject_pending(offer("Research Software Catalyst Fund","https://researchsoftwarecatalyst.fund/apply"),self.holds)
+  reject_pending(offer("Research Software Catalyst Fund","https://researchsoftwarecatalyst.fund/new-round"),self.holds)
+  r=report({"offers":[]},RAW,date(2026,12,29));h=next(x for x in r["holds"] if x["id"]=="research-software-catalyst-amount-unconfirmed");self.assertTrue(h["hold_remains"] and h["review_due"])
  def test_atlascloud_source_only_not_permanent_provider_ban(self):
   for url in ["https://atlascloud.ai/oss-program","https://www.atlascloud.ai/docs/oss-program"]:
    with self.assertRaisesRegex(ValueError,"atlascloud-oss-current-route"):reject_pending(offer("Atlas Cloud",url),self.holds)

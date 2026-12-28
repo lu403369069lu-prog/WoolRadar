@@ -25,7 +25,7 @@ import math
 import re
 import sys
 import unicodedata
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -54,7 +54,7 @@ VALUE_FIELDS = {"value_usd", "value_basis"}
 VALUE_BASIS = ("direct_credit", "price_equivalent", "reviewed_credit", "reviewed_maximum", "subscription_value")
 SOURCE_TYPES = ("first_hand", "account_decision", "official_terms", "unverified")
 SOURCE_ACCESS = ("private_record", "login_required", "public_source", "unknown")
-CATEGORIES = ("ai-credits", "residential-ip", "games", "community", "other")
+CATEGORIES = ("ai-credits", "model-api", "search-api", "coding-agent", "compute", "voice-api", "residential-ip", "games", "community", "other")
 TEXT_FIELDS = ("name", "provider", "amount", "evidence", "notes")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 DATE_IN_TEXT_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
@@ -344,7 +344,7 @@ def main(argv=None):
     parser.add_argument("path", nargs="?", default="offers.json")
     parser.add_argument("--index", default=None,
                         help="index.html to check static-fallback drift (warning only)")
-    parser.add_argument("--today", default=None, help="override today, YYYY-MM-DD")
+    parser.add_argument("--today", default=None, help="override UTC today, YYYY-MM-DD")
     parser.add_argument("--max-stale-days", type=int, default=7)
     parser.add_argument("--strict-warnings", action="store_true")
     parser.add_argument("--self-test", action="store_true")
@@ -353,7 +353,7 @@ def main(argv=None):
     if args.self_test:
         return self_test()
 
-    today = parse_date(args.today) if args.today else date.today()
+    today = parse_date(args.today) if args.today else datetime.now(timezone.utc).date()
     if today is None:
         parser.error("--today must be YYYY-MM-DD")
     try:

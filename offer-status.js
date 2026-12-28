@@ -3,7 +3,8 @@
   const STATUS = ["verified","pending","dead"];
   const SOURCES = {first_hand:"First-hand test / 历史实测",account_decision:"Account or decision record / 账户或决定",official_terms:"Official terms / 官方条款",unverified:"Unverified / 待核"};
   const ACCESS = {private_record:"Evidence on file; public link is a reference",login_required:"Evidence requires login; not publicly reproducible",public_source:"Public source",unknown:"Access not established"};
-  const CATEGORY = {"ai-credits":"AI / API credits","residential-ip":"Residential IP","games":"Games","community":"Community","other":"Other"};
+  const CATEGORY = {"ai-credits":"AI / API (unclassified)","model-api":"Model inference API / 模型推理","search-api":"Search & research API / 搜索研究","coding-agent":"Coding agent / 编程代理","compute":"Cloud compute / 算力","voice-api":"Voice API / 语音","residential-ip":"Residential IP","games":"Games","community":"Community","other":"Other"};
+  const AI_CATEGORIES=new Set(["ai-credits","model-api","search-api","coding-agent","compute","voice-api"]);
   const VALUE_BASIS={direct_credit:"Advertised credit",price_equivalent:"Usage equivalent",reviewed_credit:"Credit subject to approval",reviewed_maximum:"Approval-based maximum",subscription_value:"Subscription value"};
   const VALUE=["value_usd","value_basis"];
   const BASIC = ["name","provider","amount","status","expires_at","evidence","evidence_url","notes"];
@@ -63,7 +64,7 @@
     if(q&&![o.name,o.provider,o.amount,SOURCES[o.source_type],CATEGORY[o.category]].some(x=>x&&x.normalize("NFC").toLowerCase().includes(q)))return false;
     if(filters.status&&filters.status!==state.status)return false;
     if(filters.source&&filters.source!==o.source_type)return false;
-    if(filters.category&&filters.category!==o.category)return false;
+    if(filters.category&&(filters.category==="ai-all"?!AI_CATEGORIES.has(o.category):filters.category!==o.category))return false;
     if(filters.freshness&&filters.freshness!==freshness(o,state,now).kind)return false;
     if(filters.value){const min=Number(filters.value);if(!Number.isFinite(min)||min<=0||!knownValue(o)||state.status==="dead"||o.value_usd<min)return false;}
     if(filters.basis&&(!knownValue(o)||state.status==="dead"||o.value_basis!==filters.basis))return false;

@@ -1,0 +1,41 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "mode": "BOUNDED_PUBLIC_LIVENESS_NOT_TERMS_OR_ACCOUNT_VERIFICATION",
+  "as_of": "2026-12-28T04:47:00+00:00",
+  "catalogue_sha256": "8bfb52160a2f17cdb704b8255ca5ef4d2713a64d6b43dfc80dc25cd6abea0bea",
+  "watch_sha256": "ceb3a850aef71bbad0bc553c76af9d3cd7122ac3c202b493e682ade1f2850081",
+  "due_count": 2,
+  "selected_count": 2,
+  "skipped_in_returned_queue": 0,
+  "omitted_by_queue_limit": 0,
+  "network_enabled": true,
+  "items": [
+    {
+      "provider": "Replit",
+      "name": "Holiday two-month Pro offer",
+      "public_document": "https://replit.com/holiday-promo-2026",
+      "record_sha256": "91873b4d09b416ca9dcea0007b929916c86b5a130459d9e9c642b6154616d90e",
+      "robots_http_status": 200,
+      "page_http_status": 200,
+      "page_fingerprint": "7141de665bae7a3c54459b36bd3270bf965710dec2b73f19733f09b777e42d6d",
+      "fingerprint_kind": "response_body_sha256",
+      "bytes_hashed": 134669,
+      "availability": "not_verified",
+      "result": "public_response_received_terms_unverified"
+    },
+    {
+      "provider": "Devin",
+      "name": "Free with ChatGPT promotion",
+      "public_document": "https://docs.devin.ai/admin/billing/chatgpt",
+      "record_sha256": "10f6b2d64ba8149198fd271d06afb488c91a764d721825359f1f55bad2b884d6",
+      "robots_http_status": 200,
+      "page_http_status": 200,
+      "page_fingerprint": "35c2e79d5de3392d7953d833c2c71c9b784bef6db76eab4c74f9aef3d807392a",
+      "fingerprint_kind": "bounded_prefix_sha256",
+      "bytes_hashed": 262144,
+      "availability": "not_verified",
+      "result": "public_response_received_terms_unverified"
+    }
+  ],
+  "note": "At most 2 exact public documentation hosts; robots checked first; no login, cookies, redirects, retry, raw page text, status changes, expiry updates, claims or availability conclusions. Response fingerprints may change for unrelated reasons."
+}

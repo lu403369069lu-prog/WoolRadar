@@ -24,6 +24,8 @@ on:
       - 'scripts/test_review_existing_offers.py'
       - 'scripts/plan_public_reviews.py'
       - 'scripts/test_plan_public_reviews.py'
+      - 'scripts/probe_public_sources.py'
+      - 'scripts/test_probe_public_sources.py'
       - 'scripts/screen_public_applicants.py'
       - 'scripts/test_screen_public_applicants.py'
       - 'scripts/stage_applicant_reviews.py'
@@ -56,6 +58,8 @@ on:
       - 'scripts/test_review_existing_offers.py'
       - 'scripts/plan_public_reviews.py'
       - 'scripts/test_plan_public_reviews.py'
+      - 'scripts/probe_public_sources.py'
+      - 'scripts/test_probe_public_sources.py'
       - 'scripts/screen_public_applicants.py'
       - 'scripts/test_screen_public_applicants.py'
       - 'scripts/stage_applicant_reviews.py'
@@ -141,6 +145,13 @@ jobs:
 
       - name: Screen public applicant prerequisites (not eligibility)
         run: python3 scripts/screen_public_applicants.py offers.json --registry scripts/public-applicant-routes.json --at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+      - name: Bounded public-source liveness regression
+        run: python3 scripts/test_probe_public_sources.py
+
+      - name: Scheduled public-document liveness only (not terms verification)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/probe_public_sources.py offers.json --watch scripts/public-source-watch.json --at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --network
 
       - name: Report current evidence health and unresolved exact expiry
         run: python3 scripts/report_offer_health.py offers.json --at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --fail-unresolved-expiry

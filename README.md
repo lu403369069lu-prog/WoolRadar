@@ -287,3 +287,19 @@ separate candidate and provenance receipt; no input overwrite. Stale, dead,
 nonpublic, changed, duplicate and under-threshold targets fail closed.
 Do not equate a staged result with source verification, individual eligibility
 or publication. Review and test the candidate before any merge.
+
+### Bounded document liveness diagnostics (not benefit verification)
+
+The offline plan is the default:
+```sh
+python3 scripts/probe_public_sources.py offers.json --watch scripts/public-source-watch.json --at 2026-12-28T04:47:00Z
+```
+
+The existing daily CI may explicitly use `--network` for at most two
+allowlisted, due public documentation hosts. Robots checked first, no
+redirects, retries, auth or cookies. Only HTTP status and bounded
+fingerprint/size are reported; no page text or account page. A 200 response
+or a changed fingerprint does not verify campaign terms, eligibility or
+credit availability. Denial, robots uncertainty, timeout and nonstandard
+body remain unknown. Neither this diagnostic nor its hashes refresh evidence
+dates, close offers or trigger a signup. PR/push regression is offline.

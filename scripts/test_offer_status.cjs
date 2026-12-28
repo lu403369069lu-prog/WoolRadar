@@ -829,3 +829,54 @@ test("README identifies strict review views as nonrecommendations instead of bro
  assert.match(readme,/may include aged evidence or unknown nominal values/);
  assert.match(readme,/export still requires recent public terms and a reviewed nominal value of at least USD 100/);
 });
+
+test("core snapshot browser rejects provider-source origin drift and non-default port",()=>{
+ const {cat,core}=actualCore();
+ const row=core.reviews.find(x=>x.provider==="Baseten");
+ for(const bad of ["https://other.invalid/","https://www.baseten.co.other.invalid/","https://docs.baseten.co:8443/grid/manage"]){
+  const snapshot=structuredClone(core);snapshot.reviews.find(x=>x.provider===row.provider).checks.general_api_credit_100.source=bad;
+  assert.equal(api.coreIndex(snapshot,cat.offers).size,0,bad);
+ }
+ const good=structuredClone(core);
+ good.reviews.find(x=>x.provider===row.provider).checks.general_api_credit_100.source="https://docs.baseten.co:443/grid/manage";
+ assert.equal(api.coreIndex(good,cat.offers).size,core.reviews.length);
+});
+test("core snapshot browser rejects synthetic sensitive evidence reasons and paths",()=>{
+ const {cat,core}=actualCore();
+ for(const reason of ["Synthetic contact contact@example.invalid","Synthetic account balance was USD 987.65","Synthetic API key: synthetic_canary_123"]){
+  const x=structuredClone(core);x.reviews[0].checks.mainland_api.reason=reason;
+  assert.equal(api.coreIndex(x,cat.offers).size,0);
+ }
+ const x=structuredClone(core);x.reviews.find(r=>r.provider==="Baseten").checks.general_api_credit_100.source="https://docs.baseten.co/contact@example.invalid";
+ assert.equal(api.coreIndex(x,cat.offers).size,0);
+});
+test("core snapshot upstream source must use default HTTPS port and reviewed origin",()=>{
+ const {cat,core}=actualCore(),row=core.reviews.find(r=>r.provider==="OpenAI");
+ const synthetic=structuredClone(row);synthetic.checks.upstream_model={state:"supported",reason:"Synthetic test only",source:"https://openai.com/"};
+ synthetic.vendor="OpenAI";synthetic.upstream_source="https://developers.openai.com:443/api/reference/";
+ synthetic.blocked=Object.keys(synthetic.checks).filter(k=>synthetic.checks[k].state==="excluded");
+ synthetic.unverified=Object.keys(synthetic.checks).filter(k=>synthetic.checks[k].state==="unverified");
+ // Preserve the actual nominal-credit floor logic, and derive the review state.
+ const o=cat.offers.find(o=>o.provider===row.provider&&o.name===row.name);
+ if(!["direct_credit","reviewed_credit"].includes(o.value_basis)&&!synthetic.blocked.includes("general_api_credit_100")&&!synthetic.unverified.includes("general_api_credit_100"))synthetic.unverified.push("general_api_credit_100");
+ synthetic.screen=synthetic.blocked.length?"excluded":synthetic.unverified.length?"unverified":"public_terms_candidate";
+ const snap={schema_version:1,reviews:[synthetic]};
+ assert.equal(api.coreIndex(snap,cat.offers).size,1);
+ for(const source of ["https://developers.openai.com:8443/api/reference/","https://developers.openai.com/contact@example.invalid","https://developers.openai.com.other.invalid/"]){
+  assert.equal(api.coreIndex({schema_version:1,reviews:[{...synthetic,upstream_source:source}]},cat.offers).size,0);
+ }
+});
+test("invalid core evidence snapshot hides misleading links and fails closed to review; history retained",async()=>{
+ const {cat,core}=actualCore(),bad=structuredClone(core),now=Date.parse(cat.generated_at+"T00:00:00Z");
+ bad.reviews.find(r=>r.provider==="Baseten").checks.general_api_credit_100.source="https://other.invalid/synthetic";
+ const h=harness({initial:cat,body:cat,now,cores:bad,search:"?view=core-excluded"});
+ await api.mount(h.win);
+ assert.equal(h.visible().length,0);
+ assert.equal(h.ids["view-count-core-candidate"].textContent,"(0)");
+ assert.equal(h.ids["view-count-core-unverified"].textContent,"(9)");
+ h.ids["reset-filters"].events.click();
+ assert.equal(h.visible().length,cat.offers.length);
+ const box=coreBox(h.find("Infer This viewer"));
+ assert.equal(box.hidden,true);
+ assert.equal(box.children.length,0);
+});

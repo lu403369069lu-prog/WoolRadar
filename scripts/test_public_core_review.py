@@ -121,6 +121,22 @@ class Core(unittest.TestCase):
         for v,u in ((None,None),("OpenAI","https://docs.baseten.co/reference/inference-api/overview"),("Other","https://openai.com/"),("Anthropic","https://openai.com/")):
             d,r=synthetic();r["reviews"][0]["vendor"]=v;r["reviews"][0]["upstream_source"]=u
             with self.assertRaises(ValueError):one(d,r)
+    def test_core_review_reason_privacy_guard_no_sensitive_output(self):
+        for value in ("Synthetic contact contact@example.invalid","Synthetic account balance was USD 987.65","Synthetic API key: synthetic_canary_123"):
+            d,r=synthetic();r["reviews"][0]["checks"]["mainland_api"]["reason"]=value
+            with self.assertRaises(ValueError) as cm:one(d,r)
+            self.assertNotIn(value,str(cm.exception))
+    def test_core_review_source_path_no_private_canary(self):
+        d,r=synthetic();r["reviews"][0]["checks"]["mainland_api"]["source"]="https://www.baseten.co/contact@example.invalid"
+        with self.assertRaises(ValueError):one(d,r)
+        d,r=synthetic();r["reviews"][0]["upstream_source"]="https://developers.openai.com/contact@example.invalid"
+        with self.assertRaises(ValueError):one(d,r)
+    def test_core_review_allows_only_https_default_port_and_exact_provider_hosts(self):
+        for url in ("https://www.baseten.co:8443/","https://www.baseten.co.other.invalid/","https://other.invalid/"):
+            d,r=synthetic();r["reviews"][0]["checks"]["mainland_api"]["source"]=url
+            with self.assertRaises(ValueError):one(d,r)
+        d,r=synthetic();r["reviews"][0]["checks"]["mainland_api"]["source"]="https://www.baseten.co:443/"
+        self.assertEqual(one(d,r)["screen"],"public_terms_candidate")
     def test_false_pin_and_invalid_registry_json(self):
         d,r=synthetic();r["reviews"][0]["record_sha256"]="0"*64
         self.assertEqual(one(d,r)["screen"],"unverified")

@@ -211,8 +211,16 @@
   const CORE_NAMES={personal_no_company:"Personal without company / 无公司个人",no_passport:"No passport / 无护照",mainland_api:"Mainland API access / 大陆API",upstream_model:"Genuine upstream / 原厂真模型",general_api_credit_100:"General API credit ≥US$100 / 通用额度"};
   const CORE_STATES={public_terms_candidate:"Public terms candidate / 五项条款满足",unverified:"Evidence incomplete / 待核",excluded:"Documented mismatch / 不符合"};
   const CORE_VENDOR_HOSTS={OpenAI:["openai.com","www.openai.com","help.openai.com","developers.openai.com","platform.openai.com"],Anthropic:["anthropic.com","www.anthropic.com","support.anthropic.com","docs.anthropic.com","platform.claude.com","support.claude.com"],Google:["google.com","ai.google.dev","cloud.google.com","developers.google.com","support.google.com"]};
+  // Mirror the per-provider reviewed source policy in public_core_review.py.
+  // Inspect the origin even on a generated snapshot: a public HTTPS link
+  // alone is not evidence for the named grant. This is not source authentication.
+  const CORE_PROVIDER_HOSTS={OpenAI:CORE_VENDOR_HOSTS.OpenAI,"Sail Research":["sailresearch.com","www.sailresearch.com","docs.sailresearch.com"],Requesty:["requesty.ai","www.requesty.ai","docs.requesty.ai"],Runware:["runware.ai","www.runware.ai"],OpenRouter:["openrouter.ai","www.openrouter.ai"],Baseten:["baseten.co","www.baseten.co","docs.baseten.co"],DGrid:["dgrid.ai","docs.dgrid.ai"],Wiro:["wiro.ai"]};
   const coreFloor=o=>knownValue(o)&&o.value_usd>=100&&["direct_credit","reviewed_credit"].includes(o.value_basis);
-  const coreSource=s=>cleanURL(s)&&!new URL(s).search&&!new URL(s).hash;
+  function coreSource(s,hosts){
+    if(!cleanURL(s)||privateField("evidence_url",s)||!Array.isArray(hosts))return false;
+    const u=new URL(s);
+    return !u.search&&!u.hash&&!u.port&&hosts.includes(u.hostname);
+  }
   function coreIndex(snapshot,baseline){
     const out=new Map();
     if(!snapshot||Object.keys(snapshot).sort().join(",")!=="reviews,schema_version"||snapshot.schema_version!==1||!Array.isArray(snapshot.reviews)||snapshot.reviews.length>500||!Array.isArray(baseline))return out;
@@ -220,15 +228,15 @@
     for(const r of snapshot.reviews){
       if(!r||Object.keys(r).sort().join(",")!=="blocked,checks,name,provider,record_sha256,reviewed_on,screen,unverified,upstream_source,vendor"||![r.provider,r.name].every(v=>typeof v==="string"&&v.trim())||!isDate(r.reviewed_on)||typeof r.record_sha256!=="string"||!/^[a-f0-9]{64}$/.test(r.record_sha256)||!own(CORE_STATES,r.screen)||!Array.isArray(r.blocked)||!Array.isArray(r.unverified)||!r.checks||Object.keys(r.checks).sort().join(",")!==[...CORE_DIMS].sort().join(","))return new Map();
       const k=key(r),o=original.get(k);
-      if(out.has(k)||!o||r.provider!==o.provider||r.name!==o.name||o.category!=="model-api"||o.status!=="pending"||o.source_type!=="official_terms"||o.source_access!=="public_source")return new Map();
-      for(const d of CORE_DIMS){const c=r.checks[d];if(!c||Object.keys(c).sort().join(",")!=="reason,source,state"||!["supported","unverified","excluded"].includes(c.state)||typeof c.reason!=="string"||!c.reason.trim()||c.reason.length>1000||(c.source===null?c.state!=="unverified":!coreSource(c.source)))return new Map();}
+      if(out.has(k)||!o||r.provider!==o.provider||r.name!==o.name||o.category!=="model-api"||o.status!=="pending"||o.source_type!=="official_terms"||o.source_access!=="public_source"||!own(CORE_PROVIDER_HOSTS,r.provider))return new Map();
+      for(const d of CORE_DIMS){const c=r.checks[d];if(!c||Object.keys(c).sort().join(",")!=="reason,source,state"||!["supported","unverified","excluded"].includes(c.state)||typeof c.reason!=="string"||!c.reason.trim()||c.reason.length>1000||privateField("reason",c.reason)||(c.source===null?c.state!=="unverified":!coreSource(c.source,CORE_PROVIDER_HOSTS[r.provider])))return new Map();}
       const blocked=CORE_DIMS.filter(d=>r.checks[d].state==="excluded");
       const missing=CORE_DIMS.filter(d=>r.checks[d].state==="unverified");
       if(!coreFloor(o)&&!blocked.includes("general_api_credit_100")&&!missing.includes("general_api_credit_100"))missing.push("general_api_credit_100");
       const derived=blocked.length?"excluded":missing.length?"unverified":"public_terms_candidate";
       if(JSON.stringify(blocked)!==JSON.stringify(r.blocked)||JSON.stringify(missing)!==JSON.stringify(r.unverified)||r.screen!==derived)return new Map();
       if(r.checks.upstream_model.state==="supported"){
-        if(!own(CORE_VENDOR_HOSTS,r.vendor)||!coreSource(r.upstream_source)||!CORE_VENDOR_HOSTS[r.vendor].includes(new URL(r.upstream_source).hostname))return new Map();
+        if(!own(CORE_VENDOR_HOSTS,r.vendor)||!coreSource(r.upstream_source,CORE_VENDOR_HOSTS[r.vendor]))return new Map();
       }else if(r.vendor!==null||r.upstream_source!==null)return new Map();
       out.set(k,{record:{...o},review:{...r}});
     }
@@ -360,11 +368,11 @@
       const c=checks[d];if(!c)continue;
       const li=doc.createElement("li");
       li.textContent=CORE_NAMES[d]+" — "+({supported:"Public terms support / 条款支持",excluded:"Documented mismatch / 不符合",unverified:"Unverified / 待核"}[c.state])+": "+c.reason+" ";
-      if(c.source&&coreSource(c.source)){const a=doc.createElement("a");a.href=c.source;a.textContent="Review source / 核查来源";li.append(a);}
+      if(c.source&&coreSource(c.source,CORE_PROVIDER_HOSTS[item.o.provider])){const a=doc.createElement("a");a.href=c.source;a.textContent="Review source / 核查来源";li.append(a);}
       ul.append(li);
     }
     box.append(ul);
-    if(ci.upstream_source&&coreSource(ci.upstream_source)){const a=doc.createElement("a");a.href=ci.upstream_source;a.textContent="Upstream documentation / 原厂文档";box.append(a);}
+    if(ci.upstream_source&&coreSource(ci.upstream_source,CORE_VENDOR_HOSTS[ci.vendor])){const a=doc.createElement("a");a.href=ci.upstream_source;a.textContent="Upstream documentation / 原厂文档";box.append(a);}
   }
   async function mount(win){
     const doc=win.document,list=doc.getElementById("offers"),source=doc.getElementById("source-status"),controls=doc.getElementById("filters"),count=doc.getElementById("result-count"),initial=doc.getElementById("snapshot");

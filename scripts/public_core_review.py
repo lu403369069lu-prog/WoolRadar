@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 from intake_offers import identity,load
 from report_offer_health import dt,health
 from review_existing_offers import record_hash
-from validate_offers import validate,parse_date,check_url
+from validate_offers import validate,parse_date,check_url,privacy_issue
 
 DIMENSIONS=("personal_no_company","no_passport","mainland_api","upstream_model","general_api_credit_100")
 STATES={"supported","excluded","unverified"}
@@ -39,7 +39,7 @@ REVIEW_FIELDS={"provider","name","record_sha256","reviewed_on","checks","vendor"
 CHECK_FIELDS={"state","source","reason"}
 
 def source_ok(url,hosts):
-    if not isinstance(url,str) or check_url(url):return False
+    if not isinstance(url,str) or check_url(url) or privacy_issue("evidence_url",url):return False
     u=urlsplit(url)
     # Do not accept invitation codes, keys, user-specific query URLs or fragments.
     return u.hostname in hosts and not u.query and not u.fragment and u.port in (None,443)
@@ -62,6 +62,7 @@ def review_index(data,raw,now):
             c=checks[d]
             if not isinstance(c,dict) or set(c)!=CHECK_FIELDS or not isinstance(c["state"],str) or c["state"] not in STATES or not isinstance(c["reason"],str) or not 0<len(c["reason"].strip())<=1000:
                 raise ValueError("invalid core review check")
+            if privacy_issue("reason",c["reason"]):raise ValueError("core review contains nonpublic or sensitive evidence text")
             if c["source"] is None:
                 if c["state"]!="unverified":raise ValueError("supported/excluded must have source")
             elif not source_ok(c["source"],host):raise ValueError("unreviewed source URL")

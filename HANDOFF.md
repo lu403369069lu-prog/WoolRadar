@@ -364,3 +364,11 @@ changed. Actual scheduled CI still awaits the normal schedule.
 documented now; exact README/page/runtime parity and critical labels are
 regression-tested, including README-only workflow trigger. No site data,
 HTML or runtime change. Do not redeploy unchanged assets.
+
+### DOT-055 (2026-12-28, Dot)
+[Core review origin/privacy parity](docs/DOT-20261228-055.md): old Python
+allowed synthetic sensitive reasons/paths; old browser accepted unreviewed
+source host/port. Both now fail closed with generic errors and actual valid
+nine reviews retained. Real old/new tests and full 515 local cases; static
+script version changed, data unchanged. Local Chromium binary unavailable;
+actual Pages/Chrome required after green CI, no claim of full secret scanning.

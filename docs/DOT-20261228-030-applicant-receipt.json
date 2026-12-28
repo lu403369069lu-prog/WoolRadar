@@ -1,0 +1,42 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "mode": "STAGED_PUBLIC_ROUTE_REVIEW_NOT_ELIGIBILITY",
+  "catalogue_sha256": "7f176e6b8e8c0823844d84eb3dd81f07c98a64b247d59e9531bd334c4ed7a460",
+  "base_registry_sha256": "ded2b3741dfe4b0b1f6bd24b8af2691fd0f07628c13e072133b61091016d2f2d",
+  "packet_sha256": "8753bc0b108a0727531107f276473b227e20ea96197bce608e3b2012897246b6",
+  "candidate_registry_sha256": "723fa6d026495465c251ede4ed46bb5c23a517398fec8865fcc3b0f71db7676b",
+  "reviewed_at": "2026-12-28T05:30:23.253174+00:00",
+  "events": [
+    {
+      "provider": "Grok",
+      "name": "Grok for Builders Ultra subscription",
+      "previous_route_sha256": null,
+      "candidate_route_sha256": "84f689f7807d3fb6f66d12ee533729fd629b2c0a0c19043f2d3001ea84c708ba",
+      "record_sha256": "73419bf4b14710a9ed35cdf528dd02c3335336c58d873427e3c0012e6cd6a749",
+      "applicant_route": "individual_project_explicit",
+      "public_source": "https://grok.com/builders",
+      "review_note": "Program and paid reference price official pages read Dec 28; sign-in gate described on public page. No account, form submission, API key or runtime test. Value is published monthly list reference only, not confirmed free duration."
+    },
+    {
+      "provider": "Kilo",
+      "name": "Open-source sponsorship credits (higher tiers)",
+      "previous_route_sha256": null,
+      "candidate_route_sha256": "a209fa0d49f9acc07659477be3127cfc782ff58066bcc4c05365f904be6717c3",
+      "record_sha256": "b3928592f7663f15ec563def64452e336af916b81bf0d2a821026686fa9e2b03",
+      "applicant_route": "open_source_maintainer_or_project",
+      "public_source": "https://kilo.ai/oss",
+      "review_note": "Official OSS programme and terms read Dec 28, actual linked application not accessible to search tool; high-tier $200/month conditional, Seed credit absent. No account or integration test."
+    },
+    {
+      "provider": "Kilo",
+      "name": "Community Champions genuine contributor credit",
+      "previous_route_sha256": null,
+      "candidate_route_sha256": "24b17a266c8d4ce047473c5ed58695b198a73abd98b91625de875d3aa2840b1f",
+      "record_sha256": "aef87b101d14425cb53d75c473aefee951fdb5e81226b12c0cc7583477eb5ee1",
+      "applicant_route": "specialized_project_required",
+      "public_source": "https://kilo.ai/contribute",
+      "review_note": "Official current Champions page specifies real merged PR thresholds, monthly amounts and involvement; no submitted PR, application, account or recognition decision."
+    }
+  ],
+  "scope": "No source verification by this tool; operator-reviewed public metadata only. Catalogue evidence dates, status and account eligibility unchanged."
+}

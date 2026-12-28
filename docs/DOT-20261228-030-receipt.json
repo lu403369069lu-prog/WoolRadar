@@ -1,0 +1,50 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "status": "STAGED_NOT_PUBLISHED",
+  "base_sha256": "684f88c31c7384933a5ac17f15baa513f56418409a0d995fb4321078ae957763",
+  "packet_sha256": "a44e8d84ec13c1b36997bf96fc6bf6f2c48e935a3728318e7ddcae17544e430d",
+  "candidate_sha256": "7f176e6b8e8c0823844d84eb3dd81f07c98a64b247d59e9531bd334c4ed7a460",
+  "reviewed_on": "2026-12-28",
+  "existing_records": 43,
+  "added_pending": 3,
+  "reviewed_hosts": [
+    "grok.com",
+    "kilo.ai"
+  ],
+  "new_records": [
+    {
+      "provider": "Grok",
+      "name": "Grok for Builders Ultra subscription",
+      "value_usd": 200,
+      "value_basis": "subscription_value",
+      "review_note": "Program and paid reference price official pages read Dec 28; sign-in gate described on public page. No account, form submission, API key or runtime test. Value is published monthly list reference only, not confirmed free duration.",
+      "source": "https://grok.com/builders",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_application"
+    },
+    {
+      "provider": "Kilo",
+      "name": "Open-source sponsorship credits (higher tiers)",
+      "value_usd": 200,
+      "value_basis": "reviewed_maximum",
+      "review_note": "Official OSS programme and terms read Dec 28, actual linked application not accessible to search tool; high-tier $200/month conditional, Seed credit absent. No account or integration test.",
+      "source": "https://kilo.ai/oss",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_project"
+    },
+    {
+      "provider": "Kilo",
+      "name": "Community Champions genuine contributor credit",
+      "value_usd": 150,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official current Champions page specifies real merged PR thresholds, monthly amounts and involvement; no submitted PR, application, account or recognition decision.",
+      "source": "https://kilo.ai/contribute",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_project"
+    }
+  ],
+  "warnings": [
+    "offers[10] 'Free with ChatGPT promotion': status=pending expires 2027-01-03 (within 7 days)",
+    "offers[11] 'Holiday two-month Pro offer': status=pending expires 2027-01-01 (within 7 days)"
+  ]
+}

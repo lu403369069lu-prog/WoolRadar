@@ -1,4 +1,4 @@
-import copy,json,pathlib,re,unittest
+import copy,hashlib,json,pathlib,re,unittest
 from public_protocols import snapshot
 from render_offers import update
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -40,6 +40,18 @@ class ProtocolTests(unittest.TestCase):
         extracted=re.search(r'<script type="application/json" id="protocol-snapshot">(.*?)</script>',html,re.S)[1]
         self.assertEqual(json.loads(extracted),protocol)
         self.assertNotIn("</script><script>",extracted)
+    def test_script_cache_key_matches_exact_bytes(self):
+        h=(ROOT/"index.html").read_text();digest=hashlib.sha256((ROOT/"offer-status.js").read_bytes()).hexdigest()
+        self.assertIn('src="offer-status.js?v='+digest+'"',h)
+        d2="0"*64 if digest!="0"*64 else "1"*64
+        new=update(h,FIX["data"],script_sha256=d2)
+        self.assertIn('src="offer-status.js?v='+d2+'"',new)
+        self.assertNotIn('src="offer-status.js?v='+digest+'"',new)
+    def test_cache_key_missing_duplicate_or_bad_digest_fails(self):
+        h=(ROOT/"index.html").read_text()
+        with self.assertRaises(ValueError):update(h,FIX["data"],script_sha256="invalid")
+        for changed in (re.sub(r'<script src="offer-status\.js[^"]*"></script>',"",h),h+'<script src="offer-status.js"></script>'):
+            with self.assertRaises(ValueError):update(changed,FIX["data"],script_sha256="1"*64)
     def test_categories_not_entitlement(self):
         a=run()["protocols"]
         self.assertEqual(sum(x["level"]=="codex_guide" for x in a),3)

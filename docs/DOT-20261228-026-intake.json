@@ -1,0 +1,75 @@
+{
+  "base_sha256": "37fc9d5c63de9ce2206a3b43b96bea1bc4617e1d0b9ab686d0111f950d975724",
+  "reviewed_on": "2026-12-28",
+  "candidates": [
+    {
+      "offer": {
+        "provider": "Baseten",
+        "name": "Infer This viewer Model API credits",
+        "amount": "$250 Model API credits OR $500 Dedicated Inference; one choice",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official viewer-credit application page advertises $250 Model API or $500 dedicated, first-time users only; actual form offers personal use.",
+        "evidence_url": "https://www.baseten.co/talk-to-us/infer-this-show-credits/",
+        "notes": "For genuine early viewers of Infer This and first-time Baseten users; team follows up after truthful form with name, email, use case, one product choice and Business/Personal selector. No company name or work-email label visible; personal email domain acceptance, viewer cutoff/current intake, card and country eligibility not established. Credits expire one month after redemption; no fixed application deadline shown. Rank only $250 model API choice; $500 dedicated alternative is not additive and not general model API. Official Model APIs supports Responses including streaming and function tools; documented Codex Switch is macOS-only beta, not established on Windows; no actual key/client test.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "model-api",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_application",
+        "card_requirement": "unknown"
+      },
+      "value_usd": 250,
+      "value_basis": "reviewed_credit",
+      "review_note": "Actual form accessible Dec 28, Personal option and product dropdown visible; no details entered. Provider offer page does not establish actual current approval."
+    },
+    {
+      "offer": {
+        "provider": "Deepgram",
+        "name": "Direct startup voice product grant",
+        "amount": "$1,000 starter credit on approved direct application; growth tiers up to $100,000 not counted",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official direct program FAQ says direct applicants normally begin at $1,000, with higher conditional tiers; separate from standard signup credit.",
+        "evidence_url": "https://deepgram.com/startup-program/lvl1",
+        "notes": "Genuine AI builder or early-stage startup (under $10M raised), in production or launching in next six months, building own voice product; not agency/consultant work. Active console account and User/Project IDs; truthful funding/product/team details and review. Program TOS allows use only on PAYG project after standard signup credits exhausted; 12 months from issue unless written agreement, nontransferable and product development only. Applying/participating implies program terms, including perpetual marketing license to company's name, website and logo; review before applying. Company legal status, regional/card eligibility unknown; no fixed cutoff. No automatic award, no generic LLM API; not the existing $200 signup offer; not assumed stackable until approved.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "voice-api",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_project",
+        "card_requirement": "unknown"
+      },
+      "value_usd": 1000,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official direct starter FAQ https://deepgram.com/startup-program/lvl1, program https://deepgram.com/startup-program and terms https://deepgram.com/startup-program/terms-of-service; linked form https://offers.deepgram.com/startup-program requires active account IDs; no account or application action."
+    },
+    {
+      "offer": {
+        "provider": "Byteful",
+        "name": "Bootstrapped registered-company public-web data award",
+        "amount": "250 GB/month for 3 months; $437.50/month nominal usage example",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official startup track: self-funded registered company/domain, no external investment/required revenue, new customer under five years old, 250 GB residential proxy data/month for three months.",
+        "evidence_url": "https://byteful.com/startup-program",
+        "notes": "Genuine registered company and domain, new customer, age under five years, no external funding or investment; company email, website, incorporation date and real proposed use case required. Product KYC required. No card to join; additional data purchase requires billing details. 250 GB × provider residential advertised starting $1.75/GB gives $437.50/month full-use price scenario, not a quote for 250 GB, not cash or balance, no later discount counted; no fixed application deadline. More generous backed tracks require separate qualification; no stacking. Only lawful, permitted public data collection with applicable terms, access limits and privacy respected. No authentication, account or geography restriction evasion. Individual legal eligibility not established.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "residential-ip",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_startup",
+        "card_requirement": "not_required"
+      },
+      "value_usd": 437.5,
+      "value_basis": "price_equivalent",
+      "review_note": "Official https://byteful.com/blog/byteful-startup-program confirms fields and funding restrictions; https://byteful.com/proxy-service/residential-proxies advertises $1.75/GB starting and KYC. Nominal scenario only; no form submission or account."
+    }
+  ]
+}

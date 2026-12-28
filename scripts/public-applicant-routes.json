@@ -217,6 +217,27 @@
       "record_sha256": "7670e652a00acd574568e3d7e3a01beccc859481930d95806f2543556c5aee43",
       "applicant_route": "specialized_project_required",
       "public_condition": "Actual indie game, verified role and real application video; gaming use, not general personal credits."
+    },
+    {
+      "provider": "Baseten",
+      "name": "Infer This viewer Model API credits",
+      "record_sha256": "4f96522e41f9ae316d6a1ee050687cd6994aa5b588717dc1efb868dac6783982",
+      "applicant_route": "personal_review_explicit",
+      "public_condition": "Form explicitly accepts Personal; first-time user, genuine early viewer and approved use case still required; email domain/region/card/current intake unknown."
+    },
+    {
+      "provider": "Deepgram",
+      "name": "Direct startup voice product grant",
+      "record_sha256": "6494e4f0f4612b0f20ab43b1fba6f7a073f7c3ec66198502590275f0eedd490a",
+      "applicant_route": "specialized_project_required",
+      "public_condition": "Genuine own voice-enabled product in production or launch within six months; account/project IDs, review and marketing terms; not ordinary personal use."
+    },
+    {
+      "provider": "Byteful",
+      "name": "Bootstrapped registered-company public-web data award",
+      "record_sha256": "a9a6551f9c1d018ce10adb557178fcc744d70956cf457c79ebcf6aed5c73698e",
+      "applicant_route": "bootstrapped_product_review",
+      "public_condition": "No external investment but registered company/domain and age under five years, company email and incorporation date, KYC and lawful public-web data use. Not personal eligibility."
     }
   ]
 }

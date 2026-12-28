@@ -466,3 +466,30 @@ test("stale fetched terms never keep pinned protocol in shortcut",async()=>{
  const h=harness({initial:protoData,body,now:protoAt,protocols:protoSnap,search:"?view=responses-docs"});
  await api.mount(h.win);assert.equal(h.visible().length,6);
 });
+
+const new26Packet=require("../docs/DOT-20261228-026-intake.json");
+const new26Review=require("../docs/DOT-20261228-026-applicant-review.json");
+const new26Data={...protoData,offers:new26Packet.candidates.map(c=>({...c.offer,value_usd:c.value_usd,value_basis:c.value_basis}))};
+const new26Snapshot={schema_version:1,routes:new26Review.reviews.map(({provider,name,record_sha256,applicant_route,public_condition})=>({provider,name,record_sha256,applicant_route,public_condition}))};
+const new26Map=api.applicantIndex(new26Snapshot,new26Data.offers);
+test("Baseten personal review not an ordinary account or guaranteed no-card offer",()=>{
+ const o=new26Data.offers.find(x=>x.provider==="Baseten"),s=api.effective(o,protoAt);
+ assert.ok(api.matches(o,s,{applicant:"personal"},protoAt,new26Map));
+ assert.ok(!api.matches(o,s,{applicant:"ordinary_account"},protoAt,new26Map));
+ assert.ok(!api.matches(o,s,{applicant:"personal",card:"not_required"},protoAt,new26Map));
+ assert.equal(o.value_usd,250);assert.match(o.amount,/OR \$500/);assert.match(o.notes,/one month/);
+});
+test("Byteful company and Deepgram product not ordinary personal, no stacking",()=>{
+ const byte=new26Data.offers.find(x=>x.provider==="Byteful"),dg=new26Data.offers.find(x=>x.provider==="Deepgram");
+ assert.equal(byte.value_usd,437.5);assert.match(byte.notes,/registered company/);assert.match(byte.notes,/KYC/);
+ assert.equal(dg.value_usd,1000);assert.match(dg.notes,/marketing license/);assert.match(dg.notes,/not the existing \$200/);
+ for(const o of [byte,dg])assert.ok(!api.matches(o,api.effective(o,protoAt),{applicant:"personal"},protoAt,new26Map));
+ assert.ok(api.matches(byte,api.effective(byte,protoAt),{applicant:"bootstrapped_product_review",card:"not_required"},protoAt,new26Map));
+});
+test("Baseten Responses endpoint documented but Windows native Codex not proved",()=>{
+ const o=new26Data.offers.find(x=>x.provider==="Baseten"),reg=require("../scripts/public-protocols.json"),p=reg.protocols.find(x=>x.provider==="Baseten");
+ const ix=api.protocolIndex({schema_version:1,protocols:[p]},new26Data.offers);
+ assert.equal(api.protocolInfo(o,protoAt,ix).level,"responses_endpoint");assert.match(p.scope,/macOS 13\+/);
+ assert.ok(!api.matches(o,api.effective(o,protoAt),api.presetFromSearch("?view=codex-docs").filters,protoAt,new26Map,ix));
+ assert.ok(api.matches(o,api.effective(o,protoAt),api.presetFromSearch("?view=responses-docs").filters,protoAt,new26Map,ix));
+});

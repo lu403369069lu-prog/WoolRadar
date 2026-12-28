@@ -1,0 +1,42 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "mode": "STAGED_PUBLIC_ROUTE_REVIEW_NOT_ELIGIBILITY",
+  "catalogue_sha256": "f108f3c3d08e4507e02ee26b080c37ae2beae87654b845ff930bf2bfb1ddb547",
+  "base_registry_sha256": "a7e7fa1e90f7d58f864281786284ff577ca85b15a19b8a925f7b2c93e08e8469",
+  "packet_sha256": "817c25f88758416aa4f6d6ac02503fb83b9cac1676b028cca6fc04cfa678942f",
+  "candidate_registry_sha256": "d282a259107ff430dd1a4e74fa41c5f5e692cabd491b16b53b074179ff698ef1",
+  "reviewed_at": "2026-12-28T05:05:31.330587+00:00",
+  "events": [
+    {
+      "provider": "Baseten",
+      "name": "Infer This viewer Model API credits",
+      "previous_route_sha256": null,
+      "candidate_route_sha256": "c723e629e2e1a48c18e123074087403c55ad7f45127011428733615be930606a",
+      "record_sha256": "4f96522e41f9ae316d6a1ee050687cd6994aa5b588717dc1efb868dac6783982",
+      "applicant_route": "personal_review_explicit",
+      "public_source": "https://www.baseten.co/talk-to-us/infer-this-show-credits/",
+      "review_note": "Actual form accessible Dec 28, Personal option and product dropdown visible; no details entered. Provider offer page does not establish actual current approval."
+    },
+    {
+      "provider": "Deepgram",
+      "name": "Direct startup voice product grant",
+      "previous_route_sha256": null,
+      "candidate_route_sha256": "70c8356f27e7b8b1ed58a0bf70400899681991dad2235efd8a5e6e1e6fdf949d",
+      "record_sha256": "6494e4f0f4612b0f20ab43b1fba6f7a073f7c3ec66198502590275f0eedd490a",
+      "applicant_route": "specialized_project_required",
+      "public_source": "https://deepgram.com/startup-program/lvl1",
+      "review_note": "Official direct starter FAQ https://deepgram.com/startup-program/lvl1, program https://deepgram.com/startup-program and terms https://deepgram.com/startup-program/terms-of-service; linked form https://offers.deepgram.com/startup-program requires active account IDs; no account or application action."
+    },
+    {
+      "provider": "Byteful",
+      "name": "Bootstrapped registered-company public-web data award",
+      "previous_route_sha256": null,
+      "candidate_route_sha256": "2f5c9b819ea8c27b77c2359529bded5bdbc09daf63527db4987af39e3c60f64e",
+      "record_sha256": "a9a6551f9c1d018ce10adb557178fcc744d70956cf457c79ebcf6aed5c73698e",
+      "applicant_route": "bootstrapped_product_review",
+      "public_source": "https://byteful.com/startup-program",
+      "review_note": "Official https://byteful.com/blog/byteful-startup-program confirms fields and funding restrictions; https://byteful.com/proxy-service/residential-proxies advertises $1.75/GB starting and KYC. Nominal scenario only; no form submission or account."
+    }
+  ],
+  "scope": "No source verification by this tool; operator-reviewed public metadata only. Catalogue evidence dates, status and account eligibility unchanged."
+}

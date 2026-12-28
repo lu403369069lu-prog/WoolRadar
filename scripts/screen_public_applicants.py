@@ -9,7 +9,7 @@ from review_existing_offers import record_hash
 from report_offer_health import dt, cutoff
 
 ROUTES = (
-    "ordinary_account", "existing_subscription", "individual_project_explicit",
+    "ordinary_account", "existing_subscription", "personal_review_explicit", "individual_project_explicit",
     "independent_research_explicit", "open_source_maintainer_or_project",
     "team_project_solo_unknown", "startup_required", "bootstrapped_product_review", "investor_backing_required",
     "business_email_required", "institutional_research_required",

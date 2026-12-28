@@ -16,6 +16,7 @@ HOSTS={
     "Runware":{"runware.ai"},
     "Sail Research":{"docs.sailresearch.com"},
     "OpenAI":{"developers.openai.com"},
+    "Baseten":{"docs.baseten.co"},
 }
 def snapshot(data,registry_raw):
     reg=load(registry_raw)

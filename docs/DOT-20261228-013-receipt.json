@@ -1,0 +1,73 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "status": "STAGED_NOT_PUBLISHED",
+  "base_sha256": "0168694dc4e4fed8da791ac9b09f79ad2f45658b40141504ce1ad77c3d16d6a8",
+  "packet_sha256": "99c483a3778960eee3aa83790f6d53e7228585614152a5af1b73a4e9f4936294",
+  "candidate_sha256": "6598314ebc50258d31fd6549b529919dc65592b3752e2b82d485e214cb3e40b4",
+  "reviewed_on": "2026-12-28",
+  "existing_records": 24,
+  "added_pending": 5,
+  "reviewed_hosts": [
+    "lambda.com",
+    "modal.com",
+    "openintelligencefoundation.ai",
+    "www.cloudrift.ai",
+    "www.yottalabs.ai"
+  ],
+  "new_records": [
+    {
+      "provider": "CloudRift",
+      "name": "AI grant for independent builders",
+      "value_usd": 1000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "https://www.cloudrift.ai/terms and https://docs.cloudrift.ai/Inference/Overview. Award max $1k, not guaranteed; current vs future terms separated; independent builder route no company requirement stated.",
+      "source": "https://www.cloudrift.ai/ai-grant",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_project"
+    },
+    {
+      "provider": "Modal",
+      "name": "Modal for Builders individual project grant",
+      "value_usd": 1000,
+      "value_basis": "typical_lower_reference",
+      "review_note": "Official Builders FAQ typical range, not binding; independent project and possible award below $1k. This value basis explicitly distinguishes reported typical range from maximum or fixed credit.",
+      "source": "https://modal.com/builders",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_project"
+    },
+    {
+      "provider": "Yotta Labs",
+      "name": "Independent research GPU support",
+      "value_usd": 1000,
+      "value_basis": "reviewed_credit",
+      "review_note": "https://www.yottalabs.ai/research-credit and https://docs.yottalabs.ai/products. Independent applicants expressly listed, academic-only non-commercial; general card setup not assumed grant requirement.",
+      "source": "https://www.yottalabs.ai/research-credit",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_research"
+    },
+    {
+      "provider": "Open Intelligence Foundation (CRS initiative)",
+      "name": "Independent AI builder funding",
+      "value_usd": 10000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "https://openintelligencefoundation.ai/request-funding.html and sponsor confirmation https://crscreditapi.com/open-intelligence-foundation-first-grantee-prince-canuma; same initiative, not similarly named foundation at another domain. No actual applicant outcome.",
+      "source": "https://openintelligencefoundation.ai/",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_project"
+    },
+    {
+      "provider": "Lambda",
+      "name": "Research grant for qualified independent researchers",
+      "value_usd": 5000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "https://lambda.com/blog/iclr-2026-12-papers, https://docs.lambda.com/platform/setting-up-billing/, https://docs.lambda.com/platform/troubleshooting-billing-issues/. Independent investigator lane yes, card and region limitations explicit.",
+      "source": "https://lambda.com/research",
+      "card_requirement": "required",
+      "claim_route": "reviewed_research"
+    }
+  ],
+  "warnings": [
+    "offers[10] 'Free with ChatGPT promotion': status=pending expires 2027-01-03 (within 7 days)",
+    "offers[11] 'Holiday two-month Pro offer': status=pending expires 2027-01-01 (within 7 days)"
+  ]
+}

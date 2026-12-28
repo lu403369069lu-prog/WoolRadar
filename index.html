@@ -42,12 +42,12 @@
 <label>Status / 状态<select id="filter-status"><option value="">All</option><option value="verified">Historical verified</option><option value="pending">Pending</option><option value="dead">Dead / expired</option></select></label>
 <label>Source / 来源<select id="filter-source"><option value="">All</option><option value="first_hand">First-hand</option><option value="account_decision">Account / decision</option><option value="official_terms">Official terms</option><option value="unverified">Unverified</option></select></label>
 <label>Category / 类别<select id="filter-category"><option value="">All</option><option value="ai-all">All AI / API</option><option value="model-api">Model inference API</option><option value="search-api">Search &amp; research API</option><option value="coding-agent">Coding agent</option><option value="compute">Cloud compute</option><option value="voice-api">Voice API</option><option value="ai-credits">AI / API (unclassified)</option><option value="residential-ip">Residential IP</option><option value="games">Games</option><option value="community">Community</option><option value="other">Other</option></select></label>
-<label>Claim route / 领取条件<select id="filter-route"><option value="">All</option><option value="signup">New signup</option><option value="account_verification">Signup + verification</option><option value="business_email">Eligible business email</option><option value="existing_subscription">Existing eligible subscription</option><option value="reviewed_project">Project review</option><option value="reviewed_application">Application review</option><option value="reviewed_startup">Startup review</option><option value="reviewed_research">Research affiliation &amp; proposal</option><option value="backed_startup">VC / accelerator backing</option></select></label>
+<label>Claim route / 领取条件<select id="filter-route"><option value="">All</option><option value="signup">New signup</option><option value="account_verification">Signup + verification</option><option value="business_email">Eligible business email</option><option value="existing_subscription">Existing eligible subscription</option><option value="reviewed_project">Project review</option><option value="reviewed_application">Application review</option><option value="reviewed_startup">Startup review</option><option value="reviewed_research">Research proposal &amp; eligibility</option><option value="backed_startup">VC / accelerator backing</option></select></label>
 <label>Card / 绑卡要求<select id="filter-card"><option value="">All</option><option value="not_required">No card in published terms</option><option value="required">Card required by terms</option><option value="conditional">Card depends on conditions</option><option value="unknown">Card requirement unconfirmed</option></select></label>
 <label>Expiry / 到期<select id="filter-expiry"><option value="">All</option><option value="known">Known date</option><option value="unknown">Unknown</option><option value="soon">Within 7 days</option></select></label>
 <label>Evidence age / 证据时效<select id="filter-freshness"><option value="">All</option><option value="recent">Within 7 UTC days (not a claim)</option><option value="recheck">Needs re-check / unknown</option><option value="archive">Dead / expired history</option></select></label>
 <label>Nominal value / 价值下限<select id="filter-value"><option value="">All (including unknown)</option><option value="100">US$100+</option><option value="500">US$500+</option><option value="1000">US$1,000+</option><option value="5000">US$5,000+</option></select></label>
-<label>Value basis / 价值性质<select id="filter-basis"><option value="">All</option><option value="direct_credit">Advertised credit</option><option value="reviewed_credit">Approval-based credit</option><option value="reviewed_maximum">Approval-based maximum</option><option value="price_equivalent">Usage equivalent</option><option value="subscription_value">Subscription value</option></select></label>
+<label>Value basis / 价值性质<select id="filter-basis"><option value="">All</option><option value="direct_credit">Advertised credit</option><option value="reviewed_credit">Approval-based credit</option><option value="reviewed_maximum">Approval-based maximum</option><option value="price_equivalent">Usage equivalent</option><option value="subscription_value">Subscription value</option><option value="typical_lower_reference">Typical award lower reference</option></select></label>
 <label>Sort / 排序<select id="filter-sort"><option value="">Deadline (default)</option><option value="value">Nominal value descending (not entitlement)</option></select></label>
 <button type="button" id="reset-filters">Reset / 清除筛选</button>
 </div>
@@ -211,7 +211,7 @@
 <h2>Researcher Access Program <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">OpenAI · Up to $1,000 OpenAI API credits · Model inference API / 模型推理</p>
 <p class="meta nominal-value">Approval-based maximum: US$1,000 · not a claimed balance; see conditions</p>
-<p class="meta claim-requirements">Research affiliation &amp; proposal · Card requirement unconfirmed · eligibility not established</p>
+<p class="meta claim-requirements">Research proposal &amp; eligibility · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
@@ -349,6 +349,66 @@
 <p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
 <p class="evidence">Evidence: Official startup page offers eligible bootstrapped and backed startups up to 1 TB/month of residential Web Access bandwidth for three months.</p>
 <p class="meta">Genuine early-stage product or prototype for public web data, actual eligibility evidence and provider review; backed routes require proof. No card or automatic paid conversion per program; production access has separate identity/use-case and compliance checks. Public data collection only with authorization, respect site terms, rate limits, applicable law and privacy. No account/verification evasion or prohibited destinations. Separate render/search access not included by default. 1,000 GB times provider advertised enterprise starting $3.20/GB gives $3,200 monthly equivalent at full use, not cash/credit or guaranteed usage. No fixed application deadline. <a href="https://www.joinmassive.com/massive-for-startups">source / reference</a></p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+</article>
+<article class="offer">
+<h2>AI grant for independent builders <span class="badge pending">历史记录 Historical record</span></h2>
+<p class="meta">CloudRift · $100–$1,000 reviewed compute credits · Cloud compute / 算力</p>
+<p class="meta nominal-value">Approval-based maximum: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
+<p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
+<p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="evidence">Evidence: Official grant page accepts independent GPU builders, researchers, open-source maintainers and creative projects; applicants reviewed every two weeks with Emmy priority.</p>
+<p class="meta">Real GPU project and community value; email, project description, requested amount and GPU needs; past work optional. Awarded credits usable across CloudRift services (hosted inference docs describe Chat Completions, not confirmed Responses). Mention CloudRift in published work. No fixed cutoff; decisions second/fourth Tuesdays. At least 18; current October 19 terms restrict commercial/revenue use unless approved, new terms effective Feb 1 2027 change commercial rules; do not assume future rules apply today. Grants expiry, card and region eligibility unconfirmed. No runtime/account test. <a href="https://www.cloudrift.ai/ai-grant">source / reference</a></p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+</article>
+<article class="offer">
+<h2>Modal for Builders individual project grant <span class="badge pending">历史记录 Historical record</span></h2>
+<p class="meta">Modal · Typical $1,000–$5,000 compute credits; awards may be lower or higher · Cloud compute / 算力</p>
+<p class="meta nominal-value">Typical award lower reference: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
+<p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
+<p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="evidence">Evidence: Official Builders FAQ says anyone with a specific AI project may apply; most requests are in $1k–5k range, lower awards and staged larger grants possible.</p>
+<p class="meta">No venture backing required for this individual-project route. Provide actual project, what runs on Modal (inference/training/sandboxes/batch), realistic compute estimate and expected demo date. Selective; public demo/write-up/video encouraged and mention Modal if posting. Award card requirements, region and expiry unknown; no fixed closing date. Rank $1,000 as lower typical reference, not a guaranteed minimum, maximum or balance. Not native general-purpose API credit. <a href="https://modal.com/builders">source / reference</a></p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+</article>
+<article class="offer">
+<h2>Independent research GPU support <span class="badge pending">历史记录 Historical record</span></h2>
+<p class="meta">Yotta Labs · $1,000 research compute credits on approval · Cloud compute / 算力</p>
+<p class="meta nominal-value">Credit subject to approval: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Research proposal &amp; eligibility · Card requirement unconfirmed · eligibility not established</p>
+<p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
+<p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="evidence">Evidence: Official research program includes independent researchers, $1,000 credits and discounted compute; next review Jan–Feb 2027.</p>
+<p class="meta">Applicants may conduct their own research without institution, but academic/non-commercial intent is required: clear goals, novel GPU/AI/data use, feasible impact and transparent budget. 10–15 per cohort, reviews Jan–Feb and Jul–Aug; rolling applications, deferred applications auto-considered, no repeat while awaiting. Six months discounted usage separate from credit validity; no stacking. General paid quickstart involves card and prepaid credit; research-grant exception not confirmed, card/region/expiry unknown. No claim. <a href="https://www.yottalabs.ai/research-credit">source / reference</a></p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+</article>
+<article class="offer">
+<h2>Independent AI builder funding <span class="badge pending">历史记录 Historical record</span></h2>
+<p class="meta">Open Intelligence Foundation (CRS initiative) · Up to $10,000 per standard grant; selected larger awards possible · Other</p>
+<p class="meta nominal-value">Approval-based maximum: US$10,000 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
+<p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
+<p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="evidence">Evidence: The initiative site advertises funding for independent researchers and open AI builders; founding sponsor CRS publicly confirms its launch and an initial recipient.</p>
+<p class="meta">Genuine independent AI project and public work links, requested amount and specific use; no VC or lab backing stated. Weekly review, no fixed cutoff. Could be hardware, compute or funding rather than transferable cash; award and disbursement terms not independently confirmed. Site says independently operated and not yet 501(c)(3). Confirm actual award terms and privacy before submitting optional documents; no fees or payment info in the public form. Do not share private code, identity/payment documents, or pay a fee based on this page. <a href="https://openintelligencefoundation.ai/">source / reference</a></p>
+<p class="meta">Recorded status: pending; current availability not checked.</p>
+</article>
+<article class="offer">
+<h2>Research grant for qualified independent researchers <span class="badge pending">历史记录 Historical record</span></h2>
+<p class="meta">Lambda · Up to $5,000 in cloud GPU credits · Cloud compute / 算力</p>
+<p class="meta nominal-value">Approval-based maximum: US$5,000 · not a claimed balance; see conditions</p>
+<p class="meta claim-requirements">Research proposal &amp; eligibility · Card required by terms · eligibility not established</p>
+<p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
+<p class="expiry">Expiry: Unknown / no confirmed deadline</p>
+<p class="meta">Evidence age: calculate on page load; static record does not confirm current availability.</p>
+<p class="evidence">Evidence: Official research program offers cloud credits for qualified researchers; official ICLR post explicitly includes independent researchers.</p>
+<p class="meta">Research on Lambda Instances, develop and showcase work; selection and detailed eligibility, deadline and credit expiry not published. General launch billing docs require major card with $10 refundable preauthorization. Mainland China not listed in supported purchase regions; no confirmed account exception. Do not attempt bypass. Credit balance may lag weekly billing, running instances/filesystems incur charges. Not a no-card offer or general LLM API balance. <a href="https://lambda.com/research">source / reference</a></p>
 <p class="meta">Recorded status: pending; current availability not checked.</p>
 </article>
 <!-- offers-end -->
@@ -809,6 +869,106 @@
       "card_requirement": "not_required",
       "value_usd": 3200,
       "value_basis": "price_equivalent"
+    },
+    {
+      "provider": "CloudRift",
+      "name": "AI grant for independent builders",
+      "amount": "$100–$1,000 reviewed compute credits",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "Official grant page accepts independent GPU builders, researchers, open-source maintainers and creative projects; applicants reviewed every two weeks with Emmy priority.",
+      "evidence_url": "https://www.cloudrift.ai/ai-grant",
+      "notes": "Real GPU project and community value; email, project description, requested amount and GPU needs; past work optional. Awarded credits usable across CloudRift services (hosted inference docs describe Chat Completions, not confirmed Responses). Mention CloudRift in published work. No fixed cutoff; decisions second/fourth Tuesdays. At least 18; current October 19 terms restrict commercial/revenue use unless approved, new terms effective Feb 1 2027 change commercial rules; do not assume future rules apply today. Grants expiry, card and region eligibility unconfirmed. No runtime/account test.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "compute",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "reviewed_project",
+      "card_requirement": "unknown",
+      "value_usd": 1000,
+      "value_basis": "reviewed_maximum"
+    },
+    {
+      "provider": "Modal",
+      "name": "Modal for Builders individual project grant",
+      "amount": "Typical $1,000–$5,000 compute credits; awards may be lower or higher",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "Official Builders FAQ says anyone with a specific AI project may apply; most requests are in $1k–5k range, lower awards and staged larger grants possible.",
+      "evidence_url": "https://modal.com/builders",
+      "notes": "No venture backing required for this individual-project route. Provide actual project, what runs on Modal (inference/training/sandboxes/batch), realistic compute estimate and expected demo date. Selective; public demo/write-up/video encouraged and mention Modal if posting. Award card requirements, region and expiry unknown; no fixed closing date. Rank $1,000 as lower typical reference, not a guaranteed minimum, maximum or balance. Not native general-purpose API credit.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "compute",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "reviewed_project",
+      "card_requirement": "unknown",
+      "value_usd": 1000,
+      "value_basis": "typical_lower_reference"
+    },
+    {
+      "provider": "Yotta Labs",
+      "name": "Independent research GPU support",
+      "amount": "$1,000 research compute credits on approval",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "Official research program includes independent researchers, $1,000 credits and discounted compute; next review Jan–Feb 2027.",
+      "evidence_url": "https://www.yottalabs.ai/research-credit",
+      "notes": "Applicants may conduct their own research without institution, but academic/non-commercial intent is required: clear goals, novel GPU/AI/data use, feasible impact and transparent budget. 10–15 per cohort, reviews Jan–Feb and Jul–Aug; rolling applications, deferred applications auto-considered, no repeat while awaiting. Six months discounted usage separate from credit validity; no stacking. General paid quickstart involves card and prepaid credit; research-grant exception not confirmed, card/region/expiry unknown. No claim.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "compute",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "reviewed_research",
+      "card_requirement": "unknown",
+      "value_usd": 1000,
+      "value_basis": "reviewed_credit"
+    },
+    {
+      "provider": "Open Intelligence Foundation (CRS initiative)",
+      "name": "Independent AI builder funding",
+      "amount": "Up to $10,000 per standard grant; selected larger awards possible",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "The initiative site advertises funding for independent researchers and open AI builders; founding sponsor CRS publicly confirms its launch and an initial recipient.",
+      "evidence_url": "https://openintelligencefoundation.ai/",
+      "notes": "Genuine independent AI project and public work links, requested amount and specific use; no VC or lab backing stated. Weekly review, no fixed cutoff. Could be hardware, compute or funding rather than transferable cash; award and disbursement terms not independently confirmed. Site says independently operated and not yet 501(c)(3). Confirm actual award terms and privacy before submitting optional documents; no fees or payment info in the public form. Do not share private code, identity/payment documents, or pay a fee based on this page.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "other",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "reviewed_project",
+      "card_requirement": "unknown",
+      "value_usd": 10000,
+      "value_basis": "reviewed_maximum"
+    },
+    {
+      "provider": "Lambda",
+      "name": "Research grant for qualified independent researchers",
+      "amount": "Up to $5,000 in cloud GPU credits",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "Official research program offers cloud credits for qualified researchers; official ICLR post explicitly includes independent researchers.",
+      "evidence_url": "https://lambda.com/research",
+      "notes": "Research on Lambda Instances, develop and showcase work; selection and detailed eligibility, deadline and credit expiry not published. General launch billing docs require major card with $10 refundable preauthorization. Mainland China not listed in supported purchase regions; no confirmed account exception. Do not attempt bypass. Credit balance may lag weekly billing, running instances/filesystems incur charges. Not a no-card offer or general LLM API balance.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "compute",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "reviewed_research",
+      "card_requirement": "required",
+      "value_usd": 5000,
+      "value_basis": "reviewed_maximum"
     }
   ],
   "schema_version": 1,
@@ -819,6 +979,6 @@
   }
 }
 </script>
-<script src="offer-status.js?v=20261228-012"></script>
+<script src="offer-status.js?v=20261228-013"></script>
 </body>
 </html>

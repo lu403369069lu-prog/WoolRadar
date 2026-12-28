@@ -171,3 +171,18 @@ test("DOM fallback accurately marks shortlist provenance",async()=>{
  const h=harness({initial:valueFixture,offline:true});await api.mount(h.win);h.ids["prepare-shortlist"].events.click();
  assert.match(h.ids["shortlist-text"].value,/fetch or validation failed/);assert.match(h.ids["shortlist-count"].textContent,/4 public shortlist/);
 });
+test("typical award reference is not a fixed credit, cap or entitlement",()=>{
+ const o=live.offers.find(x=>x.provider==="Modal"&&x.name==="Modal for Builders individual project grant");
+ assert.ok(o);assert.equal(o.value_basis,"typical_lower_reference");assert.equal(o.value_usd,1000);
+ assert.match(api.valueLabel(o),/Typical award lower reference/);assert.match(o.amount,/may be lower or higher/);
+ assert.ok(api.matches(o,api.effective(o,liveNow),{basis:"typical_lower_reference",value:"1000"},liveNow));
+ assert.ok(!api.matches(o,api.effective(o,liveNow),{basis:"direct_credit"},liveNow));
+ assert.ok(!api.matches(o,api.effective(o,liveNow),{basis:"reviewed_maximum"},liveNow));
+ assert.match(api.publicShortlist([o],{},liveNow).text,/Typical award lower reference/);
+});
+test("actual known card requirement is excluded from no-card shortlist",()=>{
+ const o=live.offers.find(x=>x.provider==="Lambda");assert.equal(o.card_requirement,"required");
+ assert.match(o.notes,/\$10 refundable preauthorization/);
+ assert.equal(api.publicShortlist([o],{card:"not_required"},liveNow).count,0);
+ assert.equal(api.publicShortlist([o],{card:"required"},liveNow).count,1);
+});

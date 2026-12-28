@@ -880,3 +880,27 @@ test("invalid core evidence snapshot hides misleading links and fails closed to 
  assert.equal(box.hidden,true);
  assert.equal(box.children.length,0);
 });
+
+// Use the actual public date-only offer, not a fixture with an invented cutoff.
+const devinDateOffer=live.offers.find(o=>o.provider==="Devin"&&o.name==="Free with ChatGPT promotion");
+for(const [name,change,accepted] of [
+ ["unchanged",o=>{},true],
+ ["removed",o=>o.expires_at=null,false],
+ ["extended",o=>o.expires_at="2027-02-01",false],
+ ["earlier",o=>o.expires_at="2027-01-02",true],
+ ["same-day exact",o=>{o.deadline_at="2027-01-03T16:00:00Z";o.deadline_source=o.evidence_url;},true],
+ ["extended exact",o=>{o.expires_at="2027-02-01";o.deadline_at="2027-02-01T16:00:00Z";o.deadline_source=o.evidence_url;},false],
+])test("actual date-only deadline "+name,async()=>{
+ const end=Date.parse("2027-01-04T00:00:00Z"),body=structuredClone(live);
+ assert.ok(devinDateOffer&&devinDateOffer.expires_at&&!devinDateOffer.deadline_at);
+ change(body.offers.find(o=>o.provider===devinDateOffer.provider&&o.name===devinDateOffer.name));
+ assert.ok(api.validate(body,end));
+ const h=harness({initial:live,body,now:end});
+ await api.mount(h.win);
+ assert.deepEqual([/Fetched/.test(h.ids["source-status"].textContent), h.badge(h.find(devinDateOffer.name))], [accepted,"已到期 Expired"]);
+ assert.equal(h.visible().length,live.offers.length);
+ h.ids["filter-status"].value="pending";h.ids["filter-status"].events.change();
+ assert.ok(!h.visible().includes(h.find(devinDateOffer.name)));
+ h.ids["reset-filters"].events.click();
+ assert.equal(h.visible().length,live.offers.length);
+});

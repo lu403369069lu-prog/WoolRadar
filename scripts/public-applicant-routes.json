@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "provider": "Keenable",
+      "name": "Monthly search and fetch API allowance",
+      "record_sha256": "02157caa257dc8d5aa2e4b62b6161019272635e1964b8aa62b89093c849b47f9",
+      "applicant_route": "ordinary_account",
+      "public_condition": "Normal account and API key; free allowance shared with the organization, eligibility not tested."
+    },
+    {
+      "provider": "Inference.net",
+      "name": "Open-source AI compute grant",
+      "record_sha256": "dd31bf58c8e36327eb4bd86271c5d05792923fcf827103118ce9aeb19df08eb1",
+      "applicant_route": "open_source_maintainer_or_project",
+      "public_condition": "Genuine eligible open-source project; award size is not guaranteed."
+    },
+    {
+      "provider": "OpenHands",
+      "name": "OpenHands and micro1 coding credits",
+      "record_sha256": "5d01de08df793e321ea9a85796902b5d3451d45a09089a6b4ccb7b1298c266f5",
+      "applicant_route": "application_eligibility_unclear",
+      "public_condition": "Application approval and interaction data shared for training; no private data."
+    },
+    {
+      "provider": "Devin",
+      "name": "Free with ChatGPT promotion",
+      "record_sha256": "10f6b2d64ba8149198fd271d06afb488c91a764d721825359f1f55bad2b884d6",
+      "applicant_route": "existing_subscription",
+      "public_condition": "Eligible paid ChatGPT subscription and GitHub connection; existing subscription/account checks required."
+    },
+    {
+      "provider": "Replit",
+      "name": "Holiday two-month Pro offer",
+      "record_sha256": "91873b4d09b416ca9dcea0007b929916c86b5a130459d9e9c642b6154616d90e",
+      "applicant_route": "business_email_required",
+      "public_condition": "Eligible employer business email only; personal email excluded."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "Researcher Access Program",
+      "record_sha256": "b201fcf628300b87a02c6f0f19bcae37d2db606346dc5c7a1ae67e31fd6b8048",
+      "applicant_route": "institutional_research_required",
+      "public_condition": "Affiliation and supported country noted in catalogue; verify current application terms."
+    },
+    {
+      "provider": "Sail Research",
+      "name": "Sail for Startups shared inference and compute credits",
+      "record_sha256": "9bd42015e88457ea5b5e4486593bc6339c245bc49b2b60b8d1be176b138c7241",
+      "applicant_route": "startup_required",
+      "public_condition": "Genuine startup building with Sail; company and intended workload."
+    },
+    {
+      "provider": "Exa",
+      "name": "Open-source project sponsorship",
+      "record_sha256": "81e5b3057e61f48dae90b50a17419225b0780b3834344a499e42637ec710deb9",
+      "applicant_route": "open_source_maintainer_or_project",
+      "public_condition": "Authorized maintainer, public OSI license, current project; no minimum stars stated."
+    },
+    {
+      "provider": "Parallel",
+      "name": "Startup web data API grant",
+      "record_sha256": "e8b08e7e9d490ce38b595cc633977480d3bd3ca561c820380966e0c2972f05c6",
+      "applicant_route": "startup_required",
+      "public_condition": "Direct route still requires genuine startup and organization ID; no financing is not the same as no business."
+    },
+    {
+      "provider": "You.com",
+      "name": "New account API credit plus verification",
+      "record_sha256": "f71ac617c0711da30fb3f44358e210368f30e52038737e3ccd93328970e4c440",
+      "applicant_route": "ordinary_account",
+      "public_condition": "New account and verification needed; actual verification/region not established."
+    },
+    {
+      "provider": "Deepgram",
+      "name": "New account voice API credits",
+      "record_sha256": "01b034add3a6396a7b1d4219628f7edb47d132e7e5de8498f5541d92983c8bd2",
+      "applicant_route": "ordinary_account",
+      "public_condition": "New account for voice API; region and billing eligibility remain unknown."
+    },
+    {
+      "provider": "Requesty",
+      "name": "Startup AI model gateway grant",
+      "record_sha256": "8bd1a528a2bd69f7ac7d919e9ce0e71b88e646f8c244b5b53c92af05e99a9f03",
+      "applicant_route": "investor_backing_required",
+      "public_condition": "Actual qualifying investor/accelerator backing and work email."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "Codex for Open Source maintainer program",
+      "record_sha256": "6bb896ca7f85c6410ad4d49361bf1954559b4e8f216a4916bdb7460013bc03af",
+      "applicant_route": "open_source_maintainer_or_project",
+      "public_condition": "Maintainer or core contributor on an eligible active public OSS project."
+    },
+    {
+      "provider": "Runpod",
+      "name": "Starter GPU startup credit",
+      "record_sha256": "3cf3373308a4137341135848b3d415634f69059059094f08afdebbc6c97a5176",
+      "applicant_route": "startup_required",
+      "public_condition": "Real company, own-domain business email and GPU workload."
+    },
+    {
+      "provider": "Runware",
+      "name": "Startup initial model API credits",
+      "record_sha256": "7190bcf0857288132a5decd47572a42fb0d7391287d771af6ee5950db82ec5cd",
+      "applicant_route": "startup_required",
+      "public_condition": "Real company with live usable product and company email; truthful zero funding may be stated."
+    },
+    {
+      "provider": "OpenRouter",
+      "name": "Startup inference credits with partner referral",
+      "record_sha256": "10a042cac7e27ec76c59c48b6a5c537314d9f7f4083d18b7bbcaf1885d49abab",
+      "applicant_route": "startup_required",
+      "public_condition": "Venture-scalable full-time company, partner referral, own-domain individual work email."
+    },
+    {
+      "provider": "Massive",
+      "name": "Startup web-data bandwidth program",
+      "record_sha256": "8d43ce6c8bf7c2f95ef6bbd56a8f53d67940749d15d3c89b33e09e82fa7ee2e1",
+      "applicant_route": "startup_required",
+      "public_condition": "Genuine early-stage product/prototype and provider review; lawful public web data only."
+    },
+    {
+      "provider": "CloudRift",
+      "name": "AI grant for independent builders",
+      "record_sha256": "8def608010068b3c92e42b89a5f8c965f34770e3b230c2209d7e2fbb8ded2484",
+      "applicant_route": "individual_project_explicit",
+      "public_condition": "Independent AI builders expressly accepted; concrete GPU project, current use restrictions."
+    },
+    {
+      "provider": "Modal",
+      "name": "Modal for Builders individual project grant",
+      "record_sha256": "4f4f1bf2e14370d939bbad9e92c4fdfdaedabc7b38639dddbea6540257f9d465",
+      "applicant_route": "individual_project_explicit",
+      "public_condition": "Anyone with specific AI project may apply; compute plan and review."
+    },
+    {
+      "provider": "Yotta Labs",
+      "name": "Independent research GPU support",
+      "record_sha256": "c72d9d3f0db1370d9ebe2f3396427829b30307342ab9227e2b59a0691dfac843",
+      "applicant_route": "independent_research_explicit",
+      "public_condition": "Independent researchers expressly eligible for academic/non-commercial proposals."
+    },
+    {
+      "provider": "Open Intelligence Foundation (CRS initiative)",
+      "name": "Independent AI builder funding",
+      "record_sha256": "fbe09a6fbe289453db7f08c4f302dcc9392ff574af84b28c202f591297e92e36",
+      "applicant_route": "individual_project_explicit",
+      "public_condition": "Independent AI builders/researchers route; public work and review; funding delivery and organization status unclear."
+    },
+    {
+      "provider": "Lambda",
+      "name": "Research grant for qualified independent researchers",
+      "record_sha256": "a8e73188fa7fb3f5d80e0059acf1bbc305f161af709e99e3f26472c6a3b0383f",
+      "applicant_route": "independent_research_explicit",
+      "public_condition": "Independent researchers explicitly named; card required and purchase region limitations."
+    },
+    {
+      "provider": "GPU MODE",
+      "name": "Microgrant for public ML systems projects",
+      "record_sha256": "da17612e2f9d96c6a0ec9e0b5fffe3363d94c8dfbcb3fa5d380ccb13db70198d",
+      "applicant_route": "team_project_solo_unknown",
+      "public_condition": "Teams and public systems working group described; solo acceptance not stated."
+    },
+    {
+      "provider": "Thinking Machines Lab",
+      "name": "Tinker research grant for open-weight model training",
+      "record_sha256": "28029916d4db0301d5bab352385f644d82ab06e354f487f1c8752154ebf03c40",
+      "applicant_route": "application_eligibility_unclear",
+      "public_condition": "Tinker training research or OSS project; independent affiliation requirements not established."
+    },
+    {
+      "provider": "Ona",
+      "name": "Open-source maintainer credits",
+      "record_sha256": "157b32f27cdb3c82752258ceeeb3b1f8f37a57d76e10cce6dce9ad628e288194",
+      "applicant_route": "open_source_maintainer_or_project",
+      "public_condition": "Maintainer/core contributor of active, established OSS project; actual reach matters."
+    }
+  ]
+}

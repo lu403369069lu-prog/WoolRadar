@@ -172,3 +172,12 @@
   Sponsor-paid vs credited account, project restrictions, and eligibility
   unknowns made explicit. Prior records unchanged; no private/claim data.
 - See docs/DOT-20261228-015.md for primary source and exclusion rationale.
+
+## 2026-12-28: Dot — independent applicant prerequisite screening
+
+- DOT-016 (Dot, OpenAI personal AI assistant), base d5c538a.
+- Read-only public prerequisite classification pinned to exact current offer
+  records; unknown on missing/changed pins, excludes private, stale,
+  expired and unvalued records. Never individual eligibility/approval.
+- Existing daily validation prints the screening report; no new schedule,
+  external account action or public page asset change.

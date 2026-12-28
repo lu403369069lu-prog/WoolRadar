@@ -24,6 +24,9 @@ on:
       - 'scripts/test_review_existing_offers.py'
       - 'scripts/plan_public_reviews.py'
       - 'scripts/test_plan_public_reviews.py'
+      - 'scripts/screen_public_applicants.py'
+      - 'scripts/test_screen_public_applicants.py'
+      - 'scripts/public-applicant-routes.json'
       - 'scripts/public-source-watch.json'
       - 'scripts/fixtures/offer-value-20261228.json'
       - 'scripts/fixtures/offer-health-20261228.json'
@@ -49,6 +52,9 @@ on:
       - 'scripts/test_review_existing_offers.py'
       - 'scripts/plan_public_reviews.py'
       - 'scripts/test_plan_public_reviews.py'
+      - 'scripts/screen_public_applicants.py'
+      - 'scripts/test_screen_public_applicants.py'
+      - 'scripts/public-applicant-routes.json'
       - 'scripts/public-source-watch.json'
       - 'scripts/fixtures/offer-value-20261228.json'
       - 'scripts/fixtures/offer-health-20261228.json'
@@ -118,6 +124,12 @@ jobs:
 
       - name: Plan public source re-checks (read only)
         run: python3 scripts/plan_public_reviews.py offers.json --watch scripts/public-source-watch.json --at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+      - name: Public applicant route regression
+        run: python3 scripts/test_screen_public_applicants.py
+
+      - name: Screen public applicant prerequisites (not eligibility)
+        run: python3 scripts/screen_public_applicants.py offers.json --registry scripts/public-applicant-routes.json --at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
       - name: Report current evidence health and unresolved exact expiry
         run: python3 scripts/report_offer_health.py offers.json --at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --fail-unresolved-expiry

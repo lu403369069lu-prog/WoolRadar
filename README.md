@@ -230,3 +230,16 @@ python3 scripts/test_plan_public_reviews.py
 The existing daily validation prints this queue without fetching providers or
 mutating records. The actual source must be re-read before editing evidence
 dates or taking any action. See [DOT-014](docs/DOT-20261228-014.md).
+
+### Public applicant prerequisite screening
+
+```sh
+python3 scripts/screen_public_applicants.py offers.json --registry scripts/public-applicant-routes.json --at 2026-12-28T04:13:00Z
+```
+
+This is a **read-only public prerequisite grouping**, not an eligibility
+decision or account check. Explicit personal-project and independent research
+routes are distinct from startup, established OSS, business email, team and
+institutional routes. A changed record hash becomes unreviewed, and stale,
+expired, private, login-gated or unvalued entries never enter the screen.
+No signup, application or payment is performed.

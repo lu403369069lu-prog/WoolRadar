@@ -388,3 +388,10 @@ search Astra returned zero despite six public textual references. Include
 existing evidence, conditions and fresh exact-record API descriptions; stale
 or changed protocol-only matches disappear. Explicit UI disclosure and README,
 strict criterion unchanged, no catalogue changes. Test actual deployment after CI.
+
+### DOT-060 (2026-12-28, Dot)
+[Results navigation usability](docs/DOT-20261228-060.md): actual Chrome
+1363×936 viewport, 17 filter controls plus reset, first visible excluded record
+began at document Y=1877. Added explicit jump before filters and reverse
+navigation, preserving qualification disclosures and all filter/select state.
+No JS/data changes; verify deployed actual anchor and counts after CI.

@@ -930,3 +930,20 @@ test("actual protocol-only Astra text does not survive a changed record or stale
 });
 
 test("text search disclosure distinguishes references from model access",()=>{assert.match(html,/id="search-scope"[^>]*>[^<]*A match is not access/);assert.match(html,/id="filter-q"[^>]*aria-describedby="search-scope"/);assert.match(fs.readFileSync(path.join(__dirname,"../README.md"),"utf8"),/Text matches do not establish access/);});
+
+test("jump to results anchors keep warnings between filters and results",()=>{
+ const h=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
+ const jump=h.indexOf('href="#results-start"'),filters=h.indexOf('id="filters"'),target=h.indexOf('id="results-start"'),core=h.indexOf('id="core-summary"'),count=h.indexOf('id="result-count"'),offers=h.indexOf('id="offers"');
+ assert.ok(jump>=0&&jump<filters&&filters<target&&target<core&&core<count&&count<offers);
+ assert.equal((h.match(/id="results-start"/g)||[]).length,1);
+ assert.match(h,/<h2 id="results-start" tabindex="-1">/);
+ assert.ok(h.indexOf("Applicant routes reflect public prerequisites",target)>target&&h.indexOf("Applicant routes reflect public prerequisites",target)<core);
+ assert.ok(h.indexOf("Region records describe only documented",target)>target&&h.indexOf("Region records describe only documented",target)<core);
+ assert.match(h,/<a href="#quick-views">[^<]+<\/a>/);
+ assert.match(h,/<nav id="quick-views" tabindex="-1"/);
+});
+test("jump links documented without changing fixed quick view queries",()=>{
+ const readme=fs.readFileSync(path.join(__dirname,"../README.md"),"utf8");
+ assert.match(readme,/Jump to results \/ 跳到结果/);
+ assert.match(readme,/does not change the current filters or establish eligibility/);
+});

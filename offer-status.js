@@ -43,12 +43,24 @@
     }
     return true;
   }
+  // A new catalogue build never refreshes an individual evidence record.
+  // Calendar-day age is measured in UTC, independent of visitor time zone.
+  function freshness(o,state,now){
+    if(state.status==="dead")return {kind:"archive",label:"Archived / 历史失效"};
+    if(!Number.isFinite(now)||!isDate(o.evidence_date))return {kind:"recheck",label:"Evidence date unknown; re-check / 待复核"};
+    const age=Math.floor(now/86400000)-Math.floor(Date.parse(o.evidence_date+"T00:00:00Z")/86400000);
+    if(age<0)return {kind:"recheck",label:"Future evidence date; re-check / 待复核"};
+    if(age>7)return {kind:"recheck",age,label:age+" days since evidence; re-check / 需复核"};
+    const type=o.source_type==="official_terms"?"Official terms read; not claimed":o.status==="verified"?"Historical first-hand test; not a current guarantee":"Evidence recorded; not confirmed";
+    return {kind:"recent",age,label:type+" · "+age+" day(s) ago"};
+  }
   function matches(o,state,filters,now){
     const q=(filters.q||"").trim().normalize("NFC").toLowerCase();
     if(q&&![o.name,o.provider,o.amount,SOURCES[o.source_type],CATEGORY[o.category]].some(x=>x&&x.normalize("NFC").toLowerCase().includes(q)))return false;
     if(filters.status&&filters.status!==state.status)return false;
     if(filters.source&&filters.source!==o.source_type)return false;
     if(filters.category&&filters.category!==o.category)return false;
+    if(filters.freshness&&filters.freshness!==freshness(o,state,now).kind)return false;
     if(filters.expiry==="known"&&state.end===null)return false;
     if(filters.expiry==="unknown"&&state.end!==null)return false;
     if(filters.expiry==="soon"&&(state.status==="dead"||state.end===null||state.end<=now||state.end-now>7*86400000))return false;
@@ -68,8 +80,9 @@
     if(o.deadline_source){const a=doc.createElement("a");a.href=o.deadline_source;a.textContent=" official deadline source";exp.append(a);}
     p("evidence","Evidence: "+o.evidence);
     const notes=p("meta",o.notes+" ");const a=doc.createElement("a");a.href=o.evidence_url;a.textContent="source / reference";notes.append(a);
+    const age=p("meta evidence-age","");
     const reason=p("meta derived-reason","");
-    return {o,el,badge,reason};
+    return {o,el,badge,reason,age};
   }
   async function mount(win){
     const doc=win.document,list=doc.getElementById("offers"),source=doc.getElementById("source-status"),controls=doc.getElementById("filters"),count=doc.getElementById("result-count"),initial=doc.getElementById("snapshot");
@@ -77,7 +90,8 @@
     let data;try{data=JSON.parse(initial.textContent);}catch{return;}
     if(!validate(data,win.Date.now()))return;
     const originals=data.offers,baselineDate=data.generated_at;let records=[],timer,observed=win.Date.now();
-    const readFilters=()=>Object.fromEntries(["q","status","source","category","expiry"].map(k=>[k,doc.getElementById("filter-"+k).value]));
+    const fields=["q","status","source","category","expiry","freshness"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
+    const readFilters=()=>Object.fromEntries(fields.map(([k,el])=>[k,el.value]));
     function refresh(){
       if(timer!==undefined)win.clearTimeout(timer);
       observed=Math.max(observed,win.Date.now());let visible=0,wait=60000;
@@ -85,6 +99,7 @@
       for(const item of records){
         const state=effective(item.o,observed);
         item.badge.className="badge "+state.status;item.badge.textContent=state.label;item.reason.textContent=state.reason;
+        const fresh=freshness(item.o,state,observed);item.age.textContent=fresh.label;item.age.className="meta evidence-age "+(fresh.kind==="recheck"?"needs-recheck":"");
         item.el.hidden=!matches(item.o,state,f,observed);if(!item.el.hidden)visible++;
         if(Number.isFinite(state.end)&&state.end>observed)wait=Math.min(wait,state.end-observed);
       }
@@ -96,8 +111,8 @@
       list.replaceChildren(...records.map(x=>x.el));refresh();
     }
     controls.hidden=false;
-    for(const id of ["q","status","source","category","expiry"]){const field=doc.getElementById("filter-"+id);field.addEventListener(id==="q"?"input":"change",refresh);}
-    doc.getElementById("reset-filters").addEventListener("click",()=>{for(const id of ["q","status","source","category","expiry"])doc.getElementById("filter-"+id).value="";refresh();});
+    for(const [id,field] of fields)field.addEventListener(id==="q"?"input":"change",refresh);
+    doc.getElementById("reset-filters").addEventListener("click",()=>{for(const [,field] of fields)field.value="";refresh();});
     win.addEventListener("focus",refresh);doc.addEventListener("visibilitychange",refresh);
     const saved=new Map(originals.map(o=>[key(o),o]));
     source.textContent="Local historical snapshot dated "+baselineDate+"; current availability not checked.";render(data);
@@ -109,7 +124,7 @@
       source.textContent="Fetched records dated "+latest.generated_at+"; no new account check.";render(latest);
     }catch{source.textContent="Historical snapshot dated "+baselineDate+"; fetch or validation failed. Current availability not checked.";refresh();}
   }
-  const api={isDate,isInstant,validate,effective,matches,expiryLabel,deadline,mount};
+  const api={isDate,isInstant,validate,effective,freshness,matches,expiryLabel,deadline,mount};
   if(typeof module==="object"&&module.exports)module.exports=api;
   else if(root&&root.document){root.WoolOfferStatus=api;mount(root);}
 })(typeof window!=="undefined"?window:globalThis);

@@ -202,3 +202,13 @@
 - New ambassador public-activity prerequisite group; never bundled into
   ordinary personal routes. Pinned synthetic/private-negative browser
   fixture ensures future live evidence refreshes do not break named tests.
+
+## 2026-12-28: Dot — account-gated data sharing credits, explicit privacy guard
+
+- DOT-019 (Dot, OpenAI personal AI assistant), base 350c0ca.
+- Added official OpenAI API daily shared-traffic token offer, marked eligible
+  account opt-in only (no implied actual account eligibility or enrollment).
+  Only original listed models, positive balance; tool costs and quota
+  overage distinct; rank conditional Launch/Grow usage scenario only.
+- Explicit data-sharing applicant prerequisite separates this and the prior
+  OpenHands program from ordinary personal or no-card paths.

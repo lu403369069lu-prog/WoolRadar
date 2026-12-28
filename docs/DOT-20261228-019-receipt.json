@@ -1,0 +1,29 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "status": "STAGED_NOT_PUBLISHED",
+  "base_sha256": "46821ebdd7bd28d986cec7752ea2465dc83410305b10adb890ef67088c77fd2a",
+  "packet_sha256": "60406b095bb963d7212e3ffa09f85c48ef52c8100a2e4ea6d6f743c06f548a47",
+  "candidate_sha256": "0285d51377d1017f3fa711e6250543d6de77414da77c525663c61395ea6a078e",
+  "reviewed_on": "2026-12-28",
+  "existing_records": 35,
+  "added_pending": 1,
+  "reviewed_hosts": [
+    "help.openai.com"
+  ],
+  "new_records": [
+    {
+      "provider": "OpenAI",
+      "name": "API daily tokens for eligible shared traffic",
+      "value_usd": 300,
+      "value_basis": "price_equivalent",
+      "review_note": "Official model price https://developers.openai.com/api/docs/models/gpt-6-astra currently $10/M short standard uncached input, $50/M output, $1/M cached. Launch/Grow fully used eligible flagship group with original Astra only; 1M/day×30×$10/M=$300. Build 250K/day→$75 same scenario. The separate lower group is not counted; no minimum cash saving. Official FAQ requires positive balance, explicit model-training opt-in, supported account. No account inspected or changed.",
+      "source": "https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai",
+      "card_requirement": "unknown",
+      "claim_route": "eligible_account_opt_in"
+    }
+  ],
+  "warnings": [
+    "offers[10] 'Free with ChatGPT promotion': status=pending expires 2027-01-03 (within 7 days)",
+    "offers[11] 'Holiday two-month Pro offer': status=pending expires 2027-01-01 (within 7 days)"
+  ]
+}

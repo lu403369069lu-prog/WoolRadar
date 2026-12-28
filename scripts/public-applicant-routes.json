@@ -19,8 +19,8 @@
       "provider": "OpenHands",
       "name": "OpenHands and micro1 coding credits",
       "record_sha256": "5d01de08df793e321ea9a85796902b5d3451d45a09089a6b4ccb7b1298c266f5",
-      "applicant_route": "application_eligibility_unclear",
-      "public_condition": "Application approval and interaction data shared for training; no private data."
+      "applicant_route": "data_sharing_required",
+      "public_condition": "Program application and approved interaction data shared with micro1 for model training; public or synthetic data only; other eligibility unclear."
     },
     {
       "provider": "Devin",
@@ -196,6 +196,13 @@
       "record_sha256": "13c6b5ad2f71490afead821d25d4845877341af8ce6a677f7ab28d522b235243",
       "applicant_route": "ordinary_account",
       "public_condition": "Eligible brand-new verified account and valid payment method; GPU excluded."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "API daily tokens for eligible shared traffic",
+      "record_sha256": "e2977bc10c4b7e93cd2b0f7a992c2a6401b1652ecce318bb8e7ff0a00d218889",
+      "applicant_route": "data_sharing_required",
+      "public_condition": "Eligible API organization, owner opt-in to model-training data sharing, positive balance; project-scoped public/synthetic data only."
     }
   ]
 }

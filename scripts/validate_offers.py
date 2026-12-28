@@ -23,9 +23,23 @@ import copy
 import json
 import re
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
+
+
+def unique_object(pairs):
+    """Reject ambiguous JSON object keys, including escaped equivalents."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key: {key!r}")
+        result[key] = value
+    return result
+
+
+def reject_constant(value):
+    raise ValueError(f"non-JSON numeric constant: {value}")
 
 SCHEMA_VERSION = 1
 STATUSES = ("verified", "pending", "dead")
@@ -33,6 +47,10 @@ TOP_FIELDS = {"schema_version", "generated_at", "fail_closed_rule",
               "status_legend", "offers"}
 OFFER_FIELDS = {"name", "provider", "amount", "status", "expires_at",
                 "evidence", "evidence_url", "notes"}
+META_FIELDS = {"source_type", "source_access", "evidence_date", "category", "deadline_at", "deadline_source"}
+SOURCE_TYPES = ("first_hand", "account_decision", "official_terms", "unverified")
+SOURCE_ACCESS = ("private_record", "login_required", "public_source", "unknown")
+CATEGORIES = ("ai-credits", "residential-ip", "games", "community", "other")
 TEXT_FIELDS = ("name", "provider", "amount", "evidence", "notes")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 DATE_IN_TEXT_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
@@ -54,7 +72,12 @@ def check_url(url):
         return "evidence_url must be a non-empty string without surrounding whitespace"
     if any(c in url for c in ' \t\r\n<>"\''):
         return f"evidence_url contains forbidden characters: {url!r}"
-    parts = urlparse(url)
+    if "\\" in url or any(ord(c) < 33 or 127 <= ord(c) <= 159 for c in url):
+        return "evidence_url contains a backslash or control character"
+    try:
+        parts = urlparse(url)
+    except ValueError:
+        return "evidence_url is malformed"
     if parts.scheme != "https":
         return f"evidence_url must use https: {url!r}"
     if not parts.netloc or "." not in (parts.hostname or ""):
@@ -82,7 +105,7 @@ def validate(data, today, max_stale_days=7):
         errors.append(f"top level unknown fields (schema v{SCHEMA_VERSION}): {sorted(unknown)}")
 
     version = data.get("schema_version")
-    if version != SCHEMA_VERSION or isinstance(version, bool):
+    if type(version) is not int or version != SCHEMA_VERSION:
         errors.append(f"schema_version must be {SCHEMA_VERSION}, got {version!r}")
 
     generated = parse_date(data.get("generated_at"))
@@ -122,7 +145,7 @@ def validate(data, today, max_stale_days=7):
         if isinstance(name, str) and name.strip():
             where = f"offers[{i}] {name!r}"
         missing = OFFER_FIELDS - offer.keys()
-        unknown = offer.keys() - OFFER_FIELDS
+        unknown = offer.keys() - OFFER_FIELDS - META_FIELDS
         if missing:
             errors.append(f"{where}: missing fields {sorted(missing)}")
         if unknown:
@@ -149,6 +172,39 @@ def validate(data, today, max_stale_days=7):
         else:
             seen_urls[offer["evidence_url"]] = where
 
+        structured = META_FIELDS & offer.keys()
+        if structured:
+            if structured != META_FIELDS:
+                errors.append(f"{where}: incomplete structured evidence fields")
+            if offer.get("source_type") not in SOURCE_TYPES:
+                errors.append(f"{where}: invalid source_type")
+            if offer.get("source_access") not in SOURCE_ACCESS:
+                errors.append(f"{where}: invalid source_access")
+            if offer.get("category") not in CATEGORIES:
+                errors.append(f"{where}: invalid category")
+            evidence_date = offer.get("evidence_date")
+            ed = parse_date(evidence_date)
+            if evidence_date is not None and (ed is None or ed > today):
+                errors.append(f"{where}: evidence_date must be a non-future date or null")
+            if status == "verified" and (offer.get("source_type") != "first_hand" or ed is None):
+                errors.append(f"{where}: verified requires first_hand source and evidence_date")
+            exact, source = offer.get("deadline_at"), offer.get("deadline_source")
+            if (exact is None) != (source is None):
+                errors.append(f"{where}: exact deadline and deadline source must be paired")
+            if exact is not None:
+                try:
+                    if not isinstance(exact, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", exact):
+                        raise ValueError("format")
+                    dt = datetime.fromisoformat(exact.replace("Z", "+00:00"))
+                    if str(dt.date()) != offer.get("expires_at"):
+                        raise ValueError("date mismatch")
+                except ValueError:
+                    errors.append(f"{where}: deadline_at must be UTC and match expires_at")
+                if source is not None and check_url(source):
+                    errors.append(f"{where}: invalid deadline_source")
+            if status == "verified" and ed is not None and (today - ed).days > 45:
+                warnings.append(f"{where}: structured evidence_date {ed} is >45 days old; re-verify")
+
         expires_raw = offer.get("expires_at")
         expires = None
         if expires_raw is not None:
@@ -168,9 +224,17 @@ def validate(data, today, max_stale_days=7):
                               DATE_IN_TEXT_RE.findall(offer["evidence"])) if d]
             if not evidence_dates:
                 warnings.append(f"{where}: verified but evidence cites no YYYY-MM-DD date")
-            elif (today - max(evidence_dates)).days > 45:
-                warnings.append(f"{where}: verified but latest evidence date "
-                                f"{max(evidence_dates)} is >45 days old; re-verify")
+            else:
+                # Future dates can describe an advertised deadline, never a completed verification.
+                past_dates = [d for d in evidence_dates if d <= today]
+                if not past_dates:
+                    errors.append(f"{where}: verified but all evidence dates are in the future")
+                else:
+                    if len(past_dates) != len(evidence_dates):
+                        warnings.append(f"{where}: future evidence date ignored for freshness")
+                    if (today - max(past_dates)).days > 45:
+                        warnings.append(f"{where}: verified but latest non-future evidence date "
+                                        f"{max(past_dates)} is >45 days old; re-verify")
 
         key = (str(offer.get("provider", "")).strip().casefold(),
                str(offer.get("name", "")).strip().casefold())
@@ -186,11 +250,16 @@ def validate(data, today, max_stale_days=7):
 def check_index_drift(data, index_text):
     """Warnings when index.html's static fallback disagrees with offers.json."""
     warnings = []
+    if not isinstance(data, dict):
+        return warnings
     generated = data.get("generated_at")
     if isinstance(generated, str) and generated not in index_text:
         warnings.append(f"index.html does not mention generated_at {generated}; "
                         "static fallback / 'Last updated' may be stale")
-    for offer in data.get("offers", []):
+    offers = data.get("offers")
+    if not isinstance(offers, list):
+        return warnings
+    for offer in offers:
         name = offer.get("name") if isinstance(offer, dict) else None
         if isinstance(name, str) and name not in index_text:
             warnings.append(f"index.html static fallback lacks offer {name!r}; "
@@ -271,8 +340,9 @@ def main(argv=None):
     if today is None:
         parser.error("--today must be YYYY-MM-DD")
     try:
-        data = json.loads(Path(args.path).read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+        data = json.loads(Path(args.path).read_text(encoding="utf-8"),
+                          object_pairs_hook=unique_object, parse_constant=reject_constant)
+    except (OSError, ValueError, RecursionError) as exc:
         print(f"ERROR: cannot read/parse {args.path}: {exc}")
         return 2
 
@@ -280,7 +350,7 @@ def main(argv=None):
     if args.index:
         try:
             warnings += check_index_drift(data, Path(args.index).read_text(encoding="utf-8"))
-        except OSError as exc:
+        except (OSError, UnicodeError) as exc:
             print(f"ERROR: cannot read {args.index}: {exc}")
             return 2
 

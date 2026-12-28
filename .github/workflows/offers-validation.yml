@@ -11,6 +11,11 @@ on:
       - 'offers.json'
       - 'index.html'
       - 'scripts/validate_offers.py'
+      - 'scripts/render_offers.py'
+      - 'scripts/test_offer_status.cjs'
+      - 'scripts/test_structured_offers.py'
+      - 'scripts/fixtures/offer-status-20261228.json'
+      - 'offer-status.js'
       - '.github/workflows/offers-validation.yml'
   push:
     branches: [main]
@@ -18,6 +23,11 @@ on:
       - 'offers.json'
       - 'index.html'
       - 'scripts/validate_offers.py'
+      - 'scripts/render_offers.py'
+      - 'scripts/test_offer_status.cjs'
+      - 'scripts/test_structured_offers.py'
+      - 'scripts/fixtures/offer-status-20261228.json'
+      - 'offer-status.js'
       - '.github/workflows/offers-validation.yml'
   workflow_dispatch:
   schedule:
@@ -50,3 +60,17 @@ jobs:
 
       - name: Validate offers.json against index.html
         run: python3 scripts/validate_offers.py offers.json --index index.html
+
+      - name: Check generated static snapshot
+        run: python3 scripts/render_offers.py --check
+
+      - name: Structured evidence regression
+        run: python3 scripts/test_structured_offers.py
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Offer state and filtering regression
+        run: node --test scripts/test_offer_status.cjs

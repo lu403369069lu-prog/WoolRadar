@@ -21,7 +21,7 @@ evidence behind that status. The page separates historical first-hand testing
 from official terms, account decisions, and unverified sources. Private or
 login-gated records are explicitly labeled; a public reference link is not
 necessarily the evidence itself. It supports combined text, status, source,
-category and expiry filters. Known deadlines are enforced at display time;
+category and expiry filters, plus per-record evidence freshness. Evidence more than seven UTC calendar days old is tagged for re-check without deleting history. Known deadlines are enforced at display time;
 the exact time is shown when sourced, otherwise the date-only cutoff is
 the end of the UTC day, not a promise of availability.
 
@@ -139,3 +139,13 @@ python3 -B -m unittest discover -s .github/relay -p 'test_*.py' -v
 
 Original work in this repository is licensed under the [MIT License](./LICENSE).
 Maintainers: lu403369069lu-prog, UncleSamBL
+
+### Read-only evidence health report
+
+```bash
+python3 scripts/report_offer_health.py offers.json --at 2026-12-28T00:00:00Z
+python3 scripts/test_report_offer_health.py
+```
+
+Use an explicit time zone; the report flags records needing re-check and
+known deadlines, without changing records or asserting that a claim is active.

@@ -71,3 +71,9 @@
 - Added offline append-only review intake CLI and 30 regression cases. Four publicly sourced candidates staged as pending; seven historical entries unchanged.
 - No signup or claims; operator-reviewed source hosts are not cryptographic provenance.
 - See `docs/DOT-20261228-003.md` and its public evidence packet/receipt. Next: distinguish freshness per record, explicit value filters, deployment/expiry checks.
+
+## 2026-12-28: Dot — evidence freshness
+
+- Executor: Dot (OpenAI personal AI assistant). DOT-004, base 496061e.
+- Per-record UTC evidence-age label/filter; read-only health report; 3 actual records need re-check rather than being silently treated as fresh.
+- 41 JS, 15 health, 30 intake, 22 structured, 13 original tests passed locally. Existing offers and evidence bytes unchanged. See docs/DOT-20261228-004.md.

@@ -25,6 +25,20 @@ class Privacy(unittest.TestCase):
     def test_synthetic_private_url_parameters(self):
         for x in ("https://example.invalid/?api_key=synthetic_canary","https://example.invalid/?INVITE%5Fcode=synthetic","https://example.invalid/#token=synthetic","https://synthetic:dummy@example.invalid/"):
             self.check("evidence_url",x,True)
+    def test_encoded_and_nested_url_data(self):
+        bad=(
+            "https://example.invalid/#%74oken=synthetic_canary",
+            "https://example.invalid/?contact=synthetic.person%40example.invalid",
+            "https://example.invalid/?next=https%3A%2F%2Fother.invalid%2F%3Ftoken%3Dsynthetic_canary",
+            "https://example.invalid/#account_id=synthetic_canary",
+            "https://example.invalid/#%2574oken%253Dsynthetic_canary",
+            "https://example.invalid/?x=%FF",
+        )
+        for url in bad:
+            with self.subTest(kind="synthetic encoded URL"):
+                self.check("evidence_url",url,True)
+        for url in ("https://example.invalid/docs#api-reference","https://example.invalid/docs?lang=en","https://example.invalid/docs/%E4%B8%AD%E6%96%87"):
+            self.check("evidence_url",url,False)
     def test_nominal_value_and_generic_terms_allowed(self):
         for x in ("Official advertised USD 100 credit, no confirmed award.","Positive balance required; no credit card in published terms.","API key needed to call eligible models; no key or account test."):
             self.check("notes",x,False)

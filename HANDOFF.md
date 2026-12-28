@@ -395,3 +395,10 @@ strict criterion unchanged, no catalogue changes. Test actual deployment after C
 began at document Y=1877. Added explicit jump before filters and reverse
 navigation, preserving qualification disclosures and all filter/select state.
 No JS/data changes; verify deployed actual anchor and counts after CI.
+
+### DOT-078 (2026-12-29 Beijing time, Dot)
+[Encoded source privacy guard](docs/DOT-20261229-078.md): baseline catalogue
+validators accepted four synthetic encoded/nested private URL cases. Both
+Python and browser gates now reject encoded private fields, nested parameter
+names and undecodable/deep data without echoing input. Existing data unchanged;
+CI and live Pages readback are required before claiming deployment.

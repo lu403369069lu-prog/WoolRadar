@@ -947,3 +947,9 @@ test("jump links documented without changing fixed quick view queries",()=>{
  assert.match(readme,/Jump to results \/ 跳到结果/);
  assert.match(readme,/does not change the current filters or establish eligibility/);
 });
+
+test("catalogue privacy rejects encoded URL data and nested sensitive parameters",()=>{
+ const bad=["https://example.invalid/#%74oken=synthetic_canary","https://example.invalid/?contact=synthetic.person%40example.invalid","https://example.invalid/?next=https%3A%2F%2Fother.invalid%2F%3Ftoken%3Dsynthetic_canary","https://example.invalid/#account_id=synthetic_canary","https://example.invalid/#%2574oken%253Dsynthetic_canary","https://example.invalid/?x=%FF"];
+ for(const url of bad){const d=clone();d.offers[0].evidence_url=url;assert.equal(api.validate(d,now),false);}
+ for(const url of ["https://example.invalid/docs#api-reference","https://example.invalid/docs?lang=en","https://example.invalid/docs/%E4%B8%AD%E6%96%87"]){const d=clone();d.offers[0].evidence_url=url;assert.equal(api.validate(d,now),true);}
+});

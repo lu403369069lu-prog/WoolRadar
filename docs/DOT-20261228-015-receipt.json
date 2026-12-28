@@ -1,0 +1,51 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "status": "STAGED_NOT_PUBLISHED",
+  "base_sha256": "6598314ebc50258d31fd6549b529919dc65592b3752e2b82d485e214cb3e40b4",
+  "packet_sha256": "70d610be10267d5125f831a4f07d569e607a2975dba3adaec2c57bff8962bb6d",
+  "candidate_sha256": "37aa1a6134f62ca6ca5abffa677dc7f299d57240862100f178e30354f91c5be2",
+  "reviewed_on": "2026-12-28",
+  "existing_records": 29,
+  "added_pending": 3,
+  "reviewed_hosts": [
+    "ona.com",
+    "thinkingmachines.ai",
+    "www.gpumode.com"
+  ],
+  "new_records": [
+    {
+      "provider": "GPU MODE",
+      "name": "Microgrant for public ML systems projects",
+      "value_usd": 250,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official live browser article and organizer README https://github.com/gpu-mode/compute-grants read, actual grant route and restricted delivery confirmed; $250 is the lower starting reference subject to approval, not automatic amount or maximum. No application.",
+      "source": "https://www.gpumode.com/news/microgrants",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_project"
+    },
+    {
+      "provider": "Thinking Machines Lab",
+      "name": "Tinker research grant for open-weight model training",
+      "value_usd": 5000,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official announcement and live https://form.typeform.com/to/E9wVFZJJ (first question name/email; remaining details not checked). Terms https://thinkingmachines.ai/legal/terms/ require trade-controls compliance; do not assume region eligibility.",
+      "source": "https://thinkingmachines.ai/news/tinker-research-and-teaching-grants/",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_research"
+    },
+    {
+      "provider": "Ona",
+      "name": "Open-source maintainer credits",
+      "value_usd": 200,
+      "value_basis": "reviewed_maximum",
+      "review_note": "Official Feb 6 announcement https://ona.com/stories/ona-for-open-source and current open-source page agree. No numerical project-size rule published, but established project is explicit; no personal eligibility claim.",
+      "source": "https://ona.com/open-source",
+      "card_requirement": "unknown",
+      "claim_route": "reviewed_project"
+    }
+  ],
+  "warnings": [
+    "offers[10] 'Free with ChatGPT promotion': status=pending expires 2027-01-03 (within 7 days)",
+    "offers[11] 'Holiday two-month Pro offer': status=pending expires 2027-01-01 (within 7 days)"
+  ]
+}

@@ -36,7 +36,7 @@
     },
     {
       "amount": "$150 on signup (+$100 more with card, not claimed)",
-      "evidence": "Registered via the Merry Shipmas event page and created a workspace, but account balance still showed $0.00; a follow-up sent 2026-12-15 received no reply, and the offer expired 2026-12-19 with no credits granted.",
+      "evidence": "Registered via the Merry Shipmas event page and created a workspace, but no promotional credit was observed in the account; a follow-up sent 2026-12-15 received no reply, and the offer expired 2026-12-19 with no credits granted.",
       "evidence_url": "https://app.luxor.ai",
       "expires_at": "2026-12-19",
       "name": "Luxor Agent Cloud Shipmas signup credits",

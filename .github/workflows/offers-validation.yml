@@ -39,6 +39,7 @@ on:
       - 'scripts/public-core-reviews.json'
       - 'scripts/public_core_review.py'
       - 'scripts/test_public_core_review.py'
+      - 'scripts/test_public_privacy_guard.py'
       - 'scripts/public_region_reviews.py'
       - 'scripts/test_public_region_reviews.py'
       - 'scripts/public_protocols.py'
@@ -96,6 +97,7 @@ on:
       - 'scripts/public-core-reviews.json'
       - 'scripts/public_core_review.py'
       - 'scripts/test_public_core_review.py'
+      - 'scripts/test_public_privacy_guard.py'
       - 'scripts/public_region_reviews.py'
       - 'scripts/test_public_region_reviews.py'
       - 'scripts/public_protocols.py'
@@ -212,6 +214,9 @@ jobs:
 
       - name: Public mainland-China regional constraint regression
         run: python3 scripts/test_public_region_reviews.py
+
+      - name: Public catalogue sensitive field guard regression
+        run: python3 scripts/test_public_privacy_guard.py
 
       - name: Strict core API credits screen regression
         run: python3 scripts/test_public_core_review.py

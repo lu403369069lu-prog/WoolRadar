@@ -28,7 +28,7 @@ import sys
 import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse,parse_qsl
 
 
 def unique_object(pairs):
@@ -99,12 +99,37 @@ def check_url(url):
     return None
 
 
+# Conservative public-catalogue guard. It is not a general secret scanner.
+# Report only the field/class, never matched data or the offending record name.
+_PRIVACY_PATTERNS=(
+ ("email",re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b",re.I)),
+ ("credential-like",re.compile(r"\b(?:sk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b")),
+ ("labelled credential or invitation",re.compile(r"(?:api[ _-]?key|secret[ _-]?key|access token|invite code|invitation code|redemption code|密钥|邀请码|兑换码)\s*[:=：]\s*[A-Za-z0-9_-]{8,}",re.I)),
+ ("observed account balance",re.compile(r"(?:account balance\s*(?:still\s+)?(?:showed|was|is|[:=])\s*|(?:账户|账号|我的)余额\s*(?:显示|为|是|[:：=])?\s*)(?:USD\s*|[$¥￥])?\s*\d+(?:[.,]\d+)?",re.I)),
+)
+_PRIVATE_QUERY_KEYS={"key","apikey","secret","token","accesstoken","refreshtoken","code","invite","invitecode","invitation","invitationcode","redeem","redemptioncode","email","account","accountid","userid","password","referralcode","ref"}
+def privacy_issue(field,value):
+    if not isinstance(value,str):return None
+    for kind,pattern in _PRIVACY_PATTERNS:
+        if pattern.search(value):return kind
+    if field in ("evidence_url","deadline_source"):
+        try:
+            u=urlparse(value)
+            if u.username or u.password:return "URL credentials"
+            for k,v in parse_qsl(u.query,keep_blank_values=True):
+                if re.sub(r"[^a-z0-9]","",k.casefold()) in _PRIVATE_QUERY_KEYS:return "private URL parameter"
+            if re.search(r"(?i)(?:token|key|invite|code|email|password)=",u.fragment):return "private URL fragment"
+        except ValueError:pass # format validation later
+    return None
+
 def validate(data, today, max_stale_days=7, report_expired=False):
     """Return (errors, warnings) lists of strings for parsed offers data."""
     errors, warnings = [], []
 
     if not isinstance(data, dict):
         return ["top level must be a JSON object"], warnings
+    if any(privacy_issue("field",k) or privacy_issue(k,v) for k,v in data.items() if isinstance(k,str)) or (isinstance(data.get("status_legend"),dict) and any(privacy_issue("field",k) or privacy_issue(k,v) for k,v in data["status_legend"].items() if isinstance(k,str))):
+        return ["top level: public privacy guard"],warnings
     missing = TOP_FIELDS - data.keys()
     unknown = data.keys() - TOP_FIELDS
     if missing:
@@ -148,6 +173,12 @@ def validate(data, today, max_stale_days=7, report_expired=False):
         where = f"offers[{i}]"
         if not isinstance(offer, dict):
             errors.append(f"{where} must be an object")
+            continue
+        hits=[(field,privacy_issue("field",field) or privacy_issue(field,value)) for field,value in offer.items() if isinstance(field,str)]
+        hits=[(field,kind) for field,kind in hits if kind]
+        if hits:
+            # Avoid leaking the record or sensitive field names in CI.
+            errors.extend(f"offers[{i}]: public privacy guard: {kind}" for _,kind in hits)
             continue
         name = offer.get("name")
         if isinstance(name, str) and name.strip():
@@ -301,6 +332,12 @@ def check_index_drift(data, index_text):
         return warnings
     headings = set(re.findall(r'<article class="offer">\s*<h2>([^<]*) <span class="badge (?:dead|pending)">[^<]*</span></h2>', blocks[0]))
     for offer in offers:
+        hits=[(field,privacy_issue("field",field) or privacy_issue(field,value)) for field,value in offer.items() if isinstance(field,str)]
+        hits=[(field,kind) for field,kind in hits if kind]
+        if hits:
+            # Avoid leaking the record or sensitive field names in CI.
+            errors.extend(f"offers[{i}]: public privacy guard: {kind}" for _,kind in hits)
+            continue
         name = offer.get("name") if isinstance(offer, dict) else None
         if isinstance(name, str) and html.escape(name, quote=True) not in headings:
             warnings.append(f"index.html static fallback lacks offer {name!r}; "

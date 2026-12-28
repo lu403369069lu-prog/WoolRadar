@@ -164,3 +164,11 @@
   reasons, actual two due now. 227 tests; existing daily workflow reports
   queue before health gate. Actual data/assets unchanged. See
   docs/DOT-20261228-014.md.
+
+## 2026-12-28: Dot — public systems, training and OSS opportunities
+
+- DOT-015 (Dot, OpenAI personal AI assistant), base 3c3ae3e.
+- Three pending public records: GPU MODE, Tinker research, Ona OSS.
+  Sponsor-paid vs credited account, project restrictions, and eligibility
+  unknowns made explicit. Prior records unchanged; no private/claim data.
+- See docs/DOT-20261228-015.md for primary source and exclusion rationale.

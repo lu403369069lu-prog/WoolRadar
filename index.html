@@ -68,7 +68,8 @@
 <label>Evidence age / 证据时效<select id="filter-freshness"><option value="">All</option><option value="recent">Within 7 UTC days (not a claim)</option><option value="recheck">Needs re-check / unknown</option><option value="archive">Dead / expired history</option></select></label>
 <label>Nominal value / 价值下限<select id="filter-value"><option value="">All (including unknown)</option><option value="100">US$100+</option><option value="500">US$500+</option><option value="1000">US$1,000+</option><option value="5000">US$5,000+</option></select></label>
 <label>Value basis / 价值性质<select id="filter-basis"><option value="">All</option><option value="direct_credit">Advertised credit</option><option value="reviewed_credit">Approval-based credit</option><option value="reviewed_maximum">Approval-based maximum</option><option value="price_equivalent">Usage equivalent</option><option value="subscription_value">Subscription value</option><option value="typical_lower_reference">Typical award lower reference</option></select></label>
-<label>Sort / 排序<select id="filter-sort"><option value="">Deadline (default)</option><option value="value">Nominal value descending (not entitlement)</option></select></label>
+<label>Value period / 价值时段<select id="filter-period"><option value="">All periods</option><option value="award_total">Stated grant total / 单次总额</option><option value="monthly_allowance">Monthly allowance / 月度额度</option><option value="fixed_subscription">Fixed subscription / 固定订阅期</option><option value="monthly_scenario">30-day scenario / 30天假设</option><option value="monthly_price_reference">Monthly list price only / 月价参考</option><option value="unreviewed">Unreviewed period / 时段待核</option></select></label>
+<label>Sort / 排序<select id="filter-sort"><option value="">Deadline (default)</option><option value="value">Nominal number descending (unlike periods; filter first)</option></select></label>
 <button type="button" id="reset-filters">Reset / 清除筛选</button>
 </div>
 <p class="meta">Applicant routes reflect public prerequisites only, not individual eligibility. The personal group includes ordinary account, expressly accepted personal-use review, independent project or research routes; region, card, review and other requirements still apply. Changed or missing route evidence stays unreviewed. API protocol documentation does not establish client success, grant access, model access or a tested tool loop; never send sensitive or proprietary inputs to unapproved providers.</p>
@@ -88,6 +89,7 @@
 <h2>Rainproxy residential proxy trial <span class="badge dead">已失效 Dead</span></h2>
 <p class="meta">Rainproxy · 250 MB (125 MB Premium + 125 MB Exclusive) · Residential IP</p>
 <p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
+<p class="meta value-period">Value period: Outside current public review</p>
 <p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
@@ -100,6 +102,7 @@
 <h2>Nebius AI Builder Program credits <span class="badge dead">已失效 Dead</span></h2>
 <p class="meta">Nebius · $75 ($25 AI Cloud + $25 Token Factory + $25 Tavily) · AI / API (unclassified)</p>
 <p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
+<p class="meta value-period">Value period: Outside current public review</p>
 <p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: Account or decision record / 账户或决定 · Evidence date: 2026-12-15 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -112,6 +115,7 @@
 <h2>Luxor Agent Cloud Shipmas signup credits <span class="badge dead">已失效 Dead</span></h2>
 <p class="meta">Luxor · $150 on signup (+$100 more with card, not claimed) · AI / API (unclassified)</p>
 <p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
+<p class="meta value-period">Value period: Outside current public review</p>
 <p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: Account or decision record / 账户或决定 · Evidence date: 2026-12-19 · Evidence requires login; not publicly reproducible</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
@@ -124,6 +128,7 @@
 <h2>Merry Shipmas OpenAI API credits <span class="badge dead">已失效 Dead</span></h2>
 <p class="meta">OpenAI (via Merry Shipmas) · $100 API credits · AI / API (unclassified)</p>
 <p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
+<p class="meta value-period">Value period: Outside current public review</p>
 <p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: unknown · Evidence requires login; not publicly reproducible</p>
 <p class="expiry">Expiry: Date only: 2026-12-19 (time unknown; UTC day-end used)</p>
@@ -136,6 +141,7 @@
 <h2>apikey.casa daily check-in API credit <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">apikey.casa · Daily check-in credit (amount varies by program terms) · AI / API (unclassified)</p>
 <p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
+<p class="meta value-period">Value period: Outside current public review</p>
 <p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -148,6 +154,7 @@
 <h2>Epic Games Store holiday free game (daily) <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Epic Games Store · 1 free game per day during the holiday promotion · Games</p>
 <p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
+<p class="meta value-period">Value period: Outside current public review</p>
 <p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Official campaign cutoff: 2027-01-07 16:00:00 UTC (individual offers may expire sooner) <a href="https://store.epicgames.com/sales-and-specials/holiday-sale">official deadline source</a></p>
@@ -160,6 +167,7 @@
 <h2>NodeSeek daily check-in points <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">NodeSeek · Daily check-in points toward account levels · Community</p>
 <p class="meta nominal-value">Unranked: no reviewed numerical value / 未定量</p>
+<p class="meta value-period">Value period: Outside current public review</p>
 <p class="meta claim-requirements">Claim route / card terms unclassified</p>
 <p class="source-type">Source: First-hand test / 历史实测 · Evidence date: 2026-12-19 · Evidence on file; public link is a reference</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -172,6 +180,7 @@
 <h2>Monthly search and fetch API allowance <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Keenable · 100,000 requests per month ($400 equivalent at standard pricing) · Search &amp; research API / 搜索研究</p>
 <p class="meta nominal-value">Usage equivalent: US$400 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Monthly allowance/value (not annual) / 月度额度</p>
 <p class="meta claim-requirements">New signup · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -184,6 +193,7 @@
 <h2>Open-source AI compute grant <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Inference.net · Up to $10,000 in compute resources · Cloud compute / 算力</p>
 <p class="meta nominal-value">Approval-based maximum: US$10,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -196,6 +206,7 @@
 <h2>OpenHands and micro1 coding credits <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">OpenHands · $100 in coding-agent credits · Coding agent / 编程代理</p>
 <p class="meta nominal-value">Credit subject to approval: US$100 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Application review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -208,6 +219,7 @@
 <h2>Free with ChatGPT promotion <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Devin · $200 Devin Cloud credit for 30 days · Coding agent / 编程代理</p>
 <p class="meta nominal-value">Advertised credit: US$200 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Existing eligible subscription · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Date only: 2027-01-03 (time unknown; UTC day-end used)</p>
@@ -220,6 +232,7 @@
 <h2>Holiday two-month Pro offer <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Replit · Two months of Pro (about $200 subscription value) · Coding agent / 编程代理</p>
 <p class="meta nominal-value">Subscription value: US$200 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Fixed-duration subscription value / 固定订阅期</p>
 <p class="meta claim-requirements">Eligible business email · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Official campaign cutoff: 2027-01-01 07:59:00 UTC (individual offers may expire sooner) <a href="https://replit.com/holiday-promo-2026">official deadline source</a></p>
@@ -232,6 +245,7 @@
 <h2>Researcher Access Program <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">OpenAI · Up to $1,000 OpenAI API credits · Model inference API / 模型推理</p>
 <p class="meta nominal-value">Approval-based maximum: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Research proposal &amp; eligibility · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -244,6 +258,7 @@
 <h2>Sail for Startups shared inference and compute credits <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Sail Research · Up to $10,000 shared inference and Sailbox credits · Model inference API / 模型推理</p>
 <p class="meta nominal-value">Approval-based maximum: US$10,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Startup review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -256,6 +271,7 @@
 <h2>Open-source project sponsorship <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Exa · Up to $10,000/month Exa API; separate discretionary cash up to $1,000/month · Search &amp; research API / 搜索研究</p>
 <p class="meta nominal-value">Approval-based maximum: US$10,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Monthly allowance/value (not annual) / 月度额度</p>
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -268,6 +284,7 @@
 <h2>Startup web data API grant <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Parallel · Up to $250 for approved direct startup applicants · Search &amp; research API / 搜索研究</p>
 <p class="meta nominal-value">Approval-based maximum: US$250 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Startup review · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -280,6 +297,7 @@
 <h2>New account API credit plus verification <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">You.com · $100 after successful signup and account verification · Search &amp; research API / 搜索研究</p>
 <p class="meta nominal-value">Advertised credit: US$100 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Signup + verification · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -292,6 +310,7 @@
 <h2>New account voice API credits <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Deepgram · $200 free voice API credits · Voice API / 语音</p>
 <p class="meta nominal-value">Advertised credit: US$200 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">New signup · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -304,6 +323,7 @@
 <h2>Startup AI model gateway grant <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Requesty · $1,000 model credits plus six months gateway fee waiver · Model inference API / 模型推理</p>
 <p class="meta nominal-value">Credit subject to approval: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">VC / accelerator backing · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -316,6 +336,7 @@
 <h2>Codex for Open Source maintainer program <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">OpenAI · Six months ChatGPT Pro with Codex (from $600 subscription reference); optional API credits · Coding agent / 编程代理</p>
 <p class="meta nominal-value">Subscription value: US$600 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Fixed-duration subscription value / 固定订阅期</p>
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -328,6 +349,7 @@
 <h2>Starter GPU startup credit <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Runpod · $1,000 GPU/platform credit on approval · Cloud compute / 算力</p>
 <p class="meta nominal-value">Credit subject to approval: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Startup review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -340,6 +362,7 @@
 <h2>Startup initial model API credits <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Runware · Up to $1,000 initial credits; separate paid top-up match excluded · Model inference API / 模型推理</p>
 <p class="meta nominal-value">Approval-based maximum: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Startup review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -352,6 +375,7 @@
 <h2>Startup inference credits with partner referral <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">OpenRouter · Up to $3,000 advertised; legal terms permit discretionary up to $5,000 · Model inference API / 模型推理</p>
 <p class="meta nominal-value">Approval-based maximum: US$3,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Startup review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -364,6 +388,7 @@
 <h2>Startup web-data bandwidth program <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Massive · Up to 1 TB/month for 3 months (up to $3,200/month nominal usage equivalent) · Residential IP</p>
 <p class="meta nominal-value">Usage equivalent: US$3,200 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Monthly allowance/value (not annual) / 月度额度</p>
 <p class="meta claim-requirements">Startup review · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -376,6 +401,7 @@
 <h2>AI grant for independent builders <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">CloudRift · $100–$1,000 reviewed compute credits · Cloud compute / 算力</p>
 <p class="meta nominal-value">Approval-based maximum: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -388,6 +414,7 @@
 <h2>Modal for Builders individual project grant <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Modal · Typical $1,000–$5,000 compute credits; awards may be lower or higher · Cloud compute / 算力</p>
 <p class="meta nominal-value">Typical award lower reference: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -400,6 +427,7 @@
 <h2>Independent research GPU support <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Yotta Labs · $1,000 research compute credits on approval · Cloud compute / 算力</p>
 <p class="meta nominal-value">Credit subject to approval: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Research proposal &amp; eligibility · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -412,6 +440,7 @@
 <h2>Independent AI builder funding <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Open Intelligence Foundation (CRS initiative) · Up to $10,000 per standard grant; selected larger awards possible · Other</p>
 <p class="meta nominal-value">Approval-based maximum: US$10,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -424,6 +453,7 @@
 <h2>Research grant for qualified independent researchers <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Lambda · Up to $5,000 in cloud GPU credits · Cloud compute / 算力</p>
 <p class="meta nominal-value">Approval-based maximum: US$5,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Research proposal &amp; eligibility · Card required by terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -436,6 +466,7 @@
 <h2>Microgrant for public ML systems projects <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">GPU MODE · Starting $250–$500 Modal and OpenRouter sponsored usage plus mentorship · Cloud compute / 算力</p>
 <p class="meta nominal-value">Credit subject to approval: US$250 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -448,6 +479,7 @@
 <h2>Tinker research grant for open-weight model training <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Thinking Machines Lab · Research grants starting at $5,000 in Tinker training credits · Cloud compute / 算力</p>
 <p class="meta nominal-value">Credit subject to approval: US$5,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Research proposal &amp; eligibility · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -460,6 +492,7 @@
 <h2>Open-source maintainer credits <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Ona · Up to $200 per month in Ona AI credits · Coding agent / 编程代理</p>
 <p class="meta nominal-value">Approval-based maximum: US$200 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Monthly allowance/value (not annual) / 月度额度</p>
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -472,6 +505,7 @@
 <h2>Open-source maintainer API credits <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Epochal · Up to $1,000 API promotional credits (12 months) · Search &amp; research API / 搜索研究</p>
 <p class="meta nominal-value">Approval-based maximum: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -484,6 +518,7 @@
 <h2>Founding 100 ambassador initial activity grant <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Firecrawl · 250,000 credits initial 6 months; up to 500K–1M/year conditional on ongoing activity · Search &amp; research API / 搜索研究</p>
 <p class="meta nominal-value">Usage equivalent: US$149.75 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Application review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -496,6 +531,7 @@
 <h2>First eligible AI cloud project promotion <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Akamai Cloud · US$100 cloud promotional credit (60 days) · Cloud compute / 算力</p>
 <p class="meta nominal-value">Advertised credit: US$100 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Signup + verification · Card required by terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -508,6 +544,7 @@
 <h2>API daily tokens for eligible shared traffic <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">OpenAI · Launch/Grow up to 1M flagship + 10M lower-group tokens/day; Build 250K + 2.5M/day · Model inference API / 模型推理</p>
 <p class="meta nominal-value">Usage equivalent: US$300 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Calculated 30-day usage scenario / 30天假设</p>
 <p class="meta claim-requirements">Eligible API account + data-sharing opt-in · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -520,6 +557,7 @@
 <h2>Open Source Initiative maintainer credits <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Devin · $500 Devin ACU/credits on approved project · Coding agent / 编程代理</p>
 <p class="meta nominal-value">Credit subject to approval: US$500 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -532,6 +570,7 @@
 <h2>Indie game development credit grant <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Devin · $1,337 initial Devin credits on approval · Coding agent / 编程代理</p>
 <p class="meta nominal-value">Credit subject to approval: US$1,337 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -544,6 +583,7 @@
 <h2>Infer This viewer Model API credits <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Baseten · $250 Model API credits OR $500 Dedicated Inference; one choice · Model inference API / 模型推理</p>
 <p class="meta nominal-value">Credit subject to approval: US$250 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Application review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -556,6 +596,7 @@
 <h2>Direct startup voice product grant <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Deepgram · $1,000 starter credit on approved direct application; growth tiers up to $100,000 not counted · Voice API / 语音</p>
 <p class="meta nominal-value">Credit subject to approval: US$1,000 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -568,6 +609,7 @@
 <h2>Bootstrapped registered-company public-web data award <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Byteful · 250 GB/month for 3 months; $437.50/month nominal usage example · Residential IP</p>
 <p class="meta nominal-value">Usage equivalent: US$437.5 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Monthly allowance/value (not annual) / 月度额度</p>
 <p class="meta claim-requirements">Startup review · No card in published terms · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -580,6 +622,7 @@
 <h2>AI Developer Program MI300X cloud credit <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">AMD · $100 GPU compute credit; alternative $50 Fireworks is not additive · Cloud compute / 算力</p>
 <p class="meta nominal-value">Credit subject to approval: US$100 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Project review · Card depends on conditions · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -592,6 +635,7 @@
 <h2>Builder GPU compute grant <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Zylora · $100 compute credit on approved Builder application · Cloud compute / 算力</p>
 <p class="meta nominal-value">Credit subject to approval: US$100 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Advertised total grant/credit (not monthly) / 单次总额</p>
 <p class="meta claim-requirements">Project review · Card depends on conditions · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -604,6 +648,7 @@
 <h2>Grok for Builders Ultra subscription <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Grok · Ultra subscription, $200/month official list-price reference; award duration unspecified · Coding agent / 编程代理</p>
 <p class="meta nominal-value">Subscription value: US$200 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Monthly list price only; award duration unknown / 月价参考</p>
 <p class="meta claim-requirements">Application review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -616,6 +661,7 @@
 <h2>Open-source sponsorship credits (higher tiers) <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Kilo · Up to $200/month Kilo Credits in Premier; Growth $20–100/month; Seed no stated inference credits · Coding agent / 编程代理</p>
 <p class="meta nominal-value">Approval-based maximum: US$200 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Monthly allowance/value (not annual) / 月度额度</p>
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -628,6 +674,7 @@
 <h2>Community Champions genuine contributor credit <span class="badge pending">历史记录 Historical record</span></h2>
 <p class="meta">Kilo · $150/month Champion tier; lower Ambassador $50/month subject to monthly merge · Coding agent / 编程代理</p>
 <p class="meta nominal-value">Credit subject to approval: US$150 · not a claimed balance; see conditions</p>
+<p class="meta value-period">Value period: Monthly allowance/value (not annual) / 月度额度</p>
 <p class="meta claim-requirements">Project review · Card requirement unconfirmed · eligibility not established</p>
 <p class="source-type">Source: Official terms / 官方条款 · Evidence date: 2026-12-28 · Public source</p>
 <p class="expiry">Expiry: Unknown / no confirmed deadline</p>
@@ -1903,6 +1950,286 @@
   ]
 }
 </script>
-<script src="offer-status.js?v=2f0c741b98b6664465af5000287daf6d9d53d6611d0cd61cc4dfe14c3027b613"></script>
+<script type="application/json" id="period-snapshot">
+{
+  "schema_version": 1,
+  "periods": [
+    {
+      "provider": "Keenable",
+      "name": "Monthly search and fetch API allowance",
+      "record_sha256": "25fc8a870bffc44e8a7dc83fa63a2ea02778b0d27d21c6bf06eadde08a94cf64",
+      "period": "monthly_allowance",
+      "review_note": "100,000 requests per month at standard reference; constrained $4 scenario remains in terms."
+    },
+    {
+      "provider": "Inference.net",
+      "name": "Open-source AI compute grant",
+      "record_sha256": "dd31bf58c8e36327eb4bd86271c5d05792923fcf827103118ce9aeb19df08eb1",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "OpenHands",
+      "name": "OpenHands and micro1 coding credits",
+      "record_sha256": "5d01de08df793e321ea9a85796902b5d3451d45a09089a6b4ccb7b1298c266f5",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Devin",
+      "name": "Free with ChatGPT promotion",
+      "record_sha256": "10f6b2d64ba8149198fd271d06afb488c91a764d721825359f1f55bad2b884d6",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Replit",
+      "name": "Holiday two-month Pro offer",
+      "record_sha256": "91873b4d09b416ca9dcea0007b929916c86b5a130459d9e9c642b6154616d90e",
+      "period": "fixed_subscription",
+      "review_note": "Two months total at $100/month, subject to eligibility."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "Researcher Access Program",
+      "record_sha256": "b201fcf628300b87a02c6f0f19bcae37d2db606346dc5c7a1ae67e31fd6b8048",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Sail Research",
+      "name": "Sail for Startups shared inference and compute credits",
+      "record_sha256": "9dee2e4f053635c1b54de92fa80d1172a8109acc0cef53622eef52198b00d8cc",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Exa",
+      "name": "Open-source project sponsorship",
+      "record_sha256": "81e5b3057e61f48dae90b50a17419225b0780b3834344a499e42637ec710deb9",
+      "period": "monthly_allowance",
+      "review_note": "Up to $10,000 API per month; cash separate and renewal uncertain."
+    },
+    {
+      "provider": "Parallel",
+      "name": "Startup web data API grant",
+      "record_sha256": "e8b08e7e9d490ce38b595cc633977480d3bd3ca561c820380966e0c2972f05c6",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "You.com",
+      "name": "New account API credit plus verification",
+      "record_sha256": "f71ac617c0711da30fb3f44358e210368f30e52038737e3ccd93328970e4c440",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Deepgram",
+      "name": "New account voice API credits",
+      "record_sha256": "01b034add3a6396a7b1d4219628f7edb47d132e7e5de8498f5541d92983c8bd2",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Requesty",
+      "name": "Startup AI model gateway grant",
+      "record_sha256": "8bd1a528a2bd69f7ac7d919e9ce0e71b88e646f8c244b5b53c92af05e99a9f03",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "Codex for Open Source maintainer program",
+      "record_sha256": "6bb896ca7f85c6410ad4d49361bf1954559b4e8f216a4916bdb7460013bc03af",
+      "period": "fixed_subscription",
+      "review_note": "Six months total at lowest Pro reference $100/month; exact tier unknown."
+    },
+    {
+      "provider": "Runpod",
+      "name": "Starter GPU startup credit",
+      "record_sha256": "3cf3373308a4137341135848b3d415634f69059059094f08afdebbc6c97a5176",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Runware",
+      "name": "Startup initial model API credits",
+      "record_sha256": "7190bcf0857288132a5decd47572a42fb0d7391287d771af6ee5950db82ec5cd",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "OpenRouter",
+      "name": "Startup inference credits with partner referral",
+      "record_sha256": "10a042cac7e27ec76c59c48b6a5c537314d9f7f4083d18b7bbcaf1885d49abab",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Massive",
+      "name": "Startup web-data bandwidth program",
+      "record_sha256": "3951199e76b89908adbe2cebe37b4500f84db45dcb0b568c718c5b2f013ebd86",
+      "period": "monthly_allowance",
+      "review_note": "Up to 1 TB each month for three months, $3,200 full-use monthly price equivalent; not aggregate."
+    },
+    {
+      "provider": "CloudRift",
+      "name": "AI grant for independent builders",
+      "record_sha256": "8def608010068b3c92e42b89a5f8c965f34770e3b230c2209d7e2fbb8ded2484",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Modal",
+      "name": "Modal for Builders individual project grant",
+      "record_sha256": "4f4f1bf2e14370d939bbad9e92c4fdfdaedabc7b38639dddbea6540257f9d465",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Yotta Labs",
+      "name": "Independent research GPU support",
+      "record_sha256": "c72d9d3f0db1370d9ebe2f3396427829b30307342ab9227e2b59a0691dfac843",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Open Intelligence Foundation (CRS initiative)",
+      "name": "Independent AI builder funding",
+      "record_sha256": "fbe09a6fbe289453db7f08c4f302dcc9392ff574af84b28c202f591297e92e36",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Lambda",
+      "name": "Research grant for qualified independent researchers",
+      "record_sha256": "a8e73188fa7fb3f5d80e0059acf1bbc305f161af709e99e3f26472c6a3b0383f",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "GPU MODE",
+      "name": "Microgrant for public ML systems projects",
+      "record_sha256": "da17612e2f9d96c6a0ec9e0b5fffe3363d94c8dfbcb3fa5d380ccb13db70198d",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Thinking Machines Lab",
+      "name": "Tinker research grant for open-weight model training",
+      "record_sha256": "28029916d4db0301d5bab352385f644d82ab06e354f487f1c8752154ebf03c40",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Ona",
+      "name": "Open-source maintainer credits",
+      "record_sha256": "157b32f27cdb3c82752258ceeeb3b1f8f37a57d76e10cce6dce9ad628e288194",
+      "period": "monthly_allowance",
+      "review_note": "Up to $200 per month, acceptance/duration not guaranteed."
+    },
+    {
+      "provider": "Epochal",
+      "name": "Open-source maintainer API credits",
+      "record_sha256": "b36a0f9eaf80b49aa96ceda1fe965dbc2078b194a24cf0bc6d40bf4604e67f22",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Firecrawl",
+      "name": "Founding 100 ambassador initial activity grant",
+      "record_sha256": "3a89e1f196d6e57771af7035944cc87fd0dd82fe079eefc13a9e21807af2e6ab",
+      "period": "award_total",
+      "review_note": "Initial six-month aggregate activity-conditioned 250K credits; price equivalent, not monthly value."
+    },
+    {
+      "provider": "Akamai Cloud",
+      "name": "First eligible AI cloud project promotion",
+      "record_sha256": "13c6b5ad2f71490afead821d25d4845877341af8ce6a677f7ab28d522b235243",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "OpenAI",
+      "name": "API daily tokens for eligible shared traffic",
+      "record_sha256": "e2977bc10c4b7e93cd2b0f7a992c2a6401b1652ecce318bb8e7ff0a00d218889",
+      "period": "monthly_scenario",
+      "review_note": "30-day modeled use of daily allowance, not a monthly credit or entitlement."
+    },
+    {
+      "provider": "Devin",
+      "name": "Open Source Initiative maintainer credits",
+      "record_sha256": "589c7ff74c09e46436116907eacc6634fc1c4d96e818a8eada38fe7776475c8b",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Devin",
+      "name": "Indie game development credit grant",
+      "record_sha256": "7670e652a00acd574568e3d7e3a01beccc859481930d95806f2543556c5aee43",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Baseten",
+      "name": "Infer This viewer Model API credits",
+      "record_sha256": "4f96522e41f9ae316d6a1ee050687cd6994aa5b588717dc1efb868dac6783982",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Deepgram",
+      "name": "Direct startup voice product grant",
+      "record_sha256": "6494e4f0f4612b0f20ab43b1fba6f7a073f7c3ec66198502590275f0eedd490a",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Byteful",
+      "name": "Bootstrapped registered-company public-web data award",
+      "record_sha256": "a9a6551f9c1d018ce10adb557178fcc744d70956cf457c79ebcf6aed5c73698e",
+      "period": "monthly_allowance",
+      "review_note": "250 GB/month for three months, $437.50 monthly nominal scenario."
+    },
+    {
+      "provider": "AMD",
+      "name": "AI Developer Program MI300X cloud credit",
+      "record_sha256": "efb5e2220836d2f96ab26839e71a3ea724adef7891b2794356651db72fa9d929",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Zylora",
+      "name": "Builder GPU compute grant",
+      "record_sha256": "9f97ff0c16a4224c274bf592c5b4cf04f52e7d36759316a5c439a0fcf5948134",
+      "period": "award_total",
+      "review_note": "Nominal stated grant/credit amount or starting/maximum award, not a recurring monthly amount; award and duration conditions remain in offer text."
+    },
+    {
+      "provider": "Grok",
+      "name": "Grok for Builders Ultra subscription",
+      "record_sha256": "73419bf4b14710a9ed35cdf528dd02c3335336c58d873427e3c0012e6cd6a749",
+      "period": "monthly_price_reference",
+      "review_note": "Ultra $200/month list price; duration of awarded subscription unspecified."
+    },
+    {
+      "provider": "Kilo",
+      "name": "Open-source sponsorship credits (higher tiers)",
+      "record_sha256": "b3928592f7663f15ec563def64452e336af916b81bf0d2a821026686fa9e2b03",
+      "period": "monthly_allowance",
+      "review_note": "Premier maximum $200/month; Growth lower; Seed no stated paid credits."
+    },
+    {
+      "provider": "Kilo",
+      "name": "Community Champions genuine contributor credit",
+      "record_sha256": "aef87b101d14425cb53d75c473aefee951fdb5e81226b12c0cc7583477eb5ee1",
+      "period": "monthly_allowance",
+      "review_note": "Champion $150/month, earned via actual contributions."
+    }
+  ]
+}
+</script>
+<script src="offer-status.js?v=d5999ca0003bf319ff6fcee232d5cc18bad34478b06d3f972ce61b47f03b3e57"></script>
 </body>
 </html>

@@ -673,6 +673,26 @@
       "card_requirement": "required",
       "value_usd": 100,
       "value_basis": "direct_credit"
+    },
+    {
+      "provider": "OpenAI",
+      "name": "API daily tokens for eligible shared traffic",
+      "amount": "Launch/Grow up to 1M flagship + 10M lower-group tokens/day; Build 250K + 2.5M/day",
+      "status": "pending",
+      "expires_at": null,
+      "evidence": "Official help article updated Dec 20 lists eligible accounts and included models, including gpt-6-astra; token limits by organization tier only for opted-in traffic; not a credit balance.",
+      "evidence_url": "https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai",
+      "notes": "Only if the API organization Data Controls page explicitly shows eligibility; owner consent to sharing traffic for model improvement/training and positive balance required. Enterprise/ZDR may be ineligible. Use only project-scoped authorized public/synthetic data; never sensitive, proprietary, personal or private engineering data. No new payment or data-sharing opt-in without explicit authorization. Original gpt-6-astra is listed; do not assume GPT-6.2/6.3 Astra covered. Input/output share group quota; tool use/training/evals excluded; crossing request can be fully billed at standard rates. Launch/Grow 1M/day × 30 days × $10/M standard uncached short Astra input = $300 usage scenario, not credited amount, not guaranteed usage; Build same scenario $75 (below $100), cached input lower and output higher. Daily quota is not cash, not ChatGPT/Codex subscription. No fixed end; provider says 30-day termination notice. Positive balance not proof of no-card; actual account tier, eligibility and region not tested.",
+      "source_type": "official_terms",
+      "source_access": "public_source",
+      "evidence_date": "2026-12-28",
+      "category": "model-api",
+      "deadline_at": null,
+      "deadline_source": null,
+      "claim_route": "eligible_account_opt_in",
+      "card_requirement": "unknown",
+      "value_usd": 300,
+      "value_basis": "price_equivalent"
     }
   ],
   "schema_version": 1,

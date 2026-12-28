@@ -1,0 +1,40 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "status": "STAGED_NOT_PUBLISHED",
+  "base_sha256": "119faaa599a20f15771d46feb64572dc7f7e6ce48409ec5882ea2c8db96884d5",
+  "packet_sha256": "e5d2195bcb4a09206b47d5af2f1f3b2ad884dd971778826d30ad5a6f6fb9d55e",
+  "candidate_sha256": "684f88c31c7384933a5ac17f15baa513f56418409a0d995fb4321078ae957763",
+  "reviewed_on": "2026-12-28",
+  "existing_records": 41,
+  "added_pending": 2,
+  "reviewed_hosts": [
+    "www.amd.com",
+    "zylora.dev"
+  ],
+  "new_records": [
+    {
+      "provider": "AMD",
+      "name": "AI Developer Program MI300X cloud credit",
+      "value_usd": 100,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official cloud FAQ, terms and https://developer.amd.com/resources/ confirm option choice and complimentary path. Date reviewed 2026-12-28; no application/eligibility decision or live compute test. Do not conflate other points programs.",
+      "source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "card_requirement": "conditional",
+      "claim_route": "reviewed_project"
+    },
+    {
+      "provider": "Zylora",
+      "name": "Builder GPU compute grant",
+      "value_usd": 100,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official startup page and https://zylora.dev/legal/terms/ reviewed Dec 28; actual application link reached login without entering data. Provider offer terms only, not independent service trust/availability certification.",
+      "source": "https://zylora.dev/startups/",
+      "card_requirement": "conditional",
+      "claim_route": "reviewed_project"
+    }
+  ],
+  "warnings": [
+    "offers[10] 'Free with ChatGPT promotion': status=pending expires 2027-01-03 (within 7 days)",
+    "offers[11] 'Holiday two-month Pro offer': status=pending expires 2027-01-01 (within 7 days)"
+  ]
+}

@@ -238,6 +238,20 @@
       "record_sha256": "a9a6551f9c1d018ce10adb557178fcc744d70956cf457c79ebcf6aed5c73698e",
       "applicant_route": "bootstrapped_product_review",
       "public_condition": "No external investment but registered company/domain and age under five years, company email and incorporation date, KYC and lawful public-web data use. Not personal eligibility."
+    },
+    {
+      "provider": "AMD",
+      "name": "AI Developer Program MI300X cloud credit",
+      "record_sha256": "efb5e2220836d2f96ab26839e71a3ea724adef7891b2794356651db72fa9d929",
+      "applicant_route": "individual_project_explicit",
+      "public_condition": "Independent/OSS developers welcome to apply with a genuine allowed ML/AI project; reviewed membership and grant; geographic/export/end-use eligibility unknown."
+    },
+    {
+      "provider": "Zylora",
+      "name": "Builder GPU compute grant",
+      "record_sha256": "9f97ff0c16a4224c274bf592c5b4cf04f52e7d36759316a5c439a0fcf5948134",
+      "applicant_route": "application_eligibility_unclear",
+      "public_condition": "Builder offers active project review and one grant per person/company; actual portal login blocks verification of legal individual eligibility, card and form fields."
     }
   ]
 }

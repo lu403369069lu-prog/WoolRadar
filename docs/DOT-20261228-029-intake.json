@@ -1,0 +1,52 @@
+{
+  "base_sha256": "119faaa599a20f15771d46feb64572dc7f7e6ce48409ec5882ea2c8db96884d5",
+  "reviewed_on": "2026-12-28",
+  "candidates": [
+    {
+      "offer": {
+        "provider": "AMD",
+        "name": "AI Developer Program MI300X cloud credit",
+        "amount": "$100 GPU compute credit; alternative $50 Fireworks is not additive",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official developer cloud FAQ and AI Developer Program resource page advertise $100 MI300X access for approved program members choosing this option.",
+        "evidence_url": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+        "notes": "Free AI Developer Program membership/application reviewed; real ML development, low-level programming or AI experimentation proposal, independently reviewed. Choose AMD $100 OR Fireworks $50; individual/OSS developers welcome, actual approval and country/end-user/end-use eligibility not established. Unique activation link normally sent within three business days after approval. FAQ says 30 days from deposit; program terms describe 30 days from link activation/login; use earlier applicable expiry and verify offer email. Complimentary access without active payment method is described, but account/payment verification may vary; added payment method can trigger charges after depletion. Powering off a VM does not stop charges; destroy it to stop compute billing, backup permitted data before expiration. Credit does not cover attached storage/volumes or backups. Official legal/export eligibility and prohibited end-use restrictions apply, especially advanced computing/IC development and specified semiconductor facilities in China, Hong Kong or Macau; no restricted use or access circumvention. GPU compute only, not general-purpose LLM API. No fixed application deadline shown.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "compute",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_project",
+        "card_requirement": "conditional"
+      },
+      "value_usd": 100,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official cloud FAQ, terms and https://developer.amd.com/resources/ confirm option choice and complimentary path. Date reviewed 2026-12-28; no application/eligibility decision or live compute test. Do not conflate other points programs."
+    },
+    {
+      "offer": {
+        "provider": "Zylora",
+        "name": "Builder GPU compute grant",
+        "amount": "$100 compute credit on approved Builder application",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official startup page advertises $100 for genuine active individual/small projects with public GitHub or live project proof; reviewed.",
+        "evidence_url": "https://zylora.dev/startups/",
+        "notes": "Active public project GitHub or live website, review typically 1–2 business days, stated credit lifetime six months; one grant per person or company. Compute only; seats/storage/egress may be billed separately. $25 Explorer and funded-company tiers not additive or counted. Actual application link https://app.zylora.dev/startups redirected to login, so precise application fields, individual legal eligibility, regional eligibility and operational reliability not established. Terms (updated Dec 26) allow payment verification before free GPU; no unconditional card-free claim. Review pricing, billing limits and terms before use. No fixed application deadline shown. Use only permitted public or synthetic test content; never upload private code or credentials on offer evidence alone.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "compute",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_project",
+        "card_requirement": "conditional"
+      },
+      "value_usd": 100,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official startup page and https://zylora.dev/legal/terms/ reviewed Dec 28; actual application link reached login without entering data. Provider offer terms only, not independent service trust/availability certification."
+    }
+  ]
+}

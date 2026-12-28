@@ -1,0 +1,32 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "mode": "STAGED_PUBLIC_ROUTE_REVIEW_NOT_ELIGIBILITY",
+  "catalogue_sha256": "684f88c31c7384933a5ac17f15baa513f56418409a0d995fb4321078ae957763",
+  "base_registry_sha256": "a66f07b3d36dd804a5c3e03e3e9f6cbd77770704a7d66d04375cbb04c54a7a37",
+  "packet_sha256": "b437635f449b92f65825f910df6bcaee5ccea978217e6cb991f63cea16f4d746",
+  "candidate_registry_sha256": "ded2b3741dfe4b0b1f6bd24b8af2691fd0f07628c13e072133b61091016d2f2d",
+  "reviewed_at": "2026-12-28T05:24:55.599873+00:00",
+  "events": [
+    {
+      "provider": "AMD",
+      "name": "AI Developer Program MI300X cloud credit",
+      "previous_route_sha256": null,
+      "candidate_route_sha256": "4baf2b4b97021cfd426aadd420bbb30486969d0c3feabdef6a1350034bf7ce57",
+      "record_sha256": "efb5e2220836d2f96ab26839e71a3ea724adef7891b2794356651db72fa9d929",
+      "applicant_route": "individual_project_explicit",
+      "public_source": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "review_note": "Official cloud FAQ, terms and https://developer.amd.com/resources/ confirm option choice and complimentary path. Date reviewed 2026-12-28; no application/eligibility decision or live compute test. Do not conflate other points programs."
+    },
+    {
+      "provider": "Zylora",
+      "name": "Builder GPU compute grant",
+      "previous_route_sha256": null,
+      "candidate_route_sha256": "ce5de687f803354e05fe16eeb3d106b7d48765f1e42d1b31edc0a138d80d9b3a",
+      "record_sha256": "9f97ff0c16a4224c274bf592c5b4cf04f52e7d36759316a5c439a0fcf5948134",
+      "applicant_route": "application_eligibility_unclear",
+      "public_source": "https://zylora.dev/startups/",
+      "review_note": "Official startup page and https://zylora.dev/legal/terms/ reviewed Dec 28; actual application link reached login without entering data. Provider offer terms only, not independent service trust/availability certification."
+    }
+  ],
+  "scope": "No source verification by this tool; operator-reviewed public metadata only. Catalogue evidence dates, status and account eligibility unchanged."
+}

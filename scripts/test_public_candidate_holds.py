@@ -10,7 +10,16 @@ def offer(provider="Cline",url="https://cline.bot/oss-grant",status="pending"):
 def enc(x):return json.dumps(x).encode()
 class HoldTests(unittest.TestCase):
  def setUp(self):self.holds=validated(RAW,DAY)
- def test_four_actual_public_holds(self):self.assertEqual(len(self.holds),4)
+ def test_six_actual_public_holds(self):self.assertEqual(len(self.holds),6)
+ def test_minirouter_paused_exact_source(self):
+  with self.assertRaisesRegex(ValueError,"minirouter-startup-paused"):reject_pending(offer("MiniRouter","https://minirouter.sh/startups?utm_source=old"),self.holds)
+  reject_pending(offer("MiniRouter","https://minirouter.sh/different-campaign"),self.holds)
+ def test_asari_both_form_urls_and_homepage_held(self):
+  for url in REG["holds"][-1]["candidate_sources"]:
+   with self.assertRaisesRegex(ValueError,"asari-initial-credits-claimed"):reject_pending(offer("New title",url),self.holds)
+ def test_asari_arbitrary_google_form_not_evidence(self):
+  d=copy.deepcopy(REG);d["holds"][-1]["current_evidence_url"]="https://docs.google.com/forms/d/e/unrelated/viewform"
+  with self.assertRaisesRegex(ValueError,"exact current evidence"):validated(enc(d),DAY)
  def test_cline_existing_form_even_if_renamed(self):
   o=offer("Unrelated title","https://docs.google.com/forms/d/e/1FAIpQLSfiwFaFEsXgz3UVrPbVLV_zzohDG-GpfojqSUGb_CdQGAC2hg/viewform?utm_source=old")
   self.assertEqual(matches(o,self.holds)[0]["id"],"cline-hosted-credit-winddown")

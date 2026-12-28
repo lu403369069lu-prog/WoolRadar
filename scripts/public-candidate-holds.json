@@ -3,7 +3,11 @@
   "holds": [
     {
       "id": "cline-hosted-credit-winddown",
-      "provider_aliases": ["Cline", "ClinePass", "Cline OSS"],
+      "provider_aliases": [
+        "Cline",
+        "ClinePass",
+        "Cline OSS"
+      ],
       "scope": "provider_review",
       "state": "service_winddown",
       "candidate_sources": [
@@ -20,10 +24,15 @@
     },
     {
       "id": "trelis-paused-grants",
-      "provider_aliases": ["Trelis", "Trelis AI"],
+      "provider_aliases": [
+        "Trelis",
+        "Trelis AI"
+      ],
       "scope": "source_review",
       "state": "applications_paused",
-      "candidate_sources": ["https://trelis.com/trelis-ai-grants/"],
+      "candidate_sources": [
+        "https://trelis.com/trelis-ai-grants/"
+      ],
       "current_evidence_url": "https://trelis.com/trelis-ai-grants/",
       "reviewed_on": "2026-12-28",
       "recheck_on": "2027-01-02",
@@ -32,7 +41,11 @@
     },
     {
       "id": "akash-console-legacy-trial",
-      "provider_aliases": ["Akash", "Akash Console", "Akash Network"],
+      "provider_aliases": [
+        "Akash",
+        "Akash Console",
+        "Akash Network"
+      ],
       "scope": "source_review",
       "state": "superseded_value",
       "candidate_sources": [
@@ -48,7 +61,10 @@
     },
     {
       "id": "akashml-legacy-inference-credit",
-      "provider_aliases": ["AkashML", "Akash ML"],
+      "provider_aliases": [
+        "AkashML",
+        "Akash ML"
+      ],
       "scope": "provider_review",
       "state": "current_amount_unconfirmed",
       "candidate_sources": [
@@ -60,6 +76,41 @@
       "recheck_on": "2027-01-05",
       "reason": "Old $100 inference credit claim not corroborated by current official homepage; free tier limited to selected playground models and additional credits unlock keys/all models, current dollar value unspecified.",
       "release_condition": "Currently dated official promotion confirms the value, eligibility and usable API access. No conflation with the separate Console trial."
+    },
+    {
+      "id": "minirouter-startup-paused",
+      "provider_aliases": [
+        "MiniRouter"
+      ],
+      "scope": "source_review",
+      "state": "applications_paused",
+      "candidate_sources": [
+        "https://minirouter.sh/startups"
+      ],
+      "current_evidence_url": "https://minirouter.sh/startups",
+      "reviewed_on": "2026-12-28",
+      "recheck_on": "2027-01-05",
+      "reason": "Current official page explicitly says applications are paused and new applications are not accepted. Previously advertised up to $10k is not an available application route.",
+      "release_condition": "Current first-party application page explicitly confirms reopening and current amount/terms. No auto-lift."
+    },
+    {
+      "id": "asari-initial-credits-claimed",
+      "provider_aliases": [
+        "Asari",
+        "Asari AI"
+      ],
+      "scope": "source_review",
+      "state": "current_amount_unconfirmed",
+      "candidate_sources": [
+        "https://asari.ai/",
+        "https://forms.gle/w8XD852QyL8R7bLa6",
+        "https://docs.google.com/forms/d/e/1FAIpQLSfYzaGx6A_4GLOxIr95TMdwt9FVRbwLWSMQWWebvIvvRNcRsg/viewform"
+      ],
+      "current_evidence_url": "https://docs.google.com/forms/d/e/1FAIpQLSfYzaGx6A_4GLOxIr95TMdwt9FVRbwLWSMQWWebvIvvRNcRsg/viewform",
+      "reviewed_on": "2026-12-28",
+      "recheck_on": "2027-01-05",
+      "reason": "Actual form reached via official homepage banner identifies Asari AI and says initial promotional credits are all claimed. Possible case-by-case credits/discount or future promotion list has no stated dollar amount; no $100+ current award confirmed.",
+      "release_condition": "Current first-party promotion establishes a $100+ available offer with current eligibility and amount. A live form or possible discretionary discount alone is insufficient."
     }
   ]
 }

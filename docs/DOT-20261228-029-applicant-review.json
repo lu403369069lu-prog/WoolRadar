@@ -1,0 +1,27 @@
+{
+  "catalogue_sha256": "684f88c31c7384933a5ac17f15baa513f56418409a0d995fb4321078ae957763",
+  "registry_sha256": "a66f07b3d36dd804a5c3e03e3e9f6cbd77770704a7d66d04375cbb04c54a7a37",
+  "reviewed_at": "2026-12-28T05:24:55.599873+00:00",
+  "reviews": [
+    {
+      "provider": "AMD",
+      "name": "AI Developer Program MI300X cloud credit",
+      "record_sha256": "efb5e2220836d2f96ab26839e71a3ea724adef7891b2794356651db72fa9d929",
+      "previous_route_sha256": null,
+      "applicant_route": "individual_project_explicit",
+      "public_condition": "Independent/OSS developers welcome to apply with a genuine allowed ML/AI project; reviewed membership and grant; geographic/export/end-use eligibility unknown.",
+      "source_url": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+      "review_note": "Official cloud FAQ, terms and https://developer.amd.com/resources/ confirm option choice and complimentary path. Date reviewed 2026-12-28; no application/eligibility decision or live compute test. Do not conflate other points programs."
+    },
+    {
+      "provider": "Zylora",
+      "name": "Builder GPU compute grant",
+      "record_sha256": "9f97ff0c16a4224c274bf592c5b4cf04f52e7d36759316a5c439a0fcf5948134",
+      "previous_route_sha256": null,
+      "applicant_route": "application_eligibility_unclear",
+      "public_condition": "Builder offers active project review and one grant per person/company; actual portal login blocks verification of legal individual eligibility, card and form fields.",
+      "source_url": "https://zylora.dev/startups/",
+      "review_note": "Official startup page and https://zylora.dev/legal/terms/ reviewed Dec 28; actual application link reached login without entering data. Provider offer terms only, not independent service trust/availability certification."
+    }
+  ]
+}

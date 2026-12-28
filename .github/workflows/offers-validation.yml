@@ -36,6 +36,9 @@ on:
       - 'scripts/test_public_candidate_holds.py'
       - 'scripts/public-protocols.json'
       - 'scripts/public-region-reviews.json'
+      - 'scripts/public-core-reviews.json'
+      - 'scripts/public_core_review.py'
+      - 'scripts/test_public_core_review.py'
       - 'scripts/public_region_reviews.py'
       - 'scripts/test_public_region_reviews.py'
       - 'scripts/public_protocols.py'
@@ -90,6 +93,9 @@ on:
       - 'scripts/test_public_candidate_holds.py'
       - 'scripts/public-protocols.json'
       - 'scripts/public-region-reviews.json'
+      - 'scripts/public-core-reviews.json'
+      - 'scripts/public_core_review.py'
+      - 'scripts/test_public_core_review.py'
       - 'scripts/public_region_reviews.py'
       - 'scripts/test_public_region_reviews.py'
       - 'scripts/public_protocols.py'
@@ -206,6 +212,12 @@ jobs:
 
       - name: Public mainland-China regional constraint regression
         run: python3 scripts/test_public_region_reviews.py
+
+      - name: Strict core API credits screen regression
+        run: python3 scripts/test_public_core_review.py
+
+      - name: Current core API public-term counts (not eligibility)
+        run: python3 scripts/public_core_review.py offers.json --registry scripts/public-core-reviews.json --at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --summary
       - name: Bounded public-source liveness regression
         run: python3 scripts/test_probe_public_sources.py
 

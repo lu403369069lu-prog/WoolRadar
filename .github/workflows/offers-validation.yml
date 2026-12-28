@@ -41,6 +41,8 @@ on:
       - 'scripts/test_public_core_review.py'
       - 'scripts/plan_core_handoff.py'
       - 'scripts/test_plan_core_handoff.py'
+      - 'scripts/public_review_receipt.py'
+      - 'scripts/test_public_review_receipt.py'
       - 'scripts/test_public_privacy_guard.py'
       - 'scripts/public_region_reviews.py'
       - 'scripts/test_public_region_reviews.py'
@@ -101,6 +103,8 @@ on:
       - 'scripts/test_public_core_review.py'
       - 'scripts/plan_core_handoff.py'
       - 'scripts/test_plan_core_handoff.py'
+      - 'scripts/public_review_receipt.py'
+      - 'scripts/test_public_review_receipt.py'
       - 'scripts/test_public_privacy_guard.py'
       - 'scripts/public_region_reviews.py'
       - 'scripts/test_public_region_reviews.py'
@@ -233,12 +237,55 @@ jobs:
       - name: Bounded public-source liveness regression
         run: python3 scripts/test_probe_public_sources.py
 
+      - name: Public review receipt regression
+        run: python3 scripts/test_public_review_receipt.py
+
+      - name: Prepare fresh public evidence directory and timestamp
+        run: |
+          set -euo pipefail
+          dir="$(mktemp -d "$RUNNER_TEMP/woolradar-public-review.XXXXXX")"
+          printf 'WOOLRADAR_RECEIPT_DIR=%s\nWOOLRADAR_RECEIPT_AT=%s\n' "$dir" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
+
       - name: Scheduled public-document liveness only (not terms verification)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: python3 scripts/probe_public_sources.py offers.json --watch scripts/public-source-watch.json --at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --network
+        run: |
+          set -euo pipefail
+          set -C
+          python3 scripts/probe_public_sources.py offers.json --watch scripts/public-source-watch.json --at "$WOOLRADAR_RECEIPT_AT" --network > "$WOOLRADAR_RECEIPT_DIR/public-liveness.json"
 
       - name: Report current evidence health and unresolved exact expiry
         run: python3 scripts/report_offer_health.py offers.json --at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --fail-unresolved-expiry
 
       - name: Validate offers.json against index.html
         run: python3 scripts/validate_offers.py offers.json --index index.html
+
+
+      # This artifact attests to a produced and rechecked public review record,
+      # not final job success. Independent consumer must check terminal CI state.
+      - name: Generate and recheck public review receipt
+        run: |
+          set -euo pipefail
+          actual_sha="$(git rev-parse HEAD)"
+          actual_tree="$(git rev-parse HEAD^{tree})"
+          test "$actual_sha" = "$GITHUB_SHA"
+          git diff --exit-code HEAD --
+          args=(--at "$WOOLRADAR_RECEIPT_AT" --event "$GITHUB_EVENT_NAME" --sha "$actual_sha" --tree "$actual_tree" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --output "$WOOLRADAR_RECEIPT_DIR/public-review-receipt.json")
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" || "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            args+=(--probe-file "$WOOLRADAR_RECEIPT_DIR/public-liveness.json")
+          fi
+          python3 scripts/public_review_receipt.py "${args[@]}"
+          python3 scripts/public_review_receipt.py "${args[@]}" --check
+          git diff --exit-code HEAD --
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" || "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            test "$(find "$WOOLRADAR_RECEIPT_DIR" -mindepth 1 -maxdepth 1 | wc -l)" -eq 2
+          else
+            test "$(find "$WOOLRADAR_RECEIPT_DIR" -mindepth 1 -maxdepth 1 | wc -l)" -eq 1
+          fi
+
+      - name: Persist public-only review evidence (not final job success)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: woolradar-public-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.WOOLRADAR_RECEIPT_DIR }}/
+          if-no-files-found: error
+          retention-days: 7

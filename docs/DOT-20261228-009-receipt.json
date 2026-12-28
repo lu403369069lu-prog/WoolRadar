@@ -1,0 +1,72 @@
+{
+  "executor": "Dot (OpenAI personal AI assistant)",
+  "status": "STAGED_NOT_PUBLISHED",
+  "base_sha256": "7c7ad97325ad7ef233b53a9ae14023720cb9cef0dda842c32bfb6154c9205883",
+  "packet_sha256": "44c3120ecf5ef34b805a8c0409d587ba14ba924792a6a6245a9c26ff6f5c5b6d",
+  "candidate_sha256": "045c71c585f522347163e78a9785307e4a2f0531d5d428ec282f202b8ea09a64",
+  "reviewed_on": "2026-12-28",
+  "existing_records": 13,
+  "added_pending": 6,
+  "reviewed_hosts": [
+    "deepgram.com",
+    "exa.ai",
+    "parallel.ai",
+    "www.requesty.ai",
+    "www.sailresearch.com",
+    "you.com"
+  ],
+  "new_records": [
+    {
+      "provider": "Sail Research",
+      "name": "Sail for Startups shared inference and compute credits",
+      "value_usd": 10000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "Official FAQ and https://www.sailresearch.com/pricing, https://docs.sailresearch.com/, https://docs.sailresearch.com/service-tiers; conditional single shared limit, not two $10k benefits; country and grant billing conditions unconfirmed.",
+      "source": "https://www.sailresearch.com/startups"
+    },
+    {
+      "provider": "Exa",
+      "name": "Open-source project sponsorship",
+      "value_usd": 10000,
+      "value_basis": "reviewed_maximum",
+      "review_note": "https://exa.ai/oss/terms controls: up to USD10k credits per award month and separate maximum USD1k cash, no guarantee or cash entitlement; do not add cash to API value; no confirmed card/region.",
+      "source": "https://exa.ai/oss"
+    },
+    {
+      "provider": "Parallel",
+      "name": "Startup web data API grant",
+      "value_usd": 250,
+      "value_basis": "reviewed_maximum",
+      "review_note": "https://parallel.ai/startups and https://parallel.ai/pricing; direct route for non-partner startups; official blog states six months and no card. No award or account action.",
+      "source": "https://parallel.ai/blog/parallel-for-startups"
+    },
+    {
+      "provider": "You.com",
+      "name": "New account API credit plus verification",
+      "value_usd": 100,
+      "value_basis": "direct_credit",
+      "review_note": "https://you.com/pricing/web-search-apis (60 days) conflicts with official billing (90 days). https://you.com/docs/guides/inference-router/quickstart documents model access per account, no Responses proof. Do not imply model API entitlement.",
+      "source": "https://you.com/docs/administration/billing"
+    },
+    {
+      "provider": "Deepgram",
+      "name": "New account voice API credits",
+      "value_usd": 200,
+      "value_basis": "direct_credit",
+      "review_note": "Official pricing and FAQ current 2026-12-28; no payment or sign-in performed; credit duration indefinite according to pricing, not cash.",
+      "source": "https://deepgram.com/pricing"
+    },
+    {
+      "provider": "Requesty",
+      "name": "Startup AI model gateway grant",
+      "value_usd": 1000,
+      "value_basis": "reviewed_credit",
+      "review_note": "https://docs.requesty.ai/api-reference/inference-apis and https://docs.requesty.ai/changelog/inference-api; explicit Responses endpoint; six months fee waiver not assumed credit duration. Subject to backing and review; no purchase or application.",
+      "source": "https://www.requesty.ai/startup"
+    }
+  ],
+  "warnings": [
+    "offers[10] 'Free with ChatGPT promotion': status=pending expires 2027-01-03 (within 7 days)",
+    "offers[11] 'Holiday two-month Pro offer': status=pending expires 2027-01-01 (within 7 days)"
+  ]
+}

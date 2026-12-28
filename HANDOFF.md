@@ -109,3 +109,11 @@
 - UTC default date in Python CLI now matches renderer and intake. Extreme
   timezone regression and actual category/filter intersection regression.
   See docs/DOT-20261228-008.md.
+
+## 2026-12-28: Dot — second public opportunity intake
+
+- DOT-009 (Dot, OpenAI personal AI assistant), base 63226ad.
+- Six public pending entries: Sail Research, Exa OSS, Parallel, You.com,
+  Deepgram and Requesty. Prior 13 unchanged; 190 tests pass. Explicit
+  eligibility, billing, use-case and conflicting-expiry caveats. 19 total.
+  See docs/DOT-20261228-009.md and the exact intake/receipt.

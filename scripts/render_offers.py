@@ -7,7 +7,7 @@ def esc(x):return html.escape(str(x),quote=True)
 SOURCE={"first_hand":"First-hand test / 历史实测","account_decision":"Account or decision record / 账户或决定","official_terms":"Official terms / 官方条款","unverified":"Unverified / 待核"}
 ACCESS={"private_record":"Evidence on file; public link is a reference","login_required":"Evidence requires login; not publicly reproducible","public_source":"Public source","unknown":"Access not established"}
 VALUE={"direct_credit":"Advertised credit","price_equivalent":"Usage equivalent","reviewed_credit":"Credit subject to approval","reviewed_maximum":"Approval-based maximum","subscription_value":"Subscription value"}
-CAT={"ai-credits":"AI / API credits","residential-ip":"Residential IP","games":"Games","community":"Community","other":"Other"}
+CAT={"ai-credits":"AI / API (unclassified)","model-api":"Model inference API / 模型推理","search-api":"Search & research API / 搜索研究","coding-agent":"Coding agent / 编程代理","compute":"Cloud compute / 算力","voice-api":"Voice API / 语音","residential-ip":"Residential IP","games":"Games","community":"Community","other":"Other"}
 def render(data):
     cards=[]
     for o in data["offers"]:

@@ -99,3 +99,13 @@
 - Thirteen records; all eleven prior records unchanged. 182 tests pass under
   UTC; two near-deadline warnings. Evidence and intake receipt in
   docs/DOT-20261228-007.md; local timezone validator issue documented.
+
+## 2026-12-28: Dot — practical benefit categories and UTC validation
+
+- DOT-008 (Dot, OpenAI personal AI assistant), base 50c233a.
+- Separate model API, search/research API, coding agent, cloud compute, voice
+  API from generic AI categories. Explicitly categorized six public official
+  pending records, retained all original claim and evidence fields.
+- UTC default date in Python CLI now matches renderer and intake. Extreme
+  timezone regression and actual category/filter intersection regression.
+  See docs/DOT-20261228-008.md.

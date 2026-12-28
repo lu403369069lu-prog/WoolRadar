@@ -19,6 +19,7 @@ on:
       - 'scripts/report_offer_health.py'
       - 'scripts/test_report_offer_health.py'
       - 'scripts/test_value_offers.py'
+      - 'scripts/test_utc_catalogue.py'
       - 'scripts/review_existing_offers.py'
       - 'scripts/test_review_existing_offers.py'
       - 'scripts/fixtures/offer-value-20261228.json'
@@ -40,6 +41,7 @@ on:
       - 'scripts/report_offer_health.py'
       - 'scripts/test_report_offer_health.py'
       - 'scripts/test_value_offers.py'
+      - 'scripts/test_utc_catalogue.py'
       - 'scripts/review_existing_offers.py'
       - 'scripts/test_review_existing_offers.py'
       - 'scripts/fixtures/offer-value-20261228.json'
@@ -98,6 +100,9 @@ jobs:
 
       - name: Nominal value regression
         run: python3 scripts/test_value_offers.py
+
+      - name: UTC catalogue day boundary regression
+        run: python3 scripts/test_utc_catalogue.py
 
       - name: Existing offer review regression
         run: python3 scripts/test_review_existing_offers.py

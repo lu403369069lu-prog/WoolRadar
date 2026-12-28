@@ -77,3 +77,31 @@ test("nominal threshold excludes dead and unknown",()=>{const o=valued("Keenable
 test("sort value ranks nominal, does not rank dead or unknown",()=>{const sorted=[...valueFixture.offers].sort((a,b)=>api.compareOffers(a,b,"value",now));assert.deepEqual(sorted.slice(0,4).map(o=>o.provider),["Inference.net","Keenable","Devin","OpenHands"]);const dead={...valued("Inference.net"),status:"dead"};assert.ok(api.compareOffers(dead,valued("OpenHands"),"value",now)>0);});
 test("DOM actual value filters and sort+reset",async()=>{const h=harness({initial:valueFixture,body:valueFixture});await api.mount(h.win);assert.equal(h.visible().length,11);const min=h.ids["filter-value"],basis=h.ids["filter-basis"],sort=h.ids["filter-sort"];min.value="100";min.events.change();assert.equal(h.visible().length,4);min.value="500";min.events.change();assert.equal(h.visible().length,1);basis.value="price_equivalent";basis.events.change();assert.equal(h.visible().length,0);min.value="100";min.events.change();assert.equal(h.visible().length,1);basis.value="";basis.events.change();sort.value="value";sort.events.change();assert.match(h.visible()[0].children[0].children[0].textContent,/Open-source AI/);h.ids["reset-filters"].events.click();assert.equal(h.visible().length,11);assert.equal(sort.value,"");});
 test("legacy HTML with new schema can still search",async()=>{const h=harness({initial:valueFixture,body:valueFixture,legacyHTML:true});await api.mount(h.win);assert.equal(h.visible().length,11);h.ids["filter-q"].value="Inference";h.ids["filter-q"].events.input();assert.equal(h.visible().length,1);});
+test("current catalogue distinguishes real model credits from agents and search",()=>{
+ const classes=Object.fromEntries(live.offers.filter(o=>o.source_type==="official_terms"&&o.status==="pending").map(o=>[o.provider,o.category]));
+ for(const [name,category] of Object.entries({"OpenAI":"model-api","Inference.net":"compute","Keenable":"search-api","OpenHands":"coding-agent","Devin":"coding-agent","Replit":"coding-agent"}))assert.equal(classes[name],category);
+ assert.ok(api.validate(live,now));
+});
+test("aggregate AI category is filter-only, never valid data",()=>{
+ const d=clone();d.offers[0].category="ai-all";assert.equal(api.validate(d,now),false);
+});
+test("specific AI filters do not confuse unknown, compute, search, or coding",()=>{
+ const o=live.offers.find(x=>x.provider==="OpenAI"),s=api.effective(o,now);
+ assert.ok(api.matches(o,s,{category:"model-api",value:"100"},now));
+ assert.ok(!api.matches(o,s,{category:"coding-agent",value:"100"},now));
+ assert.ok(api.matches(o,s,{category:"ai-all"},now));
+ for(const category of ["compute","search-api","coding-agent","ai-credits","voice-api"])assert.ok(!api.matches({...o,category},s,{category:"model-api"},now));
+});
+test("DOM actual category filter, value intersection and reset",async()=>{
+ const h=harness({initial:live,body:live});await api.mount(h.win);
+ const f=h.ids["filter-category"],status=h.ids["filter-status"],min=h.ids["filter-value"];
+ f.value="model-api";f.events.change();assert.equal(h.visible().length,live.offers.filter(o=>o.category==="model-api").length);assert.ok(h.visible().some(x=>x.children[0].children[0].textContent.includes("Researcher Access")));
+ const expected=(cat,min)=>live.offers.filter(o=>o.category===cat&&api.effective(o,now).status==="pending"&&api.knownValue(o)&&o.value_usd>=min).length;
+ status.value="pending";status.events.change();min.value="1000";min.events.change();assert.equal(h.visible().length,expected("model-api",1000));
+ f.value="coding-agent";f.events.change();assert.equal(h.visible().length,expected("coding-agent",1000));min.value="100";min.events.change();assert.equal(h.visible().length,expected("coding-agent",100));
+ h.ids["reset-filters"].events.click();assert.equal(h.visible().length,live.offers.length);
+});
+test("aggregate AI filter includes voice but unclassified filter does not",()=>{
+ const o={...epic,category:"voice-api"};assert.ok(api.matches(o,api.effective(o,now),{category:"ai-all"},now));
+ assert.ok(!api.matches(o,api.effective(o,now),{category:"ai-credits"},now));
+});

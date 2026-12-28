@@ -1,0 +1,75 @@
+{
+  "base_sha256": "684f88c31c7384933a5ac17f15baa513f56418409a0d995fb4321078ae957763",
+  "reviewed_on": "2026-12-28",
+  "candidates": [
+    {
+      "offer": {
+        "provider": "Grok",
+        "name": "Grok for Builders Ultra subscription",
+        "amount": "Ultra subscription, $200/month official list-price reference; award duration unspecified",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official Grok for Builders page states accepted builders receive Ultra and early feature access; pricing page lists Ultra at $200/month.",
+        "evidence_url": "https://grok.com/builders",
+        "notes": "Selective developer and open-source maintainer program, genuine building with Grok and product feedback; sign in to apply, acceptance and exact applicant fields not verified. Official Ultra list price $200/month, 50x Plus usage, not $200 cash or API balance; program duration and exact usable quota unspecified, no annual multiplication or guarantee of a full month. Shared weekly pool for included Grok/Composer models across apps/Build/Bot; third-party models such as GPT Astra, Claude and Gemini are separately billed at API price using prepaid credits. No free Astra assumption. Program page includes Grok API access but direct developer API-key redemption, sponsored quota consumption, model/region/card/renewal eligibility unknown. First-party API docs https://docs.grok.com/overview show https://api.grok.com/v1/responses; that alone does not establish subscription-key or Codex interoperability. Pricing https://grok.com/pricing and Build billing docs https://docs.grok.com/build/agents-window/models-and-pricing; review actual billing before activating. No fixed public cutoff.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "coding-agent",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_application",
+        "card_requirement": "unknown"
+      },
+      "value_usd": 200,
+      "value_basis": "subscription_value",
+      "review_note": "Program and paid reference price official pages read Dec 28; sign-in gate described on public page. No account, form submission, API key or runtime test. Value is published monthly list reference only, not confirmed free duration."
+    },
+    {
+      "offer": {
+        "provider": "Kilo",
+        "name": "Open-source sponsorship credits (higher tiers)",
+        "amount": "Up to $200/month Kilo Credits in Premier; Growth $20–100/month; Seed no stated inference credits",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official OSS sponsorship program and terms detail three reviewed tiers, with credits reserved for Growth/Premier and no guaranteed credits for Seed.",
+        "evidence_url": "https://kilo.ai/oss",
+        "notes": "Public OSI-licensed repository, active maintainer authorized to accept terms, reviewed by project activity/community size/contributor count/visibility. Premier high-visibility projects may receive up to $200/month; Growth $20–100 and Seed (smaller projects) 5 Enterprise seats and code reviews only, no stated paid model credit. Marketed annual package totals combine seats/features and are not cash or API balance; excluded. Enable Kilo Code Reviews on public PRs; ongoing usage required, 30 days of no review activity may lead to removal. Accept publicity terms (project name/logo, public PR screenshots etc.) only with authority. Credits nontransferable, unused amounts reset monthly, forfeited on termination; indefinite participation not guaranteed. Official terms https://kilo.ai/oss/terms; linked application https://form.typeform.com/to/KeAxDfj5 could not be inspected by public search, no account data entered. Grant-specific card/region/expiry and actual Kilo Gateway/model consumption unknown; published gateway Responses docs https://kilo.ai/docs/gateway/api-reference are not evidence a grant key or Codex tool loop works. Rolling review, no fixed cutoff. No private code upload.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "coding-agent",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_project",
+        "card_requirement": "unknown"
+      },
+      "value_usd": 200,
+      "value_basis": "reviewed_maximum",
+      "review_note": "Official OSS programme and terms read Dec 28, actual linked application not accessible to search tool; high-tier $200/month conditional, Seed credit absent. No account or integration test."
+    },
+    {
+      "offer": {
+        "provider": "Kilo",
+        "name": "Community Champions genuine contributor credit",
+        "amount": "$150/month Champion tier; lower Ambassador $50/month subject to monthly merge",
+        "status": "pending",
+        "expires_at": null,
+        "evidence": "Official contributor program lists Champion at 15 merged PRs or Ambassador plus significant ongoing involvement, with $150/month in Kilo Credits.",
+        "evidence_url": "https://kilo.ai/contribute",
+        "notes": "Earned recognition for genuine useful contributions to Kilo's public repositories; no credit on simply joining. Contributor starts at 1 merged PR, Ambassador at 5 merged PRs and at least one monthly merge for $50/month (below threshold); Champion requires 15 merged PRs OR Ambassador plus significant ongoing involvement. Official benefit $150/month; specific continued Champion monthly conditions, current capacity, region, card, redemption and duration not established. Separate community champion $20/month limited spots excluded; don't assume stacking with OSS sponsorship. Real useful PRs under maintainer guidance only; no PR farming, spam, trivial manufactured changes or false contribution claims. No fixed application cutoff shown. Kilo credit usage and grant key/model access not tested; no general provider balance or Codex entitlement.",
+        "source_type": "official_terms",
+        "source_access": "public_source",
+        "evidence_date": "2026-12-28",
+        "category": "coding-agent",
+        "deadline_at": null,
+        "deadline_source": null,
+        "claim_route": "reviewed_project",
+        "card_requirement": "unknown"
+      },
+      "value_usd": 150,
+      "value_basis": "reviewed_credit",
+      "review_note": "Official current Champions page specifies real merged PR thresholds, monthly amounts and involvement; no submitted PR, application, account or recognition decision."
+    }
+  ]
+}

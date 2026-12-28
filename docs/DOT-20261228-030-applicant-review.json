@@ -1,0 +1,37 @@
+{
+  "catalogue_sha256": "7f176e6b8e8c0823844d84eb3dd81f07c98a64b247d59e9531bd334c4ed7a460",
+  "registry_sha256": "ded2b3741dfe4b0b1f6bd24b8af2691fd0f07628c13e072133b61091016d2f2d",
+  "reviewed_at": "2026-12-28T05:30:23.253174+00:00",
+  "reviews": [
+    {
+      "provider": "Grok",
+      "name": "Grok for Builders Ultra subscription",
+      "record_sha256": "73419bf4b14710a9ed35cdf528dd02c3335336c58d873427e3c0012e6cd6a749",
+      "previous_route_sha256": null,
+      "applicant_route": "individual_project_explicit",
+      "public_condition": "For developers and OSS maintainers building with Grok; requires review and feedback. Sign in to apply; geographic/card eligibility and actual grant length not established.",
+      "source_url": "https://grok.com/builders",
+      "review_note": "Program and paid reference price official pages read Dec 28; sign-in gate described on public page. No account, form submission, API key or runtime test. Value is published monthly list reference only, not confirmed free duration."
+    },
+    {
+      "provider": "Kilo",
+      "name": "Open-source sponsorship credits (higher tiers)",
+      "record_sha256": "b3928592f7663f15ec563def64452e336af916b81bf0d2a821026686fa9e2b03",
+      "previous_route_sha256": null,
+      "applicant_route": "open_source_maintainer_or_project",
+      "public_condition": "Authorized active maintainer of public OSI-licensed repo; tier based on genuine community/activity. Mandatory public PR reviews and publicity rights. Small Seed tier has no advertised inference credits.",
+      "source_url": "https://kilo.ai/oss",
+      "review_note": "Official OSS programme and terms read Dec 28, actual linked application not accessible to search tool; high-tier $200/month conditional, Seed credit absent. No account or integration test."
+    },
+    {
+      "provider": "Kilo",
+      "name": "Community Champions genuine contributor credit",
+      "record_sha256": "aef87b101d14425cb53d75c473aefee951fdb5e81226b12c0cc7583477eb5ee1",
+      "previous_route_sha256": null,
+      "applicant_route": "specialized_project_required",
+      "public_condition": "Actual Kilo OSS contributions; 15 genuine merged PRs or Ambassador + substantial ongoing involvement. Not an ordinary account grant; real project benefit and review acceptance required.",
+      "source_url": "https://kilo.ai/contribute",
+      "review_note": "Official current Champions page specifies real merged PR thresholds, monthly amounts and involvement; no submitted PR, application, account or recognition decision."
+    }
+  ]
+}

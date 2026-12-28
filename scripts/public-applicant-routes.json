@@ -252,6 +252,27 @@
       "record_sha256": "9f97ff0c16a4224c274bf592c5b4cf04f52e7d36759316a5c439a0fcf5948134",
       "applicant_route": "application_eligibility_unclear",
       "public_condition": "Builder offers active project review and one grant per person/company; actual portal login blocks verification of legal individual eligibility, card and form fields."
+    },
+    {
+      "provider": "Grok",
+      "name": "Grok for Builders Ultra subscription",
+      "record_sha256": "73419bf4b14710a9ed35cdf528dd02c3335336c58d873427e3c0012e6cd6a749",
+      "applicant_route": "individual_project_explicit",
+      "public_condition": "For developers and OSS maintainers building with Grok; requires review and feedback. Sign in to apply; geographic/card eligibility and actual grant length not established."
+    },
+    {
+      "provider": "Kilo",
+      "name": "Open-source sponsorship credits (higher tiers)",
+      "record_sha256": "b3928592f7663f15ec563def64452e336af916b81bf0d2a821026686fa9e2b03",
+      "applicant_route": "open_source_maintainer_or_project",
+      "public_condition": "Authorized active maintainer of public OSI-licensed repo; tier based on genuine community/activity. Mandatory public PR reviews and publicity rights. Small Seed tier has no advertised inference credits."
+    },
+    {
+      "provider": "Kilo",
+      "name": "Community Champions genuine contributor credit",
+      "record_sha256": "aef87b101d14425cb53d75c473aefee951fdb5e81226b12c0cc7583477eb5ee1",
+      "applicant_route": "specialized_project_required",
+      "public_condition": "Actual Kilo OSS contributions; 15 genuine merged PRs or Ambassador + substantial ongoing involvement. Not an ordinary account grant; real project benefit and review acceptance required."
     }
   ]
 }

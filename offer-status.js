@@ -22,6 +22,9 @@
   };
   const PRESET_COMMON={status:"pending",source:"official_terms",access:"public_source",freshness:"recent",value:"100"};
   const PRESETS={
+    "core-candidate":{label:"Strict mainstream API / 御三家严格条款候选",filters:{core:"public_terms_candidate"}},
+    "core-unverified":{label:"Strict API evidence missing / 待核（非推荐）",filters:{core:"unverified",freshness:"",value:""}},
+    "core-excluded":{label:"Strict API documented mismatch / 不符合（非推荐）",filters:{core:"excluded",freshness:"",value:""}},
     "personal-no-card":{label:"Personal or independent, no card in terms",filters:{applicant:"personal",card:"not_required"}},
     "individual-project":{label:"Explicit individual project",filters:{applicant:"individual_project_explicit"}},
     "independent-research":{label:"Explicit independent research",filters:{applicant:"independent_research_explicit"}},
@@ -265,11 +268,11 @@
     return true;
   }
   // Counts use the same public preset matcher, not the user's active filter or identity.
-  function presetCounts(offers,now,applicants,protocols,periods,regions){
+  function presetCounts(offers,now,applicants,protocols,periods,regions,cores){
     const counts={};
     for(const [id,preset] of Object.entries(PRESETS)){
       const f={...PRESET_COMMON,...preset.filters};
-      counts[id]=offers.filter(o=>matches(o,effective(o,now),f,now,applicants,protocols,periods,regions)).length;
+      counts[id]=offers.filter(o=>matches(o,effective(o,now),f,now,applicants,protocols,periods,regions,cores)).length;
     }
     return counts;
   }
@@ -303,7 +306,7 @@
     }).sort((a,b)=>compareOffers(a,b,filters.sort,now));
     const line=v=>String(v??"unknown").replace(/[\r\n\t]+/g," ").trim();
     const coreReviewExport=filters.core==="unverified"||filters.core==="excluded";
-    const header=[coreReviewExport?"WoolRadar core screening evidence — NOT an eligible shortlist":"WoolRadar public-source shortlist","As of "+new Date(now).toISOString()+" · "+line(snapshotMode),"Public terms only; these entries have not been claimed or confirmed usable. No cash/guaranteed funding or individual eligibility implied. Verify terms before acting; do not submit an application, sign up or pay from this list automatically.","Nominal amounts have unlike time bases; never add or annualize them. Only filtered recent official records with reviewed nominal value >= US$100. "+picked.length+" record(s)."];
+    const header=[coreReviewExport?"WoolRadar core screening evidence — NOT an eligible shortlist":filters.core==="public_terms_candidate"?"WoolRadar strict mainstream API public-terms shortlist — NOT account eligibility":"WoolRadar public-source shortlist","As of "+new Date(now).toISOString()+" · "+line(snapshotMode),"Public terms only; these entries have not been claimed or confirmed usable. No cash/guaranteed funding or individual eligibility implied. Verify terms before acting; do not submit an application, sign up or pay from this list automatically.","Nominal amounts have unlike time bases; never add or annualize them. Only filtered recent official records with reviewed nominal value >= US$100. "+picked.length+" record(s)."];
     if(coreReviewExport)header.push("Review queue / exclusion evidence only; these rows do NOT satisfy the strict core conditions. Do not treat as application recommendations.");
     for(const [i,o] of picked.entries()){
       header.push("",(i+1)+". "+line(o.provider)+" — "+line(o.name),"   Benefit: "+line(o.amount),"   Value: "+valueLabel(o),"   Type: "+CATEGORY[o.category],"   Route: "+claimLabel(o),"   Deadline: "+expiryLabel(o),"   Evidence date: "+line(o.evidence_date),"   Source: "+o.evidence_url);
@@ -389,16 +392,18 @@
     const presetStatus=doc.getElementById("preset-status");
     // Old/incomplete HTML must never silently apply only part of a preset.
     const fieldMap=new Map(fields);
-    const supportsPreset=f=>Object.entries(f).every(([k,v])=>{const field=fieldMap.get(k);return !!field&&(!field.options||Array.from(field.options).some(o=>o.value===v));});
+    const supportsPreset=f=>(!f.core||!!coreSnapshot)&&Object.entries(f).every(([k,v])=>{const field=fieldMap.get(k);return !!field&&(!field.options||Array.from(field.options).some(o=>o.value===v));});
     const activePreset=preset&&supportsPreset(preset.filters)?preset:null;
+    let blockedCorePreset=!!(preset?.filters.core&&!activePreset);
     const countLinks=Object.entries(PRESETS).map(([id,p])=>[id,doc.getElementById("view-count-"+id),supportsPreset({...PRESET_COMMON,...p.filters})]).filter(([,el,ok])=>!!el&&ok);
+    if(blockedCorePreset&&presetStatus)presetStatus.textContent="Strict API view unavailable in this cached page / 严格筛查不可用。Reset to see broad history; not an eligible shortlist.";
     if(activePreset){
       for(const [k,v] of Object.entries(activePreset.filters))fieldMap.get(k).value=v;
       if(presetStatus)presetStatus.textContent="Quick view loaded: "+activePreset.label+". Public terms only; filters remain editable.";
     }
     function clearPresetURL(){
       if(presetStatus)presetStatus.textContent="";
-      if(!activePreset||!win.history||!win.location)return;
+      if(!preset||!win.history||!win.location)return;
       try{const u=new URL(win.location.href);u.searchParams.delete("view");win.history.replaceState(null,"",u.pathname+u.search+u.hash);}catch{}
     }
     function refresh(){
@@ -420,18 +425,20 @@
         const pr=protocolInfo(item.o,observed,protocols);
         item.protocol.textContent="";item.protocol.hidden=!pr;
         if(pr){item.protocol.textContent=protocolLabel(pr)+" ";const a=doc.createElement("a");a.href=pr.source_url;a.textContent="official API documentation";item.protocol.append(a);}
-        item.el.hidden=!matches(item.o,state,f,observed,applicants,protocols,periods,regions,cores);if(!item.el.hidden)visible++;
+        item.el.hidden=blockedCorePreset||!matches(item.o,state,f,observed,applicants,protocols,periods,regions,cores);if(!item.el.hidden)visible++;
         if(Number.isFinite(state.end)&&state.end>observed)wait=Math.min(wait,state.end-observed);
       }
       if(coreSummary&&coreSnapshot){const c={public_terms_candidate:0,unverified:0,excluded:0};for(const x of records){const i=coreInfo(x.o,observed,cores);if(i)c[i.screen]++;}coreSummary.textContent="Core API / 御三家严格筛查（与当前其它筛选无关）: "+c.public_terms_candidate+" public terms candidates / 条款候选 · "+c.unverified+" evidence incomplete / 待核 · "+c.excluded+" documented mismatches / 不符合. Personal/no company/no passport, mainland access, genuine upstream and USD100+ general API must all be evidenced; no account or award confirmation.";}
       count.textContent=visible+" of "+records.length+" records · Filtered records remain in history.";
+      if(blockedCorePreset)count.textContent+=" Strict review unavailable / 严格筛查不可用。";
+      else if(f.core==="public_terms_candidate"&&visible===0)count.textContent+=" No matching strict terms candidate / 当前筛选暂无符合严格条款的机会。";
       if(countLinks.length){
-        const counts=presetCounts(records.map(x=>x.o),observed,applicants,protocols,periods,regions);
+        const counts=presetCounts(records.map(x=>x.o),observed,applicants,protocols,periods,regions,cores);
         for(const [id,el] of countLinks){const label="("+counts[id]+")";if(el.textContent!==label)el.textContent=label;el.hidden=false;}
       }
       if(canShortlist&&showShortlist){
-        const out=publicShortlist(records.map(x=>x.o),f,observed,snapshotMode,applicants,protocols,periods,regionSnapshot?regions:undefined,coreSnapshot?cores:undefined);
-        shortCount.textContent=out.count+(f.core==="unverified"||f.core==="excluded"?" public review record(s) · not candidates.":" public shortlist record(s) · not claimed.");
+        const out=blockedCorePreset?{count:0,text:"Strict API view unavailable; no shortlist. Reset explicitly to browse historical records."}:publicShortlist(records.map(x=>x.o),f,observed,snapshotMode,applicants,protocols,periods,regionSnapshot?regions:undefined,coreSnapshot?cores:undefined);
+        shortCount.textContent=blockedCorePreset?"Strict API view unavailable; no shortlist.":out.count+(f.core==="unverified"||f.core==="excluded"?" public review record(s) · not candidates.":" public shortlist record(s) · not claimed.");
         if(shortText.value!==out.text)shortText.value=out.text;
       }
       timer=win.setTimeout(refresh,Math.max(1,wait));
@@ -454,8 +461,11 @@
       shortlist.hidden=false;shortResult.hidden=true;
       prepare.addEventListener("click",()=>{showShortlist=!showShortlist;shortResult.hidden=!showShortlist;prepare.setAttribute("aria-expanded",String(showShortlist));if(showShortlist)refresh();});
     }
-    for(const [id,field] of fields)field.addEventListener(id==="q"?"input":"change",refresh);
-    doc.getElementById("reset-filters").addEventListener("click",()=>{for(const [,field] of fields)field.value="";clearPresetURL();refresh();});
+    for(const [id,field] of fields)field.addEventListener(id==="q"?"input":"change",()=>{
+      if(id==="core"&&activePreset?.filters.core&&field.value!==activePreset.filters.core)clearPresetURL();
+      refresh();
+    });
+    doc.getElementById("reset-filters").addEventListener("click",()=>{for(const [,field] of fields)field.value="";blockedCorePreset=false;clearPresetURL();refresh();});
     win.addEventListener("focus",refresh);doc.addEventListener("visibilitychange",refresh);
     const saved=new Map(originals.map(o=>[key(o),o]));
     source.textContent="Local historical snapshot dated "+baselineDate+"; current availability not checked.";render(data);

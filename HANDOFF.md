@@ -267,3 +267,7 @@
 ## 2026-12-28: Dot — future review queue
 - DOT-037 (docs/DOT-20261228-037.md), base 56feec8de646699111342ee3f5da99a713c3c10b. Added nine explicit public watch targets and separately bounded due hold-review queue; no automatic release, no additional liveness probing, no change to current offers or Pages.
 - Full validation suite incl. actual registry and simulated due dates, final PR/main CI receipts on PR. No account actions.
+
+## 2026-12-28: Dot — mixed-value and incomplete-source exclusions
+- DOT-038 (docs/DOT-20261228-038.md), base 27418777215e26537833f1c47bf4118e369df81b. Nebius launch combined credits/discounts versus legal $50 direct; Catalyst fund official sponsor open listing, original application unavailable and amounts/deadline secondary only. Two exact-source recheck holds, no account action, no historical changes, no auto-lift.
+- Full source-hold and queue regression plus generator, final PR/main and Pages/browser acceptance receipts on PR. Candidate amounts/JS unchanged.

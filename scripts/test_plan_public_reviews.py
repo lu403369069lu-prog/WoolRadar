@@ -57,7 +57,7 @@ class TestQueue(unittest.TestCase):
    r=subprocess.run([*cmd,"--limit","0"],capture_output=True);self.assertEqual(r.returncode,1);self.assertNotIn(b"Traceback",r.stderr)
    self.assertEqual(f.read_bytes(),BASE);self.assertEqual(w.read_bytes(),b(watch()))
  def test_holds_separate_due_no_release_and_limit(self):
-  hr=(ROOT/"scripts/public-candidate-holds.json").read_bytes()
+  hrdata=json.loads((ROOT/"scripts/public-candidate-holds.json").read_bytes());hrdata["holds"]=[h for h in hrdata["holds"] if h["id"] not in {"nebius-builder-mixed-value","research-software-catalyst-amount-unconfirmed"}];hr=b(hrdata)
   before=plan(BASE,b(watch()),dt("2027-01-01T23:59:59Z"),50,hr)
   self.assertEqual(before["hold_review"]["due_count"],0);self.assertEqual(before["hold_review"]["hold_count"],8)
   q=plan(BASE,b(watch()),dt("2027-01-02T00:00:00Z"),50,hr)
@@ -75,5 +75,5 @@ class TestQueue(unittest.TestCase):
   q=plan(base,watchraw,dt("2026-12-31T00:00:00Z"),50,hr)
   self.assertTrue(any(x["provider"]=="Baseten" and any("source watch due" in r for r in x["reasons"]) for x in q["items"]))
   self.assertTrue(any(x["provider"]=="Grok" and any("source watch due" in r for r in x["reasons"]) for x in q["items"]))
-  self.assertEqual(q["hold_review"]["due_count"],0)
+  self.assertTrue(any(x["id"]=="research-software-catalyst-amount-unconfirmed" and x["hold_remains"] for x in q["hold_review"]["items"]))
 if __name__=="__main__":unittest.main(verbosity=2)

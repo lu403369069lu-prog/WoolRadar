@@ -322,3 +322,11 @@ One-line public-source evidence, exact disposition suppression, structured
 date-only dedup, changed source conflicts and stale review routing;
 [details](docs/DOT-20261228-048.md). No publication or opening applications by
 the script; public assets unchanged; 454 local checks.
+
+### DOT-049 (2026-12-28, Dot)
+Public catalogue review now creates a read-backable, run-bound artifact in
+Offers validation CI. See [DOT-049](docs/DOT-20261228-049.md). Do not use
+artifact existence or trigger status as final job success; independently
+check terminal job, actual checkout/tree, download and recomputation.
+Scheduled public liveness remains diagnostic only, and PR/push probes are off.
+No website/data change.

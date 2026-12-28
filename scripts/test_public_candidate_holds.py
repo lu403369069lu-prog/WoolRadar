@@ -73,4 +73,29 @@ class HoldTests(unittest.TestCase):
  def test_intake_accepts_unrelated_positive(self):
   pkt={"base_sha256":hashlib.sha256(BASE).hexdigest(),"reviewed_on":"2026-12-28","candidates":[{"offer":offer("New example","https://example.org/legitimate"),"value_usd":1000,"value_basis":"reviewed_credit","review_note":"Synthetic review."}]}
   b,_=review(BASE,enc(pkt),DAY,["example.org"]);self.assertTrue(json.loads(b)["offers"][-1]["provider"]=="New example")
+ def test_rendered_holds_separate_from_candidate_cards(self):
+  from render_offers import render_holds
+  from html.parser import HTMLParser
+  class Scan(HTMLParser):
+   def __init__(self):super().__init__();self.ids=[];self.links=[];self.classes=[]
+   def handle_starttag(self,tag,attrs):
+    a=dict(attrs);self.ids.append(a.get("id"));self.classes.append(a.get("class"))
+    if tag=="a":self.links.append(a["href"])
+  data=json.loads((ROOT/"offers.json").read_bytes())
+  panel=render_holds(RAW,DAY,data);sc=Scan();sc.feed(panel)
+  self.assertIn("source-holds",sc.ids);self.assertNotIn("offers",sc.ids)
+  self.assertNotIn("offer",sc.classes);self.assertEqual(sc.classes.count("hold-entry"),len(REG["holds"]))
+  self.assertEqual(sc.links,[h["current_evidence_url"] for h in REG["holds"]])
+  self.assertNotIn("https://cline.bot/oss-grant",panel);self.assertIn("not reopening",panel)
+ def test_render_holds_requires_valid_registry_and_no_conflict(self):
+  from render_offers import render_holds
+  with self.assertRaisesRegex(ValueError,"held"):render_holds(RAW,DAY,{"offers":[offer()]})
+  d=copy.deepcopy(REG);d["holds"][0]["current_evidence_url"]="javascript:alert(1)"
+  with self.assertRaises(ValueError):render_holds(enc(d),DAY,{"offers":[]})
+ def test_render_escapes_text_and_does_not_release_past_due(self):
+  from render_offers import render_holds
+  d=copy.deepcopy(REG);d["holds"][0]["reason"]='<script>alert("test")</script>'
+  panel=render_holds(enc(d),date(2027,2,1),{"offers":[]})
+  self.assertNotIn("<script>",panel);self.assertIn("&lt;script&gt;",panel)
+  self.assertIn("never releases a hold",panel);self.assertEqual(panel.count('class="hold-entry"'),len(REG["holds"]))
 if __name__=="__main__":unittest.main(verbosity=2)

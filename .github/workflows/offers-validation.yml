@@ -39,6 +39,8 @@ on:
       - 'scripts/public-core-reviews.json'
       - 'scripts/public_core_review.py'
       - 'scripts/test_public_core_review.py'
+      - 'scripts/plan_core_handoff.py'
+      - 'scripts/test_plan_core_handoff.py'
       - 'scripts/test_public_privacy_guard.py'
       - 'scripts/public_region_reviews.py'
       - 'scripts/test_public_region_reviews.py'
@@ -97,6 +99,8 @@ on:
       - 'scripts/public-core-reviews.json'
       - 'scripts/public_core_review.py'
       - 'scripts/test_public_core_review.py'
+      - 'scripts/plan_core_handoff.py'
+      - 'scripts/test_plan_core_handoff.py'
       - 'scripts/test_public_privacy_guard.py'
       - 'scripts/public_region_reviews.py'
       - 'scripts/test_public_region_reviews.py'
@@ -217,6 +221,9 @@ jobs:
 
       - name: Public catalogue sensitive field guard regression
         run: python3 scripts/test_public_privacy_guard.py
+
+      - name: Core handoff review and receipt dedup regression
+        run: python3 scripts/test_plan_core_handoff.py
 
       - name: Strict core API credits screen regression
         run: python3 scripts/test_public_core_review.py

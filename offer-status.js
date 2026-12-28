@@ -63,10 +63,18 @@
     if(o.status==="verified")return {status:"verified",label:"历史实测 Historical",reason:"Historical evidence only; current eligibility and availability not confirmed",end};
     return {status:"pending",label:"待核实 Pending",reason:"Not confirmed usable",end};
   }
+  // Conservative public-data guard; reject without echoing matched strings.
+  function privateField(field,value){
+    if(typeof value!=="string")return false;
+    if(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(value)||/\b(?:sk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b/.test(value)||/(?:api[ _-]?key|secret[ _-]?key|access token|invite code|invitation code|redemption code|密钥|邀请码|兑换码)\s*[:=：]\s*[A-Za-z0-9_-]{8,}/i.test(value)||/(?:account balance\s*(?:still\s+)?(?:showed|was|is|[:=])\s*|(?:账户|账号|我的)余额\s*(?:显示|为|是|[:：=])?\s*)(?:USD\s*|[$¥￥])?\s*\d+(?:[.,]\d+)?/i.test(value))return true;
+    if(field==="evidence_url"||field==="deadline_source")try{const u=new URL(value),bad=new Set(["key","apikey","secret","token","accesstoken","refreshtoken","code","invite","invitecode","invitation","invitationcode","redeem","redemptioncode","email","account","accountid","userid","password","referralcode","ref"]);if(u.username||u.password||[...u.searchParams.keys()].some(k=>bad.has(k.toLowerCase().replace(/[^a-z0-9]/g,"")))||/(?:token|key|invite|code|email|password)=/i.test(u.hash))return true;}catch{}
+    return false;
+  }
   function validate(data,now=Date.now(),minDate="2026-12-19"){
     if(!data||typeof data!=="object"||Array.isArray(data)||Object.keys(data).sort().join(",")!=="fail_closed_rule,generated_at,offers,schema_version,status_legend"||data.schema_version!==1||
       !isDate(data.generated_at)||data.generated_at<minDate||Date.parse(data.generated_at+"T00:00:00Z")>now||!Number.isFinite(now)||!Array.isArray(data.offers)||!data.offers.length||data.offers.length>500||
       typeof data.fail_closed_rule!=="string"||!data.fail_closed_rule.trim()||!data.status_legend||Object.keys(data.status_legend).sort().join(",")!=="dead,pending,verified"||!Object.values(data.status_legend).every(v=>typeof v==="string"&&v.trim()))return false;
+    if(Object.entries(data).some(([k,v])=>privateField("field",k)||privateField(k,v))||Object.entries(data.status_legend).some(([k,v])=>privateField("field",k)||privateField(k,v)))return false;
     const seen=new Set(),fieldSets=[[],VALUE,CLAIM,[...VALUE,...CLAIM]].map(extra=>[...BASIC,...META,...extra].sort().join(","));
     for(const o of data.offers){
       if(!o||typeof o!=="object"||Array.isArray(o)||!fieldSets.includes(Object.keys(o).sort().join(","))||
@@ -81,6 +89,7 @@
       if(own(o,"value_usd")&&((o.value_usd===null)!==(o.value_basis===null)||
         (o.value_usd!==null&&(!Number.isFinite(o.value_usd)||o.value_usd<=0||o.value_usd>100000000||!own(VALUE_BASIS,o.value_basis)))))return false;
       if(own(o,"claim_route")&&(!own(ROUTES,o.claim_route)||!own(CARDS,o.card_requirement)||!["official_terms","first_hand"].includes(o.source_type)))return false;
+      if(Object.entries(o).some(([field,value])=>privateField("field",field)||privateField(field,value)))return false;
       const k=key(o);if(seen.has(k))return false;seen.add(k);
     }
     return true;

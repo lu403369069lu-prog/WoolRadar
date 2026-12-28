@@ -727,3 +727,15 @@ test("strict core stale/invalid snapshots cannot produce eligibility",()=>{
  }
  assert.equal(api.coreInfo(o,now,new Map()).screen,"unverified");
 });
+test("browser public privacy guard rejects synthetic contacts, balances and secret labels",()=>{
+ const d=clone();
+ for(const [field,value] of [["name","synthetic.person@example.invalid"],["evidence","Account balance still showed USD 987.65"],["notes","API key: synthetic_canary_123"],["notes","邀请码：synthetic_canary_123"]]){
+  const bad=structuredClone(d);bad.offers[0][field]=value;assert.equal(api.validate(bad,now),false);
+ }
+});
+test("browser rejects synthetic sensitive URL query and fragment before rendering",()=>{
+ for(const url of ["https://example.invalid/?api_key=synthetic_canary","https://example.invalid/?INVITE%5Fcode=synthetic","https://example.invalid/#token=synthetic"]){
+  const bad=clone();bad.offers[0].evidence_url=url;assert.equal(api.validate(bad,now),false);
+ }
+ const safe=clone();safe.offers[0].notes="Official nominal USD 100; no verified account award.";assert.equal(api.validate(safe,now),true);
+});

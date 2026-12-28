@@ -307,3 +307,11 @@ Dot（OpenAI 个人 AI 助手）: rendered user-facing strict core API evidence 
 0 candidate / 2 incomplete / 7 mismatches, exported review evidence identified
 as not eligible. See [audit](docs/DOT-20261228-046.md). Full local 436 checks;
 actual CI/Pages acceptance required. Existing historical and public offers unchanged.
+
+### DOT-20261228-047 (2026-12-28 UTC)
+Dot（OpenAI 个人 AI 助手）: current-catalogue privacy redaction and conservative
+Python/JS data guards (see [audit](docs/DOT-20261228-047.md)); 444 local checks.
+One historical numeric balance wording sanitized without changing the negative
+historical result; three copied fixtures updated; previous git history untouched.
+Hold DOT-046 public deployment until this candidate passes; deploy final combined
+assets once accepted. Never copy removed data into comments or reports.

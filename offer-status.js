@@ -255,7 +255,12 @@
   }
   function matches(o,state,filters,now,applicants,protocols,periods,regions,cores){
     const q=(filters.q||"").trim().normalize("NFC").toLowerCase();
-    if(q&&![o.name,o.provider,o.amount,SOURCES[o.source_type],CATEGORY[o.category]].some(x=>x&&x.normalize("NFC").toLowerCase().includes(q)))return false;
+    if(q){
+      // Text discovery includes public evidence and current pinned protocol descriptions.
+      // A textual reference is not evidence of model entitlement.
+      const pr=protocolInfo(o,now,protocols);
+      if(![o.name,o.provider,o.amount,SOURCES[o.source_type],CATEGORY[o.category],o.evidence,o.notes,pr?.scope].some(x=>typeof x==="string"&&x.normalize("NFC").toLowerCase().includes(q)))return false;
+    }
     if(filters.status&&filters.status!==state.status)return false;
     if(filters.source&&filters.source!==o.source_type)return false;
     if(filters.access&&filters.access!==o.source_access)return false;

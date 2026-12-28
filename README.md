@@ -285,7 +285,12 @@ use recent public pending terms with reviewed nominal value of USD 100 or more;
 the broad model API and protocol documentation views do not establish the strict
 criteria. All filters remain editable. Fixed presets do not serialize user
 search text, personal information or account state. Reset clears the preset
-and restores the full historical catalogue.
+and restores the full historical catalogue. Search includes names, providers,
+amounts, evidence/conditions and current exact-record API documentation descriptions.
+For example, searching Astra discovers mentions (including restrictions) even
+when the offer title omits the model name. Text matches do not establish access;
+combine with the strict main-model candidate filter to avoid treating references
+as a grant. Changed or stale protocol descriptions do not match search by themselves.
 
 ### Explicit applicant route review staging
 

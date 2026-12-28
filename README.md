@@ -253,20 +253,39 @@ reviewed snapshot. A changed, unreviewed, expired, stale or nonpublic record
 cannot inherit an independent applicant label. The public shortlist uses the
 same filter. This is public prerequisite evidence, never account approval.
 
-Quick links for reviewing public prerequisites without repeating filter setup:
+Quick links for reviewing public prerequisites without repeating filter setup.
+The first three separate the stricter mainstream API screen from broader
+historical and research benefits:
 
+- [Strict mainstream API public-terms candidates / 御三家严格候选](https://lu403369069lu-prog.github.io/WoolRadar/?view=core-candidate)
+- [Strict API evidence missing — not a recommendation / 待核](https://lu403369069lu-prog.github.io/WoolRadar/?view=core-unverified)
+- [Strict API documented mismatch — not a recommendation / 不符合](https://lu403369069lu-prog.github.io/WoolRadar/?view=core-excluded)
 - [Personal or independent, no card in published terms](https://lu403369069lu-prog.github.io/WoolRadar/?view=personal-no-card)
 - [Independent projects](https://lu403369069lu-prog.github.io/WoolRadar/?view=individual-project)
 - [Independent research](https://lu403369069lu-prog.github.io/WoolRadar/?view=independent-research)
 - [Open-source projects and maintainers](https://lu403369069lu-prog.github.io/WoolRadar/?view=oss)
-- [Model API candidates](https://lu403369069lu-prog.github.io/WoolRadar/?view=model-api)
+- [Bootstrapped product review — independent eligibility not established](https://lu403369069lu-prog.github.io/WoolRadar/?view=bootstrapped)
+- [Broad model API — not strict eligibility](https://lu403369069lu-prog.github.io/WoolRadar/?view=model-api)
+- [Third-party Codex setup documentation — not runtime-tested](https://lu403369069lu-prog.github.io/WoolRadar/?view=codex-docs)
+- [Responses API documentation — not runtime-tested](https://lu403369069lu-prog.github.io/WoolRadar/?view=responses-docs)
 - [Mandatory training data sharing](https://lu403369069lu-prog.github.io/WoolRadar/?view=sharing-required)
 - [Known deadline within seven days](https://lu403369069lu-prog.github.io/WoolRadar/?view=soon)
 
-These links select only recent public pending terms with reviewed nominal value
-of $100 or more; filters remain editable. Account qualification and usage
-restrictions still apply. Fixed presets do not serialize user search text,
-personal information or account state. Reset clears the preset.
+The strict candidate view requires all five reviewed dimensions: individual
+without a company, no passport, mainland API supported, genuine OpenAI /
+Anthropic / Google upstream model, and at least USD 100 in general model
+API credit. It is still only a public-terms assessment; not account approval,
+credit issuance, or a live model test. No card in published terms is preferred,
+not an inferred grant condition. An empty candidate view is not a service error.
+
+The two strict review views may include aged evidence or unknown nominal values
+for review; neither is an eligible shortlist. Their export still requires recent public terms and a reviewed nominal value of at least USD 100,
+so the export count can be lower than the visible review count. Other presets
+use recent public pending terms with reviewed nominal value of USD 100 or more;
+the broad model API and protocol documentation views do not establish the strict
+criteria. All filters remain editable. Fixed presets do not serialize user
+search text, personal information or account state. Reset clears the preset
+and restores the full historical catalogue.
 
 ### Explicit applicant route review staging
 

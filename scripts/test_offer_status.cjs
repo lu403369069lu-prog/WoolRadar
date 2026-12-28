@@ -805,3 +805,27 @@ test("browser rejects synthetic sensitive URL query and fragment before renderin
  }
  const safe=clone();safe.offers[0].notes="Official nominal USD 100; no verified account award.";assert.equal(api.validate(safe,now),true);
 });
+
+test("README quick links are an exact ordered projection of live page and JS presets",()=>{
+ const readme=fs.readFileSync(path.join(__dirname,"../README.md"),"utf8");
+ const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
+ const links=[...readme.matchAll(/\]\(https:\/\/lu403369069lu-prog\.github\.io\/WoolRadar\/\?view=([a-z-]+)\)/g)].map(m=>m[1]);
+ const page=[...html.matchAll(/href="\?view=([^"]+)"/g)].map(m=>m[1]);
+ const runtime=Object.keys(api.presetCounts([],now,null,null,null,null,null));
+ assert.deepEqual(links,page);
+ assert.deepEqual(page,runtime);
+ assert.equal(new Set(links).size,links.length);
+});
+test("README identifies strict review views as nonrecommendations instead of broad model candidates",()=>{
+ const readme=fs.readFileSync(path.join(__dirname,"../README.md"),"utf8");
+ assert.match(readme,/\[Strict mainstream API public-terms candidates[^\]]*\]\([^)]*\?view=core-candidate\)/);
+ assert.match(readme,/\[Strict API evidence missing[^\]]*not a recommendation[^\]]*\]\([^)]*\?view=core-unverified\)/);
+ assert.match(readme,/\[Strict API documented mismatch[^\]]*not a recommendation[^\]]*\]\([^)]*\?view=core-excluded\)/);
+ assert.match(readme,/\[Broad model API[^\]]*not strict eligibility[^\]]*\]\([^)]*\?view=model-api\)/);
+ for(const id of ["core-unverified","core-excluded"]){
+  const f=api.presetFromSearch("?view="+id).filters;
+  assert.equal(f.freshness,"");assert.equal(f.value,"");
+ }
+ assert.match(readme,/may include aged evidence or unknown nominal values/);
+ assert.match(readme,/export still requires recent public terms and a reviewed nominal value of at least USD 100/);
+});

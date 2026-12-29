@@ -137,6 +137,25 @@ def privacy_issue(field,value):
         except ValueError:pass # format validation later
     return None
 
+def guard_public_auxiliary(row):
+    """Apply the catalogue privacy boundary to public sidecar/receipt metadata.
+
+    Call before rendering, staging or even dropping a stale pin. Validate
+    the row's schema separately; this is a bounded pattern guard, not DLP.
+    Never include the matched text, field value, or record identity in errors.
+    """
+    url_fields={"source_url","current_evidence_url","candidate_sources",
+                "new_source","deadline_source","source","upstream_source"}
+    for field, value in row.items():
+        values=value if isinstance(value,list) else [value]
+        for v in values:
+            if not isinstance(v,str):
+                continue
+            kind=privacy_issue("evidence_url" if field in url_fields else field,v)
+            if kind or any(privacy_issue("evidence_url",url)
+                           for url in re.findall(r"https?://[^\s<>\"']+",v,re.I)):
+                raise ValueError("public auxiliary privacy guard")
+
 def validate(data, today, max_stale_days=7, report_expired=False):
     """Return (errors, warnings) lists of strings for parsed offers data."""
     errors, warnings = [], []

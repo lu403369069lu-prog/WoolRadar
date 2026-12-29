@@ -10,7 +10,7 @@ import argparse, hashlib, json, math, re, sys, unicodedata
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
-from validate_offers import validate, parse_date, check_url, unique_object, reject_constant, OFFER_FIELDS, META_FIELDS, VALUE_BASIS, CLAIM_FIELDS
+from validate_offers import validate, parse_date, check_url, unique_object, reject_constant, OFFER_FIELDS, META_FIELDS, VALUE_BASIS, CLAIM_FIELDS, guard_public_auxiliary
 
 PACKET_FIELDS={"base_sha256","reviewed_on","candidates"}
 ITEM_FIELDS={"offer","value_usd","value_basis","review_note"}
@@ -65,6 +65,7 @@ def review(base_raw, packet_raw, today, trusted_hosts, excluded=()):
         else:ensure_fields(o,OFFER_FIELDS|META_FIELDS,f"offer {i}")
         if o.get("status")!="pending" or o.get("source_type")!="official_terms" or o.get("source_access")!="public_source": fail(f"candidate {i}: public official-source pending only")
         if o.get("evidence_date")!=packet["reviewed_on"]: fail(f"candidate {i}: evidence_date must equal reviewed_on")
+        guard_public_auxiliary(item)
         if not isinstance(item["review_note"],str) or not item["review_note"].strip(): fail(f"candidate {i}: review note required")
         v=item["value_usd"]
         if type(v) not in (int,float) or not 100<=v<=100000000 or not math.isfinite(v): fail(f"candidate {i}: substantiated USD value >=100 required")

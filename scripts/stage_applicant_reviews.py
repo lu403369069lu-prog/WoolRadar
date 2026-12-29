@@ -7,6 +7,7 @@ from intake_offers import identity
 from review_existing_offers import record_hash
 from report_offer_health import dt
 from screen_public_applicants import screen, load, ROUTES
+from validate_offers import guard_public_auxiliary
 
 PACKET={"catalogue_sha256","registry_sha256","reviewed_at","reviews"}
 REVIEW={"provider","name","record_sha256","previous_route_sha256","applicant_route","public_condition","source_url","review_note"}
@@ -29,6 +30,7 @@ def stage(base_raw,registry_raw,packet_raw,now):
     for i,r in enumerate(reviews):
         if not isinstance(r,dict) or set(r)!=REVIEW:reject(f"review {i}: invalid fields")
         if not all(isinstance(r[k],str) and r[k].strip() and len(r[k])<=2000 for k in REVIEW-{"previous_route_sha256"}):reject(f"review {i}: invalid text")
+        guard_public_auxiliary(r)
         if r["applicant_route"] not in ROUTES[:-1]:reject(f"review {i}: invalid route")
         k=identity(r)
         if k in seen or k not in current:reject(f"review {i}: duplicate or not current public pending >=100")

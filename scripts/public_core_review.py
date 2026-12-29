@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 from intake_offers import identity,load
 from report_offer_health import dt,health
 from review_existing_offers import record_hash
-from validate_offers import validate,parse_date,check_url,privacy_issue
+from validate_offers import validate,parse_date,check_url,privacy_issue, guard_public_auxiliary
 
 DIMENSIONS=("personal_no_company","no_passport","mainland_api","upstream_model","general_api_credit_100")
 STATES={"supported","excluded","unverified"}
@@ -62,7 +62,7 @@ def review_index(data,raw,now):
             c=checks[d]
             if not isinstance(c,dict) or set(c)!=CHECK_FIELDS or not isinstance(c["state"],str) or c["state"] not in STATES or not isinstance(c["reason"],str) or not 0<len(c["reason"].strip())<=1000:
                 raise ValueError("invalid core review check")
-            if privacy_issue("reason",c["reason"]):raise ValueError("core review contains nonpublic or sensitive evidence text")
+            guard_public_auxiliary(c)
             if c["source"] is None:
                 if c["state"]!="unverified":raise ValueError("supported/excluded must have source")
             elif not source_ok(c["source"],host):raise ValueError("unreviewed source URL")

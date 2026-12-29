@@ -2,7 +2,7 @@
 from __future__ import annotations
 from intake_offers import identity,load
 from review_existing_offers import record_hash
-from validate_offers import parse_date
+from validate_offers import parse_date, guard_public_auxiliary
 import re
 LABELS={
  "award_total":"Advertised total grant/credit (not monthly) / 单次总额",
@@ -18,6 +18,7 @@ def snapshot(data,raw):
  offers={identity(o):o for o in data["offers"]};seen=set();out=[]
  for r in reg["periods"]:
   if not isinstance(r,dict) or set(r)!=FIELDS or not all(isinstance(v,str) and v.strip() and len(v)<=2000 for v in r.values()):raise ValueError("invalid period row")
+  guard_public_auxiliary(r)
   k=identity(r);o=offers.get(k)
   if k in seen or o is None or r["provider"]!=o["provider"] or r["name"]!=o["name"] or r["period"] not in LABELS or not re.fullmatch(r"[a-f0-9]{64}",r["record_sha256"]):raise ValueError("invalid period identity, kind or pin")
   seen.add(k)

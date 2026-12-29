@@ -1,7 +1,7 @@
 import copy,hashlib,json,pathlib,subprocess,sys,tempfile,unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
-from probe_public_sources import report,select,fetch,ROBOTS_LIMIT,PAGE_LIMIT,ALLOW
+from probe_public_sources import report,select,fetch,ROBOTS_LIMIT,PAGE_LIMIT,ALLOW,UA
 from plan_public_reviews import plan
 from report_offer_health import dt
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -43,6 +43,39 @@ class TestProbe(unittest.TestCase):
  def test_robots_pacing_skips(self):
   r,c=run([(200,'text/plain',b'User-agent: *\nCrawl-delay: 10\nDisallow:',False)],max_hosts=1)
   self.assertEqual(len(c),1);self.assertIn('pacing',r['items'][0]['result'])
+ def test_longest_disallow_after_broad_allow(self):
+  r,c=run([(200,'text/plain',b'User-agent: *\nAllow: /\nDisallow: /holiday-promo-2026\nDisallow: /admin/billing',False)],max_hosts=1)
+  self.assertEqual(len(c),1);self.assertEqual(r['items'][0]['result'],'robots_disallows_no_page_request')
+ def test_longest_allow_after_broad_disallow(self):
+  r,c=run([(200,'text/plain',b'User-agent: *\nDisallow: /\nAllow: /holiday-promo-2026\nAllow: /admin/billing/chatgpt',False),(200,'text/html',b'yes',False)],max_hosts=1)
+  self.assertEqual(len(c),2);self.assertEqual(r['items'][0]['page_http_status'],200)
+ def test_repeated_matching_groups_combined(self):
+  body=f'User-agent: {UA}\nAllow: /\n\nUser-agent: {UA.lower()}\nDisallow: /holiday-promo-2026\nDisallow: /admin/billing'.encode()
+  r,c=run([(200,'text/plain',body,False)],max_hosts=1);self.assertEqual(len(c),1);self.assertEqual(r['items'][0]['result'],'robots_disallows_no_page_request')
+ def test_specific_group_not_wildcard(self):
+  body=f'User-agent: *\nDisallow: /\n\nUser-agent: {UA}\nAllow: /'.encode()
+  r,c=run([(200,'text/plain',body,False),(200,'text/html',b'yes',False)],max_hosts=1);self.assertEqual(len(c),2)
+ def test_matching_equal_length_allow(self):
+  body=b'User-agent: *\nDisallow: /\nAllow: /'
+  r,c=run([(200,'text/plain',body,False),(200,'text/html',b'yes',False)],max_hosts=1);self.assertEqual(len(c),2)
+ def test_complex_patterns_fail_closed(self):
+  for pattern in (b'/*promo*',b'/holiday-promo-2026$',b'/%68oliday-promo-2026',b'/path with space',b'/\xc3\xa9'):
+   with self.subTest(pattern=pattern):
+    r,c=run([(200,'text/plain',b'User-agent: *\nDisallow: '+pattern,False)],max_hosts=1)
+    self.assertEqual(len(c),1);self.assertEqual(r['items'][0]['result'],'robots_unavailable_or_unrecognized_no_page_request')
+ def test_all_pacing_values_defer(self):
+  for line in (b'Crawl-delay: 0.5',b'Crawl-delay: 0',b'Request-rate: invalid',b'Request-rate:'):
+   with self.subTest(line=line):
+    r,c=run([(200,'text/plain',b'User-agent: *\n'+line+b'\nAllow: /',False)],max_hosts=1)
+    self.assertEqual(len(c),1);self.assertIn('pacing',r['items'][0]['result'])
+ def test_no_applicable_group_does_not_probe(self):
+  r,c=run([(200,'text/plain',b'User-agent: OtherBot\nAllow: /',False)],max_hosts=1);self.assertEqual(len(c),1)
+ def test_sitemap_does_not_split_group(self):
+  body=b'User-agent: *\nSitemap: https://example.org/sitemap.xml\nDisallow: /'
+  r,c=run([(200,'text/plain',body,False)],max_hosts=1);self.assertEqual(len(c),1)
+ def test_malformed_or_orphan_directive_never_probes(self):
+  for body in (b'Disallow: /\nUser-agent: *\nAllow: /',b'User-agent: *\nAllow: /\nDisallow /'):
+   r,c=run([(200,'text/plain',body,False)],max_hosts=1);self.assertEqual(len(c),1)
  def test_page_denial_or_redirect_no_retry(self):
   for code in (403,429,302,503,None):
    r,c=run([ALLOW_ROBOTS,(code,'',b'',False)],max_hosts=1);self.assertEqual(len(c),2);self.assertIsNone(r['items'][0]['page_fingerprint']);self.assertEqual(r['items'][0]['availability'],'not_verified')

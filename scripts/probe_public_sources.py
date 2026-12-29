@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Bounded public liveness diagnostics; never verify offer/terms/account eligibility."""
 from __future__ import annotations
-import argparse, hashlib, json, sys, time
+import argparse, hashlib, json, re, sys, time
 from pathlib import Path
 from http.client import HTTPException
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
-from urllib.robotparser import RobotFileParser
 from plan_public_reviews import plan
 from report_offer_health import dt
 
@@ -63,6 +62,48 @@ def select(queue,max_hosts=MAX_HOSTS):
         seen.add(host);selected.append({"provider":o["provider"],"name":o["name"],"public_document":url,"record_sha256":o["record_sha256"]})
     return selected,skipped
 
+def robots_decision(text,url):
+    """Restricted, fail-closed REP evaluation for our two literal public paths.
+
+    RFC 9309 matching groups combine and the longest matching path wins.
+    Complex path syntax is deliberately not implemented: defer rather than
+    speculate on permission. Even malformed/zero pacing directives defer.
+    """
+    groups=[];agents=[];rules=[]
+    for raw in text.splitlines():
+        line=raw.partition("#")[0].strip()
+        if not line:continue
+        name,sep,value=line.partition(":")
+        name=name.strip().casefold();value=value.strip()
+        if not sep:
+            return "unknown"
+        if name=="user-agent":
+            if not re.fullmatch(r"[A-Za-z_-]+|\*",value):return "unknown"
+            if rules:
+                groups.append((agents,rules));agents=[];rules=[]
+            agents.append(value.casefold())
+        elif name in ("allow","disallow","crawl-delay","request-rate"):
+            if not agents:return "unknown"
+            rules.append((name,value))
+        # Other records (e.g. Sitemap) do not terminate a group.
+    if agents:groups.append((agents,rules))
+    specific=[r for a,r in groups if UA.casefold() in a]
+    applicable=specific or [r for a,r in groups if "*" in a]
+    if not applicable:return "unknown"
+    path=urlsplit(url).path
+    if not path or not path.isascii() or "%" in path or urlsplit(url).query:return "unknown"
+    matches=[]
+    for ruleset in applicable:
+        for name,value in ruleset:
+            if name in ("crawl-delay","request-rate"):return "pacing"
+            if not value:continue
+            if not value.startswith("/") or not value.isascii() or any(c in value for c in "*$%") or any(not 33<=ord(c)<=126 for c in value):
+                return "unknown"
+            if path.startswith(value):matches.append((len(value),name=="allow"))
+    if not matches:return "allow"
+    # True (Allow) wins equivalent-length ties.
+    return "allow" if max(matches)[1] else "deny"
+
 def probe_one(item,transport):
     url=item["public_document"];robots=f"https://{urlsplit(url).hostname}/robots.txt"
     status,ctype,body,truncated=transport(robots,ROBOTS_LIMIT)
@@ -73,14 +114,10 @@ def probe_one(item,transport):
         text=body.decode("utf-8-sig",errors="strict")
         if "<html" in text[:1024].casefold() or "<!doctype" in text[:1024].casefold():
             return {**result,"result":"robots_unavailable_or_unrecognized_no_page_request"}
-        lines=text.splitlines()
-        # Unrecognized text is not interpreted as permission.
-        if not any(line.split("#",1)[0].strip().casefold().startswith("user-agent:") for line in lines):
-            return {**result,"result":"robots_unavailable_or_unrecognized_no_page_request"}
-        rp=RobotFileParser();rp.parse(lines)
-        if not rp.can_fetch(UA,url):return {**result,"result":"robots_disallows_no_page_request"}
-        if rp.crawl_delay(UA) or rp.request_rate(UA):
-            return {**result,"result":"robots_pacing_requires_manual_review_no_page_request"}
+        decision=robots_decision(text,url)
+        if decision=="unknown":return {**result,"result":"robots_unavailable_or_unrecognized_no_page_request"}
+        if decision=="deny":return {**result,"result":"robots_disallows_no_page_request"}
+        if decision=="pacing":return {**result,"result":"robots_pacing_requires_manual_review_no_page_request"}
     except (UnicodeError,ValueError):
         return {**result,"result":"robots_unavailable_or_unrecognized_no_page_request"}
     status,ctype,body,truncated=transport(url,PAGE_LIMIT)

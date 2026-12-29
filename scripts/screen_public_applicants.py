@@ -3,7 +3,7 @@
 from __future__ import annotations
 import argparse, hashlib, json, sys
 from pathlib import Path
-from validate_offers import validate, parse_date, unique_object, reject_constant, META_FIELDS
+from validate_offers import validate, parse_date, unique_object, reject_constant, META_FIELDS, guard_public_auxiliary
 from intake_offers import identity
 from review_existing_offers import record_hash
 from report_offer_health import dt, cutoff
@@ -34,6 +34,7 @@ def screen(base_raw, registry_raw, now):
     by_key={identity(o):o for o in base["offers"]}; refs={}
     for r in registry["routes"]:
         if not isinstance(r,dict) or set(r)!=REG_FIELDS or not all(isinstance(x,str) and x.strip() for x in r.values()):fail("invalid route fields")
+        guard_public_auxiliary(r)
         k=identity(r)
         if k in refs or k not in by_key or not source_ok(by_key[k]):fail("duplicate/missing/private route record")
         if r["applicant_route"] not in ROUTES[:-1] or len(r["record_sha256"])!=64 or any(c not in '0123456789abcdef' for c in r["record_sha256"]):fail("invalid route or record pin")

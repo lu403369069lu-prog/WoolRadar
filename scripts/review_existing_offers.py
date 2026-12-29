@@ -10,7 +10,7 @@ import argparse, copy, hashlib, json, math, sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
-from validate_offers import validate, parse_date, check_url, unique_object, reject_constant, META_FIELDS, CLAIM_FIELDS
+from validate_offers import validate, parse_date, check_url, unique_object, reject_constant, META_FIELDS, CLAIM_FIELDS, guard_public_auxiliary
 from intake_offers import identity, canonical_source
 from report_offer_health import cutoff, dt
 
@@ -50,6 +50,7 @@ def stage(base_raw,packet_raw,asof,hosts):
         elif action=="close_known_deadline":exact(c,DEAD,f"change {i}")
         else:reject(f"change {i}: unsupported action")
         if not all(isinstance(c[k],str) and c[k].strip() for k in ("provider","name","old_sha256","reason")):reject(f"change {i}: invalid identity or reason")
+        guard_public_auxiliary(c)
         key=identity(c)
         if key in seen or key not in indexes:reject(f"change {i}: duplicate or missing record")
         seen.add(key);index=indexes[key];before=out["offers"][index]

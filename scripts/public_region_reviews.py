@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from intake_offers import identity,load
 from review_existing_offers import record_hash
-from validate_offers import parse_date
+from validate_offers import parse_date, guard_public_auxiliary
 
 # Exact first-party source paths and the narrow type of evidence each supports.
 # Do not infer a general access ban from billing or end-use restrictions.
@@ -27,6 +27,7 @@ def snapshot(data,raw):
  offers={identity(o):o for o in data["offers"]};seen=set();out=[];day=parse_date(data["generated_at"])
  for r in reg["reviews"]:
   if not isinstance(r,dict) or set(r)!=FIELDS or not all(isinstance(v,str) and v.strip() and len(v)<=2000 for v in r.values()):raise ValueError("invalid region row")
+  guard_public_auxiliary(r)
   key=identity(r);o=offers.get(key);rule=RULES.get(r["provider"])
   if key in seen or o is None or o["provider"]!=r["provider"] or o["name"]!=r["name"] or not re.fullmatch("[0-9a-f]{64}",r["record_sha256"]) or rule!=(r["kind"],r["source_url"]) or o["source_type"]!="official_terms" or o["source_access"]!="public_source":
    raise ValueError("invalid region identity, source, scope or pin")

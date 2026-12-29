@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from urllib.parse import urlsplit
 from screen_public_applicants import load, source_ok
-from validate_offers import check_url, parse_date
+from validate_offers import check_url, parse_date, guard_public_auxiliary
 from intake_offers import identity
 from review_existing_offers import record_hash
 
@@ -30,6 +30,7 @@ def snapshot(data,registry_raw):
     for r in reg["protocols"]:
         if not isinstance(r,dict) or set(r)!=FIELDS or not all(isinstance(x,str) and x.strip() and len(x)<=2000 for x in r.values()):
             raise ValueError("invalid protocol record")
+        guard_public_auxiliary(r)
         k=identity(r);o=offers.get(k)
         if k in seen or o is None or not source_ok(o):
             raise ValueError("duplicate, missing or nonpublic protocol pin")

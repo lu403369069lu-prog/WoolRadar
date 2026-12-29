@@ -5,7 +5,7 @@ import argparse,json,re,sys,unicodedata
 from pathlib import Path
 from datetime import date
 from urllib.parse import urlsplit,urlunsplit
-from validate_offers import check_url,parse_date,unique_object,reject_constant
+from validate_offers import check_url,parse_date,unique_object,reject_constant, guard_public_auxiliary
 
 DEFAULT=Path(__file__).with_name("public-candidate-holds.json")
 FIELDS={"id","provider_aliases","scope","state","candidate_sources","current_evidence_url","reviewed_on","recheck_on","reason","release_condition"}
@@ -27,6 +27,7 @@ def validated(raw,as_of):
     result=[];ids=set();keys=set()
     for h in d["holds"]:
         if not isinstance(h,dict) or set(h)!=FIELDS or not all(isinstance(h[x],str) and h[x].strip() and len(h[x])<=2000 for x in FIELDS-{"provider_aliases","candidate_sources"}):raise ValueError("invalid hold record")
+        guard_public_auxiliary(h)
         if not re.fullmatch("[a-z0-9-]+",h["id"]) or h["id"] in ids or h["scope"] not in SCOPES or h["state"] not in STATES:raise ValueError("invalid/duplicate hold id, scope, state")
         ids.add(h["id"])
         when=parse_date(h["reviewed_on"]);due=parse_date(h["recheck_on"])

@@ -40,6 +40,31 @@ class TestQueue(unittest.TestCase):
   for mutate in [lambda e:e.update(name="missing"),lambda e:e.update(additional_urls=["http://example.com"]),lambda e:e.update(additional_urls=["https://x:pw@example.com"]),lambda e:e.update(next_review_on="not-date"),lambda e:e.update(reason="")]:
    e=entry();mutate(e)
    with self.assertRaises(ValueError):run(w=watch([e]))
+ def test_watch_privacy_guard_rejects_synthetic_data_before_output(self):
+  cases=[
+   {"reason":"Contact test@example.invalid"},
+   {"reason":"API key: fixture_only_123456"},
+   {"reason":"account balance is $123"},
+   {"reason":"See https://example.invalid/help?token=fixture"},
+   {"additional_urls":["https://example.invalid/help?token=fixture"]},
+   {"additional_urls":["https://example.invalid/#invite=fixture"]},
+   {"additional_urls":["https://example.invalid/?next=https%3A%2F%2Fexample.invalid%2F%3Femail%3Dtest%2540example.invalid"]},
+   {"additional_urls":["https://example.invalid/path/test%40example.invalid"]},
+  ]
+  for fields in cases:
+   with self.subTest(fields=list(fields)):
+    e=entry();e.update(fields)
+    with self.assertRaisesRegex(ValueError,"public watch privacy guard"):
+     run("2026-12-29T01:00:00Z",watch([e]))
+ def test_future_watch_privacy_guard_and_cli_does_not_echo(self):
+  e=entry(date="2027-01-01");e["reason"]="Invite code: fixture_only_123456"
+  with tempfile.TemporaryDirectory() as t:
+   f=pathlib.Path(t)/"base.json";w=pathlib.Path(t)/"watch.json";f.write_bytes(BASE);w.write_bytes(b(watch([e])))
+   cmd=[sys.executable,str(ROOT/"scripts/plan_public_reviews.py"),str(f),"--watch",str(w),"--at","2026-12-28T03:00:00Z"]
+   r=subprocess.run(cmd,capture_output=True)
+   self.assertEqual(r.returncode,1)
+   self.assertNotIn(b"fixture_only",r.stdout+r.stderr)
+   self.assertIn(b"public watch privacy guard",r.stderr)
  def test_duplicate_watch_rejected(self):
   with self.assertRaises(ValueError):run(w=watch([entry(),entry()]))
  def test_limit_and_no_private_output(self):

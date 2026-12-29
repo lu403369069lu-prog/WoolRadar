@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, hashlib, json, sys
 from datetime import timedelta
 from pathlib import Path
-from validate_offers import validate, parse_date, check_url, unique_object, reject_constant, META_FIELDS
+from validate_offers import validate, parse_date, check_url, privacy_issue, unique_object, reject_constant, META_FIELDS
 from intake_offers import identity
 from review_existing_offers import record_hash
 from report_offer_health import dt, cutoff
@@ -38,6 +38,14 @@ def plan(base_raw, watch_raw, now, limit=50, holds_raw=None):
         if o["source_type"]!="official_terms" or o["source_access"]!="public_source":reject("watch registry must not include private/login/first-hand records")
         next_date=parse_date(entry["next_review_on"])
         urls=entry["additional_urls"]
+        # The plan is printed in public CI logs even before a network probe.
+        # All watch rows, including future ones, must pass the same public
+        # privacy boundary as the catalogue. URLs belong only in additional_urls.
+        if (any(privacy_issue(k,entry[k]) for k in ("provider","name","reason"))
+                or privacy_issue("evidence_url",entry["reason"])
+                or "https://" in entry["reason"].casefold() or "http://" in entry["reason"].casefold()
+                or isinstance(urls,list) and any(privacy_issue("evidence_url",url) for url in urls)):
+            reject("public watch privacy guard")
         if next_date is None or not isinstance(urls,list) or not 1<=len(urls)<=5 or any(check_url(x) for x in urls) or len(set(urls))!=len(urls):reject("invalid watch review date or sources")
         watches[k]=(entry,next_date)
     out=[]

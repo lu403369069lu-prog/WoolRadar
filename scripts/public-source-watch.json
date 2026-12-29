@@ -26,9 +26,10 @@
       "provider": "OpenRouter",
       "name": "Startup inference credits with partner referral",
       "next_review_on": "2027-01-04",
-      "reason": "Marketing maximum $3k vs legal discretionary maximum $5k; verify current advertised amount without summing.",
+      "reason": "Official startups landing advertises up to $3k, alternate startup-program landing up to $5k, and program terms permit a discretionary maximum of $5k. Reconcile these exact routes without summing or raising the conservative planning maximum; eligibility remains partner-referred company only.",
       "additional_urls": [
         "https://openrouter.ai/startups",
+        "https://openrouter.ai/startup-program",
         "https://openrouter.ai/startup-program-terms"
       ]
     },

@@ -427,3 +427,10 @@ evidence. Reuse the rendered cards when the entire validated record array is
 identical, still refresh provenance and time; changed records render normally.
 164 Node, 340 Python, 33 structured CLI and 13 validator tests passed locally.
 No catalogue data changed. CI and actual Pages checks still required.
+
+### DOT-159 (2026-12-30, Dot)
+[Stable live result announcements](docs/DOT-20261230-159.md): compose
+the complete result status once and write only when text changes. Actual
+48-record regression fails before fix on focus, checks timer, exact Replit
+expiry and reset. No changed eligibility or record data; instrumented DOM
+does not prove screen-reader speech. CI and Pages readback required.

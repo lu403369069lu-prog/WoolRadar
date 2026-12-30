@@ -344,6 +344,11 @@
     }
     return {count:picked.length,text:header.join("\n")};
   }
+  // Timestamp alone is not a content change. A readonly textarea's value
+  // assignment can reset a user's selection while they are copying evidence.
+  function shortlistContentStamp(text){
+    return text.replace(/(^[^\n]*\nAs of )\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z( · )/, "$1$2");
+  }
   function makeCard(doc,o,compact=false){
     const el=doc.createElement("article");el.className="offer";
     const h=doc.createElement("h2"),badge=doc.createElement("span");badge.className="badge";h.append(doc.createTextNode(o.name+" "),badge);el.append(h);
@@ -421,7 +426,7 @@
     if(coreSnapshot)try{cores=coreIndex(JSON.parse(coreSnapshot.textContent),originals);}catch{}
     let records=[],timer,compact=false,observed=win.Date.now(),snapshotMode="historical snapshot dated "+baselineDate;
     const shortlist=doc.getElementById("shortlist"),prepare=doc.getElementById("prepare-shortlist"),shortResult=doc.getElementById("shortlist-result"),shortCount=doc.getElementById("shortlist-count"),shortText=doc.getElementById("shortlist-text");
-    const canShortlist=!!(shortlist&&prepare&&shortResult&&shortCount&&shortText);let showShortlist=false;
+    const canShortlist=!!(shortlist&&prepare&&shortResult&&shortCount&&shortText);let showShortlist=false,shortlistStamp=null;
     const compactToggle=doc.getElementById("compact-toggle"),compactStatus=doc.getElementById("compact-status");
     const fields=["q","status","source","access","category","expiry","freshness","value","basis","period","route","card","applicant","protocol","region","core","sort"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
     const readFilters=()=>Object.fromEntries(fields.map(([k,el])=>[k,el.value]));
@@ -473,8 +478,10 @@
       }
       if(canShortlist&&showShortlist){
         const out=blockedCorePreset?{count:0,text:"Strict API view unavailable; no shortlist. Reset explicitly to browse historical records."}:publicShortlist(records.map(x=>x.o),f,observed,snapshotMode,applicants,protocols,periods,regionSnapshot?regions:undefined,coreSnapshot?cores:undefined);
-        shortCount.textContent=blockedCorePreset?"Strict API view unavailable; no shortlist.":out.count+(f.core==="unverified"||f.core==="excluded"?" public review record(s) · not candidates.":" public shortlist record(s) · not claimed.");
-        if(shortText.value!==out.text)shortText.value=out.text;
+        const countLabel=blockedCorePreset?"Strict API view unavailable; no shortlist.":out.count+(f.core==="unverified"||f.core==="excluded"?" public review record(s) · not candidates.":" public shortlist record(s) · not claimed.");
+        if(shortCount.textContent!==countLabel)shortCount.textContent=countLabel;
+        const stamp=shortlistContentStamp(out.text);
+        if(shortlistStamp!==stamp){shortlistStamp=stamp;if(shortText.value!==out.text)shortText.value=out.text;}
       }
       timer=win.setTimeout(refresh,Math.max(1,wait));
     }
@@ -494,7 +501,7 @@
     controls.hidden=false;
     if(canShortlist){
       shortlist.hidden=false;shortResult.hidden=true;
-      prepare.addEventListener("click",()=>{showShortlist=!showShortlist;shortResult.hidden=!showShortlist;prepare.setAttribute("aria-expanded",String(showShortlist));if(showShortlist)refresh();});
+      prepare.addEventListener("click",()=>{showShortlist=!showShortlist;shortResult.hidden=!showShortlist;prepare.setAttribute("aria-expanded",String(showShortlist));if(showShortlist){shortlistStamp=null;refresh();}});
     }
     for(const [id,field] of fields)field.addEventListener(id==="q"?"input":"change",()=>{
       if(id==="core"&&activePreset?.filters.core&&field.value!==activePreset.filters.core)clearPresetURL();

@@ -971,3 +971,22 @@ test("actual region and protocol source links keep identity on refresh and clear
  assert.ok(region.hidden||region.textContent.includes("availability unknown"));
  assert.equal(region.children.length,0);assert.equal(protocol.hidden,true);assert.equal(protocol.children.length,0);
 });
+
+// The public shortlist is copied into other agents. A timer-only change to
+// the timestamp must not write the readonly textarea again.
+test("actual catalogue shortlist remains stable during timer and focus, updates on expiry and reopen",async()=>{
+ const time=Date.parse("2026-12-30T12:16:00Z"),h=harness({initial:live,body:live,now:time});
+ await api.mount(h.win);
+ const show=h.ids["prepare-shortlist"],area=h.ids["shortlist-text"],count=h.ids["shortlist-count"];
+ h.ids["filter-q"].value="Replit";h.ids["filter-q"].events.input();show.events.click();
+ const first=area.value;assert.match(first,/Replit/);assert.match(first,/As of 2026-12-30T12:16:00.000Z/);
+ const timer=[...h.timers.values()][0];h.setTime(time+60000);timer.f();
+ assert.equal(area.value,first,"timestamp-only refresh overwrites the copyable list");
+ h.setTime(time+120000);h.events.focus();assert.equal(area.value,first);
+ const end=Date.parse(live.offers.find(o=>o.provider==="Replit").deadline_at);
+ h.setTime(end);h.events.focus();
+ assert.ok(!/^\d+\. Replit —/m.test(area.value));assert.match(count.textContent,/^0 public shortlist/);
+ assert.notEqual(area.value,first);
+ const empty=area.value;h.setTime(end+60000);h.events.focus();assert.equal(area.value,empty);
+ show.events.click();show.events.click();assert.match(area.value,new RegExp(new Date(end+60000).toISOString().replace(/\./g,"\\.")));
+});

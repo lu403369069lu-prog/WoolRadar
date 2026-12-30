@@ -443,3 +443,10 @@ advance its actual review date. Test four missed routes, preserve distinct
 future campaigns and dead/verified history, and retain production date
 validation. Current-registry test clocks follow reviewed dates. No offer
 promotion; CI and live Pages evidence required.
+
+### DOT-170 (2026-12-31, Dot)
+[Expired history ordering](docs/DOT-20261231-170.md): actual 48-record
+default order placed three dead campaigns first. Partition effective dead
+records last in deadline and nominal sort, retaining search, archive filter
+and all records. RED 165/167 to GREEN 167/167 Node, exact Replit cutoff
+and reset checked; no data or eligibility change. CI and live readback required.

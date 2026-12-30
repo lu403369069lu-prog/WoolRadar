@@ -308,6 +308,10 @@
   }
   function compareOffers(a,b,mode,now){
     const ea=effective(a,now),eb=effective(b,now);
+    // Expired records remain searchable, but never crowd ahead of unexpired history.
+    // This is ordering only, not evidence of availability or applicant eligibility.
+    const aa=ea.status==="dead",ab=eb.status==="dead";
+    if(aa!==ab)return aa?1:-1;
     if(mode==="value"){
       const va=ea.status!=="dead"&&knownValue(a)?a.value_usd:-Infinity;
       const vb=eb.status!=="dead"&&knownValue(b)?b.value_usd:-Infinity;

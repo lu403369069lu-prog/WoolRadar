@@ -434,3 +434,12 @@ the complete result status once and write only when text changes. Actual
 48-record regression fails before fix on focus, checks timer, exact Replit
 expiry and reset. No changed eligibility or record data; instrumented DOM
 does not prove screen-reader speech. CI and Pages readback required.
+
+### DOT-160 (2026-12-30, Dot)
+[Localized obsolete OSS routes](docs/DOT-20261230-160.md): independent
+direct evidence confirms legacy Atlas Cloud localized grant sources return
+generic homepages or 404. Extend only the existing exact-source hold,
+advance its actual review date. Test four missed routes, preserve distinct
+future campaigns and dead/verified history, and retain production date
+validation. Current-registry test clocks follow reviewed dates. No offer
+promotion; CI and live Pages evidence required.

@@ -124,12 +124,16 @@
         "https://www.atlascloud.ai/docs/oss-program",
         "https://www.atlascloud.ai/oss-program",
         "https://atlascloud.ai/docs/oss-program",
-        "https://atlascloud.ai/oss-program"
+        "https://atlascloud.ai/oss-program",
+        "https://www.atlascloud.ai/docs/en/oss-program",
+        "https://www.atlascloud.ai/docs/de/oss-program",
+        "https://www.atlascloud.ai/de/oss-program",
+        "https://www.atlascloud.ai/docs/fr/oss-program"
       ],
       "current_evidence_url": "https://www.atlascloud.ai/",
-      "reviewed_on": "2026-12-28",
+      "reviewed_on": "2026-12-30",
       "recheck_on": "2027-01-05",
-      "reason": "Older indexed official docs describe up to $1,500/month OSS credits. Current search open of the application link redirected to the official homepage; direct docs open unavailable; read-only GET of the two www paths returned 403. Current application route/amount not confirmed. This is not evidence of cancellation or a provider-wide ban.",
+      "reason": "Older indexed official docs describe up to $1,500/month OSS credits. On 2026-12-30 read-only public inspection confirmed that English and German application URLs lead to generic official homepages with no grant terms; English, German and French documentation URLs returned 404. The prior 2026-12-28 hold remains. Current application route/amount unconfirmed, not a cancellation or provider-wide ban.",
       "release_condition": "Current accessible first-party program terms and an actual current application link corroborate the award and eligibility. Respect access controls; no bypass or automatic lift."
     },
     {

@@ -411,3 +411,11 @@ protocol review links now retain identity, stale sources still clear.
 validator self-tests pass; generated HTML parity and 48-record validation.
 Local Chromium binary unavailable; no real-browser verification or
 deployment claim until downstream CI and browser check. No catalogue change.
+
+### DOT-155 (2026-12-30, Dot)
+[Copyable shortlist stability](docs/DOT-20261230-155.md): actual catalogue
+RED timestamp-only refresh rewrites copied export. Preserve unchanged text,
+refresh when contents or provenance changes, and re-prepare on reopen.
+Real Replit cutoff, focus and timer regression; 162 Node tests and public
+catalogue validation. No changes to 48 records or eligibility; CI and live
+browser readback before deployment claim.

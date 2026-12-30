@@ -990,3 +990,20 @@ test("actual catalogue shortlist remains stable during timer and focus, updates 
  const empty=area.value;h.setTime(end+60000);h.events.focus();assert.equal(area.value,empty);
  show.events.click();show.events.click();assert.match(area.value,new RegExp(new Date(end+60000).toISOString().replace(/\./g,"\\.")));
 });
+
+// A slow successful fetch must not reset controls on an identical catalogue.
+for(const changed of [false,true])test("deferred fetched catalogue "+(changed?"updates changed original":"preserves unchanged cards and expanded state"),async()=>{
+ const h=harness({initial:live,now:liveNow});
+ let resolve;h.win.fetch=()=>new Promise(r=>{resolve=r;});
+ const inFlight=api.mount(h.win),before=h.find("Holiday two-month Pro offer");
+ const details=before.children.find(n=>n.className==="offer-details");
+ details.open=false;
+ h.ids["filter-q"].value="Replit";h.ids["filter-q"].events.input();
+ const latest=structuredClone(live);
+ if(changed)latest.offers.find(o=>o.provider==="Replit").notes+=" Updated public note.";
+ resolve({ok:true,json:async()=>latest});await inFlight;
+ const after=h.find("Holiday two-month Pro offer");
+ assert.match(h.ids["source-status"].textContent,/Fetched/);assert.equal(h.visible().length,1);
+ if(changed){assert.notEqual(after,before);assert.match(after.children.find(n=>n.className==="offer-details").children.find(n=>n.className==="meta").textContent,/Updated public note/);}
+ else{assert.equal(after,before,"unchanged fetch replaced a live card");assert.equal(details.open,false);}
+});

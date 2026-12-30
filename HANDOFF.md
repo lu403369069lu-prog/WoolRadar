@@ -419,3 +419,11 @@ refresh when contents or provenance changes, and re-prepare on reopen.
 Real Replit cutoff, focus and timer regression; 162 Node tests and public
 catalogue validation. No changes to 48 records or eligibility; CI and live
 browser readback before deployment claim.
+
+### DOT-156 (2026-12-30, Dot)
+[Slow-fetch card stability](docs/DOT-20261230-156.md): a successful delayed
+fetch of unchanged records reset interactive cards and individually collapsed
+evidence. Reuse the rendered cards when the entire validated record array is
+identical, still refresh provenance and time; changed records render normally.
+164 Node, 340 Python, 33 structured CLI and 13 validator tests passed locally.
+No catalogue data changed. CI and actual Pages checks still required.

@@ -469,9 +469,12 @@
         if(Number.isFinite(state.end)&&state.end>observed)wait=Math.min(wait,state.end-observed);
       }
       if(coreSummary&&coreSnapshot){const c={public_terms_candidate:0,unverified:0,excluded:0};for(const x of records){const i=coreInfo(x.o,observed,cores);if(i)c[i.screen]++;}coreSummary.textContent="Core API / 御三家严格筛查（与当前其它筛选无关）: "+c.public_terms_candidate+" public terms candidates / 条款候选 · "+c.unverified+" evidence incomplete / 待核 · "+c.excluded+" documented mismatches / 不符合. Personal/no company/no passport, mainland access, genuine upstream and USD100+ general API must all be evidenced; no account or award confirmation.";}
-      count.textContent=visible+" of "+records.length+" records · Filtered records remain in history.";
-      if(blockedCorePreset)count.textContent+=" Strict review unavailable / 严格筛查不可用。";
-      else if(f.core==="public_terms_candidate"&&visible===0)count.textContent+=" No matching strict terms candidate / 当前筛选暂无符合严格条款的机会。";
+      // Keep the role=status live region quiet on unchanged focus/timer refreshes.
+      // Compose the complete message before touching the DOM, including strict-view warnings.
+      let resultLabel=visible+" of "+records.length+" records · Filtered records remain in history.";
+      if(blockedCorePreset)resultLabel+=" Strict review unavailable / 严格筛查不可用。";
+      else if(f.core==="public_terms_candidate"&&visible===0)resultLabel+=" No matching strict terms candidate / 当前筛选暂无符合严格条款的机会。";
+      if(count.textContent!==resultLabel)count.textContent=resultLabel;
       if(countLinks.length){
         const counts=presetCounts(records.map(x=>x.o),observed,applicants,protocols,periods,regions,cores);
         for(const [id,el] of countLinks){const label="("+counts[id]+")";if(el.textContent!==label)el.textContent=label;el.hidden=false;}

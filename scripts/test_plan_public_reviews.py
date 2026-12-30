@@ -77,7 +77,10 @@ class TestQueue(unittest.TestCase):
  def test_cli_readonly_and_error(self):
   with tempfile.TemporaryDirectory() as t:
    f=pathlib.Path(t)/"base.json";w=pathlib.Path(t)/"watch.json";f.write_bytes(BASE);w.write_bytes(b(watch()))
-   cmd=[sys.executable,str(ROOT/"scripts/plan_public_reviews.py"),str(f),"--watch",str(w),"--at","2026-12-28T03:00:00Z"]
+   # The actual CLI reads the current registry: use its latest reviewed date.
+   holds=json.loads((ROOT/"scripts/public-candidate-holds.json").read_bytes())
+   at=max("2026-12-28",*(x["reviewed_on"] for x in holds["holds"]))+"T03:00:00Z"
+   cmd=[sys.executable,str(ROOT/"scripts/plan_public_reviews.py"),str(f),"--watch",str(w),"--at",at]
    r=subprocess.run(cmd,capture_output=True);self.assertEqual(r.returncode,0,r.stderr);self.assertEqual(json.loads(r.stdout)["due_count"],1)
    r=subprocess.run([*cmd,"--limit","0"],capture_output=True);self.assertEqual(r.returncode,1);self.assertNotIn(b"Traceback",r.stderr)
    self.assertEqual(f.read_bytes(),BASE);self.assertEqual(w.read_bytes(),b(watch()))

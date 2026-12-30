@@ -5,6 +5,7 @@ from validate_offers import validate
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/"offers.json").read_text())
 TODAY=date.fromisoformat(DATA["generated_at"])
+HOLD_DAY=max(date.fromisoformat(h["reviewed_on"]) for h in json.loads((ROOT/"scripts/public-candidate-holds.json").read_bytes())["holds"])
 class Privacy(unittest.TestCase):
     def check(self,field,value,want):
         d=copy.deepcopy(DATA);d["offers"][0][field]=value
@@ -75,8 +76,8 @@ class AuxiliaryPrivacy(unittest.TestCase):
         base=(ROOT/"offers.json").read_bytes()
         at=dt(DATA["generated_at"]+"T00:00:00Z")
         routes=[
-          ("public-candidate-holds.json","holds","reason",lambda x:render_holds(x,TODAY,DATA)),
-          ("public-candidate-holds.json","holds","release_condition",lambda x:validated(x,TODAY)),
+          ("public-candidate-holds.json","holds","reason",lambda x:render_holds(x,HOLD_DAY,DATA)),
+          ("public-candidate-holds.json","holds","release_condition",lambda x:validated(x,HOLD_DAY)),
           ("public-applicant-routes.json","routes","public_condition",lambda x:applicant_snapshot(base,x,DATA)),
           ("public-protocols.json","protocols","scope",lambda x:protocol(DATA,x)),
           ("public-region-reviews.json","reviews","scope",lambda x:region(DATA,x)),
@@ -95,13 +96,13 @@ class AuxiliaryPrivacy(unittest.TestCase):
         from public_candidate_holds import validated
         r=self.reg("public-candidate-holds.json");row=r["holds"][0]
         row["provider_aliases"].append(self.CANARY)
-        self.rejected(lambda:validated(self.enc(r),TODAY),self.CANARY)
+        self.rejected(lambda:validated(self.enc(r),HOLD_DAY),self.CANARY)
         r=self.reg("public-candidate-holds.json")
         r["holds"][0]["candidate_sources"].append(self.URL_CANARY)
-        self.rejected(lambda:validated(self.enc(r),TODAY),self.URL_CANARY)
+        self.rejected(lambda:validated(self.enc(r),HOLD_DAY),self.URL_CANARY)
         r=self.reg("public-candidate-holds.json")
         r["holds"][0]["current_evidence_url"]+="?token=synthetic_canary"
-        self.rejected(lambda:validated(self.enc(r),TODAY),"synthetic_canary")
+        self.rejected(lambda:validated(self.enc(r),HOLD_DAY),"synthetic_canary")
     def test_protocol_source_pin_does_not_grant_private_query(self):
         from public_protocols import snapshot
         r=self.reg("public-protocols.json")
@@ -117,7 +118,7 @@ class AuxiliaryPrivacy(unittest.TestCase):
     def test_public_staging_receipt_notes(self):
         from test_stage_applicant_reviews import review,run
         from test_review_existing_offers import refresh,run as run_refresh
-        from test_public_candidate_holds import BASE as holdbase,offer
+        from test_public_candidate_holds import BASE as holdbase,offer,DAY as hold_day
         from intake_offers import review as intake
         import hashlib
         for field in ("public_condition","review_note"):
@@ -125,8 +126,8 @@ class AuxiliaryPrivacy(unittest.TestCase):
             self.rejected(lambda:run([r]),self.CANARY)
         c=refresh();c["reason"]=self.CANARY
         self.rejected(lambda:run_refresh([c]),self.CANARY)
-        packet={"base_sha256":hashlib.sha256(holdbase).hexdigest(),"reviewed_on":"2026-12-28","candidates":[{"offer":offer("New example","https://example.org/legitimate"),"value_usd":1000,"value_basis":"reviewed_credit","review_note":self.CANARY}]}
-        self.rejected(lambda:intake(holdbase,self.enc(packet),date(2026,12,28),["example.org"]),self.CANARY)
+        packet={"base_sha256":hashlib.sha256(holdbase).hexdigest(),"reviewed_on":str(hold_day),"candidates":[{"offer":offer("New example","https://example.org/legitimate"),"value_usd":1000,"value_basis":"reviewed_credit","review_note":self.CANARY}]}
+        self.rejected(lambda:intake(holdbase,self.enc(packet),hold_day,["example.org"]),self.CANARY)
     def test_public_positive_text_and_source(self):
         from validate_offers import guard_public_auxiliary
         guard_public_auxiliary({"scope":"API key required; published credit USD 100; no account test. https://example.invalid/docs?lang=en","source_url":"https://example.invalid/docs#api-reference","provider_aliases":["Example"]})

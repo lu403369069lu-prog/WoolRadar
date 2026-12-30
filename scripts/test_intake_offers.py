@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 import copy, hashlib, json, pathlib, subprocess, sys, tempfile, unittest
-from datetime import date
+from datetime import date,timedelta
 from intake_offers import review,canonical_source
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 BASE=(ROOT/'scripts/fixtures/offer-status-20261228.json').read_bytes()
-TODAY=date(2026,12,28)
-sample={"name":"Example grant","provider":"Example Provider","amount":"$200","status":"pending","expires_at":None,"evidence":"Official offer description","evidence_url":"https://example.com/offer","notes":"Review required; not claimed","source_type":"official_terms","source_access":"public_source","evidence_date":"2026-12-28","category":"ai-credits","deadline_at":None,"deadline_source":None}
+HOLD_RAW=json.loads((ROOT/"scripts/public-candidate-holds.json").read_bytes())
+TODAY=max(date(2026,12,28),*(date.fromisoformat(h["reviewed_on"]) for h in HOLD_RAW["holds"]))
+sample={"name":"Example grant","provider":"Example Provider","amount":"$200","status":"pending","expires_at":None,"evidence":"Official offer description","evidence_url":"https://example.com/offer","notes":"Review required; not claimed","source_type":"official_terms","source_access":"public_source","evidence_date":str(TODAY),"category":"ai-credits","deadline_at":None,"deadline_source":None}
 def packet():
-    return {"base_sha256":hashlib.sha256(BASE).hexdigest(),"reviewed_on":"2026-12-28","candidates":[{"offer":copy.deepcopy(sample),"value_usd":200,"value_basis":"direct_credit","review_note":"Official source read; account not tested."}]}
+    return {"base_sha256":hashlib.sha256(BASE).hexdigest(),"reviewed_on":str(TODAY),"candidates":[{"offer":copy.deepcopy(sample),"value_usd":200,"value_basis":"direct_credit","review_note":"Official source read; account not tested."}]}
 def b(obj):return json.dumps(obj).encode()
 def run(d=None):return review(BASE,b(d or packet()),TODAY,["example.com"])
 class Intake(unittest.TestCase):
@@ -17,13 +18,13 @@ class Intake(unittest.TestCase):
     def test_append_and_preserve(self):
         result,receipt=run();old=json.loads(BASE);new=json.loads(result)
         self.assertEqual(old["offers"],new["offers"][:-1]);self.assertEqual(new["offers"][-1],{**sample,"value_usd":200,"value_basis":"direct_credit"})
-        self.assertEqual(new["generated_at"],"2026-12-28");self.assertEqual(receipt["candidate_sha256"],hashlib.sha256(result).hexdigest());self.assertEqual(receipt["status"],"STAGED_NOT_PUBLISHED")
+        self.assertEqual(new["generated_at"],str(TODAY));self.assertEqual(receipt["candidate_sha256"],hashlib.sha256(result).hexdigest());self.assertEqual(receipt["status"],"STAGED_NOT_PUBLISHED")
     def test_sha_mismatch(self):self.reject(lambda d:d.update(base_sha256="0"*64))
-    def test_future_date(self):self.reject(lambda d:d.update(reviewed_on="2026-12-29"))
-    def test_stale_date(self):self.reject(lambda d:d.update(reviewed_on="2026-12-20"))
+    def test_future_date(self):self.reject(lambda d:d.update(reviewed_on=str(TODAY+timedelta(days=1))))
+    def test_stale_date(self):self.reject(lambda d:d.update(reviewed_on=str(TODAY-timedelta(days=8))))
     def test_missing_review_note(self):self.reject(lambda d:d["candidates"][0].pop("review_note"))
     def test_blank_review_note(self):self.reject(lambda d:d["candidates"][0].update(review_note=" "))
-    def test_wrong_evidence_date(self):self.reject(lambda d:d["candidates"][0]["offer"].update(evidence_date="2026-12-27"))
+    def test_wrong_evidence_date(self):self.reject(lambda d:d["candidates"][0]["offer"].update(evidence_date=str(TODAY-timedelta(days=1))))
     def test_cannot_promote_verified(self):self.reject(lambda d:d["candidates"][0]["offer"].update(status="verified",source_type="first_hand"))
     def test_cannot_add_dead(self):self.reject(lambda d:d["candidates"][0]["offer"].update(status="dead"))
     def test_unverified_not_official(self):self.reject(lambda d:d["candidates"][0]["offer"].update(source_type="unverified"))
@@ -70,12 +71,12 @@ class Intake(unittest.TestCase):
     def test_cannot_overwrite_input(self):
         with tempfile.TemporaryDirectory() as td:
             t=pathlib.Path(td);base=t/'base.json';pa=t/'packet.json';base.write_bytes(BASE);pa.write_bytes(b(packet()));receipt=t/'receipt.json'
-            r=subprocess.run([sys.executable,str(ROOT/'scripts/intake_offers.py'),'--base',str(base),'--packet',str(pa),'--output',str(base),'--receipt',str(receipt),'--trusted-host','example.com','--today','2026-12-28'],capture_output=True)
+            r=subprocess.run([sys.executable,str(ROOT/'scripts/intake_offers.py'),'--base',str(base),'--packet',str(pa),'--output',str(base),'--receipt',str(receipt),'--trusted-host','example.com','--today',str(TODAY)],capture_output=True)
             self.assertNotEqual(r.returncode,0);self.assertEqual(base.read_bytes(),BASE);self.assertFalse(receipt.exists())
     def test_cli_real_positive_and_no_second_overwrite(self):
         with tempfile.TemporaryDirectory() as td:
             t=pathlib.Path(td);base=t/'base.json';pa=t/'packet.json';base.write_bytes(BASE);pa.write_bytes(b(packet()));receipt=t/'receipt.json';out=t/'candidate.json'
-            cmd=[sys.executable,str(ROOT/'scripts/intake_offers.py'),'--base',str(base),'--packet',str(pa),'--output',str(out),'--receipt',str(receipt),'--trusted-host','example.com','--today','2026-12-28']
+            cmd=[sys.executable,str(ROOT/'scripts/intake_offers.py'),'--base',str(base),'--packet',str(pa),'--output',str(out),'--receipt',str(receipt),'--trusted-host','example.com','--today',str(TODAY)]
             self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,0);before=out.read_bytes();self.assertNotEqual(subprocess.run(cmd,capture_output=True).returncode,0);self.assertEqual(out.read_bytes(),before)
     def test_claim_fields_in_new_record_and_receipt(self):
         d=packet();d["candidates"][0]["offer"].update(claim_route="signup",card_requirement="not_required")

@@ -402,3 +402,12 @@ validators accepted four synthetic encoded/nested private URL cases. Both
 Python and browser gates now reject encoded private fields, nested parameter
 names and undecodable/deep data without echoing input. Existing data unchanged;
 CI and live Pages readback are required before claiming deployment.
+
+### DOT-153 (2026-12-30, Dot)
+[Evidence link stability](docs/DOT-20261230-153.md): actual catalogue DOM
+regression reproduced link replacement on focus; unchanged regional and
+protocol review links now retain identity, stale sources still clear.
+161 Node tests, 340 Python unittest cases, 33 structured CLI cases, 13
+validator self-tests pass; generated HTML parity and 48-record validation.
+Local Chromium binary unavailable; no real-browser verification or
+deployment claim until downstream CI and browser check. No catalogue change.

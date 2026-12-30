@@ -390,6 +390,19 @@
     box.append(ul);
     if(ci.upstream_source&&coreSource(ci.upstream_source,CORE_VENDOR_HOSTS[ci.vendor])){const a=doc.createElement("a");a.href=ci.upstream_source;a.textContent="Upstream documentation / 原厂文档";box.append(a);}
   }
+  // Routine focus/timer refreshes must not replace an unchanged evidence link.
+  // Rebuild only when its reviewed label, URL or visibility actually changes.
+  function showEvidenceLink(doc,item,kind,label,url,linkLabel,className){
+    const box=item[kind],stamp=JSON.stringify([label,url,linkLabel,className]);
+    const stampKey=kind+"Stamp";
+    if(item[stampKey]===stamp)return;
+    item[stampKey]=stamp;
+    box.replaceChildren();
+    box.hidden=label===null;
+    box.className=className;
+    box.textContent=label===null?"":label+(url?" ":"");
+    if(label!==null&&url){const a=doc.createElement("a");a.href=url;a.textContent=linkLabel;box.append(a);}
+  }
   async function mount(win){
     const doc=win.document,list=doc.getElementById("offers"),source=doc.getElementById("source-status"),controls=doc.getElementById("filters"),count=doc.getElementById("result-count"),initial=doc.getElementById("snapshot");
     if(!list||!source||!controls||!count||!initial)return;
@@ -443,12 +456,10 @@
         item.period.textContent=periodLabel(item.o,observed,periods);
         item.applicant.textContent=applicantLabel(item.o,observed,applicants);
         const reg=regionInfo(item.o,observed,regions);
-        item.region.textContent="";item.region.hidden=!regionSnapshot||!reg;
-        if(regionSnapshot&&reg){item.region.textContent=regionLabel(reg)+(reg.source_url?" ":"");item.region.className="meta region-constraint "+(reg.kind==="unreviewed"?"":"needs-recheck");if(reg.source_url){const a=doc.createElement("a");a.href=reg.source_url;a.textContent="Official region source";item.region.append(a);}}
+        showEvidenceLink(doc,item,"region",regionSnapshot&&reg?regionLabel(reg):null,regionSnapshot&&reg?reg.source_url??null:null,"Official region source","meta region-constraint "+(reg&&reg.kind!=="unreviewed"?"needs-recheck":""));
         const ci=coreInfo(item.o,observed,cores);item.core.hidden=!coreSnapshot||!ci;item.core.textContent=coreSnapshot&&ci?coreLabel(ci):"";showCoreEvidence(doc,item,coreSnapshot?ci:null);
         const pr=protocolInfo(item.o,observed,protocols);
-        item.protocol.textContent="";item.protocol.hidden=!pr;
-        if(pr){item.protocol.textContent=protocolLabel(pr)+" ";const a=doc.createElement("a");a.href=pr.source_url;a.textContent="official API documentation";item.protocol.append(a);}
+        showEvidenceLink(doc,item,"protocol",pr?protocolLabel(pr):null,pr?.source_url??null,"official API documentation","meta protocol-docs");
         item.el.hidden=blockedCorePreset||!matches(item.o,state,f,observed,applicants,protocols,periods,regions,cores);if(!item.el.hidden)visible++;
         if(Number.isFinite(state.end)&&state.end>observed)wait=Math.min(wait,state.end-observed);
       }

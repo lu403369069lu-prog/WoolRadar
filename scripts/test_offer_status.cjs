@@ -953,3 +953,21 @@ test("catalogue privacy rejects encoded URL data and nested sensitive parameters
  for(const url of bad){const d=clone();d.offers[0].evidence_url=url;assert.equal(api.validate(d,now),false);}
  for(const url of ["https://example.invalid/docs#api-reference","https://example.invalid/docs?lang=en","https://example.invalid/docs/%E4%B8%AD%E6%96%87"]){const d=clone();d.offers[0].evidence_url=url;assert.equal(api.validate(d,now),true);}
 });
+
+// Real catalogue evidence links should survive routine focus/timer updates.
+test("actual region and protocol source links keep identity on refresh and clear when stale",async()=>{
+ const {cat,reg,apps,proto}=actualRegion(),time=Date.parse(cat.generated_at+"T00:00:00Z");
+ const h=harness({initial:cat,body:cat,now:time,regions:reg,applicants:apps,protocols:proto});
+ await api.mount(h.win);
+ const recv=reg.reviews[0],prov=proto.protocols.find(p=>reg.reviews.some(r=>r.provider===p.provider&&r.name===p.name))??proto.protocols[0];
+ const findCard=(row)=>h.find(row.name),section=(card,cls)=>card.children.find(n=>n.className.includes(cls));
+ const region=section(findCard(recv),"region-constraint"),protocol=section(findCard(prov),"protocol-docs");
+ const link=(box)=>box.children.at(-1);
+ const a=link(region),b=link(protocol);assert.equal(a.href,recv.source_url);assert.equal(b.href,prov.source_url);
+ h.events.focus();assert.equal(link(region),a,"region link recreated on focus refresh");assert.equal(link(protocol),b,"protocol link recreated on focus refresh");
+ const timer=[...h.timers.values()][0];h.setTime(time+60000);timer.f();
+ assert.equal(link(region),a);assert.equal(link(protocol),b);
+ h.setTime(time+8*86400000);h.events.focus();
+ assert.ok(region.hidden||region.textContent.includes("availability unknown"));
+ assert.equal(region.children.length,0);assert.equal(protocol.hidden,true);assert.equal(protocol.children.length,0);
+});

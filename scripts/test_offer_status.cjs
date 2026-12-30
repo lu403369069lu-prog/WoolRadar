@@ -1007,3 +1007,22 @@ for(const changed of [false,true])test("deferred fetched catalogue "+(changed?"u
  if(changed){assert.notEqual(after,before);assert.match(after.children.find(n=>n.className==="offer-details").children.find(n=>n.className==="meta").textContent,/Updated public note/);}
  else{assert.equal(after,before,"unchanged fetch replaced a live card");assert.equal(details.open,false);}
 });
+
+// A role=status live region must not be rewritten by unchanged background refresh.
+test("actual status count only mutates for changed results including exact expiry",async()=>{
+ const time=Date.parse("2026-12-30T14:16:00Z");
+ const h=harness({initial:live,body:live,now:time,search:"?view=soon"});
+ const el=h.ids["result-count"];let writes=0,value=el.textContent;
+ Object.defineProperty(el,"textContent",{get:()=>value,set:x=>{writes++;value=x;}});
+ await api.mount(h.win);
+ assert.match(value,/^2 of 48/);const initialWrites=writes;
+ h.events.focus();
+ assert.equal(writes,initialWrites,"focus rewrites an unchanged live status");
+ h.setTime(time+60000);[...h.timers.values()][0].f();
+ assert.equal(writes,initialWrites,"minute timer rewrites unchanged live status");
+ const end=Date.parse(live.offers.find(o=>o.provider==="Replit").deadline_at);
+ h.setTime(end);h.events.focus();
+ assert.match(value,/^1 of 48/);assert.equal(writes,initialWrites+1);
+ h.events.focus();assert.equal(writes,initialWrites+1);
+ h.ids["reset-filters"].events.click();assert.match(value,/^48 of 48/);assert.equal(writes,initialWrites+2);
+});

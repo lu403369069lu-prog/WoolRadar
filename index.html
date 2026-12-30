@@ -85,7 +85,7 @@
 <label>Nominal value / 价值下限<select id="filter-value"><option value="">All (including unknown)</option><option value="100">US$100+</option><option value="500">US$500+</option><option value="1000">US$1,000+</option><option value="5000">US$5,000+</option></select></label>
 <label>Value basis / 价值性质<select id="filter-basis"><option value="">All</option><option value="direct_credit">Advertised credit</option><option value="reviewed_credit">Approval-based credit</option><option value="reviewed_maximum">Approval-based maximum</option><option value="price_equivalent">Usage equivalent</option><option value="subscription_value">Subscription value</option><option value="typical_lower_reference">Typical award lower reference</option></select></label>
 <label>Value period / 价值时段<select id="filter-period"><option value="">All periods</option><option value="award_total">Stated grant total / 单次总额</option><option value="monthly_allowance">Monthly allowance / 月度额度</option><option value="fixed_subscription">Fixed subscription / 固定订阅期</option><option value="monthly_scenario">30-day scenario / 30天假设</option><option value="monthly_price_reference">Monthly list price only / 月价参考</option><option value="unreviewed">Unreviewed period / 时段待核</option></select></label>
-<label>Sort / 排序<select id="filter-sort"><option value="">Deadline (default)</option><option value="value">Nominal number descending (unlike periods; filter first)</option></select></label>
+<label>Sort / 排序<select id="filter-sort"><option value="">Deadline, expired last / 到期历史置后 (default)</option><option value="value">Nominal number descending (expired last; filter unlike periods first)</option></select></label>
 <button type="button" id="reset-filters">Reset / 清除筛选</button>
 </div>
 <h2 id="results-start" tabindex="-1">Results / 筛选结果</h2>
@@ -3029,6 +3029,6 @@
   ]
 }
 </script>
-<script src="offer-status.js?v=5e5ec023665c5587d9cff907f42d9b76e43c731e1e591bc2a76a9bfde563b661"></script>
+<script src="offer-status.js?v=dec217030ca54731ec4cc384b9028a3c344859c108b9448392bdf9a5938d9b73"></script>
 </body>
 </html>

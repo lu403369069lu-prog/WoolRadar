@@ -1026,3 +1026,33 @@ test("actual status count only mutates for changed results including exact expir
  h.events.focus();assert.equal(writes,initialWrites+1);
  h.ids["reset-filters"].events.click();assert.match(value,/^48 of 48/);assert.equal(writes,initialWrites+2);
 });
+
+test("actual catalogue keeps expired history after not-expired records in default and nominal sort",()=>{
+ const t=Date.parse("2026-12-31T03:46:00+08:00");
+ for(const mode of ["","value"]){
+  const ordered=[...live.offers].sort((a,b)=>api.compareOffers(a,b,mode,t));
+  const statuses=ordered.map(o=>api.effective(o,t).status);
+  const firstDead=statuses.indexOf("dead");
+  assert.ok(firstDead>0);
+  assert.ok(statuses.slice(firstDead).every(s=>s==="dead"));
+  assert.equal(ordered.length,48);
+ }
+});
+test("exact Replit deadline moves record behind unexpired unknown-deadline records; history filter still works",async()=>{
+ const row=live.offers.find(o=>o.provider==="Replit"&&o.name==="Holiday two-month Pro offer");
+ const end=Date.parse(row.deadline_at);
+ assert.ok(Number.isFinite(end));
+ const h=harness({initial:live,body:live,now:end-1});
+ await api.mount(h.win);
+ assert.equal(h.visible().length,48);
+ assert.match(h.visible()[0].children[0].children[0].textContent,/Holiday two-month/);
+ h.setTime(end);h.events.focus();
+ const firstArchived=h.visible().findIndex(c=>/Expired|Dead/i.test(h.badge(c)));
+ assert.ok(firstArchived>0);
+ assert.ok(h.visible().slice(firstArchived).every(c=>/Expired|Dead/i.test(h.badge(c))));
+ h.ids["filter-status"].value="dead";h.ids["filter-status"].events.change();
+ assert.ok(h.visible().some(c=>c.children[0].children[0].textContent.includes("Holiday two-month")));
+ assert.ok(h.visible().every(c=>/Expired|Dead/i.test(h.badge(c))));
+ h.ids["reset-filters"].events.click();
+ assert.equal(h.visible().length,48);
+});

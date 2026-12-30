@@ -516,7 +516,12 @@
       const latest=await r.json();if(!validate(latest,win.Date.now(),baselineDate))throw Error("Schema or date mismatch");
       const incoming=new Map(latest.offers.map(o=>[key(o),o]));
       for(const [k,o] of saved){const next=incoming.get(k);if(!next||(o.status==="dead"&&next.status!=="dead")||(o.deadline_at&&next.deadline_at!==o.deadline_at)||(!o.deadline_at&&o.expires_at&&(deadline(next)===null||deadline(next)>deadline(o))))throw Error("History or deadline changed");}
-      snapshotMode="fetched public catalogue dated "+latest.generated_at;source.textContent="Fetched records dated "+latest.generated_at+"; no new account check.";render(latest);
+      snapshotMode="fetched public catalogue dated "+latest.generated_at;source.textContent="Fetched records dated "+latest.generated_at+"; no new account check.";
+      // The local snapshot is already interactive while the network is pending.
+      // Keep its live cards (focus and individually collapsed details) when the
+      // validated fetched records are identical; refresh provenance and time.
+      if(JSON.stringify(latest.offers)===JSON.stringify(originals))refresh();
+      else render(latest);
     }catch{snapshotMode="historical snapshot "+baselineDate+" (fetch or validation failed)";source.textContent="Historical snapshot dated "+baselineDate+"; fetch or validation failed. Current availability not checked.";refresh();}
   }
   const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,applicantIndex,applicantInfo,applicantLabel,protocolIndex,protocolInfo,protocolLabel,periodIndex,periodInfo,periodLabel,regionIndex,regionInfo,regionLabel,coreIndex,coreInfo,coreLabel,presetFromSearch,presetCounts,publicShortlist,compareOffers,expiryLabel,deadline,mount};

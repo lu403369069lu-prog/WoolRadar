@@ -447,6 +447,8 @@
       for(const [k,v] of Object.entries(activePreset.filters))fieldMap.get(k).value=v;
       if(presetStatus)presetStatus.textContent="Quick view loaded: "+activePreset.label+". Public terms only; filters remain editable.";
     }
+    const initialPresetFilters=activePreset?readFilters():null;
+    let presetDetached=false;
     function clearPresetURL(){
       if(presetStatus)presetStatus.textContent="";
       if(!preset||!win.history||!win.location)return;
@@ -511,10 +513,15 @@
       prepare.addEventListener("click",()=>{showShortlist=!showShortlist;shortResult.hidden=!showShortlist;prepare.setAttribute("aria-expanded",String(showShortlist));if(showShortlist){shortlistStamp=null;refresh();}});
     }
     for(const [id,field] of fields)field.addEventListener(id==="q"?"input":"change",()=>{
-      if(id==="core"&&activePreset?.filters.core&&field.value!==activePreset.filters.core)clearPresetURL();
+      // The fixed URL represents the preset, not manually customized filters.
+      // Never put free text or custom filter values in the address bar.
+      if(initialPresetFilters&&!presetDetached&&field.value!==initialPresetFilters[id]){
+        presetDetached=true;clearPresetURL();
+        if(presetStatus)presetStatus.textContent="Custom filters / 自定义筛选。The current selection is not encoded in a shareable URL; use the copyable shortlist for these results.";
+      }
       refresh();
     });
-    doc.getElementById("reset-filters").addEventListener("click",()=>{for(const [,field] of fields)field.value="";blockedCorePreset=false;clearPresetURL();refresh();});
+    doc.getElementById("reset-filters").addEventListener("click",()=>{for(const [,field] of fields)field.value="";blockedCorePreset=false;presetDetached=true;clearPresetURL();refresh();});
     win.addEventListener("focus",refresh);doc.addEventListener("visibilitychange",refresh);
     const saved=new Map(originals.map(o=>[key(o),o]));
     source.textContent="Local historical snapshot dated "+baselineDate+"; current availability not checked.";render(data);

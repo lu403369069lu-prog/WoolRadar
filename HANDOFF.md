@@ -450,3 +450,12 @@ default order placed three dead campaigns first. Partition effective dead
 records last in deadline and nominal sort, retaining search, archive filter
 and all records. RED 165/167 to GREEN 167/167 Node, exact Replit cutoff
 and reset checked; no data or eligibility change. CI and live readback required.
+
+### DOT-187 (2026-12-31, Dot)
+[Fixed quick-view URL after manual filter edits](docs/DOT-20261231-187.md):
+actual deployed Chrome personal/no-card view 3→0 with a changed value
+filter retained the initial preset URL. Clear that URL on meaningful
+manual filter change, mark custom filters, keep free text local and preserve
+reset/fail-closed behavior. RED 167/170→GREEN 170/170 Node; 48-row generated
+parity and validation pass, no catalogue data change. CI and live deployment
+verification required.

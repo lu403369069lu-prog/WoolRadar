@@ -756,7 +756,7 @@ test("strict quick views count and show candidate, unknown and excluded without 
 test("changing strict core preset to broad filters removes strict share URL and label",async()=>{
  const {cat,core}=actualCore(),now=Date.parse(cat.generated_at+"T00:00:00Z"),h=harness({initial:cat,body:cat,now,cores:core,search:"?view=core-candidate"});
  await api.mount(h.win);assert.equal(h.visible().length,0);h.ids["filter-core"].value="";h.ids["filter-core"].events.change();
- assert.equal(h.lastUrl(),"/WoolRadar/");assert.equal(h.ids["preset-status"].textContent,"");
+ assert.equal(h.lastUrl(),"/WoolRadar/");assert.match(h.ids["preset-status"].textContent,/Custom filters/);
  h.ids["prepare-shortlist"].events.click();assert.doesNotMatch(h.ids["shortlist-text"].value,/strict mainstream API public-terms shortlist/);
 });
 test("aged strict review view retains unknowns without pretending stale records are exportable",async()=>{
@@ -1055,4 +1055,31 @@ test("exact Replit deadline moves record behind unexpired unknown-deadline recor
  assert.ok(h.visible().every(c=>/Expired|Dead/i.test(h.badge(c))));
  h.ids["reset-filters"].events.click();
  assert.equal(h.visible().length,48);
+});
+
+// An edited view must not look like the original shareable preset.
+test("actual personal preset detaches its URL after manual value filter change",async()=>{
+ const h=harness({initial:live,body:live,now:Date.parse("2026-12-31T04:16:00Z"),search:"?view=personal-no-card&rev=abc",applicants:liveApplicantSnapshot});
+ await api.mount(h.win);
+ const val=h.ids["filter-value"];assert.equal(val.value,"100");assert.equal(h.visible().length,3);
+ val.value="1000";val.events.change();
+ assert.equal(h.visible().length,0);
+ assert.equal(h.lastUrl(),"/WoolRadar/?rev=abc");
+ assert.match(h.ids["preset-status"].textContent,/Custom filters/);
+});
+test("typed search never leaves a misleading preset URL or embeds the query",async()=>{
+ const h=harness({initial:live,body:live,now:Date.parse("2026-12-31T04:16:00Z"),search:"?view=soon&rev=abc"});
+ await api.mount(h.win);
+ h.ids["filter-q"].value="Replit";h.ids["filter-q"].events.input();
+ assert.equal(h.visible().length,1);
+ assert.equal(h.lastUrl(),"/WoolRadar/?rev=abc");
+ assert.match(h.ids["preset-status"].textContent,/Custom filters/);
+ h.ids["reset-filters"].events.click();assert.equal(h.visible().length,48);
+ assert.equal(h.ids["preset-status"].textContent,"");
+});
+test("no-op filter change keeps fixed preset, later sort change detaches it",async()=>{
+ const h=harness({initial:live,body:live,now:Date.parse("2026-12-31T04:16:00Z"),search:"?view=soon&rev=abc"});
+ await api.mount(h.win);h.ids["filter-value"].events.change();assert.equal(h.lastUrl(),null);
+ h.ids["filter-sort"].value="value";h.ids["filter-sort"].events.change();
+ assert.equal(h.lastUrl(),"/WoolRadar/?rev=abc");assert.match(h.ids["preset-status"].textContent,/Custom filters/);
 });

@@ -286,7 +286,7 @@ for review; neither is an eligible shortlist. Their export still requires recent
 so the export count can be lower than the visible review count. Other presets
 use recent public pending terms with reviewed nominal value of USD 100 or more;
 the broad model API and protocol documentation views do not establish the strict
-criteria. All filters remain editable. Fixed presets do not serialize user
+criteria. All filters remain editable. Changing any filter from the loaded preset removes the fixed view parameter and identifies the current filters as custom; use the copyable shortlist to share the selected public results. Fixed presets do not serialize user
 search text, personal information or account state. Reset clears the preset
 and restores the full historical catalogue. Search includes names, providers,
 amounts, evidence/conditions and current exact-record API documentation descriptions.

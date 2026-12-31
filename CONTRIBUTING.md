@@ -54,7 +54,8 @@ pending with the reason — never silently dropped, never rounded up.
    check the workflow path filters actually cover your files.
 4. Merge only after the PR's applicable CI checks are all green. If no
    check ran because of path filters, say so in the PR and arrange an
-   applicable check (or a documented local run) before merging.
+   applicable check before merging. A local run is not a substitute
+   for green CI.
 5. Historical candidate/audit PRs stay open by policy (SHA-pinned evidence,
    see README) — do not bulk-close or auto-merge them.
 

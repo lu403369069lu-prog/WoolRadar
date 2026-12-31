@@ -135,6 +135,13 @@ python3 -B -m unittest discover -s .github/relay -p 'test_*.py' -v
 
 ---
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how offers are screened and
+verified before they are added, and for the review rules contributors
+follow. Muse (li's personal agent) helps maintain documentation and
+information accuracy in this repository.
+
 ## License
 
 Original work in this repository is licensed under the [MIT License](./LICENSE).

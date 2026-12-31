@@ -411,3 +411,51 @@ protocol review links now retain identity, stale sources still clear.
 validator self-tests pass; generated HTML parity and 48-record validation.
 Local Chromium binary unavailable; no real-browser verification or
 deployment claim until downstream CI and browser check. No catalogue change.
+
+### DOT-155 (2026-12-30, Dot)
+[Copyable shortlist stability](docs/DOT-20261230-155.md): actual catalogue
+RED timestamp-only refresh rewrites copied export. Preserve unchanged text,
+refresh when contents or provenance changes, and re-prepare on reopen.
+Real Replit cutoff, focus and timer regression; 162 Node tests and public
+catalogue validation. No changes to 48 records or eligibility; CI and live
+browser readback before deployment claim.
+
+### DOT-156 (2026-12-30, Dot)
+[Slow-fetch card stability](docs/DOT-20261230-156.md): a successful delayed
+fetch of unchanged records reset interactive cards and individually collapsed
+evidence. Reuse the rendered cards when the entire validated record array is
+identical, still refresh provenance and time; changed records render normally.
+164 Node, 340 Python, 33 structured CLI and 13 validator tests passed locally.
+No catalogue data changed. CI and actual Pages checks still required.
+
+### DOT-159 (2026-12-30, Dot)
+[Stable live result announcements](docs/DOT-20261230-159.md): compose
+the complete result status once and write only when text changes. Actual
+48-record regression fails before fix on focus, checks timer, exact Replit
+expiry and reset. No changed eligibility or record data; instrumented DOM
+does not prove screen-reader speech. CI and Pages readback required.
+
+### DOT-160 (2026-12-30, Dot)
+[Localized obsolete OSS routes](docs/DOT-20261230-160.md): independent
+direct evidence confirms legacy Atlas Cloud localized grant sources return
+generic homepages or 404. Extend only the existing exact-source hold,
+advance its actual review date. Test four missed routes, preserve distinct
+future campaigns and dead/verified history, and retain production date
+validation. Current-registry test clocks follow reviewed dates. No offer
+promotion; CI and live Pages evidence required.
+
+### DOT-170 (2026-12-31, Dot)
+[Expired history ordering](docs/DOT-20261231-170.md): actual 48-record
+default order placed three dead campaigns first. Partition effective dead
+records last in deadline and nominal sort, retaining search, archive filter
+and all records. RED 165/167 to GREEN 167/167 Node, exact Replit cutoff
+and reset checked; no data or eligibility change. CI and live readback required.
+
+### DOT-187 (2026-12-31, Dot)
+[Fixed quick-view URL after manual filter edits](docs/DOT-20261231-187.md):
+actual deployed Chrome personal/no-card view 3→0 with a changed value
+filter retained the initial preset URL. Clear that URL on meaningful
+manual filter change, mark custom filters, keep free text local and preserve
+reset/fail-closed behavior. RED 167/170→GREEN 170/170 Node; 48-row generated
+parity and validation pass, no catalogue data change. CI and live deployment
+verification required.

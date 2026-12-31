@@ -308,6 +308,10 @@
   }
   function compareOffers(a,b,mode,now){
     const ea=effective(a,now),eb=effective(b,now);
+    // Expired records remain searchable, but never crowd ahead of unexpired history.
+    // This is ordering only, not evidence of availability or applicant eligibility.
+    const aa=ea.status==="dead",ab=eb.status==="dead";
+    if(aa!==ab)return aa?1:-1;
     if(mode==="value"){
       const va=ea.status!=="dead"&&knownValue(a)?a.value_usd:-Infinity;
       const vb=eb.status!=="dead"&&knownValue(b)?b.value_usd:-Infinity;
@@ -343,6 +347,11 @@
       header.push("   Conditions: "+line(o.notes),"   Status: official terms read; account not verified.");
     }
     return {count:picked.length,text:header.join("\n")};
+  }
+  // Timestamp alone is not a content change. A readonly textarea's value
+  // assignment can reset a user's selection while they are copying evidence.
+  function shortlistContentStamp(text){
+    return text.replace(/(^[^\n]*\nAs of )\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z( · )/, "$1$2");
   }
   function makeCard(doc,o,compact=false){
     const el=doc.createElement("article");el.className="offer";
@@ -421,7 +430,7 @@
     if(coreSnapshot)try{cores=coreIndex(JSON.parse(coreSnapshot.textContent),originals);}catch{}
     let records=[],timer,compact=false,observed=win.Date.now(),snapshotMode="historical snapshot dated "+baselineDate;
     const shortlist=doc.getElementById("shortlist"),prepare=doc.getElementById("prepare-shortlist"),shortResult=doc.getElementById("shortlist-result"),shortCount=doc.getElementById("shortlist-count"),shortText=doc.getElementById("shortlist-text");
-    const canShortlist=!!(shortlist&&prepare&&shortResult&&shortCount&&shortText);let showShortlist=false;
+    const canShortlist=!!(shortlist&&prepare&&shortResult&&shortCount&&shortText);let showShortlist=false,shortlistStamp=null;
     const compactToggle=doc.getElementById("compact-toggle"),compactStatus=doc.getElementById("compact-status");
     const fields=["q","status","source","access","category","expiry","freshness","value","basis","period","route","card","applicant","protocol","region","core","sort"].map(k=>[k,doc.getElementById("filter-"+k)]).filter(([,el])=>!!el);
     const readFilters=()=>Object.fromEntries(fields.map(([k,el])=>[k,el.value]));
@@ -438,6 +447,8 @@
       for(const [k,v] of Object.entries(activePreset.filters))fieldMap.get(k).value=v;
       if(presetStatus)presetStatus.textContent="Quick view loaded: "+activePreset.label+". Public terms only; filters remain editable.";
     }
+    const initialPresetFilters=activePreset?readFilters():null;
+    let presetDetached=false;
     function clearPresetURL(){
       if(presetStatus)presetStatus.textContent="";
       if(!preset||!win.history||!win.location)return;
@@ -464,17 +475,22 @@
         if(Number.isFinite(state.end)&&state.end>observed)wait=Math.min(wait,state.end-observed);
       }
       if(coreSummary&&coreSnapshot){const c={public_terms_candidate:0,unverified:0,excluded:0};for(const x of records){const i=coreInfo(x.o,observed,cores);if(i)c[i.screen]++;}coreSummary.textContent="Core API / 御三家严格筛查（与当前其它筛选无关）: "+c.public_terms_candidate+" public terms candidates / 条款候选 · "+c.unverified+" evidence incomplete / 待核 · "+c.excluded+" documented mismatches / 不符合. Personal/no company/no passport, mainland access, genuine upstream and USD100+ general API must all be evidenced; no account or award confirmation.";}
-      count.textContent=visible+" of "+records.length+" records · Filtered records remain in history.";
-      if(blockedCorePreset)count.textContent+=" Strict review unavailable / 严格筛查不可用。";
-      else if(f.core==="public_terms_candidate"&&visible===0)count.textContent+=" No matching strict terms candidate / 当前筛选暂无符合严格条款的机会。";
+      // Keep the role=status live region quiet on unchanged focus/timer refreshes.
+      // Compose the complete message before touching the DOM, including strict-view warnings.
+      let resultLabel=visible+" of "+records.length+" records · Filtered records remain in history.";
+      if(blockedCorePreset)resultLabel+=" Strict review unavailable / 严格筛查不可用。";
+      else if(f.core==="public_terms_candidate"&&visible===0)resultLabel+=" No matching strict terms candidate / 当前筛选暂无符合严格条款的机会。";
+      if(count.textContent!==resultLabel)count.textContent=resultLabel;
       if(countLinks.length){
         const counts=presetCounts(records.map(x=>x.o),observed,applicants,protocols,periods,regions,cores);
         for(const [id,el] of countLinks){const label="("+counts[id]+")";if(el.textContent!==label)el.textContent=label;el.hidden=false;}
       }
       if(canShortlist&&showShortlist){
         const out=blockedCorePreset?{count:0,text:"Strict API view unavailable; no shortlist. Reset explicitly to browse historical records."}:publicShortlist(records.map(x=>x.o),f,observed,snapshotMode,applicants,protocols,periods,regionSnapshot?regions:undefined,coreSnapshot?cores:undefined);
-        shortCount.textContent=blockedCorePreset?"Strict API view unavailable; no shortlist.":out.count+(f.core==="unverified"||f.core==="excluded"?" public review record(s) · not candidates.":" public shortlist record(s) · not claimed.");
-        if(shortText.value!==out.text)shortText.value=out.text;
+        const countLabel=blockedCorePreset?"Strict API view unavailable; no shortlist.":out.count+(f.core==="unverified"||f.core==="excluded"?" public review record(s) · not candidates.":" public shortlist record(s) · not claimed.");
+        if(shortCount.textContent!==countLabel)shortCount.textContent=countLabel;
+        const stamp=shortlistContentStamp(out.text);
+        if(shortlistStamp!==stamp){shortlistStamp=stamp;if(shortText.value!==out.text)shortText.value=out.text;}
       }
       timer=win.setTimeout(refresh,Math.max(1,wait));
     }
@@ -494,13 +510,18 @@
     controls.hidden=false;
     if(canShortlist){
       shortlist.hidden=false;shortResult.hidden=true;
-      prepare.addEventListener("click",()=>{showShortlist=!showShortlist;shortResult.hidden=!showShortlist;prepare.setAttribute("aria-expanded",String(showShortlist));if(showShortlist)refresh();});
+      prepare.addEventListener("click",()=>{showShortlist=!showShortlist;shortResult.hidden=!showShortlist;prepare.setAttribute("aria-expanded",String(showShortlist));if(showShortlist){shortlistStamp=null;refresh();}});
     }
     for(const [id,field] of fields)field.addEventListener(id==="q"?"input":"change",()=>{
-      if(id==="core"&&activePreset?.filters.core&&field.value!==activePreset.filters.core)clearPresetURL();
+      // The fixed URL represents the preset, not manually customized filters.
+      // Never put free text or custom filter values in the address bar.
+      if(initialPresetFilters&&!presetDetached&&field.value!==initialPresetFilters[id]){
+        presetDetached=true;clearPresetURL();
+        if(presetStatus)presetStatus.textContent="Custom filters / 自定义筛选。The current selection is not encoded in a shareable URL; use the copyable shortlist for these results.";
+      }
       refresh();
     });
-    doc.getElementById("reset-filters").addEventListener("click",()=>{for(const [,field] of fields)field.value="";blockedCorePreset=false;clearPresetURL();refresh();});
+    doc.getElementById("reset-filters").addEventListener("click",()=>{for(const [,field] of fields)field.value="";blockedCorePreset=false;presetDetached=true;clearPresetURL();refresh();});
     win.addEventListener("focus",refresh);doc.addEventListener("visibilitychange",refresh);
     const saved=new Map(originals.map(o=>[key(o),o]));
     source.textContent="Local historical snapshot dated "+baselineDate+"; current availability not checked.";render(data);
@@ -509,7 +530,12 @@
       const latest=await r.json();if(!validate(latest,win.Date.now(),baselineDate))throw Error("Schema or date mismatch");
       const incoming=new Map(latest.offers.map(o=>[key(o),o]));
       for(const [k,o] of saved){const next=incoming.get(k);if(!next||(o.status==="dead"&&next.status!=="dead")||(o.deadline_at&&next.deadline_at!==o.deadline_at)||(!o.deadline_at&&o.expires_at&&(deadline(next)===null||deadline(next)>deadline(o))))throw Error("History or deadline changed");}
-      snapshotMode="fetched public catalogue dated "+latest.generated_at;source.textContent="Fetched records dated "+latest.generated_at+"; no new account check.";render(latest);
+      snapshotMode="fetched public catalogue dated "+latest.generated_at;source.textContent="Fetched records dated "+latest.generated_at+"; no new account check.";
+      // The local snapshot is already interactive while the network is pending.
+      // Keep its live cards (focus and individually collapsed details) when the
+      // validated fetched records are identical; refresh provenance and time.
+      if(JSON.stringify(latest.offers)===JSON.stringify(originals))refresh();
+      else render(latest);
     }catch{snapshotMode="historical snapshot "+baselineDate+" (fetch or validation failed)";source.textContent="Historical snapshot dated "+baselineDate+"; fetch or validation failed. Current availability not checked.";refresh();}
   }
   const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,applicantIndex,applicantInfo,applicantLabel,protocolIndex,protocolInfo,protocolLabel,periodIndex,periodInfo,periodLabel,regionIndex,regionInfo,regionLabel,coreIndex,coreInfo,coreLabel,presetFromSearch,presetCounts,publicShortlist,compareOffers,expiryLabel,deadline,mount};

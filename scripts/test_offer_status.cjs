@@ -756,7 +756,7 @@ test("strict quick views count and show candidate, unknown and excluded without 
 test("changing strict core preset to broad filters removes strict share URL and label",async()=>{
  const {cat,core}=actualCore(),now=Date.parse(cat.generated_at+"T00:00:00Z"),h=harness({initial:cat,body:cat,now,cores:core,search:"?view=core-candidate"});
  await api.mount(h.win);assert.equal(h.visible().length,0);h.ids["filter-core"].value="";h.ids["filter-core"].events.change();
- assert.equal(h.lastUrl(),"/WoolRadar/");assert.equal(h.ids["preset-status"].textContent,"");
+ assert.equal(h.lastUrl(),"/WoolRadar/");assert.match(h.ids["preset-status"].textContent,/Custom filters/);
  h.ids["prepare-shortlist"].events.click();assert.doesNotMatch(h.ids["shortlist-text"].value,/strict mainstream API public-terms shortlist/);
 });
 test("aged strict review view retains unknowns without pretending stale records are exportable",async()=>{
@@ -970,4 +970,116 @@ test("actual region and protocol source links keep identity on refresh and clear
  h.setTime(time+8*86400000);h.events.focus();
  assert.ok(region.hidden||region.textContent.includes("availability unknown"));
  assert.equal(region.children.length,0);assert.equal(protocol.hidden,true);assert.equal(protocol.children.length,0);
+});
+
+// The public shortlist is copied into other agents. A timer-only change to
+// the timestamp must not write the readonly textarea again.
+test("actual catalogue shortlist remains stable during timer and focus, updates on expiry and reopen",async()=>{
+ const time=Date.parse("2026-12-30T12:16:00Z"),h=harness({initial:live,body:live,now:time});
+ await api.mount(h.win);
+ const show=h.ids["prepare-shortlist"],area=h.ids["shortlist-text"],count=h.ids["shortlist-count"];
+ h.ids["filter-q"].value="Replit";h.ids["filter-q"].events.input();show.events.click();
+ const first=area.value;assert.match(first,/Replit/);assert.match(first,/As of 2026-12-30T12:16:00.000Z/);
+ const timer=[...h.timers.values()][0];h.setTime(time+60000);timer.f();
+ assert.equal(area.value,first,"timestamp-only refresh overwrites the copyable list");
+ h.setTime(time+120000);h.events.focus();assert.equal(area.value,first);
+ const end=Date.parse(live.offers.find(o=>o.provider==="Replit").deadline_at);
+ h.setTime(end);h.events.focus();
+ assert.ok(!/^\d+\. Replit —/m.test(area.value));assert.match(count.textContent,/^0 public shortlist/);
+ assert.notEqual(area.value,first);
+ const empty=area.value;h.setTime(end+60000);h.events.focus();assert.equal(area.value,empty);
+ show.events.click();show.events.click();assert.match(area.value,new RegExp(new Date(end+60000).toISOString().replace(/\./g,"\\.")));
+});
+
+// A slow successful fetch must not reset controls on an identical catalogue.
+for(const changed of [false,true])test("deferred fetched catalogue "+(changed?"updates changed original":"preserves unchanged cards and expanded state"),async()=>{
+ const h=harness({initial:live,now:liveNow});
+ let resolve;h.win.fetch=()=>new Promise(r=>{resolve=r;});
+ const inFlight=api.mount(h.win),before=h.find("Holiday two-month Pro offer");
+ const details=before.children.find(n=>n.className==="offer-details");
+ details.open=false;
+ h.ids["filter-q"].value="Replit";h.ids["filter-q"].events.input();
+ const latest=structuredClone(live);
+ if(changed)latest.offers.find(o=>o.provider==="Replit").notes+=" Updated public note.";
+ resolve({ok:true,json:async()=>latest});await inFlight;
+ const after=h.find("Holiday two-month Pro offer");
+ assert.match(h.ids["source-status"].textContent,/Fetched/);assert.equal(h.visible().length,1);
+ if(changed){assert.notEqual(after,before);assert.match(after.children.find(n=>n.className==="offer-details").children.find(n=>n.className==="meta").textContent,/Updated public note/);}
+ else{assert.equal(after,before,"unchanged fetch replaced a live card");assert.equal(details.open,false);}
+});
+
+// A role=status live region must not be rewritten by unchanged background refresh.
+test("actual status count only mutates for changed results including exact expiry",async()=>{
+ const time=Date.parse("2026-12-30T14:16:00Z");
+ const h=harness({initial:live,body:live,now:time,search:"?view=soon"});
+ const el=h.ids["result-count"];let writes=0,value=el.textContent;
+ Object.defineProperty(el,"textContent",{get:()=>value,set:x=>{writes++;value=x;}});
+ await api.mount(h.win);
+ assert.match(value,/^2 of 48/);const initialWrites=writes;
+ h.events.focus();
+ assert.equal(writes,initialWrites,"focus rewrites an unchanged live status");
+ h.setTime(time+60000);[...h.timers.values()][0].f();
+ assert.equal(writes,initialWrites,"minute timer rewrites unchanged live status");
+ const end=Date.parse(live.offers.find(o=>o.provider==="Replit").deadline_at);
+ h.setTime(end);h.events.focus();
+ assert.match(value,/^1 of 48/);assert.equal(writes,initialWrites+1);
+ h.events.focus();assert.equal(writes,initialWrites+1);
+ h.ids["reset-filters"].events.click();assert.match(value,/^48 of 48/);assert.equal(writes,initialWrites+2);
+});
+
+test("actual catalogue keeps expired history after not-expired records in default and nominal sort",()=>{
+ const t=Date.parse("2026-12-31T03:46:00+08:00");
+ for(const mode of ["","value"]){
+  const ordered=[...live.offers].sort((a,b)=>api.compareOffers(a,b,mode,t));
+  const statuses=ordered.map(o=>api.effective(o,t).status);
+  const firstDead=statuses.indexOf("dead");
+  assert.ok(firstDead>0);
+  assert.ok(statuses.slice(firstDead).every(s=>s==="dead"));
+  assert.equal(ordered.length,48);
+ }
+});
+test("exact Replit deadline moves record behind unexpired unknown-deadline records; history filter still works",async()=>{
+ const row=live.offers.find(o=>o.provider==="Replit"&&o.name==="Holiday two-month Pro offer");
+ const end=Date.parse(row.deadline_at);
+ assert.ok(Number.isFinite(end));
+ const h=harness({initial:live,body:live,now:end-1});
+ await api.mount(h.win);
+ assert.equal(h.visible().length,48);
+ assert.match(h.visible()[0].children[0].children[0].textContent,/Holiday two-month/);
+ h.setTime(end);h.events.focus();
+ const firstArchived=h.visible().findIndex(c=>/Expired|Dead/i.test(h.badge(c)));
+ assert.ok(firstArchived>0);
+ assert.ok(h.visible().slice(firstArchived).every(c=>/Expired|Dead/i.test(h.badge(c))));
+ h.ids["filter-status"].value="dead";h.ids["filter-status"].events.change();
+ assert.ok(h.visible().some(c=>c.children[0].children[0].textContent.includes("Holiday two-month")));
+ assert.ok(h.visible().every(c=>/Expired|Dead/i.test(h.badge(c))));
+ h.ids["reset-filters"].events.click();
+ assert.equal(h.visible().length,48);
+});
+
+// An edited view must not look like the original shareable preset.
+test("actual personal preset detaches its URL after manual value filter change",async()=>{
+ const h=harness({initial:live,body:live,now:Date.parse("2026-12-31T04:16:00Z"),search:"?view=personal-no-card&rev=abc",applicants:liveApplicantSnapshot});
+ await api.mount(h.win);
+ const val=h.ids["filter-value"];assert.equal(val.value,"100");assert.equal(h.visible().length,3);
+ val.value="1000";val.events.change();
+ assert.equal(h.visible().length,0);
+ assert.equal(h.lastUrl(),"/WoolRadar/?rev=abc");
+ assert.match(h.ids["preset-status"].textContent,/Custom filters/);
+});
+test("typed search never leaves a misleading preset URL or embeds the query",async()=>{
+ const h=harness({initial:live,body:live,now:Date.parse("2026-12-31T04:16:00Z"),search:"?view=soon&rev=abc"});
+ await api.mount(h.win);
+ h.ids["filter-q"].value="Replit";h.ids["filter-q"].events.input();
+ assert.equal(h.visible().length,1);
+ assert.equal(h.lastUrl(),"/WoolRadar/?rev=abc");
+ assert.match(h.ids["preset-status"].textContent,/Custom filters/);
+ h.ids["reset-filters"].events.click();assert.equal(h.visible().length,48);
+ assert.equal(h.ids["preset-status"].textContent,"");
+});
+test("no-op filter change keeps fixed preset, later sort change detaches it",async()=>{
+ const h=harness({initial:live,body:live,now:Date.parse("2026-12-31T04:16:00Z"),search:"?view=soon&rev=abc"});
+ await api.mount(h.win);h.ids["filter-value"].events.change();assert.equal(h.lastUrl(),null);
+ h.ids["filter-sort"].value="value";h.ids["filter-sort"].events.change();
+ assert.equal(h.lastUrl(),"/WoolRadar/?rev=abc");assert.match(h.ids["preset-status"].textContent,/Custom filters/);
 });

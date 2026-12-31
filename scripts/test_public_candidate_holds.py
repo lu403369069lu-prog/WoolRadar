@@ -1,12 +1,12 @@
 import copy,hashlib,json,pathlib,unittest
-from datetime import date
+from datetime import date,timedelta
 from public_candidate_holds import DEFAULT,validated,matches,reject_pending,report
 from intake_offers import review
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-RAW=DEFAULT.read_bytes();REG=json.loads(RAW);DAY=date(2026,12,28)
+RAW=DEFAULT.read_bytes();REG=json.loads(RAW);DAY=max(date.fromisoformat(h["reviewed_on"]) for h in REG["holds"])
 BASE=(ROOT/"scripts/fixtures/offer-status-20261228.json").read_bytes()
 def offer(provider="Cline",url="https://cline.bot/oss-grant",status="pending"):
- return dict(provider=provider,name="Synthetic legacy grant candidate",amount="$1000",status=status,expires_at=None,evidence="Old official announcement",evidence_url=url,notes="Synthetic negative test",source_type="official_terms",source_access="public_source",evidence_date="2026-12-28",category="coding-agent",deadline_at=None,deadline_source=None)
+ return dict(provider=provider,name="Synthetic legacy grant candidate",amount="$1000",status=status,expires_at=None,evidence="Old official announcement",evidence_url=url,notes="Synthetic negative test",source_type="official_terms",source_access="public_source",evidence_date=str(DAY),category="coding-agent",deadline_at=None,deadline_source=None)
 def enc(x):return json.dumps(x).encode()
 class HoldTests(unittest.TestCase):
  def setUp(self):self.holds=validated(RAW,DAY)
@@ -31,11 +31,19 @@ class HoldTests(unittest.TestCase):
  def test_catalyst_source_only_pending_rules_not_cancellation(self):
   with self.assertRaisesRegex(ValueError,"research-software-catalyst-amount-unconfirmed"):reject_pending(offer("Research Software Catalyst Fund","https://researchsoftwarecatalyst.fund/apply"),self.holds)
   reject_pending(offer("Research Software Catalyst Fund","https://researchsoftwarecatalyst.fund/new-round"),self.holds)
-  r=report({"offers":[]},RAW,date(2026,12,29));h=next(x for x in r["holds"] if x["id"]=="research-software-catalyst-amount-unconfirmed");self.assertTrue(h["hold_remains"] and h["review_due"])
+  r=report({"offers":[]},RAW,max(DAY,date(2026,12,29)));h=next(x for x in r["holds"] if x["id"]=="research-software-catalyst-amount-unconfirmed");self.assertTrue(h["hold_remains"] and h["review_due"])
  def test_atlascloud_source_only_not_permanent_provider_ban(self):
   for url in ["https://atlascloud.ai/oss-program","https://www.atlascloud.ai/docs/oss-program"]:
    with self.assertRaisesRegex(ValueError,"atlascloud-oss-current-route"):reject_pending(offer("Atlas Cloud",url),self.holds)
   reject_pending(offer("Atlas Cloud","https://www.atlascloud.ai/new-campaign"),self.holds)
+ def test_atlascloud_obsolete_localized_routes_hold_without_provider_ban(self):
+  hs=validated(RAW,DAY)
+  for path in ("/docs/en/oss-program","/docs/de/oss-program","/de/oss-program","/docs/fr/oss-program"):
+   url="https://www.atlascloud.ai"+path
+   with self.subTest(url=url):
+    with self.assertRaisesRegex(ValueError,"atlascloud-oss-current-route"):reject_pending(offer("Atlas Cloud",url),hs)
+    for status in ("dead","verified"):reject_pending(offer("Atlas Cloud",url,status),hs)
+  reject_pending(offer("Atlas Cloud","https://www.atlascloud.ai/new-campaign"),hs)
  def test_anyscale_conflicting_offer_and_blog_not_ranked(self):
   for url in ["https://www.anyscale.com/pricing","https://www.anyscale.com/blog/announcing-anyscale-connect-for-kuberay?utm_source=old"]:
    with self.assertRaisesRegex(ValueError,"anyscale-trial-route-conflict"):reject_pending(offer("Anyscale",url),self.holds)
@@ -85,8 +93,10 @@ class HoldTests(unittest.TestCase):
   d=copy.deepcopy(REG);d["holds"][0]["current_evidence_url"]="https://docs.cline.bot@bad.example/joining-replit"
   with self.assertRaises(ValueError):validated(enc(d),DAY)
  def test_future_review_rejected(self):
-  d=copy.deepcopy(REG);d["holds"][0]["reviewed_on"]="2026-12-29"
+  d=copy.deepcopy(REG);d["holds"][0]["reviewed_on"]=str(DAY+timedelta(days=1))
   with self.assertRaises(ValueError):validated(enc(d),DAY)
+ def test_actual_registry_rejects_as_of_before_latest_review(self):
+  with self.assertRaisesRegex(ValueError,"invalid hold dates"):validated(RAW,DAY-timedelta(days=1))
  def test_bad_state_and_empty_alias_rejected(self):
   for k,v in [("state","confirmed_active"),("provider_aliases",[]),("release_condition","")]:
    d=copy.deepcopy(REG);d["holds"][0][k]=v
@@ -97,10 +107,10 @@ class HoldTests(unittest.TestCase):
  def test_conflicting_pending_catalogue_rejected(self):
   with self.assertRaisesRegex(ValueError,"held"):report({"offers":[offer()]},RAW,DAY)
  def test_intake_fails_for_stale_but_official_announcement(self):
-  pkt={"base_sha256":hashlib.sha256(BASE).hexdigest(),"reviewed_on":"2026-12-28","candidates":[{"offer":offer(),"value_usd":1000,"value_basis":"reviewed_credit","review_note":"Old form accessible but not approved."}]}
+  pkt={"base_sha256":hashlib.sha256(BASE).hexdigest(),"reviewed_on":str(DAY),"candidates":[{"offer":offer(),"value_usd":1000,"value_basis":"reviewed_credit","review_note":"Old form accessible but not approved."}]}
   with self.assertRaisesRegex(ValueError,"held"):review(BASE,enc(pkt),DAY,["cline.bot"])
  def test_intake_accepts_unrelated_positive(self):
-  pkt={"base_sha256":hashlib.sha256(BASE).hexdigest(),"reviewed_on":"2026-12-28","candidates":[{"offer":offer("New example","https://example.org/legitimate"),"value_usd":1000,"value_basis":"reviewed_credit","review_note":"Synthetic review."}]}
+  pkt={"base_sha256":hashlib.sha256(BASE).hexdigest(),"reviewed_on":str(DAY),"candidates":[{"offer":offer("New example","https://example.org/legitimate"),"value_usd":1000,"value_basis":"reviewed_credit","review_note":"Synthetic review."}]}
   b,_=review(BASE,enc(pkt),DAY,["example.org"]);self.assertTrue(json.loads(b)["offers"][-1]["provider"]=="New example")
  def test_rendered_holds_separate_from_candidate_cards(self):
   from render_offers import render_holds

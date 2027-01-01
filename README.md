@@ -91,8 +91,15 @@ WoolRadar/
 │   ├── relay/                  # Fail-closed acceptance worker, integration gate, queue & unit tests
 │   └── workflows/              # Unprivileged PR acceptance & relay verification workflows
 ├── coordination/               # Multi-agent handoff protocols & checkpoint schemas
+├── docs/                       # Dated DOT review records & design notes
 ├── examples/
 │   └── relay_demo.py           # Zero-dependency offline verification demo (synthetic git fixture)
+├── scripts/                    # Offer validation, rendering, intake & health-check tooling
+├── index.html                  # Public catalogue page (reads offers.json)
+├── offer-status.js             # Offer status/expiry logic shared by page & tests
+├── offers.json                 # Public example offer dataset
+├── AGENTS.md                   # Agent collaboration rules for this repository
+├── CONTRIBUTING.md             # Evidence rules for screening & submitting offers
 ├── HANDOFF.md                  # Operational handoff & relay architecture notes
 └── LICENSE                     # MIT License
 ```

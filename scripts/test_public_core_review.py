@@ -41,7 +41,7 @@ class Core(unittest.TestCase):
                 self.assertIn(x["vendor"],{"OpenAI","Anthropic","Google"});self.assertTrue(x["upstream_source"])
                 self.assertIn(x["value_basis"],{"direct_credit","reviewed_credit"});self.assertGreaterEqual(x["nominal_value_usd"],100)
     def test_two_actual_offers_not_core_based_on_exact_credit_scope(self):
-        report=run(DATA,REG);rows={x["provider"]:x for x in report["records"]}
+        report=run(DATA,REG,dt(DATA["generated_at"]+"T12:00:00Z"));rows={x["provider"]:x for x in report["records"]}
         sail=rows["Sail Research"];base=rows["Baseten"]
         self.assertEqual(sail["screen"],"excluded")
         self.assertIn("upstream_model",sail["blocked"])

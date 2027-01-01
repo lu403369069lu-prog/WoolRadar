@@ -107,7 +107,7 @@ class TestQueue(unittest.TestCase):
  def test_cli_default_hold_registry_and_actual_watch_targets(self):
   hr=(ROOT/"scripts/public-candidate-holds.json").read_bytes()
   base=(ROOT/"offers.json").read_bytes();watchraw=(ROOT/"scripts/public-source-watch.json").read_bytes()
-  q=plan(base,watchraw,dt("2026-12-31T00:00:00Z"),50,hr)
+  q=plan(base,watchraw,dt(max("2026-12-31",json.loads(base)["generated_at"])+"T00:00:00Z"),50,hr)
   self.assertTrue(any(x["provider"]=="Baseten" and any("source watch due" in r for r in x["reasons"]) for x in q["items"]))
   self.assertTrue(any(x["provider"]=="Grok" and any("source watch due" in r for r in x["reasons"]) for x in q["items"]))
   self.assertTrue(any(x["id"]=="research-software-catalyst-amount-unconfirmed" and x["hold_remains"] for x in q["hold_review"]["items"]))

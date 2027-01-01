@@ -1,6 +1,6 @@
 {
   "fail_closed_rule": "An offer is only marked verified when there is first-hand evidence (account state or checkout) behind it. Vendor marketing claims alone stay 'pending'. Expired or disproven offers are marked 'dead', never silently dropped.",
-  "generated_at": "2026-12-28",
+  "generated_at": "2027-01-01",
   "offers": [
     {
       "amount": "250 MB (125 MB Premium + 125 MB Exclusive)",
@@ -198,11 +198,11 @@
       "provider": "Replit",
       "name": "Holiday two-month Pro offer",
       "amount": "Two months of Pro (about $200 subscription value)",
-      "status": "pending",
+      "status": "dead",
       "expires_at": "2027-01-01",
       "evidence": "Official holiday terms specify two free months beginning at verified eligible signup. The official Pro launch page (updated September 30) lists entry monthly price $100.",
       "evidence_url": "https://replit.com/holiday-promo-2026",
-      "notes": "New signups using an eligible employer business email only; personal addresses and addresses tied to existing subscriptions excluded. Verify email; no card required, one per person, subject to employer policies and local restrictions. Eligibility untested. Not general-purpose API credit. Deadline Dec 31 23:59 PST (Jan 1 15:59 Beijing); conservative cutoff at start of stated final minute. Check usage budgets and paid continuation before expiry.",
+      "notes": "New signups using an eligible employer business email only; personal addresses and addresses tied to existing subscriptions excluded. Verify email; no card required, one per person, subject to employer policies and local restrictions. Eligibility untested. Not general-purpose API credit. Deadline Dec 31 23:59 PST (Jan 1 15:59 Beijing); conservative cutoff at start of stated final minute. Check usage budgets and paid continuation before expiry. Offer period ended at the recorded cutoff; no new redemption implied. Retained as historical, not an account decision.",
       "source_type": "official_terms",
       "source_access": "public_source",
       "evidence_date": "2026-12-28",

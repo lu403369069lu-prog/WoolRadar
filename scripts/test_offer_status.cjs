@@ -3,6 +3,8 @@ const {test}=require("node:test"),assert=require("node:assert/strict"),fs=requir
 const api=require("../offer-status.js");
 const data=require("./fixtures/offer-status-20261228.json");
 const live=require("../offers.json");
+// Frozen pre-expiry catalogue scenarios; nonpublic evidence replaced by placeholders.
+const historic=require("./fixtures/catalogue-pre-replit-expiry-20261228.json");
 const now=Date.parse("2026-12-28T00:00:00Z");
 const liveNow=Math.max(now,Date.parse(live.generated_at+"T23:59:59Z"));
 const clone=()=>structuredClone(data);
@@ -150,7 +152,7 @@ test("shortlist includes only reviewed recent public pending >=100",()=>{
  assert.equal(r.count,1);assert.match(r.text,/Keenable/);assert.match(r.text,/not been claimed/);assert.match(r.text,/https:\/\/docs\.keenable\.ai\/credits/);assert.ok(!r.text.includes(sentinel));
 });
 test("shortlist honours category, value, route, card, and actual cutoff",()=>{
- const o=live.offers.find(o=>o.provider==="Replit"),end=Date.parse(o.deadline_at);
+ const o=historic.offers.find(o=>o.provider==="Replit"),end=Date.parse(o.deadline_at);
  const r=api.publicShortlist([o],{category:"coding-agent",value:"100",route:"business_email",card:"not_required"},end-1);
  assert.equal(r.count,1);assert.match(r.text,/2027-01-01 07:59:00 UTC/);
  assert.equal(api.publicShortlist([o],{},end).count,0);
@@ -498,7 +500,7 @@ test("Baseten Responses endpoint documented but Windows native Codex not proved"
  assert.ok(api.matches(o,api.effective(o,protoAt),api.presetFromSearch("?view=responses-docs").filters,protoAt,new26Map,ix));
 });
 
-const periodData=require("../offers.json");
+const periodData=historic;
 const periodReg=require("./public-value-periods.json");
 const periodAt=Date.parse("2026-12-28T12:00:00Z");
 const periods=api.periodIndex(periodReg,periodData.offers);
@@ -975,8 +977,8 @@ test("actual region and protocol source links keep identity on refresh and clear
 
 // The public shortlist is copied into other agents. A timer-only change to
 // the timestamp must not write the readonly textarea again.
-test("actual catalogue shortlist remains stable during timer and focus, updates on expiry and reopen",async()=>{
- const time=Date.parse("2026-12-30T12:16:00Z"),h=harness({initial:live,body:live,now:time});
+test("frozen catalogue shortlist remains stable during timer and focus, updates on expiry and reopen",async()=>{
+ const time=Date.parse("2026-12-30T12:16:00Z"),h=harness({initial:historic,body:historic,now:time});
  await api.mount(h.win);
  const show=h.ids["prepare-shortlist"],area=h.ids["shortlist-text"],count=h.ids["shortlist-count"];
  h.ids["filter-q"].value="Replit";h.ids["filter-q"].events.input();show.events.click();
@@ -984,7 +986,7 @@ test("actual catalogue shortlist remains stable during timer and focus, updates 
  const timer=[...h.timers.values()][0];h.setTime(time+60000);timer.f();
  assert.equal(area.value,first,"timestamp-only refresh overwrites the copyable list");
  h.setTime(time+120000);h.events.focus();assert.equal(area.value,first);
- const end=Date.parse(live.offers.find(o=>o.provider==="Replit").deadline_at);
+ const end=Date.parse(historic.offers.find(o=>o.provider==="Replit").deadline_at);
  h.setTime(end);h.events.focus();
  assert.ok(!/^\d+\. Replit —/m.test(area.value));assert.match(count.textContent,/^0 public shortlist/);
  assert.notEqual(area.value,first);
@@ -1012,16 +1014,16 @@ for(const changed of [false,true])test("deferred fetched catalogue "+(changed?"u
 // A role=status live region must not be rewritten by unchanged background refresh.
 test("actual status count only mutates for changed results including exact expiry",async()=>{
  const time=Date.parse("2026-12-30T14:16:00Z");
- const h=harness({initial:live,body:live,now:time,search:"?view=soon"});
+ const h=harness({initial:historic,body:historic,now:time,search:"?view=soon"});
  const el=h.ids["result-count"];let writes=0,value=el.textContent;
  Object.defineProperty(el,"textContent",{get:()=>value,set:x=>{writes++;value=x;}});
  await api.mount(h.win);
  assert.match(value,/^2 of 48/);const initialWrites=writes;
  h.events.focus();
- assert.equal(writes,initialWrites,"focus rewrites an unchanged live status");
+ assert.equal(writes,initialWrites,"focus rewrites an unchanged historic status");
  h.setTime(time+60000);[...h.timers.values()][0].f();
- assert.equal(writes,initialWrites,"minute timer rewrites unchanged live status");
- const end=Date.parse(live.offers.find(o=>o.provider==="Replit").deadline_at);
+ assert.equal(writes,initialWrites,"minute timer rewrites unchanged historic status");
+ const end=Date.parse(historic.offers.find(o=>o.provider==="Replit").deadline_at);
  h.setTime(end);h.events.focus();
  assert.match(value,/^1 of 48/);assert.equal(writes,initialWrites+1);
  h.events.focus();assert.equal(writes,initialWrites+1);
@@ -1040,10 +1042,10 @@ test("actual catalogue keeps expired history after not-expired records in defaul
  }
 });
 test("exact Replit deadline moves record behind unexpired unknown-deadline records; history filter still works",async()=>{
- const row=live.offers.find(o=>o.provider==="Replit"&&o.name==="Holiday two-month Pro offer");
+ const row=historic.offers.find(o=>o.provider==="Replit"&&o.name==="Holiday two-month Pro offer");
  const end=Date.parse(row.deadline_at);
  assert.ok(Number.isFinite(end));
- const h=harness({initial:live,body:live,now:end-1});
+ const h=harness({initial:historic,body:historic,now:end-1});
  await api.mount(h.win);
  assert.equal(h.visible().length,48);
  assert.match(h.visible()[0].children[0].children[0].textContent,/Holiday two-month/);
@@ -1060,7 +1062,7 @@ test("exact Replit deadline moves record behind unexpired unknown-deadline recor
 
 // An edited view must not look like the original shareable preset.
 test("actual personal preset detaches its URL after manual value filter change",async()=>{
- const h=harness({initial:live,body:live,now:Date.parse("2026-12-31T04:16:00Z"),search:"?view=personal-no-card&rev=abc",applicants:liveApplicantSnapshot});
+ const h=harness({initial:live,body:live,now:liveNow,search:"?view=personal-no-card&rev=abc",applicants:liveApplicantSnapshot});
  await api.mount(h.win);
  const val=h.ids["filter-value"];assert.equal(val.value,"100");assert.equal(h.visible().length,3);
  val.value="1000";val.events.change();
@@ -1069,7 +1071,7 @@ test("actual personal preset detaches its URL after manual value filter change",
  assert.match(h.ids["preset-status"].textContent,/Custom filters/);
 });
 test("typed search never leaves a misleading preset URL or embeds the query",async()=>{
- const h=harness({initial:live,body:live,now:Date.parse("2026-12-31T04:16:00Z"),search:"?view=soon&rev=abc"});
+ const h=harness({initial:historic,body:historic,now:Date.parse("2026-12-31T04:16:00Z"),search:"?view=soon&rev=abc"});
  await api.mount(h.win);
  h.ids["filter-q"].value="Replit";h.ids["filter-q"].events.input();
  assert.equal(h.visible().length,1);
@@ -1079,7 +1081,7 @@ test("typed search never leaves a misleading preset URL or embeds the query",asy
  assert.equal(h.ids["preset-status"].textContent,"");
 });
 test("no-op filter change keeps fixed preset, later sort change detaches it",async()=>{
- const h=harness({initial:live,body:live,now:Date.parse("2026-12-31T04:16:00Z"),search:"?view=soon&rev=abc"});
+ const h=harness({initial:historic,body:historic,now:Date.parse("2026-12-31T04:16:00Z"),search:"?view=soon&rev=abc"});
  await api.mount(h.win);h.ids["filter-value"].events.change();assert.equal(h.lastUrl(),null);
  h.ids["filter-sort"].value="value";h.ids["filter-sort"].events.change();
  assert.equal(h.lastUrl(),"/WoolRadar/?rev=abc");assert.match(h.ids["preset-status"].textContent,/Custom filters/);
@@ -1088,7 +1090,7 @@ test("no-op filter change keeps fixed preset, later sort change detaches it",asy
 // Actual 48-record catalogue, modeled DOM detachment. Not a browser.
 test("expiry reorder leaves focused unaffected card connected",async()=>{
  const end=Date.parse("2027-01-01T07:59:00Z");
- const h=harness({initial:live,body:live,now:end-5000});
+ const h=harness({initial:historic,body:historic,now:end-5000});
  await api.mount(h.win);
  const list=h.ids.offers;
  const card=h.find("Epic Games Store holiday free game");
@@ -1106,7 +1108,7 @@ test("expiry reorder leaves focused unaffected card connected",async()=>{
  assert.equal(list.children.length,48);
  assert.equal(new Set(list.children).size,48);
  assert.match(h.find("Holiday two-month Pro offer").children[0].children[1].textContent,/Expired/);
- const expected=[...live.offers].sort((a,b)=>api.compareOffers(a,b,"",end)).map(o=>o.name);
+ const expected=[...historic.offers].sort((a,b)=>api.compareOffers(a,b,"",end)).map(o=>o.name);
  const actual=list.children.map(c=>c.children[0].children[0].textContent.trim());
  assert.deepEqual(actual,expected);
  assert.equal(detached,0,"unaffected focused card should not be detached");
@@ -1214,4 +1216,15 @@ test("deferred fetch adds one new record and preserves all unaffected disclosure
  assert.equal(list.children.filter(n=>oldCards.includes(n)).length,live.offers.length);
  assert.equal(h.find("Epic Games Store holiday free game"),card);assert.equal(detail.open,false);
  assert.ok(h.find(extra.name));
+});
+
+// Live record and rendered status stay consistent; no historical fixture can revive a closed record.
+test("recorded dead offers remain archived, excluded from current shortlist",()=>{
+ const p=live.offers.find(o=>o.provider==="Replit"&&o.name==="Holiday two-month Pro offer");
+ assert.ok(p);assert.equal(p.status,"dead");assert.equal(api.publicShortlist([p],{},liveNow).count,0);
+ assert.equal(api.effective(p,Date.parse(p.deadline_at)-1).status,"dead");
+ const embedded=JSON.parse(html.match(/<script type="application\/json" id="period-snapshot">([\s\S]*?)<\/script>/)[1]);
+ assert.ok(!embedded.periods.some(o=>o.provider==="Replit"));
+ const index=api.periodIndex(embedded,live.offers);assert.equal(index.size,embedded.periods.length);
+ assert.ok(index.size>0);
 });

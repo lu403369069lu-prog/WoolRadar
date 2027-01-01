@@ -1083,3 +1083,96 @@ test("no-op filter change keeps fixed preset, later sort change detaches it",asy
  h.ids["filter-sort"].value="value";h.ids["filter-sort"].events.change();
  assert.equal(h.lastUrl(),"/WoolRadar/?rev=abc");assert.match(h.ids["preset-status"].textContent,/Custom filters/);
 });
+
+// Actual 48-record catalogue, modeled DOM detachment. Not a browser.
+test("expiry reorder leaves focused unaffected card connected",async()=>{
+ const end=Date.parse("2027-01-01T07:59:00Z");
+ const h=harness({initial:live,body:live,now:end-5000});
+ await api.mount(h.win);
+ const list=h.ids.offers;
+ const card=h.find("Epic Games Store holiday free game");
+ assert.ok(card&&!card.hidden);
+ const leaf={};let detached=0;
+ h.win.document.activeElement=leaf;
+ card.contains=x=>x===leaf;
+ const old=list.replaceChildren.bind(list);
+ list.replaceChildren=(...nodes)=>{if(list.children.includes(card))detached++;old(...nodes);};
+ list.insertBefore=(node,ref)=>{if(node===card)detached++;list.children=list.children.filter(x=>x!==node);list.children.splice(ref===null?list.children.length:list.children.indexOf(ref),0,node);};
+ for(const node of list.children)Object.defineProperty(node,"nextSibling",{get(){return list.children[list.children.indexOf(node)+1]??null;}});
+ list.append=(node)=>{if(node===card)detached++;list.children=list.children.filter(x=>x!==node);list.children.push(node);};
+ assert.match(h.find("Holiday two-month Pro offer").children[0].children[1].textContent,/Pending/);
+ h.setTime(end);h.events.focus();
+ assert.equal(list.children.length,48);
+ assert.equal(new Set(list.children).size,48);
+ assert.match(h.find("Holiday two-month Pro offer").children[0].children[1].textContent,/Expired/);
+ const expected=[...live.offers].sort((a,b)=>api.compareOffers(a,b,"",end)).map(o=>o.name);
+ const actual=list.children.map(c=>c.children[0].children[0].textContent.trim());
+ assert.deepEqual(actual,expected);
+ assert.equal(detached,0,"unaffected focused card should not be detached");
+});
+
+// DOT-217: exercise all actual catalogue cards through every known live cut-off
+// in both supported orders. This is modeled DOM, not a real-browser result.
+test("all 48 focus anchors across live deadlines and both sorts",async()=>{
+ const ends=[...new Set(live.offers.filter(o=>o.status!=="dead"&&(o.deadline_at||o.expires_at)).map(o=>o.deadline_at?Date.parse(o.deadline_at):Date.parse(o.expires_at+"T00:00:00Z")+86400000))];
+ let samples=0,detachedTotal=0,wrongOrder=0,wrongCount=0;
+ for(const end of ends)for(const mode of ["","value"])for(let j=0;j<live.offers.length;j++){
+  const h=harness({initial:live,body:live,now:end-1});
+  await api.mount(h.win);h.ids["filter-sort"].value=mode;h.ids["filter-sort"].events.change();
+  const list=h.ids.offers,card=list.children[j],leaf={};let detached=0;
+  h.win.document.activeElement=leaf;card.contains=x=>x===leaf;
+  const old=list.replaceChildren.bind(list);
+  list.replaceChildren=(...nodes)=>{if(list.children.includes(card))detached++;old(...nodes);};
+  list.insertBefore=(node,ref)=>{if(node===card)detached++;list.children=list.children.filter(x=>x!==node);let i=ref===null?list.children.length:list.children.indexOf(ref);assert.ok(i>=0);list.children.splice(i,0,node);};
+  for(const node of list.children)Object.defineProperty(node,"nextSibling",{get(){return list.children[list.children.indexOf(node)+1]??null;}});
+  h.setTime(end);h.events.focus();samples++;
+  const expect=[...live.offers].sort((a,b)=>api.compareOffers(a,b,mode,end)).map(o=>o.name);
+  const got=list.children.map(c=>c.children[0].children[0].textContent.trim());
+  wrongCount+=Number(list.children.length!==48||new Set(list.children).size!==48);
+  wrongOrder+=Number(JSON.stringify(got)!==JSON.stringify(expect));
+  detachedTotal+=detached;
+ }
+ console.log(JSON.stringify({samples,detachedTotal,wrongOrder,wrongCount,deadlines:ends.length}));
+ assert.equal(samples,ends.length*2*48);
+ assert.equal(wrongCount,0);assert.equal(wrongOrder,0);assert.equal(detachedTotal,0);
+});
+
+// The visual list can intentionally include records that aren't exportable.
+// Make the count difference explicit inside the copied evidence and visible summary.
+test("actual catalogue explains shortlist omission without exposing excluded rows",async()=>{
+ const {cat,core}=actualCore(),time=Date.parse("2027-01-05T00:00:00Z");
+ const h=harness({initial:cat,body:cat,now:time,cores:core,search:"?view=core-unverified"});
+ await api.mount(h.win);
+ h.ids["prepare-shortlist"].events.click();
+ const shown=h.visible().length,out=api.publicShortlist(cat.offers,api.presetFromSearch("?view=core-unverified").filters,time,"fixture",undefined,undefined,undefined,undefined,api.coreIndex(core,cat.offers));
+ assert.ok(shown>out.count,"actual catalogue must reproduce unequal counts");
+ const skipped=shown-out.count;
+ assert.match(out.text,new RegExp(skipped+" of "+shown+" matching record\\(s\\) omitted"));
+ assert.match(h.ids["shortlist-text"].value,new RegExp(skipped+" of "+shown+" matching record\\(s\\) omitted"));
+ assert.match(h.ids["shortlist-count"].textContent,new RegExp(skipped+" of "+shown+" matching record\\(s\\) omitted"));
+ assert.equal((out.text.match(/^\d+\. /gm)||[]).length,out.count);
+ h.ids["filter-core"].value="public_terms_candidate";h.ids["filter-core"].events.change();
+ assert.equal(h.visible().length,0);assert.doesNotMatch(h.ids["shortlist-count"].textContent,/ omitted/);
+});
+
+// Direct export helper should keep rejecting malformed rows before invoking
+// identity-based filters, even when the omission count now uses visual matching.
+test("shortlist omission accounting ignores malformed identities before filter lookup",()=>{
+ const good=live.offers.find(o=>o.provider==="Replit");
+ const invalid=[{...good,name:null},{...good,provider:7},{...good,name:" "},{...good,notes:null},{...good,amount:null},null,17];
+ for(const filters of [{applicant:"personal"},{core:"unverified"},{region:"known_constraint"},{protocol:"responses_any"},{}]){
+  const r=api.publicShortlist(invalid,filters,liveNow,"fixture",new Map(),new Map(),new Map(),new Map(),new Map());
+  assert.equal(r.count,0);
+  assert.doesNotMatch(r.text,/matching record\(s\) omitted/);
+ }
+});
+
+test("search field has concise visible label distinct from evidence disclaimer",()=>{
+ const field=html.match(/<input id="filter-q"[^>]*>/)?.[0];
+ assert.ok(field);
+ assert.match(field,/aria-labelledby="search-label"/);
+ assert.match(field,/aria-describedby="search-scope"/);
+ assert.equal((html.match(/id="search-label"/g)||[]).length,1);
+ assert.equal((html.match(/id="search-scope"/g)||[]).length,1);
+ assert.match(html,/<label><span id="search-label">Search text \/ 搜索文本<\/span><input id="filter-q"[^>]*><small id="search-scope">[^<]*A match is not access[^<]*<\/small><\/label>/);
+});

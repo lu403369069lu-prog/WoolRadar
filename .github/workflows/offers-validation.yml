@@ -14,6 +14,7 @@ on:
       - 'scripts/validate_offers.py'
       - 'scripts/render_offers.py'
       - 'scripts/test_offer_status.cjs'
+      - 'scripts/test_browser_smoke.py'
       - 'scripts/test_structured_offers.py'
       - 'scripts/intake_offers.py'
       - 'scripts/test_intake_offers.py'
@@ -79,6 +80,7 @@ on:
       - 'scripts/validate_offers.py'
       - 'scripts/render_offers.py'
       - 'scripts/test_offer_status.cjs'
+      - 'scripts/test_browser_smoke.py'
       - 'scripts/test_structured_offers.py'
       - 'scripts/intake_offers.py'
       - 'scripts/test_intake_offers.py'
@@ -181,6 +183,9 @@ jobs:
 
       - name: Offer state and filtering regression
         run: node --test scripts/test_offer_status.cjs
+
+      - name: Real Chrome public catalogue regression
+        run: python3 scripts/test_browser_smoke.py .
 
       - name: Public source intake regression
         run: python3 scripts/test_intake_offers.py

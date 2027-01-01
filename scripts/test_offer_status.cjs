@@ -39,6 +39,7 @@ class E {
  constructor(tag="div"){this.tag=tag;this.children=[];this.className="";this.textContent="";this.hidden=false;this.value="";this.events={};}
  append(...x){this.children.push(...x);}
  replaceChildren(...x){this.children=x;}
+ replaceChild(node,prev){const i=this.children.indexOf(prev);assert.ok(i>=0);this.children[i]=node;}
  addEventListener(k,v){this.events[k]=v;}
  setAttribute(k,v){this[k]=v;}
 }
@@ -1175,4 +1176,42 @@ test("search field has concise visible label distinct from evidence disclaimer",
  assert.equal((html.match(/id="search-label"/g)||[]).length,1);
  assert.equal((html.match(/id="search-scope"/g)||[]).length,1);
  assert.match(html,/<label><span id="search-label">Search text \/ 搜索文本<\/span><input id="filter-q"[^>]*><small id="search-scope">[^<]*A match is not access[^<]*<\/small><\/label>/);
+});
+
+test("changed deferred fetch preserves unaffected card identity, disclosure and focus",async()=>{
+ const h=harness({initial:live,now:liveNow});
+ let resolve;h.win.fetch=()=>new Promise(r=>{resolve=r;});
+ const run=api.mount(h.win),list=h.ids.offers;
+ const oldCards=[...list.children],read=h.find("Epic Games Store holiday free game"),changed=h.find("Holiday two-month Pro offer");
+ const details=c=>c.children.find(n=>n.className==="offer-details");
+ details(read).open=false;details(changed).open=false;
+ const focus={};read.contains=x=>x===focus;h.win.document.activeElement=focus;
+ let detached=0;
+ const old=list.replaceChildren.bind(list);list.replaceChildren=(...nodes)=>{if(list.children.includes(read))detached++;old(...nodes);};
+ list.replaceChild=(node,prev)=>{if(prev===read)detached++; const i=list.children.indexOf(prev);assert.ok(i>=0);list.children[i]=node;};
+ const latest=structuredClone(live);latest.offers.find(o=>o.provider==="Replit").notes+=" Updated public note.";
+ resolve({ok:true,json:async()=>latest});await run;
+ const updated=h.find("Holiday two-month Pro offer");
+ assert.notEqual(updated,changed);assert.match(details(updated).children.find(n=>n.className==="meta").textContent,/Updated public note/);
+ assert.equal(details(updated).open,false,"changed card lost disclosure choice");
+ assert.equal(h.find("Epic Games Store holiday free game"),read,"unrelated card replaced");
+ assert.equal(details(read).open,false);assert.equal(detached,0);
+ assert.equal(list.children.filter(x=>oldCards.includes(x)).length,live.offers.length-1);
+ assert.equal(list.children.length,live.offers.length);assert.match(h.ids["source-status"].textContent,/Fetched/);
+});
+test("deferred fetch adds one new record and preserves all unaffected disclosures",async()=>{
+ const h=harness({initial:live,now:liveNow});
+ let resolve;h.win.fetch=()=>new Promise(r=>{resolve=r;});
+ const run=api.mount(h.win),list=h.ids.offers,oldCards=[...list.children];
+ const card=h.find("Epic Games Store holiday free game"),detail=card.children.find(n=>n.className==="offer-details");detail.open=false;
+ const latest=structuredClone(live),extra={...latest.offers.find(o=>o.provider==="Replit"),name:"Synthetic new public record"};
+ latest.offers.push(extra);
+ assert.equal(api.validate(latest,liveNow),true);
+ resolve({ok:true,json:async()=>latest});await run;
+ assert.match(h.ids["source-status"].textContent,/Fetched/);
+ assert.equal(list.children.length,live.offers.length+1);
+ assert.equal(new Set(list.children).size,live.offers.length+1);
+ assert.equal(list.children.filter(n=>oldCards.includes(n)).length,live.offers.length);
+ assert.equal(h.find("Epic Games Store holiday free game"),card);assert.equal(detail.open,false);
+ assert.ok(h.find(extra.name));
 });

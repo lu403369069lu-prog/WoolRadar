@@ -4,6 +4,7 @@ inserts a deterministic clock before app scripts; offer-status.js stays identica
 """
 import argparse, hashlib, http.server, json, os, pathlib, shutil, socket
 import subprocess, tempfile, threading, time, urllib.parse, urllib.request
+from render_offers import update
 
 CLOCK_SCRIPT = """<script>
 (() => { const RealDate = Date;
@@ -20,11 +21,35 @@ CSP = "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' '
 ELEMENT = "element-6066-11e4-a52e-4f735466cecf"
 
 def fixture(root):
-    html = (root / "index.html").read_text(encoding="utf-8")
-    assert html.count("<head>") == 1
-    return {"index.html": html.replace("<head>", "<head>" + CLOCK_SCRIPT, 1).encode(),
-            "offer-status.js": (root / "offer-status.js").read_bytes(),
-            "offers.json": (root / "offers.json").read_bytes()}
+    """Unmodified current catalogue, tested with the real clock."""
+    return {name: (root / name).read_bytes() for name in ("index.html", "offer-status.js", "offers.json")}
+
+def scenario(root):
+    """Independent synthetic historical boundary; never a public offer or export."""
+    def offer(name, value, category, deadline=None):
+        return dict(provider="Synthetic fixture", name=name, amount="Test-only amount",
+                    evidence="Synthetic browser regression record", notes="Not a real offer",
+                    evidence_url="https://example.com/fixture", status="pending",
+                    source_type="official_terms", source_access="public_source",
+                    category=category, evidence_date="2026-12-28",
+                    expires_at=deadline[:10] if deadline else None, deadline_at=deadline,
+                    deadline_source="https://example.com/fixture" if deadline else None,
+                    value_usd=value, value_basis="direct_credit" if value is not None else None)
+    data=dict(schema_version=1, generated_at="2026-12-28",
+              fail_closed_rule="Test-only synthetic fixture",
+              status_legend=dict(dead="Expired",pending="Pending",verified="Verified"),
+              offers=[offer("Expiring test",500,"other","2027-01-01T07:59:00Z"),
+                      offer("Anchor test",100,"other"),
+                      offer("Known model test",300,"model-api"),
+                      offer("Unknown model test",None,"model-api")])
+    html=update((root/"index.html").read_text(encoding="utf-8"),data,
+                applicants={"schema_version":1,"routes":[]},protocols={"schema_version":1,"protocols":[]},
+                periods={"schema_version":1,"periods":[]},regions={"schema_version":1,"reviews":[]},
+                cores={"schema_version":1,"reviews":[]},holds_html="")
+    assert html.count("<head>")==1
+    return {"index.html":html.replace("<head>","<head>"+CLOCK_SCRIPT,1).encode(),
+            "offer-status.js":(root/"offer-status.js").read_bytes(),
+            "offers.json":json.dumps(data).encode()}
 
 def serve(files):
     class Handler(http.server.BaseHTTPRequestHandler):
@@ -61,15 +86,19 @@ def wait_for(predicate, timeout=15):
 def run(root):
     files=fixture(root)
     server=serve(files)
+    scenarios=scenario(root)
+    scenario_server=serve(scenarios)
     driver=shutil.which("chromedriver") or str(pathlib.Path(os.environ.get("CHROMEWEBDRIVER","."))/"chromedriver")
     chrome=shutil.which("google-chrome") or shutil.which("google-chrome-stable")
     if not chrome or not pathlib.Path(driver).is_file():
         server.shutdown(); server.server_close()
+        scenario_server.shutdown(); scenario_server.server_close()
         raise RuntimeError("Stock Chrome/ChromeDriver not installed")
     with socket.socket() as sock:
         sock.bind(("127.0.0.1",0)); port=sock.getsockname()[1]
     base=f"http://127.0.0.1:{port}"
     url=f"http://127.0.0.1:{server.server_port}/"
+    scenario_url=f"http://127.0.0.1:{scenario_server.server_port}/"
     print("browser",subprocess.check_output([chrome,"--version"],text=True).strip(),flush=True)
     print("candidate JS sha256",hashlib.sha256(files["offer-status.js"]).hexdigest(),flush=True)
     with tempfile.TemporaryDirectory(prefix="woolradar-browser-") as temp:
@@ -85,20 +114,24 @@ def run(root):
                 session=v["sessionId"]; prefix="/session/"+session
                 def call(method,path,payload=None):return rpc(base,method,prefix+path,payload)
                 def js(script):return call("POST","/execute/sync",{"script":script,"args":[]})
-                def nav(suffix=""):
-                    call("POST","/url",{"url":url+suffix})
+                def nav(suffix="", synthetic=False):
+                    call("POST","/url",{"url":(scenario_url if synthetic else url)+suffix})
                     wait_for(lambda: js("return document.querySelector('#source-status')?.textContent.includes('Fetched records')"))
                 nav()
                 label=call("POST","/element",{"using":"css selector","value":"#filter-q"})[ELEMENT]
                 assert call("GET","/element/"+label+"/computedlabel")=="Search text / 搜索文本", "actual accessible name"
                 print("PASS actual accessible name",flush=True)
+                size=len(json.loads(files["offers.json"])["offers"])
+                assert js("return document.querySelectorAll('#offers .offer').length")==size
+                assert js("return document.querySelector('#result-count').textContent").startswith(f"{size} of {size} records")
+                print("PASS current catalogue count",size,flush=True)
                 for mode in ("","value"):
-                    nav()
+                    nav(synthetic=True)
                     result=js("""const f=document.querySelector('#filter-sort');
 f.value=%s;f.dispatchEvent(new Event('change'));
 const cards=[...document.querySelectorAll('#offers .offer')];
 const pick=s=>cards.find(c=>c.querySelector('h2, h3')?.textContent.includes(s));
-const epic=pick('Epic Games Store holiday free game'), replit=pick('Holiday two-month Pro offer');
+const epic=pick('Anchor test'), replit=pick('Expiring test');
 const anchor=epic.querySelector('details a'); anchor.focus();
 const before=document.activeElement===anchor;
 const old=cards.indexOf(replit);
@@ -107,18 +140,27 @@ const after=[...document.querySelectorAll('#offers .offer')];
 return {before,focused:document.activeElement===anchor,connected:anchor.isConnected,count:after.length,
 expired:/Expired/.test(replit.querySelector('.badge').textContent),moved:after.indexOf(replit)>old};""" % json.dumps(mode))
                     print("focus",mode,result,flush=True)
-                    assert result==dict(before=True,focused=True,connected=True,count=48,expired=True,moved=True)
-                nav("?view=core-unverified&case=omit")
+                    assert result==dict(before=True,focused=True,connected=True,count=4,expired=True,moved=True)
+                nav("?view=core-unverified&case=omit", synthetic=True)
                 result=js("""document.querySelector('#prepare-shortlist').click();
 const visible=[...document.querySelectorAll('#offers .offer')].filter(c=>!c.hidden).length;
 return {visible, count:document.querySelector('#shortlist-count').textContent,
 text:document.querySelector('#shortlist-text').value};""")
                 print("shortlist visible",result["visible"],"summary",result["count"],flush=True)
-                assert result["visible"]==9
-                assert "9 of 9 matching record(s) omitted" in result["count"]
-                assert "9 of 9 matching record(s) omitted" in result["text"]
+                assert result["visible"]==2
+                assert "2 of 2 matching record(s) omitted" in result["count"]
+                assert "2 of 2 matching record(s) omitted" in result["text"]
                 assert not any(line.startswith("1. ") for line in result["text"].splitlines())
-                print("PASS all 3 real Chrome candidate behaviors",flush=True)
+                nav("?view=core-unverified&case=mixed", synthetic=True)
+                mixed=js("""document.querySelector('#prepare-shortlist').click();
+return {visible:[...document.querySelectorAll('#offers .offer')].filter(c=>!c.hidden).length,
+count:document.querySelector('#shortlist-count').textContent,text:document.querySelector('#shortlist-text').value};""")
+                print("mixed summary",mixed["count"],flush=True)
+                assert mixed["visible"]==2 and "1 of 2 matching record(s) omitted" in mixed["count"]
+                assert "1 of 2 matching record(s) omitted" in mixed["text"]
+                assert "Known model test" in mixed["text"] and "Unknown model test" not in mixed["text"]
+                assert len([line for line in mixed["text"].splitlines() if line.startswith("1. ")])==1
+                print("PASS real Chrome: current count, accessible name, focus and ordering, zero and partial export",flush=True)
             finally:
                 if session:
                     try:rpc(base,"DELETE","/session/"+session)
@@ -127,6 +169,7 @@ text:document.querySelector('#shortlist-text').value};""")
                 try:proc.wait(timeout=5)
                 except subprocess.TimeoutExpired:proc.kill();proc.wait()
                 server.shutdown();server.server_close()
+                scenario_server.shutdown();scenario_server.server_close()
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(); p.add_argument("root",type=pathlib.Path);p.add_argument("--fixture-check",action="store_true")
@@ -135,12 +178,17 @@ if __name__=="__main__":
         files=fixture(a.root)
         assert files["offer-status.js"]==(a.root/"offer-status.js").read_bytes()
         assert files["offers.json"]==(a.root/"offers.json").read_bytes()
-        assert files["index.html"].replace(CLOCK_SCRIPT.encode(),b"",1)==(a.root/"index.html").read_bytes()
+        assert files["index.html"]==(a.root/"index.html").read_bytes()
+        test=scenario(a.root)
+        assert test["offer-status.js"]==files["offer-status.js"]
+        assert len(json.loads(test["offers.json"])["offers"])==4
+        assert CLOCK_SCRIPT.encode() in test["index.html"]
+        assert all(o["provider"]=="Synthetic fixture" for o in json.loads(test["offers.json"])["offers"])
         s=serve(files)
         try:
             with urllib.request.urlopen(f"http://127.0.0.1:{s.server_port}/offer-status.js",timeout=3) as r:
                 assert r.read()==files["offer-status.js"]
                 assert r.headers["Content-Security-Policy"]==CSP
-            print("PASS fixture-only: exact reversible clock injection, JS and catalogue bytes, local server CSP. Browser unexecuted.")
+            print("PASS fixture-only: unchanged live catalogue and JS, independent synthetic scenario, local server CSP. Browser unexecuted.")
         finally:s.shutdown();s.server_close()
     else:run(a.root)

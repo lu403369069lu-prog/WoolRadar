@@ -201,7 +201,7 @@ return {focused:document.activeElement===link,count:cards.length};""" % json.dum
                         after=js("""const prior=window.__delayed;
 const cards=[...document.querySelectorAll('#offers .offer')];
 const pick=s=>cards.find(c=>c.querySelector('h2, h3')?.textContent.includes(s));
-const changed=pick('Expiring test'), names=cards.map(c=>c.querySelector('h2, h3').textContent.trim());
+const changed=pick('Expiring test'), names=cards.map(c=>c.querySelector('h2, h3').firstChild.textContent.trim());
 return {count:cards.length,unique:new Set(cards).size,retained:cards.filter(c=>prior.cards.includes(c)).length,
 anchorSame:pick('Anchor test')===prior.anchor,focused:document.activeElement===prior.link,
 connected:prior.link.isConnected,changedSame:changed===prior.changed,

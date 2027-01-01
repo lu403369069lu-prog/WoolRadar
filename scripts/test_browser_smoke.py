@@ -51,12 +51,15 @@ def scenario(root):
             "offer-status.js":(root/"offer-status.js").read_bytes(),
             "offers.json":json.dumps(data).encode()}
 
-def serve(files):
+def serve(files, response_gate=None):
     class Handler(http.server.BaseHTTPRequestHandler):
         def do_GET(self):
             name = urllib.parse.urlsplit(self.path).path.lstrip("/") or "index.html"
             if name not in files:
                 self.send_error(404); return
+            if name == "offers.json" and response_gate is not None:
+                if not response_gate.wait(timeout=30):
+                    self.send_error(504); return
             body = files[name]
             self.send_response(200)
             self.send_header("Content-Type", {"index.html":"text/html; charset=utf-8","offer-status.js":"text/javascript; charset=utf-8","offers.json":"application/json"}[name])
@@ -67,6 +70,19 @@ def serve(files):
     server=http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server
+
+def delayed_scenario(root, invalid=False):
+    """Test-only fetched revision, not a production catalogue or export."""
+    files=scenario(root)
+    data=json.loads(files["offers.json"])
+    if invalid:
+        data["offers"].pop()
+    else:
+        expiring=data["offers"][0]
+        expiring["notes"]="Synthetic fetched public note"
+        data["offers"].append(dict(expiring, name="New test", value_usd=900,
+                                   deadline_at=None, deadline_source=None, expires_at=None))
+    return dict(files, **{"offers.json":json.dumps(data).encode()})
 
 def rpc(base, method, path, payload=None):
     data = None if payload is None else json.dumps(payload).encode()
@@ -161,6 +177,47 @@ count:document.querySelector('#shortlist-count').textContent,text:document.query
                 assert "Known model test" in mixed["text"] and "Unknown model test" not in mixed["text"]
                 assert len([line for line in mixed["text"].splitlines() if line.startswith("1. ")])==1
                 print("PASS real Chrome: current count, accessible name, focus and ordering, zero and partial export",flush=True)
+                # Hold only the JSON response, let the actual page become interactive,
+                # and then release a revised or invalid public snapshot.
+                for mode,invalid in (("",False),("value",False),("",True)):
+                    gate=threading.Event()
+                    delayed=serve(delayed_scenario(root,invalid),gate)
+                    try:
+                        call("POST","/url",{"url":f"http://127.0.0.1:{delayed.server_port}/"})
+                        wait_for(lambda: js("return document.querySelector('#source-status')?.textContent.includes('Local historical snapshot')"))
+                        before=js("""const filter=document.querySelector('#filter-sort');
+filter.value=%s;filter.dispatchEvent(new Event('change'));
+const cards=[...document.querySelectorAll('#offers .offer')];
+const pick=s=>cards.find(c=>c.querySelector('h2, h3')?.textContent.includes(s));
+const anchor=pick('Anchor test'), changed=pick('Expiring test'), other=pick('Known model test');
+changed.querySelector('details').open=false;other.querySelector('details').open=false;
+const link=anchor.querySelector('details a');link.focus();
+window.__delayed={cards,anchor,changed,other,link};
+return {focused:document.activeElement===link,count:cards.length};""" % json.dumps(mode))
+                        assert before==dict(focused=True,count=4)
+                        gate.set()
+                        marker="fetch or validation failed" if invalid else "Fetched records"
+                        wait_for(lambda:js("return document.querySelector('#source-status').textContent.includes("+json.dumps(marker)+")"))
+                        after=js("""const prior=window.__delayed;
+const cards=[...document.querySelectorAll('#offers .offer')];
+const pick=s=>cards.find(c=>c.querySelector('h2, h3')?.textContent.includes(s));
+const changed=pick('Expiring test'), names=cards.map(c=>c.querySelector('h2, h3').textContent.trim());
+return {count:cards.length,unique:new Set(cards).size,retained:cards.filter(c=>prior.cards.includes(c)).length,
+anchorSame:pick('Anchor test')===prior.anchor,focused:document.activeElement===prior.link,
+connected:prior.link.isConnected,changedSame:changed===prior.changed,
+changedClosed:!changed.querySelector('details').open,otherClosed:!prior.other.querySelector('details').open,
+updated:changed.textContent.includes('Synthetic fetched public note'),newItem:!!pick('New test'),names};""")
+                        print("delayed fetch",mode,"invalid",invalid,after,flush=True)
+                        names=after.pop("names")
+                        assert after==dict(count=4 if invalid else 5,unique=4 if invalid else 5,
+                            retained=4 if invalid else 3,anchorSame=True,focused=True,connected=True,
+                            changedSame=invalid,changedClosed=True,otherClosed=True,
+                            updated=not invalid,newItem=not invalid)
+                        if mode=="value" and not invalid:assert names[0]=="New test"
+                    finally:
+                        gate.set();delayed.shutdown();delayed.server_close()
+                print("PASS real Chrome: delayed revision, added card, retained focus/disclosure, invalid revision fallback",flush=True)
+
             finally:
                 if session:
                     try:rpc(base,"DELETE","/session/"+session)
@@ -184,6 +241,10 @@ if __name__=="__main__":
         assert len(json.loads(test["offers.json"])["offers"])==4
         assert CLOCK_SCRIPT.encode() in test["index.html"]
         assert all(o["provider"]=="Synthetic fixture" for o in json.loads(test["offers.json"])["offers"])
+        delayed=delayed_scenario(a.root)
+        assert delayed["index.html"]==test["index.html"] and delayed["offer-status.js"]==test["offer-status.js"]
+        assert len(json.loads(delayed["offers.json"])["offers"])==5
+        assert len(json.loads(delayed_scenario(a.root,True)["offers.json"])["offers"])==3
         s=serve(files)
         try:
             with urllib.request.urlopen(f"http://127.0.0.1:{s.server_port}/offer-status.js",timeout=3) as r:

@@ -12,9 +12,11 @@
 - Every offer record carries the six structured metadata fields
   (`source_type`, `source_access`, `evidence_date`, `category`,
   `deadline_at`, `deadline_source`). Unknown dates are `null`, never guessed.
-- Deadlines: show the exact time only when a source states it; a date-only
-  deadline means end of that UTC day at display time, not a promise the
-  offer is still available (see Issue #125).
+- Deadlines: `expires_at` is the date-only expiry (YYYY-MM-DD or null);
+  an exact `deadline_at` must fall on that same UTC date and be paired
+  with `deadline_source`. Show the exact time only when a source states
+  it; a date-only deadline means end of that UTC day at display time, not
+  a promise the offer is still available (see Issue #125).
 - Never commit API keys, tokens, passwords, cookies, `.env` files, account
   balances, or other private/personal data. Public evidence links only.
 

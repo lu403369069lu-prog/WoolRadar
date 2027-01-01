@@ -27,7 +27,10 @@ the end of the UTC day, not a promise of availability.
 
 To add or update an offer, fill the six structured metadata fields
 (`source_type`, `source_access`, `evidence_date`, `category`, `deadline_at`,
-`deadline_source`). Use null for an unknown date or exact deadline; use
+`deadline_source`) plus the basic `expires_at` date field: `expires_at` is
+the date-only expiry (YYYY-MM-DD or null), and an exact `deadline_at` must
+fall on that same UTC date and be paired with `deadline_source`. Use null
+for an unknown date or exact deadline; use
 `pending` until there is first-hand evidence. Keep dead records. Run:
 
 ```bash

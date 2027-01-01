@@ -367,7 +367,7 @@
     p("meta claim-requirements",claimLabel(o));
     p("source-type","Source: "+SOURCES[o.source_type]+" · Evidence date: "+(o.evidence_date??"unknown")+" · "+ACCESS[o.source_access]);
     const exp=p("expiry","Expiry: "+expiryLabel(o));
-    if(o.deadline_source){const a=doc.createElement("a");a.href=o.deadline_source;a.textContent=" official deadline source";exp.append(a);}
+    if(o.deadline_source){const a=doc.createElement("a");a.href=o.deadline_source;a.setAttribute("data-focus-role","deadline");a.textContent=" official deadline source";exp.append(a);}
     const applicant=p("meta applicant-route","");
     const region=p("meta region-constraint","");
     const core=p("meta core-review","");
@@ -375,11 +375,11 @@
     const age=p("meta evidence-age","");
     const reason=p("meta derived-reason","");
     const details=doc.createElement("details");details.className="offer-details";details.open=!compact;
-    const summary=doc.createElement("summary");summary.textContent="Full evidence, limitations and source / 完整证据与限制（申请前必读）";details.append(summary);
+    const summary=doc.createElement("summary");summary.setAttribute("data-focus-role","summary");summary.textContent="Full evidence, limitations and source / 完整证据与限制（申请前必读）";details.append(summary);
     p("evidence","Evidence: "+o.evidence,details);
-    const notes=p("meta",o.notes+" ",details);const a=doc.createElement("a");a.href=o.evidence_url;a.textContent="source / reference";notes.append(a);
+    const notes=p("meta",o.notes+" ",details);const a=doc.createElement("a");a.href=o.evidence_url;a.setAttribute("data-focus-role","reference");a.textContent="source / reference";notes.append(a);
     const coreEvidence=doc.createElement("div");coreEvidence.className="meta core-evidence";coreEvidence.hidden=true;details.append(coreEvidence);el.append(details);
-    return {o,el,badge,reason,age,applicant,region,core,coreEvidence,coreEvidenceStamp:null,protocol,period,details};
+    return {o,el,badge,reason,age,applicant,region,core,coreEvidence,coreEvidenceStamp:null,protocol,period,details,summary};
   }
   function showCoreEvidence(doc,item,ci){
     // Current reviewed dimensions only. Stale, edited or unvalidated snapshots
@@ -397,11 +397,11 @@
       const c=checks[d];if(!c)continue;
       const li=doc.createElement("li");
       li.textContent=CORE_NAMES[d]+" — "+({supported:"Public terms support / 条款支持",excluded:"Documented mismatch / 不符合",unverified:"Unverified / 待核"}[c.state])+": "+c.reason+" ";
-      if(c.source&&coreSource(c.source,CORE_PROVIDER_HOSTS[item.o.provider])){const a=doc.createElement("a");a.href=c.source;a.textContent="Review source / 核查来源";li.append(a);}
+      if(c.source&&coreSource(c.source,CORE_PROVIDER_HOSTS[item.o.provider])){const a=doc.createElement("a");a.href=c.source;a.setAttribute("data-focus-role","core-"+d);a.textContent="Review source / 核查来源";li.append(a);}
       ul.append(li);
     }
     box.append(ul);
-    if(ci.upstream_source&&coreSource(ci.upstream_source,CORE_VENDOR_HOSTS[ci.vendor])){const a=doc.createElement("a");a.href=ci.upstream_source;a.textContent="Upstream documentation / 原厂文档";box.append(a);}
+    if(ci.upstream_source&&coreSource(ci.upstream_source,CORE_VENDOR_HOSTS[ci.vendor])){const a=doc.createElement("a");a.href=ci.upstream_source;a.setAttribute("data-focus-role","upstream");a.textContent="Upstream documentation / 原厂文档";box.append(a);}
   }
   // Routine focus/timer refreshes must not replace an unchanged evidence link.
   // Rebuild only when its reviewed label, URL or visibility actually changes.
@@ -414,7 +414,7 @@
     box.hidden=label===null;
     box.className=className;
     box.textContent=label===null?"":label+(url?" ":"");
-    if(label!==null&&url){const a=doc.createElement("a");a.href=url;a.textContent=linkLabel;box.append(a);}
+    if(label!==null&&url){const a=doc.createElement("a");a.href=url;a.setAttribute("data-focus-role",kind);a.textContent=linkLabel;box.append(a);}
   }
   async function mount(win){
     const doc=win.document,list=doc.getElementById("offers"),source=doc.getElementById("source-status"),controls=doc.getElementById("filters"),count=doc.getElementById("result-count"),initial=doc.getElementById("snapshot");
@@ -558,11 +558,18 @@
         // reads the embedded snapshot. The history check above guarantees
         // every old identity still exists. Keep unaffected card nodes intact.
         const nextRecords=[];
+        let restore=null;
+        const focused=doc.activeElement;
         for(const item of records){
           const next=incoming.get(key(item.o));
           if(JSON.stringify(item.o)===JSON.stringify(next)){nextRecords.push(item);continue;}
           const updated=makeCard(doc,next,compact);
           updated.details.open=item.details.open;
+          if(focused&&typeof item.el.contains==="function"&&item.el.contains(focused)){
+            // Remember the logical control, not its DOM position. A revised
+            // source can point elsewhere; never move focus onto a new URL.
+            restore={item:updated,role:focused.getAttribute?.("data-focus-role"),href:focused.href??null};
+          }
           list.replaceChild(updated.el,item.el);
           nextRecords.push(updated);
         }
@@ -571,6 +578,19 @@
         }
         records=nextRecords;
         refresh();
+        if(restore){
+          const {item,role,href}=restore;
+          let target=item.el.hidden?doc.getElementById("filter-q"):item.summary;
+          if(!item.el.hidden&&role&&typeof item.el.querySelectorAll==="function"){
+            const matches=[...item.el.querySelectorAll("[data-focus-role]")].filter(n=>
+              n.getAttribute("data-focus-role")===role&&(n.href??null)===href
+              &&!n.closest?.("[hidden]")&&(item.details.open||!item.details.contains(n)||n===item.summary));
+            if(matches.length===1)target=matches[0];
+          }
+          // A neutral summary or search field is preferable to a changed
+          // destination, disappearing result, or focus reverting to body.
+          target?.focus?.();
+        }
       }
     }catch{snapshotMode="historical snapshot "+baselineDate+" (fetch or validation failed)";source.textContent="Historical snapshot dated "+baselineDate+"; fetch or validation failed. Current availability not checked.";refresh();}
   }

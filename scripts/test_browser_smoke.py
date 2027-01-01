@@ -217,6 +217,43 @@ updated:changed.textContent.includes('Synthetic fetched public note'),newItem:!!
                     finally:
                         gate.set();delayed.shutdown();delayed.server_close()
                 print("PASS real Chrome: delayed revision, added card, retained focus/disclosure, invalid revision fallback",flush=True)
+                # Same semantic target/URL may recover focus after replacement,
+                # but a changed URL or filtered-out result must not become a new target.
+                for revision in ("same", "changed-url", "hidden", "summary"):
+                    files=delayed_scenario(root)
+                    fetched=json.loads(files["offers.json"])
+                    if revision=="changed-url":
+                        fetched["offers"][0]["evidence_url"]="https://example.com/revised"
+                    elif revision=="hidden":
+                        fetched["offers"][0]["category"]="model-api"
+                    files["offers.json"]=json.dumps(fetched).encode()
+                    gate=threading.Event()
+                    delayed=serve(files,gate)
+                    try:
+                        call("POST","/url",{"url":f"http://127.0.0.1:{delayed.server_port}/"})
+                        wait_for(lambda:js("return document.querySelector('#source-status')?.textContent.includes('Local historical snapshot')"))
+                        before=js("""const mode=%s;
+const card=[...document.querySelectorAll('#offers .offer')].find(c=>c.querySelector('h2').textContent.includes('Expiring test'));
+if(mode==='hidden'){const f=document.querySelector('#filter-category');f.value='other';f.dispatchEvent(new Event('change'));}
+const target=card.querySelector(mode==='summary'?'summary':'details a');target.focus();
+window.__focusOriginal={card,target,href:target.href||null};
+return document.activeElement===target;""" % json.dumps(revision))
+                        assert before
+                        gate.set()
+                        wait_for(lambda:js("return document.querySelector('#source-status').textContent.includes('Fetched records')"))
+                        after=js("""const old=window.__focusOriginal;
+const card=[...document.querySelectorAll('#offers .offer')].find(c=>c.querySelector('h2').textContent.includes('Expiring test'));
+const target=document.activeElement;
+return {replaced:card!==old.card,oldGone:!old.target.isConnected,hidden:card.hidden,
+sameLink:target===card.querySelector('details a')&&target.href===old.href,
+summary:target===card.querySelector('summary'),search:target===document.querySelector('#filter-q')};""")
+                        print("changed card focus",revision,after,flush=True)
+                        assert after==dict(replaced=True,oldGone=True,hidden=revision=="hidden",
+                                           sameLink=revision=="same",summary=revision in ("changed-url","summary"),search=revision=="hidden")
+                    finally:
+                        gate.set();delayed.shutdown();delayed.server_close()
+                print("PASS real Chrome: changed card focus restored only to equivalent control, neutral fallback otherwise",flush=True)
+
 
             finally:
                 if session:

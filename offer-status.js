@@ -553,7 +553,25 @@
       // Keep its live cards (focus and individually collapsed details) when the
       // validated fetched records are identical; refresh provenance and time.
       if(JSON.stringify(latest.offers)===JSON.stringify(originals))refresh();
-      else render(latest);
+      else {
+        // A newer public catalogue can update or add a record while someone
+        // reads the embedded snapshot. The history check above guarantees
+        // every old identity still exists. Keep unaffected card nodes intact.
+        const nextRecords=[];
+        for(const item of records){
+          const next=incoming.get(key(item.o));
+          if(JSON.stringify(item.o)===JSON.stringify(next)){nextRecords.push(item);continue;}
+          const updated=makeCard(doc,next,compact);
+          updated.details.open=item.details.open;
+          list.replaceChild(updated.el,item.el);
+          nextRecords.push(updated);
+        }
+        for(const offer of latest.offers)if(!saved.has(key(offer))){
+          const item=makeCard(doc,offer,compact);list.append(item.el);nextRecords.push(item);
+        }
+        records=nextRecords;
+        refresh();
+      }
     }catch{snapshotMode="historical snapshot "+baselineDate+" (fetch or validation failed)";source.textContent="Historical snapshot dated "+baselineDate+"; fetch or validation failed. Current availability not checked.";refresh();}
   }
   const api={isDate,isInstant,validate,effective,freshness,matches,knownValue,valueLabel,claimLabel,applicantIndex,applicantInfo,applicantLabel,protocolIndex,protocolInfo,protocolLabel,periodIndex,periodInfo,periodLabel,regionIndex,regionInfo,regionLabel,coreIndex,coreInfo,coreLabel,presetFromSearch,presetCounts,publicShortlist,compareOffers,expiryLabel,deadline,mount};

@@ -327,14 +327,18 @@
   // records go into a shareable shortlist. Browser never posts or stores it.
   function publicShortlist(offers,filters={},now=Date.now(),snapshotMode="catalogue snapshot",applicants,protocols,periods,regions,cores){
     if(!Array.isArray(offers)||!Number.isFinite(now)||!Number.isFinite(new Date(now).valueOf()))return {count:0,text:"No shortlist: catalogue or clock unavailable."};
-    const picked=offers.filter(o=>{
-      if(!o||!["name","provider","amount","notes"].every(k=>typeof o[k]==="string"&&o[k].trim())||!own(CATEGORY,o.category)||o.status!=="pending"||o.source_type!=="official_terms"||o.source_access!=="public_source"||!cleanURL(o.evidence_url)||!knownValue(o)||o.value_usd<100)return false;
+    // Reject malformed direct-helper inputs before identity-based filters.
+    // Valid but non-exportable records can still contribute to omission counts.
+    const matched=offers.filter(o=>o&&typeof o==="object"&&["name","provider","amount","notes"].every(k=>typeof o[k]==="string"&&o[k].trim())&&own(CATEGORY,o.category)&&matches(o,effective(o,now),filters,now,applicants,protocols,periods,regions,cores));
+    const picked=matched.filter(o=>{
+      if(!["name","provider","amount","notes"].every(k=>typeof o[k]==="string"&&o[k].trim())||!own(CATEGORY,o.category)||o.status!=="pending"||o.source_type!=="official_terms"||o.source_access!=="public_source"||!cleanURL(o.evidence_url)||!knownValue(o)||o.value_usd<100)return false;
       const state=effective(o,now);
-      return state.status==="pending"&&freshness(o,state,now).kind==="recent"&&matches(o,state,filters,now,applicants,protocols,periods,regions,cores);
+      return state.status==="pending"&&freshness(o,state,now).kind==="recent";
     }).sort((a,b)=>compareOffers(a,b,filters.sort,now));
     const line=v=>String(v??"unknown").replace(/[\r\n\t]+/g," ").trim();
     const coreReviewExport=filters.core==="unverified"||filters.core==="excluded";
     const header=[coreReviewExport?"WoolRadar core screening evidence — NOT an eligible shortlist":filters.core==="public_terms_candidate"?"WoolRadar strict mainstream API public-terms shortlist — NOT account eligibility":"WoolRadar public-source shortlist","As of "+new Date(now).toISOString()+" · "+line(snapshotMode),"Public terms only; these entries have not been claimed or confirmed usable. No cash/guaranteed funding or individual eligibility implied. Verify terms before acting; do not submit an application, sign up or pay from this list automatically.","Nominal amounts have unlike time bases; never add or annualize them. Only filtered recent official records with reviewed nominal value >= US$100. "+picked.length+" record(s)."];
+    if(matched.length>picked.length)header.push((matched.length-picked.length)+" of "+matched.length+" matching record(s) omitted by the narrower public export rules; see the filtered list for history and evidence requiring further review. / 部分筛选记录不符合公开导出条件。");
     if(coreReviewExport)header.push("Review queue / exclusion evidence only; these rows do NOT satisfy the strict core conditions. Do not treat as application recommendations.");
     for(const [i,o] of picked.entries()){
       header.push("",(i+1)+". "+line(o.provider)+" — "+line(o.name),"   Benefit: "+line(o.amount),"   Value: "+valueLabel(o),"   Type: "+CATEGORY[o.category],"   Route: "+claimLabel(o),"   Deadline: "+expiryLabel(o),"   Evidence date: "+line(o.evidence_date),"   Source: "+o.evidence_url);
@@ -459,7 +463,20 @@
       observed=Math.max(observed,win.Date.now());let visible=0,wait=60000;
       const f=readFilters();
       const sorted=[...records].sort((a,b)=>compareOffers(a.o,b.o,f.sort,observed));
-      if(sorted.some((x,i)=>x!==records[i])){records=sorted;list.replaceChildren(...records.map(x=>x.el));}
+      if(sorted.some((x,i)=>x!==records[i])){
+        // A deadline can reorder the catalogue while a reader is focused on
+        // another card. Keep that card attached; moving it can blur its link.
+        const active=doc.activeElement;
+        const pivot=active?sorted.findIndex(x=>!x.el.hidden&&typeof x.el.contains==="function"&&x.el.contains(active)):-1;
+        if(pivot<0)list.replaceChildren(...sorted.map(x=>x.el));
+        else{
+          let next=sorted[pivot].el;
+          for(let i=pivot-1;i>=0;i--){const el=sorted[i].el;if(el.nextSibling!==next)list.insertBefore(el,next);next=el;}
+          let prev=sorted[pivot].el;
+          for(let i=pivot+1;i<sorted.length;i++){const el=sorted[i].el;if(prev.nextSibling!==el)list.insertBefore(el,prev.nextSibling);prev=el;}
+        }
+        records=sorted;
+      }
       for(const item of records){
         const state=effective(item.o,observed);
         item.badge.className="badge "+state.status;item.badge.textContent=state.label;item.reason.textContent=state.reason;
@@ -487,7 +504,8 @@
       }
       if(canShortlist&&showShortlist){
         const out=blockedCorePreset?{count:0,text:"Strict API view unavailable; no shortlist. Reset explicitly to browse historical records."}:publicShortlist(records.map(x=>x.o),f,observed,snapshotMode,applicants,protocols,periods,regionSnapshot?regions:undefined,coreSnapshot?cores:undefined);
-        const countLabel=blockedCorePreset?"Strict API view unavailable; no shortlist.":out.count+(f.core==="unverified"||f.core==="excluded"?" public review record(s) · not candidates.":" public shortlist record(s) · not claimed.");
+        let countLabel=blockedCorePreset?"Strict API view unavailable; no shortlist.":out.count+(f.core==="unverified"||f.core==="excluded"?" public review record(s) · not candidates.":" public shortlist record(s) · not claimed.");
+        if(!blockedCorePreset&&visible>out.count)countLabel+=" "+(visible-out.count)+" of "+visible+" matching record(s) omitted by public export rules.";
         if(shortCount.textContent!==countLabel)shortCount.textContent=countLabel;
         const stamp=shortlistContentStamp(out.text);
         if(shortlistStamp!==stamp){shortlistStamp=stamp;if(shortText.value!==out.text)shortText.value=out.text;}
